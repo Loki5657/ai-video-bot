@@ -1,0 +1,286 @@
+{
+  "channel": "news",
+  "name": "My News Channel",
+  "updatedAt": "2026-11-28T13:44:55.600Z",
+  "period": {
+    "from": "2026-10-31",
+    "to": "2026-11-28",
+    "days": 28
+  },
+  "youtube": {
+    "ok": false,
+    "reason": "Reconnect YouTube to allow statistics (npm run youtube:auth). channel: Request had insufficient authentication scopes."
+  },
+  "instagram": {
+    "ok": true,
+    "notes": [
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "follows/unfollows (Instagram reports these only for accounts with 100+ followers): (#10) Application does not have permission for this action",
+      "account views: (#10) Application does not have permission for this action"
+    ],
+    "name": "@lokesh.0308",
+    "url": "https://www.instagram.com/lokesh.0308/",
+    "allTime": {
+      "followers": 363,
+      "following": 362,
+      "posts": 20
+    },
+    "totals": {
+      "videos": 7,
+      "views": 0,
+      "likes": 364,
+      "comments": 3,
+      "shares": 0,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "revenueNote": "Instagram does not share earnings through its API.",
+    "videos": [
+      {
+        "id": "18123594115985762",
+        "title": "Winter arc",
+        "url": "https://www.instagram.com/reel/DgMJMMFJglD/",
+        "published": "2026-11-26T03:30:04+0000",
+        "views": null,
+        "likes": 19,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18134739937796054",
+        "title": "Gold is coming home! 🌾",
+        "url": "https://www.instagram.com/reel/DgByZHdsu57/",
+        "published": "2026-11-22T02:59:38+0000",
+        "views": null,
+        "likes": 37,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17890371888486366",
+        "title": "🥀",
+        "url": "https://www.instagram.com/reel/DfpKCHstquZ/",
+        "published": "2026-11-12T13:25:00+0000",
+        "views": null,
+        "likes": 104,
+        "comments": 2,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17923707999448094",
+        "title": "Vera 👺 ",
+        "url": "https://www.instagram.com/reel/DfkAGkARwLt/",
+        "published": "2026-11-10T13:24:39+0000",
+        "views": null,
+        "likes": 35,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18113435465119075",
+        "title": "My Type ❤️🧿",
+        "url": "https://www.instagram.com/reel/DfgQa4fBrLp/",
+        "published": "2026-11-09T02:28:02+0000",
+        "views": null,
+        "likes": 81,
+        "comments": 1,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17977849670939302",
+        "title": "Bicep trend 💪",
+        "url": "https://www.instagram.com/reel/DfWBBLXJmVA/",
+        "published": "2026-11-05T03:00:06+0000",
+        "views": null,
+        "likes": 52,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17917052178520932",
+        "title": "End of October 🌸",
+        "url": "https://www.instagram.com/reel/DfKi8arh556/",
+        "published": "2026-10-31T16:07:23+0000",
+        "views": null,
+        "likes": 36,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17913484302556142",
+        "title": "Relatable ?🙃",
+        "url": "https://www.instagram.com/reel/DfBUh46ODfd/",
+        "published": "2026-10-28T02:07:33+0000",
+        "views": null,
+        "likes": 32,
+        "comments": 1,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18115563410117756",
+        "title": "The reason I wake up so early 🧡🌅✨",
+        "url": "https://www.instagram.com/reel/Dev0OvIRSZT/",
+        "published": "2026-10-21T06:58:45+0000",
+        "views": null,
+        "likes": 70,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18105623024201704",
+        "title": "My two sides 💼🌾",
+        "url": "https://www.instagram.com/reel/DeHY72ZTkln/",
+        "published": "2026-10-05T14:13:53+0000",
+        "views": null,
+        "likes": 98,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18343291018254495",
+        "title": "Farming 🌾",
+        "url": "https://www.instagram.com/reel/Dd3LTfmx2zO/",
+        "published": "2026-09-29T07:03:38+0000",
+        "views": null,
+        "likes": 164,
+        "comments": 7,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18141447295586021",
+        "title": "Radhe Radhe Hare Krishna 🦚🪈 🪷",
+        "url": "https://www.instagram.com/reel/Dc3oMOCNh5y/",
+        "published": "2026-09-04T14:44:35+0000",
+        "views": null,
+        "likes": 62,
+        "comments": 3,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18002103341994869",
+        "title": "Let it grow , let it flow 💈, and let them wonder how you pull it off 🧑‍🦱✨",
+        "url": "https://www.instagram.com/reel/DcX5bs-RpEu/",
+        "published": "2026-08-23T07:06:22+0000",
+        "views": null,
+        "likes": 83,
+        "comments": 3,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17956532940127356",
+        "title": "Just grow those haırs 🤌🧿",
+        "url": "https://www.instagram.com/reel/DY_npWmRa7_/",
+        "published": "2026-05-31T07:09:07+0000",
+        "views": null,
+        "likes": 76,
+        "comments": 2,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18100881280669009",
+        "title": "SHIVA🧿❤️️𓊞",
+        "url": "https://www.instagram.com/reel/DQdwjmuChP3/",
+        "published": "2025-10-31T07:19:48+0000",
+        "views": null,
+        "likes": 59,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17875199493330531",
+        "title": "Focus. Progress. Achieve.",
+        "url": "https://www.instagram.com/reel/DPa1HoJEUeH/",
+        "published": "2025-10-05T07:31:02+0000",
+        "views": null,
+        "likes": 36,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18026482781740571",
+        "title": "This place ",
+        "url": "https://www.instagram.com/reel/DPDjNC9ih-K/",
+        "published": "2025-09-26T06:32:23+0000",
+        "views": null,
+        "likes": 61,
+        "comments": 6,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      }
+    ]
+  },
+  "facebook": {
+    "ok": true,
+    "notes": [
+      "new followers (needs read_insights): no data",
+      "unfollows (needs read_insights): no data"
+    ],
+    "name": "_lokesh.7_",
+    "url": "https://www.facebook.com/122589889152011",
+    "allTime": {
+      "followers": 1,
+      "likes": 1
+    },
+    "totals": {
+      "videos": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": 0
+    },
+    "videos": []
+  }
+}
