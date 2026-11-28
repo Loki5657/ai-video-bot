@@ -26,7 +26,7 @@ export async function renderScene(o: {
     : ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}:r=30`];
   const fill = o.clip ? `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},` : "";
   const graph =
-    `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,format=yuv420p,subtitles=${filterPath(o.ass)}[v];` +
+    `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,format=yuv420p,ass=filename=${filterPath(o.ass)}:shaping=complex[v];` +
     `[1:a]aresample=44100,apad[a]`;
 
   await run("ffmpeg", ["-y", "-v", "error", ...video, "-i", o.audio, "-filter_complex", graph,
@@ -46,5 +46,5 @@ export async function thumbnail(o: { clip: string | null; ass: string; width: nu
   const input = o.clip ? ["-ss", "1", "-i", o.clip] : ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}`];
   const fill = o.clip ? `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},` : "";
   await run("ffmpeg", ["-y", "-v", "error", ...input, "-frames:v", "1",
-    "-vf", `${fill}setsar=1,eq=brightness=-0.18,subtitles=${filterPath(o.ass)}`, "-q:v", "3", o.out]);
+    "-vf", `${fill}setsar=1,eq=brightness=-0.18,ass=filename=${filterPath(o.ass)}:shaping=complex`, "-q:v", "3", o.out]);
 }

@@ -82,7 +82,7 @@ async function renderVideo(o: {
 async function main(): Promise<number> {
   const settings = loadSettings();
   const filters = await run("ffmpeg", ["-hide_banner", "-filters"]);
-  if (!/\bsubtitles\b/.test(filters)) {
+  if (!/\bass\b/.test(filters)) {
     throw new Error("This ffmpeg has no subtitle support (libass). On Ubuntu: sudo apt-get install ffmpeg");
   }
 
