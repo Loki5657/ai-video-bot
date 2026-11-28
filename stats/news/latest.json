@@ -1,7 +1,7 @@
 {
   "channel": "news",
   "name": "My News Channel",
-  "updatedAt": "2026-11-28T13:50:16.764Z",
+  "updatedAt": "2026-11-28T22:46:53.370Z",
   "period": {
     "from": "2026-10-31",
     "to": "2026-11-28",
@@ -26,9 +26,9 @@
       "posts": 20
     },
     "totals": {
-      "videos": 7,
+      "videos": 6,
       "views": null,
-      "likes": 364,
+      "likes": 329,
       "comments": 3,
       "shares": null,
       "newFollowers": null,
@@ -43,7 +43,7 @@
         "url": "https://www.instagram.com/reel/DgMJMMFJglD/",
         "published": "2026-11-26T03:30:04+0000",
         "views": null,
-        "likes": 19,
+        "likes": 20,
         "comments": 0,
         "shares": null,
         "saves": null,
