@@ -14,13 +14,14 @@ function ask(question: string, hidden = false): Promise<string> {
   return new Promise((resolve) => {
     const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
     if (hidden) {
-      // Show the question once, then swallow everything readline echoes back.
-      process.stdout.write(question);
+      // Print the question on its own line (readline clears the line it prompts on),
+      // then swallow everything readline echoes back so the pasted value never shows.
+      console.log(`${question}(paste it and press Enter; nothing will show)`);
       (rl as unknown as { _writeToOutput: (s: string) => void })._writeToOutput = () => {};
     }
     rl.question(hidden ? "" : question, (answer) => {
       rl.close();
-      if (hidden) process.stdout.write(" (hidden)\n");
+      if (hidden) console.log("  ✓ received");
       resolve(answer.trim().replace(/^"|"$/g, ""));
     });
   });
