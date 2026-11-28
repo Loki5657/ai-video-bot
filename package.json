@@ -11,7 +11,8 @@
     "video": "tsx src/video/main.ts",
     "video:mock": "tsx src/video/main.ts --mock",
     "publish": "tsx src/publish/main.ts",
-    "youtube:auth": "tsx src/publish/youtube-auth.ts"
+    "youtube:auth": "tsx src/publish/youtube-auth.ts",
+    "check": "tsx src/publish/check.ts"
   },
   "engines": {
     "node": ">=20"
