@@ -3,13 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Phase 1: fetch news, pick a story, write a long and a short video script.",
+  "description": "Fetch news, write long + short scripts, and render them into videos.",
   "scripts": {
     "script": "tsx src/main.ts",
     "script:dry": "tsx src/main.ts --dry-run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "video": "tsx src/video/main.ts",
+    "video:mock": "tsx src/video/main.ts --mock"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "dotenv": "^16.4.5",
     "rss-parser": "^3.13.0",

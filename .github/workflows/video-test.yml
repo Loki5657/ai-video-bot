@@ -1,0 +1,39 @@
+name: Video render test
+
+# Renders test/sample-script.json without using any API (tone instead of voice,
+# plain background instead of footage). Use it to check video changes for free.
+on:
+  workflow_dispatch:
+    inputs:
+      mock:
+        description: "Mock mode (no TTS/Pexels calls). Untick to test with real voice and footage."
+        type: boolean
+        default: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Install video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+      - name: Render sample
+        run: npx tsx src/video/main.ts --script=test/sample-script.json ${{ inputs.mock && '--mock' || '' }}
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-videos
+          retention-days: 1
+          path: |
+            out/*/*.mp4
+            out/*/*.jpg
+            out/*/*.txt

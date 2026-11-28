@@ -10,6 +10,8 @@ import { systemPrompt } from "./script/prompts";
 import { countWords, writeLong, writeOutline, writeShort } from "./script/write";
 import { checkScripts } from "./script/safety";
 import { loadSeenIds, markSeen, recentlyCovered } from "./state";
+import { translateShort } from "./script/translate";
+import type { ShortScript } from "./types";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -60,6 +62,15 @@ async function main(): Promise<number> {
   const safety = await checkScripts(topic, facts, longScenes, short, new Set(story.items.map((i) => i.source)).size, settings, system);
   safety.warnings.forEach((w) => console.warn(`    warning: ${w}`));
 
+  // Rewrite the approved short into extra languages (e.g. Telugu for Facebook/Instagram).
+  const translations: Record<string, ShortScript> = {};
+  if (safety.passed) {
+    for (const lang of settings.video.shortTranslations) {
+      console.log(`    Writing ${lang} short...`);
+      translations[lang] = await translateShort(short, facts, lang, settings, topic);
+    }
+  }
+
   const result = {
     date,
     topic,
@@ -71,6 +82,7 @@ async function main(): Promise<number> {
     facts: facts.facts,
     long: { wordCount: longWords, scenes: longScenes },
     short: { wordCount: shortWords, ...short },
+    shortTranslations: translations,
     safety,
     modelCalls: callsUsed(),
   };

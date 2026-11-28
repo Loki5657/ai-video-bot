@@ -16,7 +16,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -41,11 +41,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
 
-      - name: Keep the output files
+      - name: Keep the script
         uses: actions/upload-artifact@v4
         with:
           name: script-output
-          path: out/
+          path: out/*/script*.json
           if-no-files-found: ignore
 
       - name: Save state
@@ -55,6 +55,33 @@ jobs:
           git add -A state
           git diff --cached --quiet || (git commit -m "Update seen stories" && git push)
 
-      - name: Fail the run if generation failed
-        if: steps.gen.outcome == 'failure'
+      - name: Install video tools
+        if: steps.gen.outcome == 'success'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+
+      - name: Make videos
+        id: vid
+        if: steps.gen.outcome == 'success'
+        continue-on-error: true
+        run: npm run video
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+
+      - name: Keep the videos
+        if: steps.gen.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          retention-days: 3      # videos are big; download them within 3 days
+          path: |
+            out/*/*.mp4
+            out/*/*.jpg
+            out/*/*.txt
+          if-no-files-found: ignore
+
+      - name: Fail the run if something failed
+        if: steps.gen.outcome == 'failure' || steps.vid.outcome == 'failure'
         run: exit 1

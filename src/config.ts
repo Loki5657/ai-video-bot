@@ -13,6 +13,21 @@ const SettingsSchema = z.object({
   shortWords: z.object({ min: z.number(), max: z.number() }),
   maxGeminiCallsPerRun: z.number(),
   aiDisclosure: z.string(),
+  video: z
+    .object({
+      // Extra languages the short is rewritten into (e.g. "Telugu"); the long video stays in `language`.
+      shortTranslations: z.array(z.string()).default([]),
+      // Google Cloud TTS voice per language. Leave out `name` to let Google pick its default voice.
+      voices: z
+        .record(
+          z.string(),
+          z.object({ languageCode: z.string(), name: z.string().optional(), speakingRate: z.number().default(1) }),
+        )
+        .default({}),
+      // Caption font per language (must be installed; the workflow installs Noto fonts).
+      fonts: z.record(z.string(), z.string()).default({}),
+    })
+    .default({}),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 
