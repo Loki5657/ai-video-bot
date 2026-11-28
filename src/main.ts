@@ -58,7 +58,12 @@ async function main(): Promise<number> {
 
   // 5. Safety checks
   console.log("5/6 Safety review...");
-  const sourceUrls = [...new Set(articles.map((a) => a.url))];
+  // List only the articles the facts actually came from (the picker can add an unrelated headline).
+  const articleUrls = new Set(articles.map((a) => a.url));
+  const cited = [...new Set(facts.facts.flatMap((f) => f.sourceUrls))].filter((u) => articleUrls.has(u));
+  const sourceUrls = cited.length ? cited : [...articleUrls];
+  const dropped = [...articleUrls].filter((u) => !sourceUrls.includes(u));
+  if (dropped.length) console.warn(`    note: not listing ${dropped.length} article(s) no fact came from: ${dropped.join(", ")}`);
   const safety = await checkScripts(topic, facts, longScenes, short, new Set(story.items.map((i) => i.source)).size, settings, system);
   safety.warnings.forEach((w) => console.warn(`    warning: ${w}`));
 

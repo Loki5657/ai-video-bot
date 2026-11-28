@@ -42,7 +42,7 @@ const SettingsSchema = z.object({
         .default([
           "concert", "party", "nightclub", "disco", "dj", "dance", "wedding", "bikini", "beach party", "music festival",
           "car interior", "dashboard", "christmas", "halloween", "usa", "american flag", "america", "united states",
-          "flag", "logo", "brand", "advertising", "sexy", "erotic",
+          "flag", "logo", "brand", "advertising", "sexy", "erotic", "dollar", "dollars", "usd", "euro", "euros",
         ]),
     })
     .default({}),
