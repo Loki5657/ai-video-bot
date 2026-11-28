@@ -1,0 +1,75 @@
+import { readFileSync, statSync } from "node:fs";
+
+// Facebook Page Reels and Instagram Reels through Meta's Graph API (see docs/SETUP.md, "Facebook and Instagram").
+// One long-lived Page access token works for both, as long as the Instagram professional
+// account is linked to that Facebook Page.
+
+const version = () => process.env.META_GRAPH_VERSION?.trim() || "v23.0";
+const graph = (path: string) => `https://graph.facebook.com/${version()}/${path}`;
+const token = () => process.env.META_ACCESS_TOKEN ?? "";
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export const facebookConfigured = () => Boolean(process.env.META_ACCESS_TOKEN && process.env.FB_PAGE_ID);
+export const instagramConfigured = () => Boolean(process.env.META_ACCESS_TOKEN && process.env.IG_USER_ID);
+
+async function post<T>(url: string, params: Record<string, string>): Promise<T> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ ...params, access_token: token() }),
+  });
+  const data = (await res.json()) as T & { error?: { message?: string; code?: number } };
+  if (!res.ok || data.error) throw new Error(`Meta API ${res.status}: ${data.error?.message ?? JSON.stringify(data).slice(0, 300)}`);
+  return data;
+}
+
+/** Sends the file bytes to Meta's upload host (used by both Facebook and Instagram). */
+async function uploadBytes(uploadUrl: string, file: string): Promise<void> {
+  const size = statSync(file).size;
+  const res = await fetch(uploadUrl, {
+    method: "POST",
+    headers: { Authorization: `OAuth ${token()}`, offset: "0", file_size: String(size), "Content-Type": "application/octet-stream" },
+    body: readFileSync(file),
+    signal: AbortSignal.timeout(30 * 60_000),
+  });
+  if (!res.ok) throw new Error(`Meta upload failed: ${res.status} ${(await res.text()).slice(0, 300)}`);
+}
+
+/** Publishes a Reel on the Facebook Page. Returns the video ID. */
+export async function postFacebookReel(file: string, description: string): Promise<string> {
+  const page = process.env.FB_PAGE_ID ?? "";
+  const start = await post<{ video_id: string; upload_url: string }>(graph(`${page}/video_reels`), { upload_phase: "start" });
+  await uploadBytes(start.upload_url, file);
+  await post(graph(`${page}/video_reels`), {
+    upload_phase: "finish",
+    video_id: start.video_id,
+    video_state: "PUBLISHED",
+    description: description.slice(0, 2200),
+  });
+  return start.video_id;
+}
+
+/** Publishes a Reel on the Instagram professional account. Returns the media ID. */
+export async function postInstagramReel(file: string, caption: string): Promise<string> {
+  const ig = process.env.IG_USER_ID ?? "";
+  const container = await post<{ id: string; uri: string }>(graph(`${ig}/media`), {
+    media_type: "REELS",
+    upload_type: "resumable",
+    caption: caption.slice(0, 2200),
+    share_to_feed: "true",
+  });
+  await uploadBytes(container.uri, file);
+
+  // Instagram processes the video before it can be published (usually under a minute).
+  for (let i = 0; i < 60; i++) {
+    await sleep(10_000);
+    const res = await fetch(`${graph(container.id)}?fields=status_code,status&access_token=${encodeURIComponent(token())}`);
+    const s = (await res.json()) as { status_code?: string; status?: string };
+    if (s.status_code === "FINISHED") {
+      const done = await post<{ id: string }>(graph(`${ig}/media_publish`), { creation_id: container.id });
+      return done.id;
+    }
+    if (s.status_code === "ERROR" || s.status_code === "EXPIRED") throw new Error(`Instagram could not process the video: ${s.status}`);
+  }
+  throw new Error("Instagram took more than 10 minutes to process the video");
+}

@@ -28,6 +28,22 @@ const SettingsSchema = z.object({
       fonts: z.record(z.string(), z.string()).default({}),
     })
     .default({}),
+  publish: z
+    .object({
+      // false: videos wait for you to review them and run the "Publish videos" workflow.
+      // true: the daily run posts them right after rendering.
+      autoPublish: z.boolean().default(false),
+      youtube: z
+        .object({
+          uploadLong: z.boolean().default(true),
+          shortLanguages: z.array(z.string()).default([]),
+          privacy: z.enum(["public", "unlisted", "private"]).default("public"),
+        })
+        .default({}),
+      facebook: z.object({ languages: z.array(z.string()).default([]) }).default({}),
+      instagram: z.object({ languages: z.array(z.string()).default([]) }).default({}),
+    })
+    .default({}),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 

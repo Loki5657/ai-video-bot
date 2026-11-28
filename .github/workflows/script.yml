@@ -48,13 +48,6 @@ jobs:
           path: out/*/script*.json
           if-no-files-found: ignore
 
-      - name: Save state
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state
-          git diff --cached --quiet || (git commit -m "Update seen stories" && git push)
-
       - name: Install video tools
         if: steps.gen.outcome == 'success'
         run: |
@@ -80,8 +73,30 @@ jobs:
             out/*/*.mp4
             out/*/*.jpg
             out/*/*.txt
+            out/*/publish.json
           if-no-files-found: ignore
 
+      - name: Publish (only if autoPublish is true in config/settings.json)
+        id: pub
+        if: steps.vid.outcome == 'success'
+        continue-on-error: true
+        run: npm run publish -- --auto
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet || (git commit -m "Update state" && git pull --rebase -q && git push)
+
       - name: Fail the run if something failed
-        if: steps.gen.outcome == 'failure' || steps.vid.outcome == 'failure'
+        if: steps.gen.outcome == 'failure' || steps.vid.outcome == 'failure' || steps.pub.outcome == 'failure'
         run: exit 1

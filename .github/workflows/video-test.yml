@@ -37,3 +37,4 @@ jobs:
             out/*/*.mp4
             out/*/*.jpg
             out/*/*.txt
+            out/*/publish.json

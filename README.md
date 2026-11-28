@@ -1,53 +1,63 @@
-# AI Video Bot - Phase 1: news to script
+# AI Video Bot
 
-This phase fetches fresh news for the day's topic, picks a story reported by 2+ sources,
-extracts verified facts, and writes a long (8-10 min) and a short (under 60 s) script,
-then runs a safety review. Output: `out/YYYY-MM-DD/script.json`.
+Makes one news video a day, on GitHub Actions:
 
+1. **Script** - fetches fresh news for the day's topic, picks a story reported by 2+
+   different outlets (skipping anything covered in the last 14 days), extracts verified
+   facts, writes a long script (8-10 min) and a short one (under 60 s), runs a safety
+   review, and rewrites the short in Telugu.
+2. **Video** - Google Text-to-Speech voice, Pexels stock footage per scene, burned-in
+   captions, assembled with FFmpeg into:
+   - `youtube-long.mp4` (1920x1080) + `youtube-thumbnail.jpg`
+   - `short-English.mp4` and `short-Telugu.mp4` (1080x1920) for Shorts and Reels
+3. **Publish** - uploads to YouTube (long + Shorts), Facebook Page Reels and Instagram
+   Reels. By default it waits for you to review the videos first.
 
-## Easiest way: run it on GitHub (nothing to install on your PC)
-1. Create a new repository on github.com (private is fine).
-2. Click "Add file" > "Upload files" and drag in everything from this folder
-   (keep the `.github` folder; if your file explorer hides it, turn on "show hidden files").
-3. In the repo go to Settings > Secrets and variables > Actions > New repository secret.
-   Add two secrets: `GEMINI_API_KEY` and `GEMINI_MODEL` (exact model ID from Google AI Studio).
-4. Open the Actions tab > "Generate script" > "Run workflow".
-5. When the run finishes, open it and download the `script-output` file at the bottom.
-   Inside is `YYYY-MM-DD/script.json` (or `script.rejected.json` if the safety review failed).
-6. To run it every day, uncomment the `schedule` lines in `.github/workflows/script.yml`.
+**Setup of keys and accounts: see [docs/SETUP.md](docs/SETUP.md).**
 
-Edit `config/settings.json` (language, channel name) on GitHub itself with the pencil icon.
+## Commands
 
-## Run on your own PC instead (optional)
-### Setup
-1. Install Node.js 20 or newer.
-2. In this folder run: `npm install`
-3. Copy `.env.example` to `.env` and fill in:
-   - `GEMINI_API_KEY` from https://aistudio.google.com
-   - `GEMINI_MODEL`: copy the exact model ID of a Flash or Flash-Lite model from AI Studio
-4. Edit `config/settings.json`: set `language`, `channelName`, and `topicsByWeekday`.
-5. Check `config/feeds.json`. Feeds that fail are skipped with a warning; replace dead URLs.
+| Command | What it does |
+|---|---|
+| `npm run script` | Phase 1. Writes `out/YYYY-MM-DD/script.json` |
+| `npm run script:dry` | Phase 1 without saving anything |
+| `npm run script -- --topic=farming` | Force a topic |
+| `npm run video` | Phase 2. Renders today's videos from `script.json` |
+| `npm run video:mock -- --script=test/sample-script.json` | Render without any API (tone + plain background) |
+| `npm run publish` | Phase 3. Posts the newest videos in `out/` |
+| `npm run youtube:auth` | One-time YouTube login, prints the refresh token |
+| `npm run typecheck` | TypeScript check |
 
-## Run
-- Test without saving: `npm run script:dry`
-- Real run: `npm run script`
-- Force a topic: `npm run script -- --topic=farming`
-- Type check: `npm run typecheck`
+Locally you need Node.js 20+, and for videos an FFmpeg built with libass
+(Ubuntu: `sudo apt-get install ffmpeg fonts-noto-core`). Put keys in `.env`
+(see `.env.example`).
 
-Exit codes: 0 = OK, 2 = safety review failed (see `script.rejected.json`), 1 = error.
+## Workflows (Actions tab)
 
-## Notes
-- Each run uses about 7 Gemini calls (pick, facts, outline, 2 script chunks, short, review).
-  `maxGeminiCallsPerRun` in settings stops a run from using more.
-- `state/seen.json` remembers used stories so nothing repeats.
-- Keep `.env` private. Never commit it.
+- **Generate script** - daily at 06:00 IST and on demand. Script, videos, and publishing
+  if `autoPublish` is on. Videos are kept as a download for 3 days.
+- **Publish videos** - run it after reviewing a day's videos.
+- **Video render test** - renders `test/sample-script.json` in mock mode; free.
 
-## Push to GitHub
-```
-git init
-git add .
-git commit -m "Phase 1: news and script generation"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/ai-video-bot.git
-git push -u origin main
-```
+## Settings (`config/settings.json`)
+
+- `language`, `channelName`, `topicsByWeekday` (0 = Sunday), `longWords`, `shortWords`
+- `video.shortTranslations` - extra languages for the short (default `["Telugu"]`)
+- `video.voices`, `video.fonts` - voice and caption font per language
+- `publish.autoPublish` - post without review (default `false`)
+- `publish.youtube` / `facebook` / `instagram` - which videos and languages go where
+
+Feeds per topic are in `config/feeds.json`. A feed that fails is skipped with a warning.
+
+## Model
+
+Scripts are written by Claude Opus through the Claude Code CLI on your Claude plan
+(`CLAUDE_CODE_OAUTH_TOKEN`). Each day uses about 8-10 model calls. To use Gemini instead,
+set `LLM_PROVIDER: gemini` in `.github/workflows/script.yml` and the `GEMINI_API_KEY` /
+`GEMINI_MODEL` secrets.
+
+## State
+
+`state/seen.json` (used stories and recent videos) and `state/published.json` (what was
+posted where) are committed back by the workflows. Run `git pull` before changing
+anything locally.

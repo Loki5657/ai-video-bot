@@ -69,3 +69,15 @@ export interface ArticleText {
   title: string;
   text: string;
 }
+
+/** Everything the publisher needs, next to the video files. */
+export interface PublishManifest {
+  date: string;
+  title: string;
+  description: string;
+  tags: string[];
+  language: string;
+  long: string;
+  thumbnail: string;
+  shorts: Record<string, { file: string; hook: string; caption: string }>;
+}

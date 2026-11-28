@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Fetch news, write long + short scripts, and render them into videos.",
+  "description": "Daily news videos: fetch news, write scripts, render YouTube + Shorts/Reels (English, Telugu), and publish.",
   "scripts": {
     "script": "tsx src/main.ts",
     "script:dry": "tsx src/main.ts --dry-run",
     "typecheck": "tsc --noEmit",
     "video": "tsx src/video/main.ts",
-    "video:mock": "tsx src/video/main.ts --mock"
+    "video:mock": "tsx src/video/main.ts --mock",
+    "publish": "tsx src/publish/main.ts",
+    "youtube:auth": "tsx src/publish/youtube-auth.ts"
   },
   "engines": {
     "node": ">=20"

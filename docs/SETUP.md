@@ -1,0 +1,120 @@
+# Setup: keys and accounts
+
+The bot runs on GitHub Actions. Every key below is saved as a **GitHub secret**: in this
+folder run `gh secret set NAME` and paste the value when asked. Keep the values private;
+never paste them into chats, issues or commits.
+
+Each part works on its own. Until a key is set, that step is skipped with a notice and
+the rest still runs.
+
+| Secret | Needed for | Cost |
+|---|---|---|
+| `CLAUDE_CODE_OAUTH_TOKEN` | Writing scripts (done) | Your Claude plan |
+| `GOOGLE_TTS_API_KEY` | Voiceover (English + Telugu) | Free tier |
+| `PEXELS_API_KEY` | Stock footage | Free |
+| `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Uploading to YouTube | Free |
+| `META_ACCESS_TOKEN`, `FB_PAGE_ID`, `IG_USER_ID` | Posting Reels to Facebook and Instagram | Free |
+
+---
+
+## 1. Google Text-to-Speech (voiceover)
+
+1. Go to https://console.cloud.google.com and create a project (e.g. `ai-video-bot`).
+2. Turn on billing for the project (**Billing** in the menu). Google requires a billing
+   account even for the free tier. Our use (about 9,000 characters a day) should stay
+   inside the free monthly allowance. Add a budget alert of a few dollars to be safe.
+3. **APIs & Services > Library**, search **Cloud Text-to-Speech API**, click **Enable**.
+4. **APIs & Services > Credentials > Create credentials > API key**.
+   Click the new key, under **API restrictions** choose **Restrict key** and tick only
+   **Cloud Text-to-Speech API**. Save.
+5. `gh secret set GOOGLE_TTS_API_KEY` and paste the key.
+
+Voices are set in `config/settings.json` under `video.voices` (`en-IN` for English,
+`te-IN` for Telugu). Without a `name`, Google picks its default voice for that language.
+To choose one, add for example `"name": "en-IN-Standard-B"`. The voice list is at
+https://cloud.google.com/text-to-speech/docs/voices
+
+## 2. Pexels (stock footage)
+
+1. Sign up at https://www.pexels.com/api/ and request an API key (instant, free).
+2. `gh secret set PEXELS_API_KEY` and paste it.
+
+## 3. YouTube
+
+Uses the same Google Cloud project as step 1.
+
+1. **APIs & Services > Library**, enable **YouTube Data API v3**.
+2. **Google Auth Platform** (or **OAuth consent screen**): choose **External**, fill in
+   an app name and your email, and add your own Google account as a test user.
+3. **Publish the app** ("Publishing status" > **Publish app** / **In production**).
+   This matters: while the app is in "Testing", Google's login expires after 7 days and
+   uploads stop. You don't need Google's verification for your own channel; you'll just
+   see an "unverified app" warning once, click **Advanced > Go to ...**.
+4. **Credentials > Create credentials > OAuth client ID > Desktop app**. Copy the
+   client ID and client secret.
+5. On your computer, put them in `.env` in this folder:
+   ```
+   YT_CLIENT_ID=...
+   YT_CLIENT_SECRET=...
+   ```
+   then run `npm run youtube:auth`. Open the link it prints, sign in with the account
+   that owns your channel and allow access. It prints a refresh token.
+6. Save all three:
+   ```
+   gh secret set YT_CLIENT_ID
+   gh secret set YT_CLIENT_SECRET
+   gh secret set YT_REFRESH_TOKEN
+   ```
+7. Verify your channel at https://www.youtube.com/verify (phone number). This allows
+   custom thumbnails and videos over 15 minutes.
+
+**Important:** YouTube locks videos uploaded through the API as **private** until your
+Google Cloud project passes YouTube's API audit. Apply with the "YouTube API Services -
+Audit and Quota Extension Form" (search for it in the YouTube API docs). Until it's
+approved, either make the videos public in YouTube Studio if it lets you, or upload the
+downloaded files by hand.
+
+## 4. Facebook Page and Instagram (Reels)
+
+You need a **Facebook Page** and an **Instagram Professional account** (Business or
+Creator) **linked to that Page**. In Instagram: Settings > Account type and tools >
+Switch to professional account. Link it from the Page's settings or Meta Accounts Center.
+
+1. Go to https://developers.facebook.com > **My Apps > Create App**. Pick the option for
+   managing a business / other, app type **Business**. The app can stay in
+   **Development** mode because it only posts to your own Page and account.
+2. Open the **Graph API Explorer** (Tools menu). Select your app, click
+   **Generate Access Token** and allow these permissions:
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
+   `instagram_basic`, `instagram_content_publish`, `business_management`.
+3. Make it long-lived: open the **Access Token Debugger** (Tools menu), paste the token,
+   click **Extend Access Token**, and copy the new token.
+4. Back in the Graph API Explorer, paste the long-lived token and request `me/accounts`.
+   Find your Page in the result and copy its `access_token` (a Page token made from a
+   long-lived user token does not expire) and its `id`.
+5. Request `<PAGE_ID>?fields=instagram_business_account` and copy that `id`.
+6. Save them:
+   ```
+   gh secret set META_ACCESS_TOKEN    # the Page access_token from step 4
+   gh secret set FB_PAGE_ID           # the Page id from step 4
+   gh secret set IG_USER_ID           # the instagram_business_account id from step 5
+   ```
+
+If Meta changes the API version, set a repository variable or secret
+`META_GRAPH_VERSION` (default `v23.0`) and pass it in the workflows.
+
+---
+
+## Daily routine
+
+1. Every day at 06:00 IST, **Generate script** runs: picks a story, writes the scripts,
+   and renders the videos (about 15-25 minutes in total).
+2. Open the run in the **Actions** tab and download **videos** (kept for 3 days). Inside:
+   `youtube-long.mp4`, `youtube-thumbnail.jpg`, `short-English.mp4`,
+   `short-Telugu.mp4`, and `.txt` files with titles and captions.
+3. Watch them. If they're fine, go to **Actions > Publish videos > Run workflow**.
+   It posts to every platform whose keys are set and never posts the same video twice.
+
+To skip the review and post automatically, set `"autoPublish": true` in
+`config/settings.json` under `publish`. To choose platforms and languages, edit
+`publish.youtube`, `publish.facebook` and `publish.instagram` there.

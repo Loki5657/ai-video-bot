@@ -26,5 +26,11 @@
       "English": "Noto Sans",
       "Telugu": "Noto Sans Telugu"
     }
+  },
+  "publish": {
+    "autoPublish": false,
+    "youtube": { "uploadLong": true, "shortLanguages": ["English"], "privacy": "public" },
+    "facebook": { "languages": ["English", "Telugu"] },
+    "instagram": { "languages": ["English", "Telugu"] }
   }
 }

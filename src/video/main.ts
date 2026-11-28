@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadSettings, type Settings } from "../config";
-import type { Scene, ShortScript } from "../types";
+import type { PublishManifest, Scene, ShortScript } from "../types";
 import { sceneCaptions, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
 import { Footage } from "./footage";
@@ -81,6 +81,13 @@ async function renderVideo(o: {
 
 async function main(): Promise<number> {
   const settings = loadSettings();
+  if (!mock) {
+    const missing = ["GOOGLE_TTS_API_KEY", "PEXELS_API_KEY"].filter((k) => !process.env[k]);
+    if (missing.length) {
+      console.log(`Skipping videos: ${missing.join(" and ")} not set yet (see docs/SETUP.md). The script was still saved.`);
+      return 0;
+    }
+  }
   const filters = await run("ffmpeg", ["-hide_banner", "-filters"]);
   if (!/\bass\b/.test(filters)) {
     throw new Error("This ffmpeg has no subtitle support (libass). On Ubuntu: sudo apt-get install ffmpeg");
@@ -105,8 +112,12 @@ async function main(): Promise<number> {
   writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
     fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
   await thumbnail({ clip: longClips.find(Boolean) ?? null, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
-  writeFileSync(join(outDir, "youtube.txt"),
-    `TITLE:\n${script.title}\n\nDESCRIPTION:\n${script.description}\n\nStock footage: Pexels (pexels.com)\n\nTAGS:\n${script.tags.join(", ")}\n`);
+  const ytDescription = `${script.description}\n\nStock footage: Pexels (pexels.com)`;
+  writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${ytDescription}\n\nTAGS:\n${script.tags.join(", ")}\n`);
+  const manifest: PublishManifest = {
+    date, title: script.title, description: ytDescription, tags: script.tags, language: script.language,
+    long: "youtube-long.mp4", thumbnail: "youtube-thumbnail.jpg", shorts: {},
+  };
 
   // 2. Shorts: the original language first, then each translation using the same clips
   console.log("2/3 Shorts...");
@@ -117,10 +128,14 @@ async function main(): Promise<number> {
     const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
       footage: tall, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips });
     shortClips ??= clips;
-    writeFileSync(join(outDir, `short-${lang}.txt`),
+    const caption =
       `${short.caption}\n\n${short.hashtags.map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ")}\n\n` +
-      `Sources:\n${script.sources.map((s) => `- ${s}`).join("\n")}\n\nMade with the help of AI (script, voice and visuals).\n`);
+      `Sources:\n${script.sources.map((s) => `- ${s}`).join("\n")}\n\nMade with the help of AI (script, voice and visuals).`;
+    writeFileSync(join(outDir, `short-${lang}.txt`), caption + "\n");
+    manifest.shorts[lang] = { file: `short-${lang}.mp4`, hook: short.hook, caption };
   }
+  // Read by the publisher (npm run publish).
+  writeFileSync(join(outDir, "publish.json"), JSON.stringify(manifest, null, 2));
 
   console.log("3/3 Done. Files are in " + outDir);
   return 0;

@@ -1,0 +1,65 @@
+name: Publish videos
+
+# Posts the videos from a "Generate script" run to YouTube, Facebook and Instagram.
+# Watch the "videos" download from that run first, then click "Run workflow" here.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the Generate script run (leave empty for the latest successful one)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write      # saves state/published.json so nothing is posted twice
+  actions: read        # downloads the videos from the other run
+
+concurrency:
+  group: script
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+
+      - name: Download the videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN="${{ inputs.run_id }}"
+          if [ -z "$RUN" ]; then
+            RUN=$(gh run list --workflow script.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          fi
+          echo "Using run $RUN"
+          gh run download "$RUN" -n videos -D downloaded
+
+      - name: Publish
+        id: pub
+        continue-on-error: true
+        run: npm run publish -- --dir=downloaded
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet || (git commit -m "Record published videos" && git pull --rebase -q && git push)
+
+      - name: Fail if an upload failed
+        if: steps.pub.outcome == 'failure'
+        run: exit 1

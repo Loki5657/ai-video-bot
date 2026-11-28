@@ -1,0 +1,121 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { loadSettings, type Settings } from "../config";
+import type { PublishManifest } from "../types";
+import { facebookConfigured, instagramConfigured, postFacebookReel, postInstagramReel } from "./meta";
+import { uploadToYoutube, youtubeConfigured } from "./youtube";
+
+// Phase 3: posts a day's videos. Platforms without keys are skipped, so this is safe to run any time.
+//   npm run publish                 -> newest folder in out/
+//   npm run publish -- --dir=PATH   -> a folder with publish.json (or one that contains date folders)
+//   --auto                          -> only does something when settings.publish.autoPublish is true
+const args = process.argv.slice(2);
+const auto = args.includes("--auto");
+const dirArg = args.find((a) => a.startsWith("--dir="))?.split("=")[1] ?? "out";
+
+const stateFile = join("state", "published.json");
+interface Post {
+  date: string;
+  platform: string;
+  kind: string;
+  language: string;
+  id: string;
+  at: string;
+}
+
+function loadPosts(): Post[] {
+  return existsSync(stateFile) ? (JSON.parse(readFileSync(stateFile, "utf8")) as { posts: Post[] }).posts : [];
+}
+function savePost(p: Post): void {
+  const posts = [...loadPosts(), p].slice(-1000);
+  mkdirSync("state", { recursive: true });
+  writeFileSync(stateFile, JSON.stringify({ posts }, null, 2)); // saved after every post, so a crash never re-posts
+}
+
+function findManifest(dir: string): string {
+  if (existsSync(join(dir, "publish.json"))) return dir;
+  const dated = existsSync(dir)
+    ? readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && existsSync(join(dir, d, "publish.json"))).sort()
+    : [];
+  if (!dated.length) throw new Error(`No publish.json found in ${dir}. Run "npm run video" first.`);
+  return join(dir, dated[dated.length - 1]);
+}
+
+const langCode = (settings: Settings, language: string) =>
+  (settings.video.voices[language]?.languageCode ?? "en").split("-")[0];
+
+async function main(): Promise<number> {
+  const settings = loadSettings();
+  if (auto && !settings.publish.autoPublish) {
+    console.log("Auto-publish is off (settings.publish.autoPublish). Review the videos, then run the \"Publish videos\" workflow.");
+    return 0;
+  }
+  let dir: string;
+  try {
+    dir = findManifest(dirArg);
+  } catch (e) {
+    if (auto) return console.log((e as Error).message), 0; // nothing rendered today (e.g. video keys not set yet)
+    throw e;
+  }
+  const m = JSON.parse(readFileSync(join(dir, "publish.json"), "utf8")) as PublishManifest;
+  const cfg = settings.publish;
+  console.log(`\n== Publishing ${m.date}: ${m.title}`);
+
+  const done = loadPosts();
+  const failures: string[] = [];
+  const job = async (platform: string, kind: string, language: string, configured: boolean, fn: () => Promise<string>) => {
+    const label = `${platform} ${kind} (${language})`;
+    if (!configured) return console.log(`  - ${label}: skipped, keys not set (see docs/SETUP.md)`);
+    if (done.some((p) => p.date === m.date && p.platform === platform && p.kind === kind && p.language === language)) {
+      return console.log(`  - ${label}: already posted`);
+    }
+    try {
+      console.log(`  - ${label}: uploading...`);
+      const id = await fn();
+      savePost({ date: m.date, platform, kind, language, id, at: new Date().toISOString() });
+      console.log(`    posted: ${id}`);
+    } catch (e) {
+      failures.push(`${label}: ${(e as Error).message}`);
+      console.error(`    FAILED: ${(e as Error).message}`);
+    }
+  };
+
+  // YouTube: the long video, then Shorts
+  if (cfg.youtube.uploadLong) {
+    await job("youtube", "long", m.language, youtubeConfigured(), () =>
+      uploadToYoutube({ file: join(dir, m.long), title: m.title, description: m.description, tags: m.tags,
+        language: langCode(settings, m.language), privacy: cfg.youtube.privacy, thumbnail: join(dir, m.thumbnail) }));
+  }
+  for (const lang of cfg.youtube.shortLanguages) {
+    const s = m.shorts[lang];
+    if (!s) continue;
+    const title = `${s.hook.length > 88 ? `${s.hook.slice(0, 85)}...` : s.hook} #Shorts`;
+    await job("youtube", "short", lang, youtubeConfigured(), () =>
+      uploadToYoutube({ file: join(dir, s.file), title, description: s.caption, tags: m.tags,
+        language: langCode(settings, lang), privacy: cfg.youtube.privacy }));
+  }
+
+  // Facebook and Instagram Reels
+  for (const lang of cfg.facebook.languages) {
+    const s = m.shorts[lang];
+    if (s) await job("facebook", "reel", lang, facebookConfigured(), () => postFacebookReel(join(dir, s.file), s.caption));
+  }
+  for (const lang of cfg.instagram.languages) {
+    const s = m.shorts[lang];
+    if (s) await job("instagram", "reel", lang, instagramConfigured(), () => postInstagramReel(join(dir, s.file), s.caption));
+  }
+
+  if (failures.length) {
+    console.error(`\n${failures.length} upload(s) failed:\n${failures.map((f) => `  - ${f}`).join("\n")}`);
+    return 1;
+  }
+  console.log("\nDone.");
+  return 0;
+}
+
+main()
+  .then((code) => process.exit(code))
+  .catch((e: Error) => {
+    console.error("\nFAILED:", e.message);
+    process.exit(1);
+  });
