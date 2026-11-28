@@ -8,7 +8,7 @@ export interface PickedStory {
 }
 
 export async function pickStory(items: NewsItem[], topic: string, settings: Settings): Promise<PickedStory> {
-  const pool = items.slice(0, 40);
+  const pool = items.slice(0, 60);
   if (pool.length < 2) throw new Error(`Only ${pool.length} fresh stories found for "${topic}". Try again later or add feeds.`);
 
   const list = pool
@@ -16,7 +16,9 @@ export async function pickStory(items: NewsItem[], topic: string, settings: Sett
     .join("\n");
 
   const prompt = `Topic: ${topic}. Today's headlines:\n${list}\n
-Pick up to 3 candidate stories for one news video. Each candidate is a GROUP of headline numbers that report the SAME event (so it can be checked against several sources). Prefer: important, new, clearly factual, interesting to a general audience. Avoid: opinion pieces, rumours, celebrity gossip, graphic violence.
+Pick up to 3 candidate stories for one news video. Each candidate is a GROUP of headline numbers that report the SAME event (so it can be checked against several sources).
+RULE: every group MUST contain headlines from at least ${settings.minSources} DIFFERENT sources (the name in brackets). Several headlines from the same source do not count. Only suggest events that appear under ${settings.minSources}+ different source names; if fewer than 3 exist, return fewer candidates. Rank the candidate with the most different sources first.
+Prefer: important, new, clearly factual, interesting to a general audience. Avoid: opinion pieces, rumours, celebrity gossip, graphic violence.
 Return JSON: {"candidates":[{"indexes":[numbers],"angle":"one sentence on what the video will explain","why":"short reason"}]}`;
 
   const { candidates } = await geminiJson(prompt, CandidatesSchema, { temperature: 0.3 });
