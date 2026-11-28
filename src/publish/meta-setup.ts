@@ -62,18 +62,24 @@ async function main() {
   // 2. Permissions
   const perms = (await get("me/permissions", { access_token: longUser })).data as { permission: string; status: string }[];
   const granted = new Set(perms.filter((p) => p.status === "granted").map((p) => p.permission));
-  const missing = NEEDED.filter((p) => !granted.has(p));
-  const extra = [...granted].filter((p) => !NEEDED.includes(p) && p !== "public_profile");
+  // Posting to the Page is essential; the rest is checked by actually using it below.
+  const essential = ["pages_manage_posts"];
+  const missing = essential.filter((p) => !granted.has(p));
   if (missing.length) {
-    throw new Error(`The token is missing: ${missing.join(", ")}. Add them in the Graph API Explorer, generate a new token, and run this again.`);
+    throw new Error(`The token is missing: ${missing.join(", ")}. Add it in the Graph API Explorer, generate a new token, and run this again.`);
   }
+  const igReady = granted.has("instagram_content_publish") && granted.has("instagram_basic");
+  const extra = [...granted].filter((p) => !NEEDED.includes(p) && p !== "public_profile");
   console.log("✓ Permissions OK" + (extra.length ? ` (extra, not needed: ${extra.join(", ")})` : ""));
+  if (!igReady) console.log("! instagram_content_publish / instagram_basic not granted: Instagram will be skipped.");
 
   // 3. Page and its Instagram account
   const pages = (await get("me/accounts", {
     access_token: longUser, fields: "id,name,access_token,instagram_business_account{id,username}",
   })).data as { id: string; name: string; access_token: string; instagram_business_account?: { id: string; username?: string } }[];
-  if (!pages?.length) throw new Error("No Facebook Pages found for this account.");
+  if (!pages?.length) {
+    throw new Error("No Facebook Pages found. Add pages_show_list in the Graph API Explorer, allow your Page in the popup, and run this again.");
+  }
   let page = pages[0];
   if (pages.length > 1) {
     pages.forEach((p, i) => console.log(`  ${i + 1}. ${p.name}`));
@@ -81,7 +87,7 @@ async function main() {
     page = pages[n - 1] ?? pages[0];
   }
   console.log(`✓ Page: ${page.name} (${page.id})`);
-  const ig = page.instagram_business_account;
+  const ig = igReady ? page.instagram_business_account : undefined;
   if (ig) console.log(`✓ Instagram: @${ig.username ?? "?"} (${ig.id})`);
   else console.log("! No Instagram professional account is linked to this Page. Facebook will work; Instagram will be skipped.");
 
