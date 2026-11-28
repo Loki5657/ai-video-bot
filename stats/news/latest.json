@@ -1,7 +1,7 @@
 {
   "channel": "news",
   "name": "My News Channel",
-  "updatedAt": "2026-11-28T13:44:55.600Z",
+  "updatedAt": "2026-11-28T13:46:45.505Z",
   "period": {
     "from": "2026-10-31",
     "to": "2026-11-28",
@@ -15,38 +15,22 @@
     "ok": true,
     "notes": [
       "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
       "follows/unfollows (Instagram reports these only for accounts with 100+ followers): (#10) Application does not have permission for this action",
       "account views: (#10) Application does not have permission for this action"
     ],
     "name": "@lokesh.0308",
     "url": "https://www.instagram.com/lokesh.0308/",
     "allTime": {
-      "followers": 363,
-      "following": 362,
+      "followers": 364,
+      "following": 363,
       "posts": 20
     },
     "totals": {
       "videos": 7,
-      "views": 0,
+      "views": null,
       "likes": 364,
       "comments": 3,
-      "shares": 0,
+      "shares": null,
       "newFollowers": null,
       "unfollows": null,
       "revenue": null
@@ -273,13 +257,13 @@
     },
     "totals": {
       "videos": 0,
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
       "newFollowers": null,
       "unfollows": null,
-      "revenue": 0
+      "revenue": null
     },
     "videos": []
   }
