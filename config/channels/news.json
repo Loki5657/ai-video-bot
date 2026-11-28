@@ -1,0 +1,6 @@
+{
+  "channelName": "My News Channel",
+  "kind": "news",
+  "schedule": "30 0 * * *",
+  "secretPrefix": ""
+}

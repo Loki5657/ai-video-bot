@@ -2,6 +2,7 @@ import "dotenv/config";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
+import { loadSettings, secretName } from "../config";
 import { ask, setSecret } from "./cli";
 
 // One-time helper: "npm run youtube:auth"
@@ -13,7 +14,9 @@ const port = 53682;
 const redirect = `http://127.0.0.1:${port}/callback`;
 
 async function main() {
-  console.log("YouTube setup for ai-video-bot. Nothing secret is shown on screen.\n");
+  const s = loadSettings();
+  console.log(`YouTube setup for the "${s.channel}" channel (${s.channelName}). Nothing secret is shown on screen.`);
+  console.log("Other channel: npm run youtube:auth -- --channel=kids\n");
   console.log("Client ID and Client secret: Google Cloud > Google Auth Platform > Clients > your Desktop client.");
   const clientId = process.env.YT_CLIENT_ID || (await ask("Client ID: "));
   const clientSecret = process.env.YT_CLIENT_SECRET || (await ask("Client secret: ", true));
@@ -63,7 +66,7 @@ async function main() {
     });
     server.on("error", reject);
     server.listen(port, "127.0.0.1", () => {
-      console.log("\nOpening Google in your browser. Sign in with the account that owns your YouTube channel,");
+      console.log(`\nOpening Google in your browser. Sign in with the account that owns the YouTube channel for "${s.channel}",`);
       console.log("pick the channel if asked, and allow access. If the browser does not open, use this link:\n");
       console.log(url + "\n");
       spawn("open", [url], { stdio: "ignore" }).on("error", () => {});
@@ -71,9 +74,9 @@ async function main() {
   });
 
   console.log("✓ YouTube access allowed\n\nSaving GitHub secrets...");
-  await setSecret("YT_CLIENT_ID", clientId);
-  await setSecret("YT_CLIENT_SECRET", clientSecret);
-  await setSecret("YT_REFRESH_TOKEN", refresh);
+  await setSecret(secretName("YT_CLIENT_ID"), clientId);
+  await setSecret(secretName("YT_CLIENT_SECRET"), clientSecret);
+  await setSecret(secretName("YT_REFRESH_TOKEN"), refresh);
   console.log("\nDone. Tell Claude, or run the \"Check keys\" workflow to test.");
 }
 

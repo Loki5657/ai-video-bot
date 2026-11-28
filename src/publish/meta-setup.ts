@@ -1,3 +1,4 @@
+import { loadSettings, secretName } from "../config";
 import { ask, setSecret } from "./cli";
 
 // One-time helper: "npm run meta:setup"
@@ -17,7 +18,9 @@ async function get(path: string, params: Record<string, string>): Promise<Record
 }
 
 async function main() {
-  console.log("Meta setup for ai-video-bot. Nothing you paste is shown on screen.\n");
+  const s = loadSettings();
+  console.log(`Meta setup for the "${s.channel}" channel (${s.channelName}). Nothing you paste is shown on screen.`);
+  console.log("Other channel: npm run meta:setup -- --channel=kids\n");
   console.log("App ID and App Secret: developers.facebook.com > your app > App settings > Basic.");
   const appId = await ask("App ID: ");
   const appSecret = await ask("App Secret: ", true);
@@ -57,7 +60,7 @@ async function main() {
   let page = pages[0];
   if (pages.length > 1) {
     pages.forEach((p, i) => console.log(`  ${i + 1}. ${p.name}`));
-    const n = Number(await ask("Which Page should the bot post to? Number: "));
+    const n = Number(await ask(`Which Page should the "${s.channel}" channel post to? Number: `));
     page = pages[n - 1] ?? pages[0];
   }
   console.log(`✓ Page: ${page.name} (${page.id})`);
@@ -67,9 +70,9 @@ async function main() {
 
   // 4. Save secrets
   console.log("\nSaving GitHub secrets...");
-  await setSecret("META_ACCESS_TOKEN", page.access_token);
-  await setSecret("FB_PAGE_ID", page.id);
-  if (ig) await setSecret("IG_USER_ID", ig.id);
+  await setSecret(secretName("META_ACCESS_TOKEN"), page.access_token);
+  await setSecret(secretName("FB_PAGE_ID"), page.id);
+  if (ig) await setSecret(secretName("IG_USER_ID"), ig.id);
   console.log("\nDone. Run the \"Check keys\" workflow (or tell Claude) to test them.");
 }
 

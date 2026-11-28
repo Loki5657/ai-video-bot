@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadSettings, type Settings } from "../config";
+import { channelId, loadSettings, type Settings } from "../config";
 import type { PublishManifest } from "../types";
 import { facebookConfigured, instagramConfigured, postFacebookReel, postInstagramReel } from "./meta";
 import { uploadToYoutube, youtubeConfigured } from "./youtube";
@@ -13,7 +13,8 @@ const args = process.argv.slice(2);
 const auto = args.includes("--auto");
 const dirArg = args.find((a) => a.startsWith("--dir="))?.split("=")[1] ?? "out";
 
-const stateFile = join("state", "published.json");
+const stateDir = join("state", channelId());
+const stateFile = join(stateDir, "published.json");
 interface Post {
   date: string;
   title?: string; // several videos can be made on one day (e.g. a requested one-off)
@@ -29,7 +30,7 @@ function loadPosts(): Post[] {
 }
 function savePost(p: Post): void {
   const posts = [...loadPosts(), p].slice(-1000);
-  mkdirSync("state", { recursive: true });
+  mkdirSync(stateDir, { recursive: true });
   writeFileSync(stateFile, JSON.stringify({ posts }, null, 2)); // saved after every post, so a crash never re-posts
 }
 
@@ -59,6 +60,9 @@ async function main(): Promise<number> {
     throw e;
   }
   const m = JSON.parse(readFileSync(join(dir, "publish.json"), "utf8")) as PublishManifest;
+  if ((m.channel ?? "news") !== settings.channel) {
+    throw new Error(`These videos are for channel "${m.channel ?? "news"}" but this run is for "${settings.channel}". Nothing was posted.`);
+  }
   const cfg = settings.publish;
   console.log(`\n== Publishing ${m.date}: ${m.title}`);
 

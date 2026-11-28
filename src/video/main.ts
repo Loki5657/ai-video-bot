@@ -165,6 +165,7 @@ async function main(): Promise<number> {
   console.log(`\n== Videos for ${date}${mock ? " | MOCK (no API calls)" : mockVoice ? " | test tone instead of voice" : ""}`);
 
   const manifest: PublishManifest = {
+    channel: settings.channel,
     date, title: script.title, description: script.description, tags: script.tags, language: script.language, shorts: {},
   };
   const photoDir = join(workDir, "photos");

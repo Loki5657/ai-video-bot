@@ -3,6 +3,11 @@ name: Generate script
 on:
   workflow_dispatch:             # the "Run workflow" button
     inputs:
+      channel:
+        description: "Which channel (config/channels/)"
+        type: choice
+        options: [news, kids, awareness]
+        default: news
       make:
         description: "What to make (a manual run never auto-publishes)"
         type: choice
@@ -16,15 +21,16 @@ on:
         description: "Optional: length of the long video in minutes, e.g. 2"
         type: string
         default: ""
-  # Runs every day at 06:00 IST (00:30 UTC). Comment these two lines out to pause.
+  # One line per channel with a daily time; each must equal "schedule" in config/channels/<id>.json
+  # (the Studio app keeps them in sync). 00:30 UTC = 06:00 IST.
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "30 0 * * *"   # news
 
 permissions:
   contents: write                # lets the job save state/seen.json back to the repo
 
 concurrency:
-  group: script
+  group: script-${{ inputs.channel || github.event.schedule }}
   cancel-in-progress: false
 
 jobs:
@@ -41,6 +47,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Pick channel
+        id: ch
+        run: npx tsx src/channels.ts pick
+        env:
+          CHANNEL_INPUT: ${{ inputs.channel }}
+          SCHEDULE: ${{ github.event.schedule }}
+
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code
 
@@ -49,6 +62,7 @@ jobs:
         continue-on-error: true
         run: npm run script -- ${QUERY:+"--query=$QUERY"} ${MINUTES:+"--minutes=$MINUTES"}
         env:
+          CHANNEL: ${{ steps.ch.outputs.id }}
           QUERY: ${{ inputs.query }}
           MINUTES: ${{ inputs.minutes }}
           # "claude" = your Claude subscription via CLAUDE_CODE_OAUTH_TOKEN; "gemini" = Gemini API
@@ -77,6 +91,7 @@ jobs:
         continue-on-error: true
         run: npm run video -- ${{ inputs.make == 'shorts only' && '--shorts-only' || inputs.make == 'long video only' && '--long-only' || '' }}
         env:
+          CHANNEL: ${{ steps.ch.outputs.id }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -100,12 +115,14 @@ jobs:
         continue-on-error: true
         run: npm run publish -- --auto
         env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CHANNEL: ${{ steps.ch.outputs.id }}
+          # This channel's own accounts (secrets named <prefix>YT_REFRESH_TOKEN etc.). Only the OAuth client may be shared.
+          YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('{0}YT_REFRESH_TOKEN', steps.ch.outputs.prefix)] }}
+          META_ACCESS_TOKEN: ${{ secrets[format('{0}META_ACCESS_TOKEN', steps.ch.outputs.prefix)] }}
+          FB_PAGE_ID: ${{ secrets[format('{0}FB_PAGE_ID', steps.ch.outputs.prefix)] }}
+          IG_USER_ID: ${{ secrets[format('{0}IG_USER_ID', steps.ch.outputs.prefix)] }}
 
       - name: Save state
         if: always()

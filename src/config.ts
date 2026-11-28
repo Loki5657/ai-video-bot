@@ -1,11 +1,21 @@
 import "dotenv/config";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 
 const SettingsSchema = z.object({
   language: z.string(),
   channelName: z.string(),
+  // What this channel makes: "news" (daily news stories), "awareness" (explainers on a rotating list of
+  // public-interest topics, built from recent articles), "kids" (stories, poems and rhymes for children).
+  kind: z.enum(["news", "awareness", "kids"]).default("news"),
+  // awareness/kids: subjects to rotate through, one per day.
+  topics: z.array(z.string()).default([]),
+  // Daily run time as a GitHub cron in UTC (e.g. "30 0 * * *" = 06:00 IST); "" = only when you start it.
+  schedule: z.string().default(""),
+  // Its accounts' GitHub secrets start with this, e.g. "KIDS_" -> KIDS_YT_REFRESH_TOKEN, KIDS_FB_PAGE_ID.
+  // The news channel uses "" (the original YT_REFRESH_TOKEN, FB_PAGE_ID ...).
+  secretPrefix: z.string().regex(/^([A-Z0-9]+_)?$/).default(""),
   topicsByWeekday: z.record(z.string(), z.string()),
   maxStoryAgeHours: z.number(),
   minSources: z.number(),
@@ -81,5 +91,41 @@ function readJson(file: string): unknown {
   return JSON.parse(readFileSync(join(process.cwd(), "config", file), "utf8"));
 }
 
-export const loadSettings = (): Settings => SettingsSchema.parse(readJson("settings.json"));
+/**
+ * Channels: config/channels/<id>.json holds what is different for that channel (name, kind, voice,
+ * language, schedule, publishing...). Anything not given there comes from config/settings.json.
+ * The channel is chosen with --channel=<id> or the CHANNEL environment variable (default "news").
+ */
+export function channelId(): string {
+  const arg = process.argv.find((a) => a.startsWith("--channel="))?.split("=")[1];
+  const id = (arg || process.env.CHANNEL || "news").trim().toLowerCase();
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`Bad channel name "${id}" (use letters, numbers and -)`);
+  return id;
+}
+
+export const listChannels = (): string[] => {
+  const dir = join(process.cwd(), "config", "channels");
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort() : [];
+};
+
+type Obj = Record<string, unknown>;
+const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
+/** Objects are merged key by key; arrays and values from `over` replace those in `base`. */
+function merge(base: Obj, over: Obj): Obj {
+  const out: Obj = { ...base };
+  for (const [k, v] of Object.entries(over)) out[k] = isObj(v) && isObj(base[k]) ? merge(base[k] as Obj, v) : v;
+  return out;
+}
+
+export function loadSettings(id = channelId()): Settings & { channel: string } {
+  const file = join("channels", `${id}.json`);
+  if (!existsSync(join(process.cwd(), "config", file))) {
+    throw new Error(`No channel "${id}". Channels: ${listChannels().join(", ") || "(none)"} (config/channels/)`);
+  }
+  const merged = merge(readJson("settings.json") as Obj, readJson(file) as Obj);
+  return { ...SettingsSchema.parse(merged), channel: id };
+}
+
+/** GitHub secret / env name for this channel's account, e.g. secretName("FB_PAGE_ID") -> "KIDS_FB_PAGE_ID". */
+export const secretName = (base: string, s: Pick<Settings, "secretPrefix"> = loadSettings()) => `${s.secretPrefix}${base}`;
 export const loadFeeds = (): Feeds => FeedsSchema.parse(readJson("feeds.json"));

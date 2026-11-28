@@ -31,9 +31,13 @@ async function main(): Promise<number> {
     // The voice speaks about 150 words a minute.
     settings.longWords = { min: Math.round(minutesArg * 140), max: Math.round(minutesArg * 160) };
   }
-  const topic = queryArg ?? topicArg ?? settings.topicsByWeekday[String(today.getUTCDay())];
-  if (!topic) throw new Error("No topic set for today in config/settings.json");
-  console.log(`\n== ${date} | topic: ${topic} | language: ${settings.language} | model: ${providerName()}${dryRun ? " | DRY RUN" : ""}`);
+  if (settings.kind === "kids") return (await import("./kids/main")).makeKidsScript(settings, { date, dryRun, query: queryArg, minutes: minutesArg });
+  // News: a topic per weekday. Awareness: the next subject from the channel's list, one per day.
+  const dayNumber = Math.floor(today.getTime() / 86_400_000);
+  const rotating = settings.kind === "awareness" && settings.topics.length ? settings.topics[dayNumber % settings.topics.length] : undefined;
+  const topic = queryArg ?? topicArg ?? rotating ?? settings.topicsByWeekday[String(today.getUTCDay())];
+  if (!topic) throw new Error("No topic set for today in the channel settings");
+  console.log(`\n== ${date} | channel: ${settings.channel} | topic: ${topic} | language: ${settings.language} | model: ${providerName()}${dryRun ? " | DRY RUN" : ""}`);
 
   // 1. News
   console.log("1/6 Fetching news...");
@@ -41,7 +45,9 @@ async function main(): Promise<number> {
   // A requested subject may be covered again (you asked for it); the daily run skips what it already used.
   const fresh = queryArg
     ? await searchNews(queryArg, 7 * 24)
-    : (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
+    : settings.kind === "awareness"
+      ? (await searchNews(topic, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id))
+      : (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
   console.log(`    ${fresh.length} fresh stories`);
 
   // 2. Pick a story reported by 2+ sources
@@ -87,6 +93,7 @@ async function main(): Promise<number> {
   }
 
   const result = {
+    channel: settings.channel,
     date,
     topic,
     language: settings.language,

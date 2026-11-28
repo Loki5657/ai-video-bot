@@ -79,6 +79,7 @@ export interface ArticleText {
 
 /** Everything the publisher needs, next to the video files. */
 export interface PublishManifest {
+  channel?: string; // config/channels/<id>.json; missing in older runs = "news"
   date: string;
   title: string;
   description: string;

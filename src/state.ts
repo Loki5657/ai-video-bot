@@ -1,7 +1,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { channelId } from "./config";
 
-const dir = join(process.cwd(), "state");
+// Each channel remembers its own stories and videos: state/<channel>/seen.json
+const dir = join(process.cwd(), "state", channelId());
 const file = join(dir, "seen.json");
 
 interface SeenStory {

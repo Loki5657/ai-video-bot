@@ -1,0 +1,15 @@
+{
+  "channelName": "My Kids Channel",
+  "kind": "kids",
+  "language": "English",
+  "schedule": "",
+  "secretPrefix": "KIDS_",
+  "longWords": { "min": 300, "max": 420 },
+  "shortWords": { "min": 80, "max": 110 },
+  "topics": ["moral story", "nursery rhyme", "short poem", "bedtime story", "animal story", "counting song", "alphabet song", "festival story", "kindness story", "nature story"],
+  "video": {
+    "voices": { "English": { "languageCode": "en-US", "edgeVoice": "en-US-AnaNeural", "speakingRate": 0.95 } },
+    "footageRegion": ""
+  },
+  "publish": { "autoPublish": false }
+}

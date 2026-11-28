@@ -1,0 +1,26 @@
+{
+  "channelName": "My Awareness Channel",
+  "kind": "awareness",
+  "schedule": "",
+  "secretPrefix": "AWARE_",
+  "maxStoryAgeHours": 720,
+  "longWords": { "min": 600, "max": 750 },
+  "topics": [
+    "online fraud and scam safety India",
+    "digital arrest scam warning",
+    "UPI payment fraud tips",
+    "road safety India",
+    "heatwave health advice India",
+    "dengue prevention",
+    "women safety helpline India",
+    "cyber crime complaint India",
+    "mental health awareness India",
+    "food adulteration FSSAI",
+    "consumer rights India",
+    "child safety online",
+    "senior citizen scheme India",
+    "water conservation India",
+    "first aid awareness"
+  ],
+  "publish": { "autoPublish": false }
+}

@@ -15,7 +15,7 @@ permissions:
   actions: read        # downloads the videos from the other run
 
 concurrency:
-  group: script
+  group: publish
   cancel-in-progress: false
 
 jobs:
@@ -40,17 +40,25 @@ jobs:
           echo "Using run $RUN"
           gh run download "$RUN" -n videos -D downloaded
 
+      - name: Pick channel (from the videos)
+        id: ch
+        run: npx tsx src/channels.ts pick
+        env:
+          MANIFEST_DIR: downloaded
+
       - name: Publish
         id: pub
         continue-on-error: true
         run: npm run publish -- --dir=downloaded
         env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          CHANNEL: ${{ steps.ch.outputs.id }}
+          # This channel's own accounts (secrets named <prefix>YT_REFRESH_TOKEN etc.). Only the OAuth client may be shared.
+          YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('{0}YT_REFRESH_TOKEN', steps.ch.outputs.prefix)] }}
+          META_ACCESS_TOKEN: ${{ secrets[format('{0}META_ACCESS_TOKEN', steps.ch.outputs.prefix)] }}
+          FB_PAGE_ID: ${{ secrets[format('{0}FB_PAGE_ID', steps.ch.outputs.prefix)] }}
+          IG_USER_ID: ${{ secrets[format('{0}IG_USER_ID', steps.ch.outputs.prefix)] }}
 
       - name: Save state
         if: always()
