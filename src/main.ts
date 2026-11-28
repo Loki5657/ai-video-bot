@@ -9,7 +9,7 @@ import { extractFacts } from "./script/facts";
 import { systemPrompt } from "./script/prompts";
 import { countWords, writeLong, writeOutline, writeShort } from "./script/write";
 import { checkScripts } from "./script/safety";
-import { loadSeenIds, markSeen } from "./state";
+import { loadSeenIds, markSeen, recentlyCovered } from "./state";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -34,7 +34,7 @@ async function main(): Promise<number> {
 
   // 2. Pick a story reported by 2+ sources
   console.log("2/6 Picking a story...");
-  const story = await pickStory(fresh, topic, settings);
+  const story = await pickStory(fresh, topic, settings, recentlyCovered());
   console.log(`    Angle: ${story.angle}`);
   console.log(`    Sources: ${story.items.map((i) => i.source).join(", ")}`);
 
@@ -94,7 +94,7 @@ async function main(): Promise<number> {
     return 2;
   }
   writeFileSync(join(outDir, "script.json"), JSON.stringify(result, null, 2));
-  markSeen(story.items, date);
+  markSeen(story.items, date, { topic, title: outline.title, angle: story.angle });
   console.log(`    Saved out/${date}/script.json | Model calls used: ${callsUsed()}`);
   return 0;
 }
