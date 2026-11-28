@@ -12,6 +12,8 @@ import { speak, type Voice } from "./tts";
 // --mock: no API calls (tone instead of voice, plain background instead of footage) to test rendering.
 const args = process.argv.slice(2);
 const mock = args.includes("--mock");
+// --mock-voice: real footage, but a tone instead of the voice (tests footage without a TTS key).
+const mockVoice = mock || args.includes("--mock-voice");
 const dateArg = args.find((a) => a.startsWith("--date="))?.split("=")[1];
 const scriptArg = args.find((a) => a.startsWith("--script="))?.split("=")[1]; // render any script file (used by the test workflow)
 
@@ -60,7 +62,7 @@ async function renderVideo(o: {
     const scene = o.scenes[i];
     const n = String(i).padStart(3, "0");
     const audio = join(dir, `a${n}.wav`);
-    await speak(scene.text, voice, audio, mock);
+    await speak(scene.text, voice, audio, mockVoice);
     const spoken = await duration(audio);
 
     const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await o.footage.clipFor(scene.visual_keywords);
@@ -83,7 +85,7 @@ async function main(): Promise<number> {
   const settings = loadSettings();
   if (!mock) {
     const missing = [
-      ...(process.env.GOOGLE_TTS_API_KEY ? [] : ["GOOGLE_TTS_API_KEY"]),
+      ...(process.env.GOOGLE_TTS_API_KEY || mockVoice ? [] : ["GOOGLE_TTS_API_KEY"]),
       ...(footageSource() ? [] : ["PIXABAY_API_KEY"]),
     ];
     if (missing.length) {
@@ -103,7 +105,7 @@ async function main(): Promise<number> {
   const outDir = join("out", date);
   mkdirSync(outDir, { recursive: true });
   const workDir = join(outDir, "work");
-  console.log(`\n== Videos for ${date}${mock ? " | MOCK (no API calls)" : ""}`);
+  console.log(`\n== Videos for ${date}${mock ? " | MOCK (no API calls)" : mockVoice ? " | test tone instead of voice" : ""}`);
 
   // 1. YouTube long video + thumbnail
   console.log("1/3 YouTube video...");

@@ -1,14 +1,16 @@
 name: Video render test
 
-# Renders test/sample-script.json without using any API (tone instead of voice,
-# plain background instead of footage). Use it to check video changes for free.
+# Renders test/sample-script.json. "mock" uses no API at all (tone instead of voice,
+# plain background instead of footage); "footage" uses real stock clips with a tone;
+# "real" uses real voice and footage.
 on:
   workflow_dispatch:
     inputs:
-      mock:
-        description: "Mock mode (no voice/footage API calls). Untick to test with real voice and footage."
-        type: boolean
-        default: true
+      mode:
+        description: "mock = no API calls, footage = real clips + test tone, real = real voice and clips"
+        type: choice
+        options: [mock, footage, real]
+        default: mock
 
 jobs:
   render:
@@ -25,7 +27,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
       - name: Render sample
-        run: npx tsx src/video/main.ts --script=test/sample-script.json ${{ inputs.mock && '--mock' || '' }}
+        run: npx tsx src/video/main.ts --script=test/sample-script.json ${{ inputs.mode == 'mock' && '--mock' || inputs.mode == 'footage' && '--mock-voice' || '' }}
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
