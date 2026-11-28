@@ -29,6 +29,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,${st.font},${st.fontSize},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,${Math.round(st.fontSize / 12)},2,${st.alignment},60,60,${st.marginV},1
+Style: Card,${st.font},${Math.round(st.fontSize * 1.25)},&H00FFFFFF,&H00FFFFFF,&H00C06A1D,&H00000000,1,0,0,0,100,100,0,0,3,${Math.round(st.fontSize / 4)},0,8,80,80,${Math.round(st.height * (st.height > st.width ? 0.16 : 0.08))},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -53,6 +54,18 @@ export function sceneCaptions(text: string, seconds: number, st: CaptionStyle): 
     return ev;
   });
   return header(st) + events.join("\n") + "\n";
+}
+
+/**
+ * Everything written on one scene: an optional fact card (big text in a blue box near the top,
+ * for the scene's key number or fact) and, if captions are on, the narration lines.
+ * Captions are off by default so YouTube/Facebook/Instagram can translate the video:
+ * their own captions follow the translated voice, burned-in text would not.
+ */
+export function sceneText(o: { text: string; seconds: number; style: CaptionStyle; captions: boolean; card?: string }): string {
+  const base = o.captions ? sceneCaptions(o.text, o.seconds, o.style) : header(o.style);
+  const card = o.card?.trim() ? `Dialogue: 1,${ts(0)},${ts(o.seconds + 1)},Card,,0,0,0,,${escape(o.card.trim())}\n` : "";
+  return base + card;
 }
 
 /** A single big caption shown for the whole clip (used for the thumbnail title). */

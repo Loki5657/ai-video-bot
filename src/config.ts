@@ -21,6 +21,9 @@ const SettingsSchema = z.object({
       // "edge": free Microsoft Edge read-aloud voices (no key; unofficial service).
       // "google": Google Cloud Text-to-Speech (needs GOOGLE_TTS_API_KEY and billing).
       tts: z.enum(["edge", "google"]).default("edge"),
+      // Burn the narration into the picture as subtitles. Off by default so the platforms can
+      // translate/dub the video (their own captions follow the new language; burned text would not).
+      burnCaptions: z.boolean().default(false),
       voices: z
         .record(
           z.string(),

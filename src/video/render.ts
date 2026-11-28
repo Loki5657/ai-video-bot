@@ -10,9 +10,19 @@ const encode = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fm
 // Paths inside a filtergraph need ':' and '\' escaped, and are quoted.
 const filterPath = (p: string) => `'${p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
 
-/** One scene: stock clip (looped, cropped to fill) + narration + burned-in captions. */
+/** What fills the screen in a scene: a stock video clip or a still photo. */
+export interface Visual {
+  kind: "video" | "image";
+  file: string;
+}
+
+/**
+ * One scene: visual + narration + text overlay (fact card and/or captions).
+ * Video clips are looped and cropped to fill. Photos are shown whole over a blurred copy
+ * of themselves (so nothing important is cut off) with a slow zoom.
+ */
 export async function renderScene(o: {
-  clip: string | null;
+  visual: Visual | null;
   audio: string;
   seconds: number;
   width: number;
@@ -21,15 +31,29 @@ export async function renderScene(o: {
   out: string;
 }): Promise<void> {
   const { width: w, height: h } = o;
-  const video = o.clip
-    ? ["-stream_loop", "-1", "-i", o.clip]
-    : ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}:r=30`];
-  const fill = o.clip ? `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},` : "";
+  const frames = Math.ceil(o.seconds * 30) + 1;
+  let input: string[];
+  let fill: string;
+  if (o.visual?.kind === "image") {
+    input = ["-loop", "1", "-framerate", "30", "-i", o.visual.file];
+    fill =
+      `setsar=1,split[bgsrc][fgsrc];` +
+      `[bgsrc]scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},boxblur=30:2,eq=brightness=-0.25[bg];` +
+      `[fgsrc]scale=${w}:${h}:force_original_aspect_ratio=decrease[fg];` +
+      `[bg][fg]overlay=(W-w)/2:(H-h)/2,` +
+      `zoompan=z='min(1+0.10*on/${frames},1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${w}x${h}:fps=30,`;
+  } else if (o.visual) {
+    input = ["-stream_loop", "-1", "-i", o.visual.file];
+    fill = `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},`;
+  } else {
+    input = ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}:r=30`];
+    fill = "";
+  }
   const graph =
     `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,format=yuv420p,ass=filename=${filterPath(o.ass)}:shaping=complex[v];` +
     `[1:a]aresample=44100,apad[a]`;
 
-  await run("ffmpeg", ["-y", "-v", "error", ...video, "-i", o.audio, "-filter_complex", graph,
+  await run("ffmpeg", ["-y", "-v", "error", ...input, "-i", o.audio, "-filter_complex", graph,
     "-map", "[v]", "-map", "[a]", "-t", o.seconds.toFixed(3), ...encode, o.out]);
 }
 
@@ -40,11 +64,12 @@ export async function concat(parts: string[], listFile: string, out: string): Pr
     "-movflags", "+faststart", out]);
 }
 
-/** A still frame from the first clip, darkened, with the title written over it. */
-export async function thumbnail(o: { clip: string | null; ass: string; width: number; height: number; out: string }) {
+/** A still frame from the first visual, darkened, with the title written over it. */
+export async function thumbnail(o: { visual: Visual | null; ass: string; width: number; height: number; out: string }) {
   const { width: w, height: h } = o;
-  const input = o.clip ? ["-ss", "1", "-i", o.clip] : ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}`];
-  const fill = o.clip ? `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},` : "";
+  const input = !o.visual ? ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}`]
+    : o.visual.kind === "image" ? ["-i", o.visual.file] : ["-ss", "1", "-i", o.visual.file];
+  const fill = o.visual ? `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},` : "";
   await run("ffmpeg", ["-y", "-v", "error", ...input, "-frames:v", "1",
     "-vf", `${fill}setsar=1,eq=brightness=-0.18,ass=filename=${filterPath(o.ass)}:shaping=complex`, "-q:v", "3", o.out]);
 }

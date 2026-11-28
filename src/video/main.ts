@@ -2,10 +2,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadSettings, type Settings } from "../config";
 import type { PublishManifest, Scene, ShortScript } from "../types";
-import { sceneCaptions, titleCaption, type CaptionStyle } from "./captions";
+import { sceneText, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
-import { concat, renderScene, thumbnail } from "./render";
+import { creditLines, Photos } from "./photos";
+import { concat, renderScene, thumbnail, type Visual } from "./render";
 import { speak, type Voice } from "./tts";
 
 // Phase 2: turns out/DATE/script.json into a YouTube video, a thumbnail and one short per language.
@@ -42,22 +43,33 @@ function voiceFor(settings: Settings, language: string): Voice {
   return { ...v, engine: settings.video.tts };
 }
 
+/** A real photo of the named place when the scene has one, else a matching stock clip, else nothing. */
+async function pickVisual(scene: Scene, photos: Photos, footage: Footage): Promise<Visual | null> {
+  if (scene.photo) {
+    const img = await photos.imageFor(scene.photo);
+    if (img) return { kind: "image", file: img };
+  }
+  const clip = await footage.clipFor(scene.visual_keywords);
+  return clip ? { kind: "video", file: clip } : null;
+}
+
 async function renderVideo(o: {
   name: string;
   scenes: Scene[];
   language: string;
   layout: Layout;
   footage: Footage;
+  photos: Photos;
   settings: Settings;
   workDir: string;
   out: string;
-  reuseClips?: (string | null)[];
-}): Promise<(string | null)[]> {
+  reuseClips?: (Visual | null)[];
+}): Promise<(Visual | null)[]> {
   const dir = join(o.workDir, o.name);
   mkdirSync(dir, { recursive: true });
   const style: CaptionStyle = { ...o.layout, font: o.settings.video.fonts[o.language] ?? "Noto Sans" };
   const voice = voiceFor(o.settings, o.language);
-  const clips: (string | null)[] = [];
+  const clips: (Visual | null)[] = [];
   const parts: string[] = [];
 
   for (let i = 0; i < o.scenes.length; i++) {
@@ -67,19 +79,20 @@ async function renderVideo(o: {
     await speak(scene.text, voice, audio, mockVoice);
     const spoken = await duration(audio);
 
-    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await o.footage.clipFor(scene.visual_keywords);
+    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage);
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
-    writeFileSync(ass, sceneCaptions(scene.text, spoken, style));
+    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: scene.card ?? undefined }));
     const part = join(dir, `s${n}.mp4`);
-    await renderScene({ clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part });
+    await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part });
     parts.push(part);
-    process.stdout.write(`\r    ${o.name}: scene ${i + 1}/${o.scenes.length}${clip ? "" : " (no clip found, plain background)"}   `);
+    const what = !clip ? "plain background" : clip.kind === "image" ? `photo: ${scene.photo}` : "stock clip";
+    console.log(`    ${o.name}: scene ${i + 1}/${o.scenes.length} (${what})`);
   }
   await concat(parts, join(dir, "list.txt"), o.out);
   const total = await duration(o.out);
-  console.log(`\n    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
+  console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
 }
 
@@ -109,41 +122,60 @@ async function main(): Promise<number> {
   const workDir = join(outDir, "work");
   console.log(`\n== Videos for ${date}${mock ? " | MOCK (no API calls)" : mockVoice ? " | test tone instead of voice" : ""}`);
 
-  const credit = mock ? "" : `\n\nStock footage: ${footageSource() === "Pexels" ? "Pexels (pexels.com)" : "Pixabay (pixabay.com)"}`;
-  const ytDescription = `${script.description}${credit}`;
   const manifest: PublishManifest = {
-    date, title: script.title, description: ytDescription, tags: script.tags, language: script.language, shorts: {},
+    date, title: script.title, description: script.description, tags: script.tags, language: script.language, shorts: {},
   };
+  const photoDir = join(workDir, "photos");
+  const widePhotos = new Photos(photoDir, mock);
+  const tallPhotos = new Photos(photoDir, mock);
+  let longClips: (Visual | null)[] = [];
 
   // 1. YouTube long video + thumbnail
   if (shortsOnly) console.log("1/3 YouTube video: skipped (--shorts-only)");
   else {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
-    const longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
-      layout: LONG, footage: wide, settings, workDir, out: join(outDir, "youtube-long.mp4") });
-
-    const thumbAss = join(workDir, "thumb.ass");
-    writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
-      fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
-    await thumbnail({ clip: longClips.find(Boolean) ?? null, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
-    writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${ytDescription}\n\nTAGS:\n${script.tags.join(", ")}\n`);
+    longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
+      layout: LONG, footage: wide, photos: widePhotos, settings, workDir, out: join(outDir, "youtube-long.mp4") });
     manifest.long = "youtube-long.mp4";
-    manifest.thumbnail = "youtube-thumbnail.jpg";
   }
 
-  // 2. Shorts: the original language first, then each translation using the same clips
+  // 2. Shorts: the original language first, then any translations using the same visuals
   console.log("2/3 Shorts...");
   const tall = new Footage("portrait", join(workDir, "clips-tall"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
   const shorts: [string, ShortScript][] = [[script.language, script.short], ...Object.entries(script.shortTranslations ?? {})];
-  let shortClips: (string | null)[] | undefined;
+  let shortClips: (Visual | null)[] | undefined;
   for (const [lang, short] of shorts) {
     const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
-      footage: tall, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips });
+      footage: tall, photos: tallPhotos, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips });
     shortClips ??= clips;
+  }
+
+  // 3. Texts: description and captions, with credits for the photos and footage actually used
+  const allClips = [...longClips, ...(shortClips ?? [])];
+  const credits: string[] = [];
+  if (allClips.some((c) => c?.kind === "video")) {
+    credits.push(`Stock footage: ${footageSource() === "Pexels" ? "Pexels (pexels.com)" : "Pixabay (pixabay.com)"}`);
+  }
+  const photoCredits = creditLines([...widePhotos.credits, ...tallPhotos.credits]);
+  if (photoCredits.length) credits.push(`Photos from Wikimedia Commons:\n${photoCredits.join("\n")}`);
+  const creditText = credits.length ? `\n\n${credits.join("\n\n")}` : "";
+  manifest.description = `${script.description}${creditText}`;
+
+  if (manifest.long) {
+    const thumbAss = join(workDir, "thumb.ass");
+    writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
+      fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
+    const firstPhoto = longClips.find((c) => c?.kind === "image") ?? longClips.find(Boolean) ?? null;
+    await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
+    manifest.thumbnail = "youtube-thumbnail.jpg";
+    writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${manifest.description}\n\nTAGS:\n${script.tags.join(", ")}\n`);
+  }
+  for (const [lang, short] of shorts) {
     const caption =
       `${short.caption}\n\n${short.hashtags.map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ")}\n\n` +
-      `Sources:\n${script.sources.map((s) => `- ${s}`).join("\n")}\n\nMade with the help of AI (script, voice and visuals).`;
+      `Made with the help of AI (script, voice and visuals).\n\n` +
+      `Sources:\n${script.sources.map((s) => `- ${s}`).join("\n")}${creditText}`;
     writeFileSync(join(outDir, `short-${lang}.txt`), caption + "\n");
     manifest.shorts[lang] = { file: `short-${lang}.mp4`, hook: short.hook, caption };
   }

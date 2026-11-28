@@ -6,7 +6,7 @@ Makes one news video a day, on GitHub Actions:
    different outlets (skipping anything covered in the last 14 days), extracts verified
    facts, writes a long script (8-10 min) and a short one (under 60 s), runs a safety
    review, and rewrites the short in Telugu.
-2. **Video** - free Edge voice (Google TTS optional), Pixabay stock footage per scene, burned-in
+2. **Video** - free Edge voice (Google TTS optional), real photos of named places (Wikimedia Commons), fact cards and Pixabay stock footage per scene,
    captions, assembled with FFmpeg into:
    - `youtube-long.mp4` (1920x1080) + `youtube-thumbnail.jpg`
    - `short-English.mp4` and `short-Telugu.mp4` (1080x1920) for Shorts and Reels

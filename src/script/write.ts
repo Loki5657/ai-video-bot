@@ -48,7 +48,7 @@ LENGTH IS REQUIRED: write at least ${target} words in total (about ${perSection}
 Reach the length by explaining each fact more deeply: background and context, why it matters to ordinary viewers, what the steps or terms mean, and smooth transitions. Do NOT add facts, names, numbers or quotes that are not in the list.
 ${c === 0 ? "Start with a strong hook in the first sentence." : `Continue smoothly from: "${prev}"`}
 ${c === chunks.length - 1 ? "End with a short wrap-up that invites viewers to subscribe. Mention that sources are in the description." : "Do not wrap up yet."}
-Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."]}]}`;
+Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}]}`;
     let part = (await geminiJson(prompt, ScenesSchema, { system, temperature: 0.6 })).scenes;
 
     // One expansion pass if the chunk came out clearly short.
@@ -59,7 +59,7 @@ Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."]}]}`;
 Here is narration for part of a video, split into scenes:\n${JSON.stringify(part)}\n
 It is ${got} words but must be at least ${target} words. Rewrite it to about ${sceneCount} scenes of 30-40 words each, keeping the same order, opening and ending.
 Add length ONLY by explaining the existing facts more deeply (context, why it matters, what terms mean, transitions). Do NOT add any new facts, names, numbers or quotes.
-Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."]}]}`;
+Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}]}`;
       const longer = (await geminiJson(expand, ScenesSchema, { system, temperature: 0.5 })).scenes;
       if (countWords(longer) > got) part = longer;
     }
@@ -80,6 +80,6 @@ Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords
 Structure: a hook of at most 12 words that makes people keep watching, then the key facts, then a one-line ending.
 The first scene's text must be exactly the hook. Scenes are 1-2 sentences each.
 Also write a caption (max 2 sentences) and 5-8 hashtags (without the # sign).
-Return JSON: {"hook":"...","scenes":[{"text":"...","visual_keywords":["..."]}],"caption":"...","hashtags":["..."]}`;
+Return JSON: {"hook":"...","scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}],"caption":"...","hashtags":["..."]}`;
   return geminiJson(prompt, ShortSchema, { system, temperature: 0.6 });
 }

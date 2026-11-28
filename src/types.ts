@@ -3,6 +3,10 @@ import { z } from "zod";
 export const SceneSchema = z.object({
   text: z.string().min(5),
   visual_keywords: z.array(z.string()).min(1).max(6),
+  // A real, named place/building/institution to show a real photo of (Wikimedia Commons).
+  photo: z.string().nullish(),
+  // Short on-screen text for the scene's key number or fact.
+  card: z.string().nullish().transform((v) => (v ? v.trim().slice(0, 60) : v)),
 });
 export type Scene = z.infer<typeof SceneSchema>;
 

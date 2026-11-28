@@ -12,4 +12,10 @@ Rules:
   Prefer objects and close-ups that fit any country (gavel, legal documents, oil lamp flame, police barricade, newspaper)
   over specific buildings, landmarks, flags, crowds or events: stock footage of those often shows the wrong country
   or a different kind of event (a concert crowd for a protest), which would mislead viewers.
+- photo (optional): when a scene is about a specific, real, named place, building, landmark or institution that has
+  public photos, give its name plus city, e.g. "Charminar Hyderabad", "Supreme Court of India", "Telangana Secretariat".
+  Use it in as many scenes as it fits truthfully (it is the most relevant visual). Never a person, never victims, accused
+  or a crime scene; leave it out when nothing named fits.
+- card (optional, max 6 words): on-screen text with the scene's key number or fact, e.g. "43 women rescued".
+  It must say exactly what the narration says, nothing new. Use it in about one scene in three.
 Topic of this video: ${topic}.`;

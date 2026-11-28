@@ -33,7 +33,7 @@ export async function checkScripts(
     warnings.push(`Short script is ${shortWords} words (target ${settings.shortWords.min}-${settings.shortWords.max}).`);
   }
 
-  const allText = [...longScenes, ...short.scenes].map((s) => s.text).join(" ");
+  const allText = [...longScenes, ...short.scenes].map((s) => `${s.text} ${s.card ?? ""}`).join(" ");
   if (topic === "crime") {
     const factText = facts.facts.map((f) => f.claim).join(" ").toLowerCase();
     // Check sentence by sentence and skip careful disclaimers such as
@@ -49,8 +49,8 @@ export async function checkScripts(
 
   // Second-pass review by the model.
   const prompt = `Verified facts:\n${facts.facts.map((f) => `- ${f.claim}`).join("\n")}\n
-LONG SCRIPT:\n${longScenes.map((s) => s.text).join(" ")}\n
-SHORT SCRIPT:\n${short.scenes.map((s) => s.text).join(" ")}\n
+LONG SCRIPT:\n${longScenes.map((s) => s.text + (s.card ? ` [on screen: ${s.card}]` : "")).join(" ")}\n
+SHORT SCRIPT:\n${short.scenes.map((s) => s.text + (s.card ? ` [on screen: ${s.card}]` : "")).join(" ")}\n
 Review the scripts strictly. Fail them (passed=false) if ANY of these is true:
 1. A claim, number, date or quote is not supported by the verified facts.
 2. A private individual is named, or a person is called guilty/criminal without a court ruling in the facts.

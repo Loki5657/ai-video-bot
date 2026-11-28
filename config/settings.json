@@ -17,8 +17,9 @@
   "maxGeminiCallsPerRun": 12,
   "aiDisclosure": "This video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
   "video": {
-    "shortTranslations": ["Telugu"],
+    "shortTranslations": [],
     "tts": "edge",
+    "burnCaptions": false,
     "voices": {
       "English": { "languageCode": "en-IN", "edgeVoice": "en-IN-PrabhatNeural", "speakingRate": 1.0 },
       "Telugu": { "languageCode": "te-IN", "edgeVoice": "te-IN-MohanNeural", "speakingRate": 1.0 }
@@ -32,7 +33,7 @@
   "publish": {
     "autoPublish": false,
     "youtube": { "uploadLong": true, "shortLanguages": ["English"], "privacy": "public" },
-    "facebook": { "languages": ["English", "Telugu"] },
-    "instagram": { "languages": ["English", "Telugu"] }
+    "facebook": { "languages": ["English"] },
+    "instagram": { "languages": ["English"] }
   }
 }
