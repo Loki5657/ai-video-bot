@@ -54,16 +54,45 @@
   details > summary { cursor:pointer; font-weight:600; margin:8px 0; }
   table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
   th { color:var(--muted); font-weight:600; font-size:13px; }
+  .nav { display:flex; gap:6px; }
+  .nav button.on { background:var(--accent); color:#fff; font-weight:600; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:12px 0; }
+  .tile { border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .tile .v { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; color:#0b0b0b; }
+  .tile .k { font-size:13px; color:var(--muted); }
+  .tile .v.na { color:#a3a29b; font-weight:600; }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .chart { border:1px solid var(--line); border-radius:10px; padding:10px 12px; position:relative; background:#fcfcfb; }
+  .chart .t { font-weight:600; font-size:14px; } .chart .s { font-size:12px; color:var(--muted); }
+  .chart svg { width:100%; height:auto; display:block; margin-top:6px; }
+  .tip { position:absolute; pointer-events:none; background:#18202f; color:#fff; font-size:12px; padding:4px 8px; border-radius:6px; display:none; white-space:nowrap; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  @media (max-width: 900px) { .charts { grid-template-columns:1fr; } }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
   <h1>🎬 Video Studio</h1>
-  <span class="grow muted">Topic → check the script → check the video → post</span>
+  <div class="nav"><button id="navStudio" class="on" onclick="view('studio')">Make videos</button><button id="navStats" onclick="view('stats')">Stats</button></div>
+  <span class="grow muted" id="tagline">Topic → check the script → check the video → post</span>
   <button onclick="api('/api/open-folder',{})">Open “Bot videos” folder</button>
 </header>
-<main>
+<main id="viewStats" style="display:none">
+  <section class="wide">
+    <h2>Channel <span class="grow"></span><span class="note" id="statsUpdated" style="margin:0"></span><button onclick="refreshStats()" id="refreshBtn">Refresh stats</button></h2>
+    <div class="tabs" id="statsChannels"></div>
+  </section>
+  <section class="wide">
+    <div class="tabs" id="platformTabs">
+      <button class="tab" data-p="youtube" onclick="platform('youtube')"><b>YouTube</b></button>
+      <button class="tab" data-p="instagram" onclick="platform('instagram')"><b>Instagram</b></button>
+      <button class="tab" data-p="facebook" onclick="platform('facebook')"><b>Facebook</b></button>
+    </div>
+    <div id="platformBody" style="margin-top:12px" class="muted">Loading…</div>
+  </section>
+</main>
+<main id="viewStudio">
   <section class="wide">
     <h2>Channel</h2>
     <div class="tabs" id="channels">Loading…</div>
@@ -384,6 +413,137 @@ async function post(i) {
   if (!confirm(`Post “${DRAFT.script.title}” to ${ch.name} on ${where.join(", ")}?`)) return;
   try { await api("/api/publish", { runId: String(r.databaseId) }); toast("Posting started. It takes a few minutes."); }
   catch (e) { toast(e.message, 8000); }
+}
+
+// ---------- stats ----------
+let STATS = null, statsChannel = null, plat = "youtube";
+const fmt = (v, money) => v === null || v === undefined ? "—"
+  : (money ? "$" : "") + Number(v).toLocaleString(undefined, { maximumFractionDigits: money ? 2 : 0 });
+
+function view(v) {
+  $("viewStudio").style.display = v === "studio" ? "" : "none";
+  $("viewStats").style.display = v === "stats" ? "" : "none";
+  $("navStudio").classList.toggle("on", v === "studio"); $("navStats").classList.toggle("on", v === "stats");
+  $("tagline").textContent = v === "studio" ? "Topic → check the script → check the video → post" : "Last 28 days for each channel's accounts";
+  if (v === "stats") {
+    $("statsChannels").innerHTML = CHANNELS.map((c) => `<button class="tab" data-id="${c.id}" onclick="loadStats('${c.id}')"><b>${esc(c.name)}</b><small>${esc(c.kind)}</small></button>`).join("");
+    loadStats(statsChannel || current?.id || CHANNELS[0]?.id);
+  }
+}
+
+async function loadStats(id) {
+  statsChannel = id;
+  document.querySelectorAll("#statsChannels .tab").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
+  $("platformBody").innerHTML = "Loading…";
+  try { STATS = await api("/api/stats?channel=" + id); } catch (e) { $("platformBody").textContent = e.message; return; }
+  const r = STATS.lastRun;
+  const busy = r && r.status !== "completed";
+  $("statsUpdated").textContent = busy ? "Refreshing… (about 1 minute)" : STATS.latest ? "Updated " + when(STATS.latest.updatedAt) : "";
+  $("refreshBtn").disabled = busy;
+  clearTimeout(loadStats._h);
+  if (busy) loadStats._h = setTimeout(() => loadStats(statsChannel), 20000);
+  platform(plat);
+}
+
+async function refreshStats() {
+  try { await api("/api/stats/refresh", { channel: statsChannel }); toast("Collecting the newest numbers (about 1 minute)…"); setTimeout(() => loadStats(statsChannel), 8000); }
+  catch (e) { toast(e.message, 8000); }
+}
+
+const CONNECT = {
+  youtube: (ch) => `Connect it: in Terminal run <code>npm run youtube:auth${ch === "news" ? "" : " -- --channel=" + ch}</code> and tick every box on Google's page. Also turn on “YouTube Analytics API” in Google Cloud (APIs &amp; Services › Library).`,
+  instagram: (ch) => `Connect it: <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>instagram_manage_insights</b> permission added in the Graph API Explorer.`,
+  facebook: (ch) => `Connect it: <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>read_insights</b> permission added in the Graph API Explorer.`,
+};
+
+function platform(p) {
+  plat = p;
+  document.querySelectorAll("#platformTabs .tab").forEach((t) => t.classList.toggle("on", t.dataset.p === p));
+  const L = STATS?.latest, d = L?.[p];
+  if (!L) return $("platformBody").innerHTML = `<p class="muted">No stats yet for this channel. Click <b>Refresh stats</b> (takes about 1 minute).</p>`;
+  if (!d?.ok) return $("platformBody").innerHTML = `<div class="warnbox">${esc(d?.reason || "Not connected")}<br>${CONNECT[p](statsChannel)}</div>`;
+  const t = d.totals, a = d.allTime || {};
+  const followersWord = p === "youtube" ? "subscribers" : "followers";
+  const tile = (k, v, note, money) => `<div class="tile"><div class="v ${v === null || v === undefined ? "na" : ""}" title="${esc(note || "")}">${fmt(v, money)}</div><div class="k">${k}</div></div>`;
+  const noteFor = (word) => (d.notes || []).find((n) => n.toLowerCase().includes(word)) || "";
+  const allTime = p === "youtube" ? `${fmt(a.subscribers)} subscribers · ${fmt(a.views)} total views · ${fmt(a.videos)} videos`
+    : p === "instagram" ? `${fmt(a.followers)} followers · ${fmt(a.posts)} posts` : `${fmt(a.followers)} followers · ${fmt(a.likes)} page likes`;
+
+  // follower history (one point per day, from the daily stats runs)
+  const key = p === "youtube" ? "subscribers" : "followers";
+  const follow = (STATS.history || []).filter((h) => h[p] && h[p][key] !== null && h[p][key] !== undefined).map((h) => ({ x: h.date, y: h[p][key] }));
+  const views = p === "youtube" ? (d.daily || []).map((x) => ({ x: x.date, y: x.views ?? 0 })) : [];
+
+  $("platformBody").innerHTML = `
+    <div><b><a href="${esc(d.url)}" target="_blank">${esc(d.name)}</a></b> <span class="muted">· ${allTime}</span></div>
+    <div class="tiles">
+      ${tile("Videos posted", t.videos)}
+      ${tile("Views", t.views, noteFor("analytics") || noteFor("views"))}
+      ${tile("Likes", t.likes)}
+      ${tile("Comments", t.comments)}
+      ${tile("Shares", t.shares, noteFor("share") || noteFor("insights") || noteFor("analytics"))}
+      ${tile("Revenue", t.revenue, d.revenueNote || noteFor("revenue"), true)}
+      ${tile("New " + followersWord, t.newFollowers, noteFor("follow") || noteFor("analytics"))}
+      ${tile("Unfollows", t.unfollows, noteFor("unfollow") || noteFor("follow") || noteFor("analytics"))}
+    </div>
+    <div class="note" style="margin-top:-4px">Last ${L.period.days} days (${esc(L.period.from)} to ${esc(L.period.to)}). “—” = not available yet; point at it to see why.</div>
+    <div class="charts" style="margin-top:14px">
+      ${lineChart(follow, `${followersWord[0].toUpperCase() + followersWord.slice(1)} over time`, "one point per day; fills in as days pass")}
+      ${p === "youtube" ? lineChart(views, "Views per day", "last 28 days") : ""}
+    </div>
+    <h3>Videos</h3>
+    <table><thead><tr><th>Video</th><th>Posted</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th><th class="n">Shares</th></tr></thead>
+    <tbody>${(d.videos || []).sort((x, y) => String(y.published).localeCompare(String(x.published))).map((v) => `<tr>
+      <td><a href="${esc(v.url)}" target="_blank">${esc(v.title || "(no title)")}</a>${v.privacy && v.privacy !== "public" ? ` <span class="badge">${esc(v.privacy)}</span>` : ""}</td>
+      <td>${v.published ? new Date(v.published).toLocaleDateString() : ""}</td>
+      <td class="n">${fmt(v.views)}</td><td class="n">${fmt(v.likes)}</td><td class="n">${fmt(v.comments)}</td><td class="n">${fmt(v.shares)}</td></tr>`).join("")
+      || `<tr><td colspan="6" class="muted">No videos yet.</td></tr>`}</tbody></table>
+    ${(d.notes || []).length ? `<details><summary>What is missing and why</summary><div class="note">${d.notes.map(esc).join("<br>")}</div>${CONNECT[p](statsChannel)}</details>` : ""}`;
+  wireCharts();
+}
+
+/** One series, 2px line, hairline grid, hover crosshair + tooltip. */
+function lineChart(points, title, sub) {
+  const W = 600, H = 190, l = 46, r = 12, top = 10, b = 24;
+  if (points.length < 2) return `<div class="chart"><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div>
+    <p class="muted" style="font-size:13px">Not enough days yet${points.length ? ` (today: ${fmt(points[0].y)})` : ""}. The chart fills in as the daily stats run.</p></div>`;
+  const ys = points.map((p) => p.y);
+  let lo = Math.min(...ys), hi = Math.max(...ys);
+  if (lo === hi) { lo = Math.max(0, lo - 1); hi = hi + 1; }
+  const pad = (hi - lo) * 0.1; lo = Math.max(0, lo - pad); hi = hi + pad;
+  const X = (i) => l + (i / (points.length - 1)) * (W - l - r);
+  const Y = (v) => top + (1 - (v - lo) / (hi - lo)) * (H - top - b);
+  const grid = [0, 0.5, 1].map((f) => lo + f * (hi - lo));
+  const d = points.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
+  const data = esc(JSON.stringify(points.map((p, i) => [X(i), Y(p.y), p.x, p.y])));
+  return `<div class="chart"><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div>
+    <svg viewBox="0 0 ${W} ${H}" data-pts="${data}" data-w="${W}" role="img" aria-label="${esc(title)}">
+      ${grid.map((g) => `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#e1e0d9" stroke-width="1"/>
+        <text x="${l - 6}" y="${Y(g) + 4}" text-anchor="end" font-size="11" fill="#52514e">${fmt(g)}</text>`).join("")}
+      <text x="${l}" y="${H - 6}" font-size="11" fill="#52514e">${esc(points[0].x)}</text>
+      <text x="${W - r}" y="${H - 6}" font-size="11" fill="#52514e" text-anchor="end">${esc(points[points.length - 1].x)}</text>
+      <path d="${d}" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <line class="xh" y1="${top}" y2="${H - b}" stroke="#52514e" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle class="dot" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" visibility="hidden"/>
+      <rect x="${l}" y="0" width="${W - l - r}" height="${H}" fill="transparent"/>
+    </svg><div class="tip"></div></div>`;
+}
+
+function wireCharts() {
+  document.querySelectorAll(".chart svg[data-pts]").forEach((svg) => {
+    const pts = JSON.parse(svg.dataset.pts), W = +svg.dataset.w, tip = svg.parentElement.querySelector(".tip");
+    const xh = svg.querySelector(".xh"), dot = svg.querySelector(".dot");
+    svg.addEventListener("mousemove", (e) => {
+      const box = svg.getBoundingClientRect(), x = ((e.clientX - box.left) / box.width) * W;
+      const p = pts.reduce((a, q) => Math.abs(q[0] - x) < Math.abs(a[0] - x) ? q : a);
+      xh.setAttribute("x1", p[0]); xh.setAttribute("x2", p[0]); xh.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]); dot.setAttribute("visibility", "visible");
+      tip.textContent = `${p[2]}: ${fmt(p[3])}`; tip.style.display = "block";
+      const px = (p[0] / W) * box.width + svg.offsetLeft, py = (p[1] / (box.height / box.width * W)) * box.height + svg.offsetTop;
+      tip.style.left = Math.min(px + 10, svg.parentElement.clientWidth - tip.offsetWidth - 4) + "px"; tip.style.top = Math.max(py - 30, 0) + "px";
+    });
+    svg.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+  });
 }
 
 loadChannels();

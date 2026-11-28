@@ -14,7 +14,8 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 const today = new Date();
 const from = new Date(today.getTime() - DAYS * 86_400_000);
 const num = (v: unknown) => (v === undefined || v === null || v === "" ? null : Number(v));
-const sum = (xs: (number | null)[]) => xs.reduce<number>((a, b) => a + (b ?? 0), 0);
+/** Total of the known numbers; null when none is known (shown as "—", not a misleading 0). */
+const sum = (xs: (number | null)[]) => (xs.some((x) => x !== null && x !== undefined) ? xs.reduce<number>((a, b) => a + (b ?? 0), 0) : null);
 
 type Notes = string[];
 async function getJson(url: string, headers: Record<string, string> = {}): Promise<Record<string, unknown>> {
@@ -29,7 +30,8 @@ async function attempt<T>(notes: Notes, what: string, fn: () => Promise<T>): Pro
   try {
     return await fn();
   } catch (e) {
-    notes.push(`${what}: ${(e as Error).message.replace(/\s+/g, " ").slice(0, 180)}`);
+    const note = `${what}: ${(e as Error).message.replace(/\s+/g, " ").slice(0, 180)}`;
+    if (!notes.includes(note)) notes.push(note);
     return null;
   }
 }

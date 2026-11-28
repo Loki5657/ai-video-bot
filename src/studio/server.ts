@@ -218,6 +218,19 @@ async function saveDraft(id: string, edits: Record<string, unknown>) {
   });
 }
 
+// --- stats (collected on GitHub by the Stats workflow into stats/<channel>/) -------------------
+async function stats(channel: string) {
+  if (!listChannels().includes(channel)) throw new Error("Unknown channel");
+  lastPull = 0; // always fetch the newest numbers
+  await pull();
+  const dir = join(ROOT, "stats", channel);
+  const latest = existsSync(join(dir, "latest.json")) ? JSON.parse(readFileSync(join(dir, "latest.json"), "utf8")) : null;
+  const history = existsSync(join(dir, "history.jsonl"))
+    ? readFileSync(join(dir, "history.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const [run] = JSON.parse(await gh("run", "list", "--workflow", "stats.yml", "--limit", "1", "--json", "status,conclusion,createdAt,url")) as Record<string, unknown>[];
+  return { latest, history, lastRun: run ?? null };
+}
+
 // --- http -----------------------------------------------------------------------------------
 const TYPES: Record<string, string> = { ".mp4": "video/mp4", ".jpg": "image/jpeg", ".txt": "text/plain; charset=utf-8" };
 
@@ -281,6 +294,7 @@ createServer(async (req, res) => {
       return json(res, 200, items.slice(0, 12).map((i) => ({ title: i.title, source: i.source, url: i.link, published: i.published })));
     }
     if (req.method === "GET" && p === "/api/runs") return json(res, 200, await runs());
+    if (req.method === "GET" && p === "/api/stats") return json(res, 200, await stats(str(url.searchParams.get("channel"), 40)));
     if (req.method === "GET" && p === "/api/drafts") return json(res, 200, await drafts(str(url.searchParams.get("channel"), 40)));
     if (req.method === "GET" && p === "/api/draft") return json(res, 200, await draft(str(url.searchParams.get("id"), 40)));
 
@@ -301,6 +315,12 @@ createServer(async (req, res) => {
       if (!/^\d+$/.test(runId)) throw new Error("Bad run");
       const channel = listChannels().includes(str(b.channel, 40)) ? str(b.channel, 40) : "news";
       return json(res, 200, await download(runId, channel));
+    }
+    if (p === "/api/stats/refresh") {
+      const channel = str(b.channel, 40);
+      if (!listChannels().includes(channel)) throw new Error("Unknown channel");
+      await gh("workflow", "run", "stats.yml", "-f", `channel=${channel}`);
+      return json(res, 200, { ok: true });
     }
     if (p === "/api/draft/save") {
       await saveDraft(str(b.id, 40), (b.edits ?? {}) as Record<string, unknown>);
