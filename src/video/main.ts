@@ -109,7 +109,7 @@ async function main(): Promise<number> {
 
   // 1. YouTube long video + thumbnail
   console.log("1/3 YouTube video...");
-  const wide = new Footage("landscape", join(workDir, "clips-wide"), mock);
+  const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags);
   const longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
     layout: LONG, footage: wide, settings, workDir, out: join(outDir, "youtube-long.mp4") });
 
@@ -127,7 +127,7 @@ async function main(): Promise<number> {
 
   // 2. Shorts: the original language first, then each translation using the same clips
   console.log("2/3 Shorts...");
-  const tall = new Footage("portrait", join(workDir, "clips-tall"), mock);
+  const tall = new Footage("portrait", join(workDir, "clips-tall"), mock, settings.video.avoidFootageTags);
   const shorts: [string, ShortScript][] = [[script.language, script.short], ...Object.entries(script.shortTranslations ?? {})];
   let shortClips: (string | null)[] | undefined;
   for (const [lang, short] of shorts) {

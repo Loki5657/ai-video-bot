@@ -26,6 +26,14 @@ const SettingsSchema = z.object({
         .default({}),
       // Caption font per language (must be installed; the workflow installs Noto fonts).
       fonts: z.record(z.string(), z.string()).default({}),
+      // Stock clips with any of these tags are never used (they would look out of place in news).
+      avoidFootageTags: z
+        .array(z.string())
+        .default([
+          "concert", "party", "nightclub", "disco", "dj", "dance", "wedding", "bikini", "beach party", "music festival",
+          "car interior", "dashboard", "christmas", "halloween", "usa", "american flag", "america", "united states",
+          "flag", "logo", "brand", "advertising", "sexy", "erotic",
+        ]),
     })
     .default({}),
   publish: z

@@ -9,6 +9,8 @@ export type Orientation = "landscape" | "portrait";
 interface Candidate {
   id: string;
   duration: number;
+  /** Words describing the clip (Pixabay tags, or the words in a Pexels page link). */
+  tags: string;
   files: { link: string; width: number; height: number }[];
 }
 
@@ -29,6 +31,7 @@ export class Footage {
     private orientation: Orientation,
     private cacheDir: string,
     private mock = false,
+    private avoid: string[] = [],
   ) {
     mkdirSync(cacheDir, { recursive: true });
   }
@@ -39,9 +42,13 @@ export class Footage {
 
     const queries = [...keywords, keywords.slice(0, 2).join(" ")].filter(Boolean);
     for (const q of queries) {
-      const found = [...(await this.pixabay(q)), ...(await this.pexels(q))];
-      // Prefer clips already in the right shape; others get cropped.
-      found.sort((a, b) => Number(this.fits(b)) - Number(this.fits(a)));
+      // Keep clips whose tags match at least a third of the search words and nothing on the avoid list;
+      // best match first, then clips already in the right shape (others get cropped).
+      const found = [...(await this.pixabay(q)), ...(await this.pexels(q))]
+        .map((c) => ({ c, score: relevance(q, c.tags) }))
+        .filter(({ c, score }) => score >= 0.3 && !this.avoided(c.tags))
+        .sort((a, b) => b.score - a.score || Number(this.fits(b.c)) - Number(this.fits(a.c)))
+        .map(({ c }) => c);
       for (const c of found) {
         if (this.used.has(c.id) || c.duration < 4) continue;
         const link = this.bestFile(c);
@@ -52,6 +59,11 @@ export class Footage {
       }
     }
     return null;
+  }
+
+  private avoided(tags: string): boolean {
+    const t = ` ${words(tags).join(" ")} `;
+    return this.avoid.some((a) => t.includes(` ${words(a).join(" ")} `));
   }
 
   private fits(c: Candidate): boolean {
@@ -73,10 +85,11 @@ export class Footage {
       return [];
     }
     type Size = { url: string; width: number; height: number };
-    const { hits } = (await res.json()) as { hits?: { id: number; duration: number; videos: Record<string, Size> }[] };
+    const { hits } = (await res.json()) as { hits?: { id: number; duration: number; tags?: string; videos: Record<string, Size> }[] };
     return (hits ?? []).map((h) => ({
       id: `pixabay-${h.id}`,
       duration: h.duration,
+      tags: h.tags ?? "",
       files: Object.values(h.videos ?? {}).filter((s) => s?.url && s.width && s.height)
         .map((s) => ({ link: s.url, width: s.width, height: s.height })),
     }));
@@ -95,10 +108,11 @@ export class Footage {
       return [];
     }
     type File = { link: string; width: number; height: number; file_type: string };
-    const { videos } = (await res.json()) as { videos?: { id: number; duration: number; video_files: File[] }[] };
+    const { videos } = (await res.json()) as { videos?: { id: number; duration: number; url?: string; video_files: File[] }[] };
     return (videos ?? []).map((v) => ({
       id: `pexels-${v.id}`,
       duration: v.duration,
+      tags: (v.url ?? "").replace(/.*\/video\//, "").replace(/[-/\d]+/g, " "),
       files: v.video_files.filter((f) => f.file_type === "video/mp4" && f.width && f.height),
     }));
   }
@@ -124,4 +138,17 @@ export class Footage {
     await pipeline(Readable.fromWeb(res.body as never), createWriteStream(out));
     return out;
   }
+}
+
+const STOP = new Set(["the", "and", "with", "for", "from", "into", "over", "close", "closeup", "view", "shot", "footage", "video", "of", "on", "in", "at", "a", "an"]);
+const words = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+/** Loose word match: "protesters" matches "protest", "courtroom" matches "court". */
+const same = (a: string, b: string) => a.slice(0, 5) === b.slice(0, 5) || a.startsWith(b) || b.startsWith(a);
+
+/** Share of the search words (ignoring filler words) that appear in the clip's tags, 0 to 1. */
+export function relevance(query: string, tags: string): number {
+  const q = words(query).filter((w) => w.length > 2 && !STOP.has(w));
+  if (!q.length) return 1;
+  const t = words(tags);
+  return q.filter((w) => t.some((x) => x.length > 2 && same(w, x))).length / q.length;
 }
