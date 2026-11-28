@@ -4,12 +4,40 @@
   "language": "English",
   "schedule": "",
   "secretPrefix": "KIDS_",
-  "longWords": { "min": 300, "max": 420 },
-  "shortWords": { "min": 80, "max": 110 },
-  "topics": ["moral story", "nursery rhyme", "short poem", "bedtime story", "animal story", "counting song", "alphabet song", "festival story", "kindness story", "nature story"],
-  "video": {
-    "voices": { "English": { "languageCode": "en-US", "edgeVoice": "en-US-AnaNeural", "speakingRate": 0.95 } },
-    "footageRegion": ""
+  "longWords": {
+    "min": 300,
+    "max": 420
   },
-  "publish": { "autoPublish": false }
+  "shortWords": {
+    "min": 80,
+    "max": 110
+  },
+  "topics": [
+    "moral story",
+    "nursery rhyme",
+    "short poem",
+    "bedtime story",
+    "animal story",
+    "counting song",
+    "alphabet song",
+    "festival story",
+    "kindness story",
+    "nature story"
+  ],
+  "video": {
+    "voices": {
+      "English": {
+        "languageCode": "en-US",
+        "edgeVoice": "en-US-AnaNeural",
+        "speakingRate": 0.95
+      }
+    },
+    "footageRegion": "",
+    "burnCaptions": true
+  },
+  "publish": {
+    "autoPublish": false
+  },
+  "styleGuide": "Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, green rolling hills, blue sky with soft clouds, colourful village, farm, jungle or home settings. Format: either a playful rhyme with a repeating chorus kids can join in, or a short adventure where a brave, kind child or animal hero solves a problem with friends; always a clear, gentle lesson (sharing, kindness, honesty, safety, courage) said simply at the end. Lots of fun sounds in words (splash, zoom, ding-dong), counting and repetition. Inspired by popular Indian and international kids channels, but every character, story and line is our own.",
+  "cast": []
 }

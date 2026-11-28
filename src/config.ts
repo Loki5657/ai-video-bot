@@ -11,6 +11,10 @@ const SettingsSchema = z.object({
   kind: z.enum(["news", "awareness", "kids"]).default("news"),
   // awareness/kids: subjects to rotate through, one per day.
   topics: z.array(z.string()).default([]),
+  // kids: the look and format every video follows (learned from reference videos you like).
+  styleGuide: z.string().default(""),
+  // kids: recurring main characters (our own), used in every story so kids recognise them. Empty = new characters each time.
+  cast: z.array(z.object({ name: z.string(), look: z.string() })).default([]),
   // Daily run time as a GitHub cron in UTC (e.g. "30 0 * * *" = 06:00 IST); "" = only when you start it.
   schedule: z.string().default(""),
   // Its accounts' GitHub secrets start with this, e.g. "KIDS_" -> KIDS_YT_REFRESH_TOKEN, KIDS_FB_PAGE_ID.

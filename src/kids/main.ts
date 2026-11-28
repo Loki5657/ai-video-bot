@@ -52,14 +52,19 @@ export async function makeKidsScript(settings: Settings, o: { date: string; dryR
   const idea = o.query?.trim();
   const words = o.minutes ? { min: Math.round(o.minutes * 120), max: Math.round(o.minutes * 140) } : settings.longWords; // kids voice is slower
   const before = recentlyCovered(3650).slice(-80);
+  const style = settings.styleGuide ? `\nChannel style (follow it): ${settings.styleGuide}` : "";
+  const cast = settings.cast.length
+    ? `\nMain characters (use them as the heroes, with exactly these looks; you may add new side characters): ${settings.cast.map((c) => `${c.name}: ${c.look}`).join("; ")}`
+    : "";
   console.log(`\n== ${o.date} | channel: ${settings.channel} (kids) | ${idea ? `idea: ${idea}` : `type: ${kind}`}${o.dryRun ? " | DRY RUN" : ""}`);
 
   console.log("1/4 Writing the story...");
   const prompt = `${idea ? `Make a video from this idea: "${idea}".` : `Make a ${kind}.`}
+${style}${cast}
 Length: ${words.min}-${words.max} words of narration in total, as 8 to 14 scenes (a rhyme: one verse or chorus per scene).
 It must be completely different from these earlier videos (new characters, setting and plot; never a retelling):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
-art_style: one line describing a consistent illustration style for every picture (e.g. "soft watercolor children's book illustration, warm pastel colours, rounded shapes").
+art_style: one line describing a consistent illustration style for every picture${settings.styleGuide ? ", following the channel style" : ""} (e.g. "bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid colours, sunny").
 characters: each main character with a detailed, fixed look (species or kid, colours, clothes, size, special features) so every picture draws them the same way.
 theme: on-screen text look for this video: a playful font from ${fontChoices(settings.language)}; bright, cheerful colours with strong contrast.
 Return JSON: {"title":"...","summary":"one line: who, where, what happens","kind":"story|rhyme|poem|song|counting|alphabet","moral":"... or null",

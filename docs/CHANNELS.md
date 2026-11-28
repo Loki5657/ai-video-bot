@@ -50,10 +50,10 @@ The Studio shows ✓ or ✗ for each account.
 
 ## Kids pictures (free)
 
-The kids channel draws one picture per scene with AI:
+The kids channel draws one picture per scene with AI, so it needs one of these free accounts
+(the free no-account service stopped working in November 2026):
 
-- **Without any setup**, it uses Pollinations.ai. That is slow (about 15 seconds per picture) and adds a small logo.
-- **Better (free):** a Cloudflare account.
+- **Recommended: a Cloudflare account.**
   1. Sign up at https://dash.cloudflare.com/sign-up.
   2. Copy the **Account ID** from the right side of the dashboard home (or from Workers & Pages).
   3. Go to My Profile > API Tokens > Create Token, and use the **"Workers AI"** template.
@@ -63,6 +63,11 @@ The kids channel draws one picture per scene with AI:
      gh secret set CF_API_TOKEN
      ```
 - **Or:** a free Pollinations account (https://enter.pollinations.ai). Save its key with `gh secret set POLLINATIONS_TOKEN`.
+
+**Style:** `styleGuide` in `config/channels/kids.json` describes the look and format every kids video follows
+(set from the reference videos you liked: bright 3D-cartoon pictures, rhymes with a chorus or short adventures with a
+lesson, colourful words on screen). `cast` can hold recurring characters of our own, for example
+`[{"name": "Ellie", "look": "a baby elephant with big floppy ears and a red bow"}]`. If `cast` is empty, every video gets new characters.
 
 **Background music (optional):** put free music files (.mp3) in `assets/music/kids/`, for example from the
 YouTube Audio Library or Pixabay Music. Kids videos play one quietly under the voice.

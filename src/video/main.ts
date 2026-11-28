@@ -120,7 +120,9 @@ async function renderVideo(o: {
   const dir = join(o.workDir, o.name);
   mkdirSync(dir, { recursive: true });
   const fontsDir = join(o.workDir, "fonts");
-  const style: CaptionStyle = { ...o.layout, ...themeStyle(o.theme) };
+  const style: CaptionStyle = { ...o.layout, ...themeStyle(o.theme),
+    // Kids: bright words in the video's colour with a thick white outline, at the bottom (like rhyme channels).
+    ...(o.book ? { capText: assColour(o.theme.boxColor), capOutline: "&H00FFFFFF", alignment: 2, marginV: Math.round(o.layout.height * 0.06) } : {}) };
   const voice = voiceFor(o.settings, o.language);
   const clips: (Visual | null)[] = [];
   const parts: string[] = [];
@@ -210,7 +212,12 @@ async function main(): Promise<number> {
     ai: new AiImages(join(workDir, "pictures"), mock), artStyle: script.artStyle ?? "soft watercolor children's book illustration",
     characters: script.characters ?? [], seed: seedFrom(script.title),
   } : undefined;
-  if (book) console.log(`    Pictures: ${aiImageSource()}`);
+  if (book) {
+    if (!mock && !(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !process.env.POLLINATIONS_TOKEN) {
+      throw new Error("Kids videos need AI pictures: add the free Cloudflare keys CF_ACCOUNT_ID and CF_API_TOKEN (see docs/CHANNELS.md, \"Kids pictures\").");
+    }
+    console.log(`    Pictures: ${aiImageSource()}`);
+  }
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 

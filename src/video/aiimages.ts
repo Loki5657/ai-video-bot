@@ -6,11 +6,10 @@ import { join } from "node:path";
  * AI pictures for storybook (kids) videos. Free sources, best first:
  *  1. Cloudflare Workers AI, FLUX.1 schnell (free daily allowance): needs CF_ACCOUNT_ID + CF_API_TOKEN.
  *  2. Pollinations.ai with POLLINATIONS_TOKEN (free account, no logo).
- *  3. Pollinations.ai without an account (slow, adds a small logo) so it works before any signup.
+ *  (Pollinations without an account stopped working in Nov 2026: it answers "payment required".)
  */
 export const aiImageSource = () =>
-  process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN ? "Cloudflare Workers AI (FLUX.1 schnell)"
-    : process.env.POLLINATIONS_TOKEN ? "Pollinations.ai" : "Pollinations.ai (no account)";
+  process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN ? "Cloudflare Workers AI (FLUX.1 schnell)" : "Pollinations.ai";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
