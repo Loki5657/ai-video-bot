@@ -1,4 +1,9 @@
 import "dotenv/config";
+import { mkdtempSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { loadSettings } from "../config";
+import { run } from "../video/exec";
 import { postFacebookReel, postInstagramReel } from "./meta";
 
 // Read-only test of every key: nothing is posted, and no secret value is printed.
@@ -18,7 +23,26 @@ async function json(url: string, init?: RequestInit): Promise<{ status: number; 
 const errMsg = (b: Record<string, unknown>) =>
   ((b.error as { message?: string } | undefined)?.message ?? JSON.stringify(b).slice(0, 200)) as string;
 
+async function checkEdge(): Promise<Result> {
+  const voices = Object.values(loadSettings().video.voices).map((v) => v.edgeVoice).filter(Boolean) as string[];
+  const dir = mkdtempSync(join(tmpdir(), "edge-"));
+  try {
+    for (const voice of voices) {
+      const out = join(dir, `${voice}.mp3`);
+      await run(process.env.EDGE_TTS_BIN || "edge-tts", ["--voice", voice, "--text", "Test.", "--write-media", out]);
+      if (statSync(out).size < 1000) return ["Edge voice", false, `${voice} returned no audio`];
+    }
+    return ["Edge voice", true, `works (${voices.join(", ")})`];
+  } catch (e) {
+    const msg = (e as Error).message;
+    return ["Edge voice", msg.includes("could not start") ? null : false, msg.includes("could not start") ? "edge-tts not installed here" : msg.slice(0, 200)];
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 async function checkTts(): Promise<Result> {
+  if (loadSettings().video.tts === "edge") return checkEdge();
   const key = process.env.GOOGLE_TTS_API_KEY;
   if (!key) return ["Google TTS", null, "GOOGLE_TTS_API_KEY not set"];
   const out: string[] = [];

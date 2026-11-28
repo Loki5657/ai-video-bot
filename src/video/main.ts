@@ -37,7 +37,7 @@ const PAUSE = 0.35; // seconds of silence after each scene
 function voiceFor(settings: Settings, language: string): Voice {
   const v = settings.video.voices[language];
   if (!v) throw new Error(`No voice for "${language}" in config/settings.json > video.voices`);
-  return v;
+  return { ...v, engine: settings.video.tts };
 }
 
 async function renderVideo(o: {
@@ -85,7 +85,7 @@ async function main(): Promise<number> {
   const settings = loadSettings();
   if (!mock) {
     const missing = [
-      ...(process.env.GOOGLE_TTS_API_KEY || mockVoice ? [] : ["GOOGLE_TTS_API_KEY"]),
+      ...(settings.video.tts === "edge" || process.env.GOOGLE_TTS_API_KEY || mockVoice ? [] : ["GOOGLE_TTS_API_KEY"]),
       ...(footageSource() ? [] : ["PIXABAY_API_KEY"]),
     ];
     if (missing.length) {

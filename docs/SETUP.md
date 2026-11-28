@@ -11,29 +11,35 @@ the rest still runs. To test the keys you've saved: **Actions > Check keys > Run
 | Secret | Needed for | Cost |
 |---|---|---|
 | `CLAUDE_CODE_OAUTH_TOKEN` | Writing scripts (done) | Your Claude plan |
-| `GOOGLE_TTS_API_KEY` | Voiceover (English + Telugu) | Free tier |
+| `GOOGLE_TTS_API_KEY` | Only if you switch the voice to Google (optional) | Free tier, needs billing |
 | `PIXABAY_API_KEY` | Stock footage | Free |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Uploading to YouTube | Free |
 | `META_ACCESS_TOKEN`, `FB_PAGE_ID`, `IG_USER_ID` | Posting Reels to Facebook and Instagram | Free |
 
 ---
 
-## 1. Google Text-to-Speech (voiceover)
+## 1. Voiceover (no key needed)
 
-1. Go to https://console.cloud.google.com and create a project (e.g. `ai-video-bot`).
-2. Turn on billing for the project (**Billing** in the menu). Google requires a billing
-   account even for the free tier. Our use (about 9,000 characters a day) should stay
-   inside the free monthly allowance. Add a budget alert of a few dollars to be safe.
-3. **APIs & Services > Library**, search **Cloud Text-to-Speech API**, click **Enable**.
-4. **APIs & Services > Credentials > Create credentials > API key**.
-   Click the new key, under **API restrictions** choose **Restrict key** and tick only
-   **Cloud Text-to-Speech API**. Save.
-5. `gh secret set GOOGLE_TTS_API_KEY` and paste the key.
+By default the bot uses Microsoft Edge's free read-aloud voices through the `edge-tts`
+tool (installed automatically on GitHub). No account or key is needed. Voices are set in
+`config/settings.json` under `video.voices` (`edgeVoice`):
 
-Voices are set in `config/settings.json` under `video.voices` (`en-IN` for English,
-`te-IN` for Telugu). Without a `name`, Google picks its default voice for that language.
-To choose one, add for example `"name": "en-IN-Standard-B"`. The voice list is at
-https://cloud.google.com/text-to-speech/docs/voices
+| Language | Male | Female |
+|---|---|---|
+| English (India) | `en-IN-PrabhatNeural` | `en-IN-NeerjaNeural` |
+| Telugu | `te-IN-MohanNeural` | `te-IN-ShrutiNeural` |
+
+`speakingRate` 1.1 is 10% faster, 0.9 is 10% slower.
+
+This is not an official API: Microsoft can change or block it. If voices stop working,
+switch to Google: set `"tts": "google"` in `config/settings.json` and add a key:
+
+1. https://console.cloud.google.com > a project with an **active** billing account
+   (in India the free trial asks for a prepayment, added to your balance).
+2. Enable **Cloud Text-to-Speech API**: APIs & Services > Library.
+3. APIs & Services > Credentials > **Create credentials > API key** > Restrict key to
+   **Cloud Text-to-Speech API** > Save.
+4. `gh secret set GOOGLE_TTS_API_KEY` and paste the key.
 
 ## 2. Pixabay (stock footage)
 

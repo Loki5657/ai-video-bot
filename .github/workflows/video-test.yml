@@ -26,6 +26,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+          pipx install edge-tts==7.3.1 > /dev/null
       - name: Render sample
         run: npx tsx src/video/main.ts --script=test/sample-script.json ${{ inputs.mode == 'mock' && '--mock' || inputs.mode == 'footage' && '--mock-voice' || '' }}
         env:

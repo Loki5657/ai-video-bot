@@ -18,10 +18,18 @@ const SettingsSchema = z.object({
       // Extra languages the short is rewritten into (e.g. "Telugu"); the long video stays in `language`.
       shortTranslations: z.array(z.string()).default([]),
       // Google Cloud TTS voice per language. Leave out `name` to let Google pick its default voice.
+      // "edge": free Microsoft Edge read-aloud voices (no key; unofficial service).
+      // "google": Google Cloud Text-to-Speech (needs GOOGLE_TTS_API_KEY and billing).
+      tts: z.enum(["edge", "google"]).default("edge"),
       voices: z
         .record(
           z.string(),
-          z.object({ languageCode: z.string(), name: z.string().optional(), speakingRate: z.number().default(1) }),
+          z.object({
+            languageCode: z.string(),
+            name: z.string().optional(), // Google voice name
+            edgeVoice: z.string().optional(), // Edge voice name, e.g. "te-IN-MohanNeural"
+            speakingRate: z.number().default(1),
+          }),
         )
         .default({}),
       // Caption font per language (must be installed; the workflow installs Noto fonts).

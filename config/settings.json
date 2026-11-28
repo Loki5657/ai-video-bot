@@ -18,9 +18,10 @@
   "aiDisclosure": "This video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
   "video": {
     "shortTranslations": ["Telugu"],
+    "tts": "edge",
     "voices": {
-      "English": { "languageCode": "en-IN", "speakingRate": 1.0 },
-      "Telugu": { "languageCode": "te-IN", "speakingRate": 1.0 }
+      "English": { "languageCode": "en-IN", "edgeVoice": "en-IN-PrabhatNeural", "speakingRate": 1.0 },
+      "Telugu": { "languageCode": "te-IN", "edgeVoice": "te-IN-MohanNeural", "speakingRate": 1.0 }
     },
     "fonts": {
       "English": "Noto Sans",
