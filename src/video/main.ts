@@ -102,7 +102,7 @@ async function renderVideo(o: {
     const part = join(dir, `s${n}.mp4`);
     await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part });
     parts.push(part);
-    const what = !clip ? "plain background" : clip.kind === "image" ? `photo: ${scene.photo}` : "stock clip";
+    const what = !clip ? "plain background" : clip.kind === "video" ? "stock clip" : `photo${scene.photo ? `: ${scene.photo}` : " of the story's places"}`;
     console.log(`    ${o.name}: scene ${i + 1}/${o.scenes.length} (${what})`);
   }
   await concat(parts, join(dir, "list.txt"), o.out);
