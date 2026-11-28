@@ -1,0 +1,317 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-28",
+  "topic": "counting",
+  "language": "English",
+  "title": "Dibby the Duckling Counts to Ten",
+  "description": "Join Dibby the cheerful duckling as she splashes around a sparkling pond, counting from one to ten. This bright, bouncy sing-along helps little ones learn their numbers with fun splashy sounds and a repeating chorus they can clap and count along to.\n\nMoral: Counting is fun when we do it together!\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "counting",
+    "numbers 1 to 10",
+    "counting song",
+    "ducks",
+    "pond",
+    "preschool",
+    "toddler song",
+    "learn to count",
+    "sing along",
+    "nursery rhyme",
+    "kids counting",
+    "splash"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#2E9BE6",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like, big shiny eyes, soft rounded shapes, vivid saturated colours, sunny daylight",
+  "characters": [
+    {
+      "name": "Dibby",
+      "look": "a small round baby duckling with fluffy yellow feathers, big shiny black eyes, a tiny orange beak, little orange webbed feet, and a cute curly feather on top of her head; wears no clothes, bright and soft"
+    },
+    {
+      "name": "Fib the Frog",
+      "look": "a small plump bright green frog with big round golden eyes, a wide friendly smile, smooth shiny skin, and little pink cheeks; sits on a lily pad"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Splash Hello",
+      "happens": "Dibby wakes on the sunny pond and greets her friend Fib the Frog. She starts the counting song, splashing one wing, then two feet, counting one and two with a happy chorus."
+    },
+    {
+      "title": "Counting Across the Pond",
+      "happens": "Dibby paddles along counting pond things: three lily pads, four shiny bubbles, five buzzing dragonflies, six smooth pebbles, seven soft reeds, all with fun splashy sounds and the repeating count-along chorus."
+    },
+    {
+      "title": "All the Way to Ten",
+      "happens": "Dibby and Fib count eight ripples, nine little fish, and ten golden sunbeams on the water, reaching ten with a big joyful splash."
+    },
+    {
+      "title": "We Counted Ten!",
+      "happens": "Dibby and Fib cheer together, clap, and tell everyone that counting is more fun with friends, inviting the children to count again."
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 149,
+    "scenes": [
+      {
+        "text": "Wake up, little friends! The pond is sunny and bright. Can you count with Dibby the Duckling today? Let's go, let's count together!",
+        "visual_keywords": [
+          "sunny pond",
+          "duckling"
+        ],
+        "picture": "A sparkling blue pond in bright morning sunlight, with green lily pads and tall reeds. Dibby the fluffy yellow duckling floats happily, her big black eyes shining, her curly head feather bouncing.",
+        "card": "Let's count!"
+      },
+      {
+        "text": "\"Splash hello!\" said Dibby. Fib the Frog smiled wide. Dibby flapped one wing, then two feet. One, two! Clap along with me!",
+        "visual_keywords": [
+          "frog lily pad",
+          "duckling splash"
+        ],
+        "picture": "Dibby splashes one wing in the water, smiling. Fib the Frog, a bright green plump frog with golden eyes and pink cheeks, sits on a lily pad grinning beside her. Sunny daylight.",
+        "card": "One, two!"
+      },
+      {
+        "text": "Dibby paddled along. Three lily pads, four shiny bubbles, five buzzing dragonflies! Count them all with me. Three, four, five!",
+        "visual_keywords": [
+          "lily pads bubbles",
+          "dragonflies pond"
+        ],
+        "picture": "Dibby paddling across the pond past three round green lily pads and four sparkling bubbles. Five cheerful dragonflies with shimmery wings buzz above the water. Vivid sunny colours.",
+        "card": null
+      },
+      {
+        "text": "Six smooth pebbles, seven soft reeds swaying in the breeze. Dibby giggled and splashed. Six, seven! You are counting so well!",
+        "visual_keywords": [
+          "pebbles reeds",
+          "duckling giggle"
+        ],
+        "picture": "Dibby near the pond edge beside six smooth grey pebbles and seven tall green reeds swaying gently. She giggles with a wide happy beak. Bright daylight.",
+        "card": "Six, seven!"
+      },
+      {
+        "text": "Fib hopped close. \"Eight ripples, nine little fish!\" they counted. Then ten golden sunbeams danced on the water. Eight, nine, ten!",
+        "visual_keywords": [
+          "fish ripples",
+          "golden sunbeams"
+        ],
+        "picture": "Dibby and Fib together on the water counting eight ripples, nine tiny orange fish below, and ten glowing golden sunbeams shimmering across the pond. Both beam with joy.",
+        "card": "Eight, nine, ten!"
+      },
+      {
+        "text": "\"We counted ten!\" cheered Dibby and Fib, clapping with a big joyful splash. Counting is fun when we do it together!",
+        "visual_keywords": [
+          "happy splash",
+          "duckling frog"
+        ],
+        "picture": "Dibby flapping her wings and Fib clapping, both splashing happily in the sparkling sunny pond, water droplets flying, huge joyful smiles on their faces.",
+        "card": "We counted ten!"
+      },
+      {
+        "text": "Hooray, friends! You counted all the way to ten. Come back soon for another story. See you next time, little counters!",
+        "visual_keywords": [
+          "pond goodbye",
+          "duckling frog wave"
+        ],
+        "picture": "Dibby and Fib waving goodbye from the glowing golden pond at the end of a sunny day, both smiling warmly at the viewer, surrounded by lily pads.",
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 76,
+    "hook": "Can you count to ten with a little duckling?",
+    "scenes": [
+      {
+        "text": "Wake up, little friends! The pond is sunny and bright. Can you count with Dibby the Duckling today? Let's go, let's count together!",
+        "card": "Count with Dibby!",
+        "picture": "A sparkling blue pond in bright morning sunlight, with green lily pads and tall reeds. Dibby the fluffy yellow duckling floats happily, her big black eyes shining, her curly head feather bouncing.",
+        "visual_keywords": [
+          "sunny pond",
+          "duckling"
+        ],
+        "photo": null
+      },
+      {
+        "text": "Splash hello, said Dibby. Fib the Frog smiled wide. She flapped one wing, then two feet. One, two! Clap along!",
+        "card": null,
+        "picture": "Dibby splashes one wing in the water, smiling. Fib the Frog, a bright green plump frog with golden eyes and pink cheeks, sits on a lily pad grinning beside her. Sunny daylight.",
+        "visual_keywords": [
+          "frog lily pad",
+          "duckling splash"
+        ],
+        "photo": null
+      },
+      {
+        "text": "Dibby paddled along. Three lily pads, four shiny bubbles, five buzzing dragonflies! Count them all with me. Three, four, five!",
+        "card": null,
+        "picture": "Dibby paddling across the pond past three round green lily pads and four sparkling bubbles. Five cheerful dragonflies with shimmery wings buzz above the water. Vivid sunny colours.",
+        "visual_keywords": [
+          "lily pads bubbles",
+          "dragonflies pond"
+        ],
+        "photo": null
+      },
+      {
+        "text": "How high can Dibby count next? Watch the whole story on our channel!",
+        "card": null,
+        "picture": "Dibby paddling across the pond past three round green lily pads and four sparkling bubbles. Five cheerful dragonflies with shimmery wings buzz above the water. Vivid sunny colours.",
+        "visual_keywords": [
+          "lily pads bubbles",
+          "dragonflies pond"
+        ],
+        "photo": null
+      }
+    ],
+    "caption": "Join Dibby the Duckling and Fib the Frog for a sunny counting adventure. Watch the full story to count all the way to ten!",
+    "hashtags": [
+      "kidscounting",
+      "learntocount",
+      "toddlerlearning",
+      "preschool",
+      "duckling",
+      "countingfun",
+      "earlylearning",
+      "storytime"
+    ]
+  },
+  "moreShorts": [
+    {
+      "wordCount": 81,
+      "hook": "Splash! Can you count all the way to ten?",
+      "scenes": [
+        {
+          "text": "Dibby paddled along, counting three lily pads, four bubbles, five dragonflies. Three, four, five!",
+          "card": null,
+          "picture": "Dibby paddling across the pond past three round green lily pads and four sparkling bubbles. Five cheerful dragonflies with shimmery wings buzz above the water. Vivid sunny colours.",
+          "visual_keywords": [
+            "lily pads bubbles",
+            "dragonflies pond"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Six smooth pebbles, seven soft reeds swaying in the breeze. Dibby giggled and splashed. Six, seven!",
+          "card": null,
+          "picture": "Dibby near the pond edge beside six smooth grey pebbles and seven tall green reeds swaying gently. She giggles with a wide happy beak. Bright daylight.",
+          "visual_keywords": [
+            "pebbles reeds",
+            "duckling giggle"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Fib hopped close. Eight ripples, nine little fish, they counted. Then ten golden sunbeams danced on the water. Eight, nine, ten!",
+          "card": null,
+          "picture": "Dibby and Fib together on the water counting eight ripples, nine tiny orange fish below, and ten glowing golden sunbeams shimmering across the pond. Both beam with joy.",
+          "visual_keywords": [
+            "fish ripples",
+            "golden sunbeams"
+          ],
+          "photo": null
+        },
+        {
+          "text": "We counted ten! cheered Dibby and Fib, clapping with a big joyful splash. Water droplets flew everywhere! Counting is fun!",
+          "card": "Counting is fun!",
+          "picture": "Dibby flapping her wings and Fib clapping, both splashing happily in the sparkling sunny pond, water droplets flying, huge joyful smiles on their faces.",
+          "visual_keywords": [
+            "happy splash",
+            "duckling frog"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Hooray! You counted all the way to ten with us!",
+          "card": null,
+          "picture": "Dibby and Fib waving goodbye from the glowing golden pond at the end of a sunny day, both smiling warmly at the viewer, surrounded by lily pads.",
+          "visual_keywords": [
+            "pond goodbye",
+            "duckling frog wave"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "The happiest splash of all comes when Dibby and Fib reach number ten! A cheerful way to practise counting with your little one.",
+      "hashtags": [
+        "countto10",
+        "kidscounting",
+        "preschoolfun",
+        "toddlervideo",
+        "frogandduck",
+        "learningisfun",
+        "happykids",
+        "storytime"
+      ]
+    },
+    {
+      "wordCount": 73,
+      "hook": "Everything is more fun with a friend!",
+      "scenes": [
+        {
+          "text": "Splash hello, said Dibby. Fib the Frog smiled wide. Together they began to count. One, two!",
+          "card": null,
+          "picture": "Dibby splashes one wing in the water, smiling. Fib the Frog, a bright green plump frog with golden eyes and pink cheeks, sits on a lily pad grinning beside her. Sunny daylight.",
+          "visual_keywords": [
+            "frog lily pad",
+            "duckling splash"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Side by side, they counted eight ripples, nine little fish, and ten golden sunbeams. Count along with them! Eight, nine, ten!",
+          "card": null,
+          "picture": "Dibby and Fib together on the water counting eight ripples, nine tiny orange fish below, and ten glowing golden sunbeams shimmering across the pond. Both beam with joy.",
+          "visual_keywords": [
+            "fish ripples",
+            "golden sunbeams"
+          ],
+          "photo": null
+        },
+        {
+          "text": "We counted ten! cheered Dibby and Fib, clapping with a joyful splash. Counting is fun when we do it together!",
+          "card": "Better together!",
+          "picture": "Dibby flapping her wings and Fib clapping, both splashing happily in the sparkling sunny pond, water droplets flying, huge joyful smiles on their faces.",
+          "visual_keywords": [
+            "happy splash",
+            "duckling frog"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Sharing a happy moment with a friend makes everything brighter. See you next time, little counters!",
+          "card": null,
+          "picture": "Dibby and Fib waving goodbye from the glowing golden pond at the end of a sunny day, both smiling warmly at the viewer, surrounded by lily pads.",
+          "visual_keywords": [
+            "pond goodbye",
+            "duckling frog wave"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "Dibby and Fib show little ones that learning and counting feel best when shared with a kind friend. A gentle lesson in togetherness.",
+      "hashtags": [
+        "friendship",
+        "sharingiscaring",
+        "kidscounting",
+        "preschool",
+        "togetherness",
+        "toddlerlearning",
+        "kindness",
+        "storytime"
+      ]
+    }
+  ],
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 4
+}
