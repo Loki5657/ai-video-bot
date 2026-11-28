@@ -32,6 +32,7 @@ export interface YoutubeUpload {
   language: string; // e.g. "en", "te"
   privacy: "public" | "unlisted" | "private";
   thumbnail?: string;
+  madeForKids?: boolean; // kids channel: YouTube requires this to be declared
 }
 
 /** Uploads a video and returns its YouTube ID. */
@@ -57,7 +58,7 @@ export async function uploadToYoutube(v: YoutubeUpload): Promise<string> {
       defaultLanguage: v.language,
       defaultAudioLanguage: v.language,
     },
-    status: { privacyStatus: v.privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
+    status: { privacyStatus: v.privacy, selfDeclaredMadeForKids: Boolean(v.madeForKids), containsSyntheticMedia: true },
   };
 
   const start = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {

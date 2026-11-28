@@ -90,7 +90,7 @@ async function main(): Promise<number> {
   if (cfg.youtube.uploadLong && long) {
     await job("youtube", "long", m.language, youtubeConfigured(), () =>
       uploadToYoutube({ file: join(dir, long), title: m.title, description: m.description, tags: m.tags,
-        language: langCode(settings, m.language), privacy: cfg.youtube.privacy,
+        language: langCode(settings, m.language), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids",
         thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined }));
   }
   for (const lang of cfg.youtube.shortLanguages) {
@@ -99,7 +99,7 @@ async function main(): Promise<number> {
     const title = `${s.hook.length > 88 ? `${s.hook.slice(0, 85)}...` : s.hook} #Shorts`;
     await job("youtube", "short", lang, youtubeConfigured(), () =>
       uploadToYoutube({ file: join(dir, s.file), title, description: s.caption, tags: m.tags,
-        language: langCode(settings, lang), privacy: cfg.youtube.privacy }));
+        language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
   }
 
   // Facebook and Instagram Reels

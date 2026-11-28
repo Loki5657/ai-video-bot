@@ -136,9 +136,34 @@ async function uploadChecks(file: string, meta: Result[]): Promise<Result[]> {
   return out;
 }
 
+/** Kids videos need AI pictures: is image generation available on the Gemini key (free tier or not)? */
+async function checkImages(): Promise<Result[]> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return [["AI images", null, "GEMINI_API_KEY not set"]];
+  const base = "https://generativelanguage.googleapis.com/v1beta";
+  const headers = { "x-goog-api-key": key, "Content-Type": "application/json" };
+  const list = await json(`${base}/models?pageSize=200`, { headers });
+  if (list.status !== 200) return [["AI images", false, `Gemini key rejected: ${errMsg(list.body)}`]];
+  const names = ((list.body.models as { name: string; supportedGenerationMethods?: string[] }[]) ?? [])
+    .map((m) => m.name.replace("models/", "")).filter((n) => /image|imagen/.test(n));
+  const out: Result[] = [["AI images", null, `image models on this key: ${names.join(", ") || "none"}`]];
+  for (const model of names.filter((n) => /flash.*image/.test(n)).slice(0, 3)) {
+    const r = await json(`${base}/models/${model}:generateContent`, {
+      method: "POST", headers,
+      body: JSON.stringify({ contents: [{ parts: [{ text: "A cute cartoon sun with a smile, simple children's book style." }] }] }),
+    });
+    const parts = ((r.body.candidates as { content?: { parts?: { inlineData?: { data?: string } }[] } }[] | undefined)?.[0]?.content?.parts) ?? [];
+    const img = parts.find((p) => p.inlineData?.data)?.inlineData?.data;
+    out.push([`  ${model}`.slice(0, 40), r.status === 200 && img ? true : null,
+      r.status === 200 && img ? `made a test picture (${Math.round((img.length * 3) / 4 / 1024)} KB)` : `not usable: HTTP ${r.status} ${errMsg(r.body).slice(0, 160)}`]);
+  }
+  return out;
+}
+
 const meta = await checkMeta();
 const results: Result[] = [await checkTts(), ...(await checkFootage()), await checkYoutube(), ...meta];
 if (uploadTest) results.push(...(await uploadChecks(uploadTest, meta)));
+results.push(...(await checkImages()));
 console.log("\nKey check:");
-for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(11)} ${detail}`);
+for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(12)} ${detail}`);
 process.exit(results.some(([, ok]) => ok === false) ? 1 : 0);

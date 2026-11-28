@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Studio</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --ink:#18202f; --muted:#667085; --line:#e4e7ec; --accent:#2f6fed; --ok:#12805c; --bad:#c4320a; --warn:#b54708; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 28px; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:20px; margin:0; }
+  header .grow { flex:1; }
+  main { max-width:1200px; margin:0 auto; padding:24px 28px; display:grid; gap:20px; grid-template-columns: 1fr 1fr; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  section.wide { grid-column: 1 / -1; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+  .tab { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:10px 14px; cursor:pointer; text-align:left; min-width:190px; }
+  .tab.on { border-color:var(--accent); box-shadow:0 0 0 2px #2f6fed22; }
+  .tab b { display:block; }
+  .tab small { color:var(--muted); }
+  .acc { display:flex; gap:10px; margin-top:4px; font-size:13px; }
+  .yes { color:var(--ok); } .no { color:var(--muted); }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=text], select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  .row { display:flex; gap:10px; align-items:end; }
+  .row > * { flex:1; }
+  button { font:inherit; border:0; border-radius:8px; padding:9px 14px; cursor:pointer; background:#eef2fb; color:var(--ink); }
+  button.primary { background:var(--accent); color:#fff; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip { background:#eef2fb; border-radius:999px; padding:5px 11px; cursor:pointer; font-size:13px; border:0; }
+  .chip:hover { background:#dde6fb; }
+  .list { max-height:320px; overflow:auto; border-top:1px solid var(--line); margin-top:10px; }
+  .item { padding:8px 2px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .item:hover { background:#f8faff; }
+  .item small { color:var(--muted); display:block; }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  .st-success { color:var(--ok); font-weight:600; } .st-failure { color:var(--bad); font-weight:600; } .st-running { color:var(--warn); font-weight:600; }
+  .files { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  video { width:100%; max-height:520px; background:#000; border-radius:10px; }
+  .muted { color:var(--muted); }
+  .note { font-size:13px; color:var(--muted); margin-top:8px; }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#18202f; color:#fff; padding:10px 16px; border-radius:8px; display:none; max-width:80vw; }
+  .switch { display:flex; align-items:center; gap:8px; margin-top:12px; font-weight:600; }
+  code { background:#f1f3f7; padding:1px 5px; border-radius:4px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Video Studio</h1>
+  <span class="grow muted" id="hello">Pick a channel, choose a topic, make the video, watch it, then post it.</span>
+  <button onclick="api('/api/open-folder',{})">Open “Bot videos” folder</button>
+</header>
+<main>
+  <section class="wide">
+    <h2>1. Channel</h2>
+    <div class="tabs" id="channels">Loading…</div>
+  </section>
+
+  <section>
+    <h2>2. Make a video</h2>
+    <div id="kindHelp" class="note"></div>
+    <label for="topic">Topic <span class="muted" style="font-weight:400">(leave empty = the channel's automatic topic for today)</span></label>
+    <input id="topic" type="text" placeholder="e.g. Karthigai Deepam Tamil Nadu">
+    <div class="chips" id="ideas"></div>
+    <div class="row">
+      <div>
+        <label for="make">What to make</label>
+        <select id="make">
+          <option value="everything">Long video + short</option>
+          <option value="shorts only">Short / Reel only</option>
+          <option value="long video only">Long video only</option>
+        </select>
+      </div>
+      <div>
+        <label for="minutes">Long video length (minutes)</label>
+        <input id="minutes" type="text" placeholder="default">
+      </div>
+    </div>
+    <p><button class="primary" id="go" onclick="generate()">Make video</button></p>
+    <div class="note">It takes about 10 minutes on GitHub. The video appears in “Recent videos” below. A video you start here is never posted until you click Post.</div>
+  </section>
+
+  <section>
+    <h2>Find a topic</h2>
+    <div class="row">
+      <input id="q" type="text" placeholder="Search news, e.g. cyclone Andhra">
+      <button style="flex:0" onclick="search()">Search</button>
+      <button style="flex:0" onclick="loadTrends()">Trending now</button>
+    </div>
+    <div class="list" id="found"><div class="item muted">Click “Trending now” to see what India is searching today.</div></div>
+  </section>
+
+  <section class="wide">
+    <h2>3. Recent videos <button style="float:right" onclick="loadRuns()">Refresh</button></h2>
+    <table>
+      <thead><tr><th>Channel</th><th>Topic</th><th>Started</th><th>Status</th><th></th></tr></thead>
+      <tbody id="runs"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="wide" id="playerBox" style="display:none">
+    <h2 id="playerTitle">Watch</h2>
+    <video id="player" controls></video>
+    <div class="files" id="playerFiles"></div>
+  </section>
+
+  <section class="wide">
+    <h2>4. Channel settings</h2>
+    <div id="settings" class="muted">Pick a channel above.</div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const TOKEN = "__TOKEN__";
+let CHANNELS = [], current = null;
+
+const toast = (msg, ms = 4000) => { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms); };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Studio-Token": TOKEN }, body: JSON.stringify(body) }
+                                     : { headers: { "X-Studio-Token": TOKEN } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+const KIND = {
+  news: "News channel: leave the topic empty for today's news topic, or type a subject. Facts come from 2+ news sources.",
+  awareness: "Awareness channel: leave empty to use the next subject from its list, or type one (e.g. “digital arrest scam”).",
+  kids: "Kids channel: pick a type or type an idea (e.g. “a rhyme about a little elephant who is afraid of water”). Every story is new.",
+};
+
+async function loadChannels() {
+  try { CHANNELS = await api("/api/channels"); } catch (e) { document.getElementById("channels").textContent = e.message; return; }
+  const box = document.getElementById("channels");
+  box.innerHTML = CHANNELS.map((c) => `
+    <button class="tab ${current?.id === c.id ? "on" : ""}" onclick="pick('${c.id}')">
+      <b>${esc(c.name)}</b><small>${esc(c.kind)} · ${esc(c.language)} · ${c.time ? "daily at " + c.time : "no daily run"}${c.autoPublish ? " · auto-post" : ""}</small>
+      <div class="acc">${["youtube", "facebook", "instagram"].map((p) => `<span class="${c.accounts[p] ? "yes" : "no"}">${c.accounts[p] ? "✓" : "✗"} ${p}</span>`).join("")}</div>
+    </button>`).join("");
+  if (!current) pick(CHANNELS[0]?.id);
+}
+
+function pick(id) {
+  current = CHANNELS.find((c) => c.id === id);
+  if (!current) return;
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.textContent.includes(current.name)));
+  document.getElementById("kindHelp").textContent = KIND[current.kind] || "";
+  document.getElementById("ideas").innerHTML = (current.topics || []).slice(0, 15)
+    .map((t) => `<button class="chip" onclick="setTopic(this.textContent)">${esc(t)}</button>`).join("");
+  const a = current.accounts;
+  const missing = ["youtube", "facebook", "instagram"].filter((p) => !a[p]);
+  document.getElementById("settings").innerHTML = `
+    <div class="row">
+      <div><label>Channel name</label><input id="sName" type="text" value="${esc(current.name)}"></div>
+      <div><label>Daily time (India time, empty = off)</label><input id="sTime" type="text" value="${esc(current.time)}" placeholder="e.g. 06:00"></div>
+    </div>
+    <label class="switch"><input id="sAuto" type="checkbox" ${current.autoPublish ? "checked" : ""}> Post daily videos automatically (otherwise you click Post)</label>
+    <p><button class="primary" onclick="saveSettings()">Save settings</button></p>
+    <div class="note">${missing.length
+      ? `Accounts not connected yet: <b>${missing.join(", ")}</b>. In Terminal, in the ai-video-bot folder, run:<br>
+         YouTube: <code>npm run youtube:auth${esc(current.setup)}</code> &nbsp; Facebook + Instagram: <code>npm run meta:setup${esc(current.setup)}</code>`
+      : "All accounts connected."}</div>`;
+}
+
+const setTopic = (t) => { document.getElementById("topic").value = t; };
+
+async function generate() {
+  if (!current) return toast("Pick a channel first");
+  const btn = document.getElementById("go"); btn.disabled = true;
+  try {
+    await api("/api/generate", { channel: current.id, make: document.getElementById("make").value,
+      query: document.getElementById("topic").value, minutes: document.getElementById("minutes").value });
+    toast("Started! It will show in Recent videos in a few seconds.");
+    setTimeout(loadRuns, 5000);
+  } catch (e) { toast(e.message, 8000); }
+  btn.disabled = false;
+}
+
+async function loadTrends() {
+  const box = document.getElementById("found"); box.innerHTML = `<div class="item muted">Loading…</div>`;
+  try {
+    const t = await api("/api/trends");
+    box.innerHTML = t.map((x) => `<div class="item" onclick="setTopic(${esc(JSON.stringify(x.news[0]?.title || x.title))})">
+      <b>${esc(x.title)}</b> <span class="muted">${esc(x.traffic)} searches</span><small>${esc(x.news.map((n) => n.title).join(" · "))}</small></div>`).join("")
+      || `<div class="item muted">Nothing found.</div>`;
+  } catch (e) { box.innerHTML = `<div class="item">${esc(e.message)}</div>`; }
+}
+
+async function search() {
+  const q = document.getElementById("q").value.trim(); if (!q) return;
+  const box = document.getElementById("found"); box.innerHTML = `<div class="item muted">Searching…</div>`;
+  try {
+    const r = await api("/api/search?q=" + encodeURIComponent(q));
+    box.innerHTML = r.map((x) => `<div class="item" onclick="setTopic(${esc(JSON.stringify(x.title))})"><b>${esc(x.title)}</b>
+      <small>${esc(x.source)} · ${new Date(x.published).toLocaleString()}</small></div>`).join("") || `<div class="item muted">No recent news found.</div>`;
+  } catch (e) { box.innerHTML = `<div class="item">${esc(e.message)}</div>`; }
+}
+
+function status(r) {
+  if (r.status !== "completed") return `<span class="st-running">${r.status === "queued" ? "waiting" : "making…"}</span>`;
+  return r.conclusion === "success" ? `<span class="st-success">ready</span>` : `<span class="st-failure">${esc(r.conclusion)}</span>`;
+}
+
+let RUNS = [];
+async function loadRuns() {
+  try { RUNS = await api("/api/runs"); } catch (e) { document.getElementById("runs").innerHTML = `<tr><td colspan="5">${esc(e.message)}</td></tr>`; return; }
+  document.getElementById("runs").innerHTML = RUNS.map((r, i) => `<tr>
+    <td>${esc(CHANNELS.find((c) => c.id === r.channel)?.name || r.channel)}</td>
+    <td>${esc(r.topic)}</td>
+    <td>${new Date(r.createdAt).toLocaleString()}</td>
+    <td>${status(r)}</td>
+    <td style="white-space:nowrap">
+      ${r.status === "completed" && r.conclusion === "success" ? `
+        <button onclick="watch(${i})">${r.downloaded ? "Watch" : "Download & watch"}</button>
+        <button class="primary" onclick="post(${i})">Post</button>` : ""}
+      <a href="${esc(r.url)}" target="_blank">details</a>
+    </td></tr>`).join("") || `<tr><td colspan="5" class="muted">No videos yet.</td></tr>`;
+  if (RUNS.some((r) => r.status !== "completed")) { clearTimeout(loadRuns._h); loadRuns._h = setTimeout(loadRuns, 20000); }
+}
+
+async function watch(i) {
+  const r = RUNS[i];
+  let files = r.downloaded;
+  if (!files) {
+    toast("Downloading the videos…", 60000);
+    try { files = await api("/api/download", { runId: String(r.databaseId), channel: r.channel }); } catch (e) { return toast(e.message, 8000); }
+    toast("Downloaded to Desktop › Bot videos");
+    r.downloaded = files;
+  }
+  const vids = files.filter((f) => f.name.endsWith(".mp4"));
+  if (!vids.length) return toast("This run has no video files (it may have made only the script).", 8000);
+  document.getElementById("playerBox").style.display = "";
+  document.getElementById("playerTitle").textContent = `Watch: ${r.topic}`;
+  document.getElementById("playerFiles").innerHTML = files.map((f) => f.name.endsWith(".mp4")
+    ? `<button onclick="playVideo('${esc(f.url)}')">▶ ${esc(f.name)}</button>` : `<a class="chip" href="${esc(f.url)}" target="_blank">${esc(f.name)}</a>`).join("");
+  playVideo(vids[0].url);
+  document.getElementById("playerBox").scrollIntoView({ behavior: "smooth" });
+}
+
+function playVideo(u) { const v = document.getElementById("player"); v.src = u; v.play().catch(() => {}); }
+
+async function post(i) {
+  const r = RUNS[i];
+  const ch = CHANNELS.find((c) => c.id === r.channel);
+  const where = ch ? ["youtube", "facebook", "instagram"].filter((p) => ch.accounts[p]) : [];
+  if (!where.length) return toast("This channel has no accounts connected yet (see Channel settings).", 8000);
+  if (!confirm(`Post “${r.topic}” to ${ch.name} on ${where.join(", ")}?`)) return;
+  try { await api("/api/publish", { runId: String(r.databaseId) }); toast("Posting started. It takes a few minutes."); }
+  catch (e) { toast(e.message, 8000); }
+}
+
+async function saveSettings() {
+  try {
+    await api("/api/channel", { id: current.id, name: document.getElementById("sName").value,
+      time: document.getElementById("sTime").value, autoPublish: document.getElementById("sAuto").checked });
+    toast("Saved and uploaded to GitHub.");
+    await loadChannels(); pick(current.id);
+  } catch (e) { toast(e.message, 8000); }
+}
+
+loadChannels().then(loadRuns);
+</script>
+</body>
+</html>

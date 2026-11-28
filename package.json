@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Daily news videos: fetch news, write scripts, render YouTube + Shorts/Reels (English, Telugu), and publish.",
+  "description": "Video studio: news, awareness and kids channels; writes scripts, renders YouTube videos + Shorts/Reels, and publishes to each channel's own accounts.",
   "scripts": {
     "script": "tsx src/main.ts",
     "script:dry": "tsx src/main.ts --dry-run",
@@ -13,7 +13,8 @@
     "publish": "tsx src/publish/main.ts",
     "youtube:auth": "tsx src/publish/youtube-auth.ts",
     "check": "tsx src/publish/check.ts",
-    "meta:setup": "tsx src/publish/meta-setup.ts"
+    "meta:setup": "tsx src/publish/meta-setup.ts",
+    "studio": "tsx src/studio/server.ts"
   },
   "engines": {
     "node": ">=20"

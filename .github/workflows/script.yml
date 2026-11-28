@@ -1,4 +1,6 @@
 name: Generate script
+# Shown in the run list (and in the Studio app): which channel and subject.
+run-name: "${{ inputs.channel || github.event.schedule }} | ${{ inputs.query || 'daily topic' }}"
 
 on:
   workflow_dispatch:             # the "Run workflow" button
@@ -21,10 +23,12 @@ on:
         description: "Optional: length of the long video in minutes, e.g. 2"
         type: string
         default: ""
-  # One line per channel with a daily time; each must equal "schedule" in config/channels/<id>.json
-  # (the Studio app keeps them in sync). 00:30 UTC = 06:00 IST.
+  # One line per channel with a daily time (UTC; 00:30 UTC = 06:00 IST). Each must equal "schedule" in
+  # config/channels/<id>.json. The Studio app rewrites the lines between BEGIN and END.
+  # BEGIN schedules
   schedule:
     - cron: "30 0 * * *"   # news
+  # END schedules
 
 permissions:
   contents: write                # lets the job save state/seen.json back to the repo
