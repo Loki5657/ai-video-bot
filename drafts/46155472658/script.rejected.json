@@ -1,0 +1,336 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-28",
+  "topic": "counting",
+  "language": "English",
+  "title": "Benny Bear Bakes 10 Muffins",
+  "description": "Join cuddly Benny Bear as he bakes yummy muffins and counts them one by one up to ten. Little ones will love singing along, counting, and learning that sharing treats makes everyone happy.\n\nMoral: Counting is fun when we share with a friend.\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "counting song",
+    "count to 10",
+    "kids rhyme",
+    "bear",
+    "muffins",
+    "baking",
+    "nursery",
+    "learn numbers",
+    "sing along",
+    "toddler",
+    "preschool",
+    "sharing"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FF4E8A",
+    "box_color": "#FFF4C2",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like CGI, big shiny eyes, soft rounded shapes, vivid saturated colours, warm sunny daylight",
+  "characters": [
+    {
+      "name": "Benny Bear",
+      "look": "small chubby honey-brown bear cub with a round tummy, big shiny amber eyes, tiny round ears, wearing a red-and-white striped apron and a little white chef hat"
+    },
+    {
+      "name": "Mimi Mouse",
+      "look": "tiny grey mouse with huge sparkly black eyes, round pink ears, a fluffy white tummy, wearing a yellow polka-dot dress and a tiny pink bow on her head"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Sunny Kitchen",
+      "happens": "Benny Bear puts on his apron in a cheerful yellow kitchen with sunlight through the window. He stirs the batter and gets ready to bake, inviting Mimi Mouse to help and count."
+    },
+    {
+      "title": "Counting One to Five",
+      "happens": "Benny slides a warm muffin tray out and they count the first muffins: one, two, three, four, five. Each muffin pops up golden and steamy as they clap and giggle with a sing-along chorus."
+    },
+    {
+      "title": "Counting Six to Ten",
+      "happens": "More muffins come out and they count six, seven, eight, nine, ten, lining them neatly on the table. Benny and Mimi cheer at ten yummy muffins all in a row."
+    },
+    {
+      "title": "Sharing Time",
+      "happens": "Benny and Mimi share the ten muffins with happy friends, giving one to each. Everyone smiles, and Benny says counting and sharing make the best treat of all."
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 179,
+    "scenes": [
+      {
+        "text": "Something smells yummy in the sunny kitchen! Benny Bear puts on his striped apron and chef hat. \"Let's bake muffins!\" he says with a big smile.",
+        "visual_keywords": [
+          "sunny kitchen",
+          "baking bear"
+        ],
+        "picture": "Bright 3D cartoon kitchen, cheerful yellow walls, warm morning sunlight through the window. Benny Bear, a chubby honey-brown cub in a red-and-white striped apron and white chef hat, grins happily by a wooden table, big shiny amber eyes bright.",
+        "card": null
+      },
+      {
+        "text": "\"Can I help?\" squeaks Mimi Mouse. \"Yes please!\" says Benny. He stirs the fluffy batter round and round. Together they get ready to count.",
+        "visual_keywords": [
+          "mixing batter",
+          "mouse helper"
+        ],
+        "picture": "Benny Bear stirring a bowl of batter with a wooden spoon, Mimi Mouse, tiny grey mouse in a yellow polka-dot dress and pink bow, standing on a stool beside him, both smiling, sunny kitchen.",
+        "card": null
+      },
+      {
+        "text": "Out slides the warm tray. \"Let's count!\" cheers Benny. One golden muffin, two, three! They clap their paws and giggle together.",
+        "visual_keywords": [
+          "muffin tray",
+          "counting"
+        ],
+        "picture": "Benny Bear holding a muffin tray with mitts, steam rising, three golden muffins popping up. Mimi Mouse clapping happily beside him, both laughing, warm sunlight, cozy yellow kitchen.",
+        "card": "1 2 3"
+      },
+      {
+        "text": "Four and five! The muffins smell so sweet. Benny and Mimi sing a happy counting song, wiggling their ears with joy.",
+        "visual_keywords": [
+          "golden muffins",
+          "happy song"
+        ],
+        "picture": "Five steamy golden muffins lined on the table. Benny Bear and Mimi Mouse singing with open mouths and happy eyes, ears wiggling, bright sunny kitchen, vivid warm colours.",
+        "card": "4 5"
+      },
+      {
+        "text": "More muffins come! Six, seven, eight. They line them up all neat and tidy in a lovely little row.",
+        "visual_keywords": [
+          "muffin row",
+          "counting bear"
+        ],
+        "picture": "Benny Bear carefully placing muffins in a neat row on the wooden table, eight golden muffins visible, Mimi Mouse pointing and counting, both smiling, sunny kitchen.",
+        "card": "6 7 8"
+      },
+      {
+        "text": "Nine, then ten! \"Ten yummy muffins!\" they cheer. Benny and Mimi jump up and down, so proud of their warm, golden treats.",
+        "visual_keywords": [
+          "ten muffins",
+          "cheering friends"
+        ],
+        "picture": "Ten golden muffins in a tidy row on the table. Benny Bear and Mimi Mouse jumping with paws raised, delighted faces, big shiny eyes, bright sunny kitchen.",
+        "card": "10 MUFFINS"
+      },
+      {
+        "text": "Friends come to visit! Benny and Mimi give one muffin to each friend. Everyone smiles and says, \"Thank you!\"",
+        "visual_keywords": [
+          "sharing muffins",
+          "happy friends"
+        ],
+        "picture": "Benny Bear and Mimi Mouse handing muffins to smiling animal friends gathered around the table, each friend holding a golden muffin, warm sunny kitchen, cheerful faces.",
+        "card": null
+      },
+      {
+        "text": "\"Counting and sharing make the best treat of all!\" says Benny. Counting is fun when we share with a friend. Come back soon for our next story!",
+        "visual_keywords": [
+          "sharing hug",
+          "happy ending"
+        ],
+        "picture": "Benny Bear and Mimi Mouse hugging happily, their friends all munching muffins together around the sunny table, everyone smiling warmly, golden sunlight filling the cozy kitchen.",
+        "card": "Sharing is fun!"
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 64,
+    "hook": "Something smells yummy in Benny Bear's kitchen!",
+    "scenes": [
+      {
+        "text": "Something smells yummy in the sunny kitchen! Benny Bear puts on his striped apron and chef hat.",
+        "card": "Let's bake!",
+        "picture": "Bright 3D cartoon kitchen, cheerful yellow walls, warm morning sunlight through the window. Benny Bear, a chubby honey-brown cub in a red-and-white striped apron and white chef hat, grins happily by a wooden table, big shiny amber eyes bright.",
+        "visual_keywords": [
+          "sunny kitchen",
+          "baking bear"
+        ],
+        "photo": null
+      },
+      {
+        "text": "\"Let's bake muffins!\" he says with a big smile.",
+        "card": null,
+        "picture": "Bright 3D cartoon kitchen, cheerful yellow walls, warm morning sunlight through the window. Benny Bear, a chubby honey-brown cub in a red-and-white striped apron and white chef hat, grins happily by a wooden table, big shiny amber eyes bright.",
+        "visual_keywords": [
+          "sunny kitchen",
+          "baking bear"
+        ],
+        "photo": null
+      },
+      {
+        "text": "\"Can I help?\" squeaks Mimi Mouse. \"Yes please!\" says Benny.",
+        "card": null,
+        "picture": "Benny Bear stirring a bowl of batter with a wooden spoon, Mimi Mouse, tiny grey mouse in a yellow polka-dot dress and pink bow, standing on a stool beside him, both smiling, sunny kitchen.",
+        "visual_keywords": [
+          "mixing batter",
+          "mouse helper"
+        ],
+        "photo": null
+      },
+      {
+        "text": "He stirs the fluffy batter round and round. Soon the warm tray slides out!",
+        "card": null,
+        "picture": "Benny Bear holding a muffin tray with mitts, steam rising, three golden muffins popping up. Mimi Mouse clapping happily beside him, both laughing, warm sunlight, cozy yellow kitchen.",
+        "visual_keywords": [
+          "muffin tray",
+          "counting"
+        ],
+        "photo": null
+      },
+      {
+        "text": "How many muffins will they count? Watch the full story on our YouTube channel!",
+        "card": "Full story on YouTube",
+        "picture": "Benny Bear holding a muffin tray with mitts, steam rising, three golden muffins popping up. Mimi Mouse clapping happily beside him, both laughing, warm sunlight, cozy yellow kitchen.",
+        "visual_keywords": [
+          "muffin tray",
+          "counting"
+        ],
+        "photo": null
+      }
+    ],
+    "caption": "Join Benny Bear and Mimi Mouse as they bake and count together. Watch the full gentle story on our channel!",
+    "hashtags": [
+      "kidsvideos",
+      "benbear",
+      "learntocount",
+      "preschool",
+      "bakingfun",
+      "toddlerlearning",
+      "storytime"
+    ]
+  },
+  "moreShorts": [
+    {
+      "wordCount": 57,
+      "hook": "Can you count ten warm muffins with Benny?",
+      "scenes": [
+        {
+          "text": "Out slides the warm tray. \"Let's count!\" cheers Benny. One golden muffin, two, three!",
+          "card": "1, 2, 3",
+          "picture": "Benny Bear holding a muffin tray with mitts, steam rising, three golden muffins popping up. Mimi Mouse clapping happily beside him, both laughing, warm sunlight, cozy yellow kitchen.",
+          "visual_keywords": [
+            "muffin tray",
+            "counting"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Four and five! The muffins smell so sweet. Benny and Mimi sing a happy song.",
+          "card": "4, 5",
+          "picture": "Five steamy golden muffins lined on the table. Benny Bear and Mimi Mouse singing with open mouths and happy eyes, ears wiggling, bright sunny kitchen, vivid warm colours.",
+          "visual_keywords": [
+            "golden muffins",
+            "happy song"
+          ],
+          "photo": null
+        },
+        {
+          "text": "More muffins come! Six, seven, eight. They line them up all neat and tidy.",
+          "card": "6, 7, 8",
+          "picture": "Benny Bear carefully placing muffins in a neat row on the wooden table, eight golden muffins visible, Mimi Mouse pointing and counting, both smiling, sunny kitchen.",
+          "visual_keywords": [
+            "muffin row",
+            "counting bear"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Nine, then ten! \"Ten yummy muffins!\" they cheer, jumping up and down with joy!",
+          "card": "10 muffins!",
+          "picture": "Ten golden muffins in a tidy row on the table. Benny Bear and Mimi Mouse jumping with paws raised, delighted faces, big shiny eyes, bright sunny kitchen.",
+          "visual_keywords": [
+            "ten muffins",
+            "cheering friends"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "Count all the way to ten with Benny Bear and Mimi Mouse! A fun, sing-along counting moment for little learners.",
+      "hashtags": [
+        "countingfun",
+        "kidslearning",
+        "numbers1to10",
+        "preschool",
+        "toddlervideos",
+        "bennybear",
+        "learnandplay"
+      ]
+    },
+    {
+      "wordCount": 51,
+      "hook": "What makes a muffin taste even better?",
+      "scenes": [
+        {
+          "text": "Ten yummy muffins, warm and golden! Benny and Mimi feel so proud.",
+          "card": null,
+          "picture": "Ten golden muffins in a tidy row on the table. Benny Bear and Mimi Mouse jumping with paws raised, delighted faces, big shiny eyes, bright sunny kitchen.",
+          "visual_keywords": [
+            "ten muffins",
+            "cheering friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Friends come to visit! Benny and Mimi give one muffin to each friend.",
+          "card": null,
+          "picture": "Benny Bear and Mimi Mouse handing muffins to smiling animal friends gathered around the table, each friend holding a golden muffin, warm sunny kitchen, cheerful faces.",
+          "visual_keywords": [
+            "sharing muffins",
+            "happy friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Everyone smiles and says, \"Thank you!\"",
+          "card": null,
+          "picture": "Benny Bear and Mimi Mouse handing muffins to smiling animal friends gathered around the table, each friend holding a golden muffin, warm sunny kitchen, cheerful faces.",
+          "visual_keywords": [
+            "sharing muffins",
+            "happy friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "\"Counting and sharing make the best treat of all!\" says Benny.",
+          "card": "Sharing is caring",
+          "picture": "Benny Bear and Mimi Mouse hugging happily, their friends all munching muffins together around the sunny table, everyone smiling warmly, golden sunlight filling the cozy kitchen.",
+          "visual_keywords": [
+            "sharing hug",
+            "happy ending"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Counting is fun when we share with a friend!",
+          "card": null,
+          "picture": "Benny Bear and Mimi Mouse hugging happily, their friends all munching muffins together around the sunny table, everyone smiling warmly, golden sunlight filling the cozy kitchen.",
+          "visual_keywords": [
+            "sharing hug",
+            "happy ending"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "Benny and Mimi learn that sharing makes everything sweeter. A warm lesson in kindness for little ones.",
+      "hashtags": [
+        "sharingiscaring",
+        "kindnessforkids",
+        "preschool",
+        "toddlerlearning",
+        "bennybear",
+        "goodvalues",
+        "storytime"
+      ]
+    }
+  ],
+  "shortTranslations": {},
+  "safety": {
+    "passed": false,
+    "issues": [
+      "Text in pictures: multiple on-screen text overlays appear throughout (e.g. '1 2 3', '4 5', '6 7 8', '10 MUFFINS', 'Sharing is fun!', 'Let's bake!', 'Full story on YouTube', 'Sharing is caring'), which violates the no text-in-pictures rule.",
+      "Promotional 'Full story on YouTube' overlay/call-to-action is not appropriate content for the target age group."
+    ],
+    "warnings": []
+  },
+  "modelCalls": 4
+}
