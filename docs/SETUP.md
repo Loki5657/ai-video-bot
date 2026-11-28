@@ -101,7 +101,7 @@ Switch to professional account. Link it from the Page's settings or Meta Account
    ```
 
 If Meta changes the API version, set a repository variable or secret
-`META_GRAPH_VERSION` (default `v23.0`) and pass it in the workflows.
+`META_GRAPH_VERSION` (default `v27.0`) and pass it in the workflows.
 
 ---
 

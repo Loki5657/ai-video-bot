@@ -4,7 +4,7 @@ import { readFileSync, statSync } from "node:fs";
 // One long-lived Page access token works for both, as long as the Instagram professional
 // account is linked to that Facebook Page.
 
-const version = () => process.env.META_GRAPH_VERSION?.trim() || "v23.0";
+const version = () => process.env.META_GRAPH_VERSION?.trim() || "v27.0";
 const graph = (path: string) => `https://graph.facebook.com/${version()}/${path}`;
 const token = () => process.env.META_ACCESS_TOKEN ?? "";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
