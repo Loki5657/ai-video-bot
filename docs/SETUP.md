@@ -5,7 +5,8 @@ folder run `gh secret set NAME` and paste the value when asked. Keep the values 
 never paste them into chats, issues or commits.
 
 Each part works on its own. Until a key is set, that step is skipped with a notice and
-the rest still runs.
+the rest still runs. To test the keys you've saved: **Actions > Check keys > Run workflow**
+(read-only, prints no secret values).
 
 | Secret | Needed for | Cost |
 |---|---|---|
@@ -74,31 +75,34 @@ Audit and Quota Extension Form" (search for it in the YouTube API docs). Until i
 approved, either make the videos public in YouTube Studio if it lets you, or upload the
 downloaded files by hand.
 
-## 4. Facebook Page and Instagram (Reels)
+## 4. Facebook Page and Instagram (Reels)  ✅ done
 
-You need a **Facebook Page** and an **Instagram Professional account** (Business or
-Creator) **linked to that Page**. In Instagram: Settings > Account type and tools >
-Switch to professional account. Link it from the Page's settings or Meta Accounts Center.
+You need a **Facebook Page** and an **Instagram Professional account** (Creator or
+Business) **linked to that Page**.
 
-1. Go to https://developers.facebook.com > **My Apps > Create App**. Pick the option for
-   managing a business / other, app type **Business**. The app can stay in
-   **Development** mode because it only posts to your own Page and account.
-2. Open the **Graph API Explorer** (Tools menu). Select your app, click
-   **Generate Access Token** and allow these permissions:
+1. **Instagram professional:** Instagram app > ☰ > Account type and tools >
+   Switch to professional account.
+2. **Link it to the Page:** on facebook.com switch into the Page (profile picture >
+   the Page), then Settings > Linked accounts > Instagram > Connect, and click **Add**
+   on the "business portfolio" screen.
+3. **Meta app:** https://developers.facebook.com/apps/ > Create App (type Business). It can
+   stay in Development mode because it only posts to your own Page and account.
+   Under **Use cases > Customize**, make sure these are added (click **+ Add**):
+   `pages_manage_posts` (in "Manage everything on your Page") and
+   `instagram_content_publish` (in "Manage messaging & content on Instagram",
+   API setup with Facebook login).
+4. **Token:** https://developers.facebook.com/tools/explorer/ > choose the app > add exactly
    `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
-   `instagram_basic`, `instagram_content_publish`, `business_management`.
-3. Make it long-lived: open the **Access Token Debugger** (Tools menu), paste the token,
-   click **Extend Access Token**, and copy the new token.
-4. Back in the Graph API Explorer, paste the long-lived token and request `me/accounts`.
-   Find your Page in the result and copy its `access_token` (a Page token made from a
-   long-lived user token does not expire) and its `id`.
-5. Request `<PAGE_ID>?fields=instagram_business_account` and copy that `id`.
-6. Save them:
-   ```
-   gh secret set META_ACCESS_TOKEN    # the Page access_token from step 4
-   gh secret set FB_PAGE_ID           # the Page id from step 4
-   gh secret set IG_USER_ID           # the instagram_business_account id from step 5
-   ```
+   `business_management`, `instagram_basic`, `instagram_content_publish` >
+   **Generate Access Token** > **Edit settings** > tick your Page and Instagram account >
+   copy the token with the copy icon. (Meta hides tokens in query results, so use the
+   copy icon, not `me/accounts`.)
+5. **Save:** run `npm run meta:setup` and paste the App ID, App Secret (App settings >
+   Basic) and the token. It makes a Page token that does not expire, finds the Page and
+   Instagram IDs, checks permissions, and saves `META_ACCESS_TOKEN`, `FB_PAGE_ID` and
+   `IG_USER_ID`. Nothing you paste is shown.
+6. **Test:** Actions > **Check keys** > Run workflow. Tick "upload test" to also upload a
+   5-second clip to both without publishing it.
 
 If Meta changes the API version, set a repository variable or secret
 `META_GRAPH_VERSION` (default `v27.0`) and pass it in the workflows.
