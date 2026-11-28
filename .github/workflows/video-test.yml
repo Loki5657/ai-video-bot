@@ -1,6 +1,6 @@
 name: Video render test
 
-# Renders test/sample-script.json. "mock" uses no API at all (tone instead of voice,
+# Renders a script file (default test/sample-script.json). "mock" uses no API at all (tone instead of voice,
 # plain background instead of footage); "footage" uses real stock clips with a tone;
 # "real" uses real voice and footage.
 on:
@@ -11,6 +11,10 @@ on:
         type: choice
         options: [mock, footage, real]
         default: mock
+      script:
+        description: "Script file to render"
+        type: string
+        default: test/sample-script.json
 
 jobs:
   render:
@@ -28,8 +32,9 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           pipx install edge-tts==7.3.1 > /dev/null
       - name: Render sample
-        run: npx tsx src/video/main.ts --script=test/sample-script.json ${{ inputs.mode == 'mock' && '--mock' || inputs.mode == 'footage' && '--mock-voice' || '' }}
+        run: npx tsx src/video/main.ts "--script=$SCRIPT" ${{ inputs.mode == 'mock' && '--mock' || inputs.mode == 'footage' && '--mock-voice' || '' }}
         env:
+          SCRIPT: ${{ inputs.script }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

@@ -41,16 +41,17 @@ export class Footage {
     if (this.mock) return null;
     if (!footageSource()) throw new Error("No footage key: set PIXABAY_API_KEY (free at https://pixabay.com/api/docs/)");
 
-    const plain = [...keywords, keywords.slice(0, 2).join(" ")].filter(Boolean);
+    const plain = keywords.filter(Boolean);
     // Try "India temple" before "temple" so local footage wins when the library has it.
     const r = this.region.trim().toLowerCase();
-    const queries = [...(r ? keywords.filter(Boolean).map((k) => `${r} ${k}`) : []), ...plain];
-    for (const q of queries) {
-      // Keep clips whose tags match at least a third of the search words and nothing on the avoid list;
-      // best match first, then clips already in the right shape (others get cropped).
+    const queries = [...(r ? plain.map((k) => [`${r} ${k}`, k]) : []), ...plain.map((k) => [k, k])];
+    for (const [q, keyword] of queries) {
+      // Keep clips whose tags match the keyword itself (the region word does not count: a clip tagged only
+      // "india" is not about a lamp) and nothing on the avoid list; best match first, then clips already
+      // in the right shape (others get cropped).
       const found = [...(await this.pixabay(q)), ...(await this.pexels(q))]
-        .map((c) => ({ c, score: relevance(q, c.tags) }))
-        .filter(({ c, score }) => score >= 0.3 && !this.avoided(c.tags))
+        .map((c) => ({ c, score: relevance(keyword, c.tags) }))
+        .filter(({ c }) => strongMatch(keyword, c.tags) && !this.avoided(c.tags))
         .sort((a, b) => b.score - a.score || Number(this.fits(b.c)) - Number(this.fits(a.c)))
         .map(({ c }) => c);
       for (const c of found) {
@@ -160,12 +161,28 @@ const words = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
 /** Loose word match: "protesters" matches "protest", "courtroom" matches "court". */
 const same = (a: string, b: string) => a.slice(0, 5) === b.slice(0, 5) || a.startsWith(b) || b.startsWith(a);
 
-/** Share of the search words (ignoring filler words) that appear in the clip's tags, 0 to 1. */
-export function relevance(query: string, tags: string): number {
+const searchWords = (query: string) => {
   const all = words(query).filter((w) => w.length > 2 && !STOP.has(w));
   const specific = all.filter((w) => !VAGUE.has(w));
-  const q = specific.length ? specific : all;
-  if (!q.length) return 1;
+  return specific.length ? specific : all;
+};
+const matched = (q: string[], tags: string) => {
   const t = words(tags);
-  return q.filter((w) => t.some((x) => x.length > 2 && same(w, x))).length / q.length;
+  return q.filter((w) => t.some((x) => x.length > 2 && same(w, x))).length;
+};
+
+/** Share of the search words (ignoring filler words) that appear in the clip's tags, 0 to 1. */
+export function relevance(query: string, tags: string): number {
+  const q = searchWords(query);
+  return q.length ? matched(q, tags) / q.length : 1;
+}
+
+/**
+ * A clip is used only when its tags match the keyword well: every word of a 1-2 word keyword
+ * ("judge gavel"), or at least 2 of 3 ("oil lamp flame"). One loose word ("pot", "flame") is not enough.
+ */
+export function strongMatch(query: string, tags: string): boolean {
+  const q = searchWords(query);
+  const need = q.length <= 2 ? q.length : Math.ceil(q.length * 0.6);
+  return matched(q, tags) >= need;
 }
