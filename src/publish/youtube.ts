@@ -6,7 +6,7 @@ import { readFileSync, statSync } from "node:fs";
 export const youtubeConfigured = () =>
   Boolean(process.env.YT_CLIENT_ID && process.env.YT_CLIENT_SECRET && process.env.YT_REFRESH_TOKEN);
 
-async function accessToken(): Promise<string> {
+export async function accessToken(): Promise<string> {
   const res = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },

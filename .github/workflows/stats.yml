@@ -1,0 +1,68 @@
+name: Stats
+# Collects read-only statistics (views, likes, shares, followers, revenue) for each channel's
+# YouTube, Instagram and Facebook accounts into stats/<channel>/. The Studio's Stats screen shows them.
+run-name: "stats | ${{ inputs.channel || 'all channels' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Which channel"
+        type: choice
+        options: [all, news, kids, awareness]
+        default: all
+  schedule:
+    - cron: "15 17 * * *"   # every day at 22:45 India time
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      max-parallel: 1       # one at a time, so saving the results never clashes
+      fail-fast: false
+      matrix:
+        channel: [news, kids, awareness]
+    steps:
+      - name: Skip channels not asked for
+        id: want
+        run: echo "run=${{ (inputs.channel == '' || inputs.channel == 'all' || inputs.channel == matrix.channel) && 'yes' || 'no' }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.want.outputs.run == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.want.outputs.run == 'yes'
+        with:
+          node-version: 20
+      - run: npm install
+        if: steps.want.outputs.run == 'yes'
+      - name: Pick channel
+        id: ch
+        if: steps.want.outputs.run == 'yes'
+        run: npx tsx src/channels.ts pick
+        env:
+          CHANNEL_INPUT: ${{ matrix.channel }}
+      - name: Collect stats
+        if: steps.want.outputs.run == 'yes'
+        run: npx tsx src/stats/main.ts
+        env:
+          CHANNEL: ${{ steps.ch.outputs.id }}
+          YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('{0}YT_REFRESH_TOKEN', steps.ch.outputs.prefix)] }}
+          META_ACCESS_TOKEN: ${{ secrets[format('{0}META_ACCESS_TOKEN', steps.ch.outputs.prefix)] }}
+          FB_PAGE_ID: ${{ secrets[format('{0}FB_PAGE_ID', steps.ch.outputs.prefix)] }}
+          IG_USER_ID: ${{ secrets[format('{0}IG_USER_ID', steps.ch.outputs.prefix)] }}
+      - name: Save
+        if: steps.want.outputs.run == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A stats
+          git diff --cached --quiet || (git commit -m "Stats: ${{ matrix.channel }}" && git pull --rebase -q && git push)

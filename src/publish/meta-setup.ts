@@ -8,7 +8,8 @@ import { ask, setSecret } from "./cli";
 // GitHub secrets. Tokens are never printed.
 
 const V = process.env.META_GRAPH_VERSION?.trim() || "v27.0";
-const NEEDED = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "business_management", "instagram_basic", "instagram_content_publish"];
+const NEEDED = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "business_management", "instagram_basic", "instagram_content_publish",
+  "read_insights", "instagram_manage_insights"]; // the last two: read-only stats for the Studio's Stats screen
 
 async function get(path: string, params: Record<string, string>): Promise<Record<string, unknown>> {
   const res = await fetch(`https://graph.facebook.com/${V}/${path}?${new URLSearchParams(params)}`);
@@ -49,6 +50,8 @@ async function main() {
   const extra = [...granted].filter((p) => !NEEDED.includes(p) && p !== "public_profile");
   console.log("✓ Permissions OK" + (extra.length ? ` (extra, not needed: ${extra.join(", ")})` : ""));
   if (!igReady) console.log("! instagram_content_publish / instagram_basic not granted: Instagram will be skipped.");
+  const noStats = ["read_insights", "instagram_manage_insights"].filter((p) => !granted.has(p));
+  if (noStats.length) console.log(`! Not granted: ${noStats.join(", ")}. Posting works, but the Stats screen will miss followers/shares. Add them in the Graph API Explorer to see them.`);
 
   // 3. Page and its Instagram account
   const pages = (await get("me/accounts", {

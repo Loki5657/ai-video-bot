@@ -73,6 +73,8 @@ async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places
       size!.width > size!.height ? 1280 : 720, size!.width > size!.height ? 720 : 1280);
     if (img) return { kind: "image", file: img };
   }
+  // Kids: never a random stock clip (it could be anything); reuse the last picture with a new camera move.
+  if (book) return [...before].reverse().find((v) => v?.kind === "image") ?? null;
   const photoRun = before.slice(-2).filter((v) => v?.kind === "image").length === 2;
   const clip = async () => {
     const file = await footage.clipFor(scene.visual_keywords);

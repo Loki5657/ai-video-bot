@@ -27,7 +27,14 @@ async function main() {
     client_id: clientId,
     redirect_uri: redirect,
     response_type: "code",
-    scope: "https://www.googleapis.com/auth/youtube.upload",
+    // Upload videos, plus read-only access for the Stats screen (views, likes, shares, subscribers, revenue).
+    scope: [
+      "https://www.googleapis.com/auth/youtube.upload",
+      "https://www.googleapis.com/auth/youtube.readonly",
+      "https://www.googleapis.com/auth/yt-analytics.readonly",
+      "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",
+    ].join(" "),
+    include_granted_scopes: "true",
     access_type: "offline",
     prompt: "consent",
     state,
@@ -56,6 +63,9 @@ async function main() {
       if (!data.refresh_token) {
         res.end("Failed. Go back to the terminal.");
         return reject(new Error(`No refresh token: ${data.error_description ?? data.error ?? "unknown"}`));
+      }
+      if (!data.scope?.includes("yt-analytics.readonly")) {
+        console.log("! Statistics access was not allowed (a checkbox was left empty). Uploads work; the Stats screen will be limited.");
       }
       if (!data.scope?.includes("youtube.upload")) {
         res.end("Upload permission was not ticked. Go back to the terminal.");
