@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadFeeds, loadSettings } from "./config";
 import { callsUsed, providerName, setCallCap } from "./gemini";
-import { fetchTopicNews } from "./news/fetch";
+import { fetchTopicNews, searchNews } from "./news/fetch";
 import { fetchArticle } from "./news/article";
 import { pickStory } from "./news/pick";
 import { extractFacts } from "./script/facts";
@@ -16,6 +16,9 @@ import type { ShortScript } from "./types";
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const topicArg = args.find((a) => a.startsWith("--topic="))?.split("=")[1];
+// One-off video about a subject you choose, e.g. --query="Karthigai Deepam Tamil Nadu" --minutes=2
+const queryArg = args.find((a) => a.startsWith("--query="))?.slice("--query=".length).trim() || undefined;
+const minutesArg = Number(args.find((a) => a.startsWith("--minutes="))?.split("=")[1]) || undefined;
 
 async function main(): Promise<number> {
   const settings = loadSettings();
@@ -24,19 +27,26 @@ async function main(): Promise<number> {
 
   const today = new Date();
   const date = today.toISOString().slice(0, 10);
-  const topic = topicArg ?? settings.topicsByWeekday[String(today.getUTCDay())];
+  if (minutesArg) {
+    // The voice speaks about 150 words a minute.
+    settings.longWords = { min: Math.round(minutesArg * 140), max: Math.round(minutesArg * 160) };
+  }
+  const topic = queryArg ?? topicArg ?? settings.topicsByWeekday[String(today.getUTCDay())];
   if (!topic) throw new Error("No topic set for today in config/settings.json");
   console.log(`\n== ${date} | topic: ${topic} | language: ${settings.language} | model: ${providerName()}${dryRun ? " | DRY RUN" : ""}`);
 
   // 1. News
   console.log("1/6 Fetching news...");
   const seen = loadSeenIds();
-  const fresh = (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
+  // A requested subject may be covered again (you asked for it); the daily run skips what it already used.
+  const fresh = queryArg
+    ? await searchNews(queryArg, 7 * 24)
+    : (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
   console.log(`    ${fresh.length} fresh stories`);
 
   // 2. Pick a story reported by 2+ sources
   console.log("2/6 Picking a story...");
-  const story = await pickStory(fresh, topic, settings, recentlyCovered());
+  const story = await pickStory(fresh, topic, settings, queryArg ? [] : recentlyCovered());
   console.log(`    Angle: ${story.angle}`);
   console.log(`    Sources: ${story.items.map((i) => i.source).join(", ")}`);
 

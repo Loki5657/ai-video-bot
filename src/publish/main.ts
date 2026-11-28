@@ -16,6 +16,7 @@ const dirArg = args.find((a) => a.startsWith("--dir="))?.split("=")[1] ?? "out";
 const stateFile = join("state", "published.json");
 interface Post {
   date: string;
+  title?: string; // several videos can be made on one day (e.g. a requested one-off)
   platform: string;
   kind: string;
   language: string;
@@ -66,13 +67,13 @@ async function main(): Promise<number> {
   const job = async (platform: string, kind: string, language: string, configured: boolean, fn: () => Promise<string>) => {
     const label = `${platform} ${kind} (${language})`;
     if (!configured) return console.log(`  - ${label}: skipped, keys not set (see docs/SETUP.md)`);
-    if (done.some((p) => p.date === m.date && p.platform === platform && p.kind === kind && p.language === language)) {
+    if (done.some((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === platform && p.kind === kind && p.language === language)) {
       return console.log(`  - ${label}: already posted`);
     }
     try {
       console.log(`  - ${label}: uploading...`);
       const id = await fn();
-      savePost({ date: m.date, platform, kind, language, id, at: new Date().toISOString() });
+      savePost({ date: m.date, title: m.title, platform, kind, language, id, at: new Date().toISOString() });
       console.log(`    posted: ${id}`);
     } catch (e) {
       failures.push(`${label}: ${(e as Error).message}`);

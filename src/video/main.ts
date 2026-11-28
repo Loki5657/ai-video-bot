@@ -17,6 +17,8 @@ const mock = args.includes("--mock");
 const mockVoice = mock || args.includes("--mock-voice");
 // --shorts-only: skip the long YouTube video and thumbnail (quicker test of the Shorts).
 const shortsOnly = args.includes("--shorts-only");
+// --long-only: skip the Shorts (e.g. a one-off YouTube video).
+const longOnly = args.includes("--long-only");
 const dateArg = args.find((a) => a.startsWith("--date="))?.split("=")[1];
 const scriptArg = args.find((a) => a.startsWith("--script="))?.split("=")[1]; // render any script file (used by the test workflow)
 
@@ -141,9 +143,10 @@ async function main(): Promise<number> {
   }
 
   // 2. Shorts: the original language first, then any translations using the same visuals
-  console.log("2/3 Shorts...");
+  console.log(longOnly ? "2/3 Shorts: skipped (--long-only)" : "2/3 Shorts...");
   const tall = new Footage("portrait", join(workDir, "clips-tall"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
-  const shorts: [string, ShortScript][] = [[script.language, script.short], ...Object.entries(script.shortTranslations ?? {})];
+  const shorts: [string, ShortScript][] = longOnly ? []
+    : [[script.language, script.short], ...Object.entries(script.shortTranslations ?? {})];
   let shortClips: (Visual | null)[] | undefined;
   for (const [lang, short] of shorts) {
     const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
