@@ -9,6 +9,9 @@ const encode = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fm
 
 // Paths inside a filtergraph need ':' and '\' escaped, and are quoted.
 const filterPath = (p: string) => `'${p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
+// The ass filter, with an extra folder of downloaded fonts when given.
+const assFilter = (ass: string, fontsDir?: string) =>
+  `ass=filename=${filterPath(ass)}${fontsDir ? `:fontsdir=${filterPath(fontsDir)}` : ""}:shaping=complex`;
 
 /** What fills the screen in a scene: a stock video clip or a still photo. */
 export interface Visual {
@@ -29,6 +32,7 @@ export async function renderScene(o: {
   height: number;
   ass: string;
   out: string;
+  fontsDir?: string;
 }): Promise<void> {
   const { width: w, height: h } = o;
   const frames = Math.ceil(o.seconds * 30) + 1;
@@ -50,7 +54,7 @@ export async function renderScene(o: {
     fill = "";
   }
   const graph =
-    `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,format=yuv420p,ass=filename=${filterPath(o.ass)}:shaping=complex[v];` +
+    `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,format=yuv420p,${assFilter(o.ass, o.fontsDir)}[v];` +
     `[1:a]aresample=44100,apad[a]`;
 
   await run("ffmpeg", ["-y", "-v", "error", ...input, "-i", o.audio, "-filter_complex", graph,
@@ -65,11 +69,11 @@ export async function concat(parts: string[], listFile: string, out: string): Pr
 }
 
 /** A still frame from the first visual, darkened, with the title written over it. */
-export async function thumbnail(o: { visual: Visual | null; ass: string; width: number; height: number; out: string }) {
+export async function thumbnail(o: { visual: Visual | null; ass: string; width: number; height: number; out: string; fontsDir?: string }) {
   const { width: w, height: h } = o;
   const input = !o.visual ? ["-f", "lavfi", "-i", `color=c=${BG}:s=${w}x${h}`]
     : o.visual.kind === "image" ? ["-i", o.visual.file] : ["-ss", "1", "-i", o.visual.file];
   const fill = o.visual ? `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},` : "";
   await run("ffmpeg", ["-y", "-v", "error", ...input, "-frames:v", "1",
-    "-vf", `${fill}setsar=1,eq=brightness=-0.18,ass=filename=${filterPath(o.ass)}:shaping=complex`, "-q:v", "3", o.out]);
+    "-vf", `${fill}setsar=1,eq=brightness=-0.18,${assFilter(o.ass, o.fontsDir)}`, "-q:v", "3", o.out]);
 }

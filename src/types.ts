@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ThemeSchema } from "./video/themes";
 
 export const SceneSchema = z.object({
   text: z.string().min(5),
@@ -35,6 +36,8 @@ export const OutlineSchema = z.object({
   title: z.string().max(100),
   description: z.string(),
   tags: z.array(z.string()).max(15),
+  // On-screen text look for this video (font, colours), matched to the topic.
+  theme: ThemeSchema,
   sections: z
     .array(z.object({ heading: z.string(), points: z.array(z.string()).min(1) }))
     .min(4)

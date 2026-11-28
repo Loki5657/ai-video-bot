@@ -7,6 +7,7 @@ import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
 import { concat, renderScene, thumbnail, type Visual } from "./render";
+import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
 import { speak, type Voice } from "./tts";
 
 // Phase 2: turns out/DATE/script.json into a YouTube video, a thumbnail and one short per language.
@@ -32,6 +33,7 @@ interface Script {
   long: { scenes: Scene[] };
   short: ShortScript;
   shortTranslations?: Record<string, ShortScript>;
+  theme?: RawTheme; // look of the on-screen text, chosen per video by the script writer
 }
 
 type Layout = Omit<CaptionStyle, "font">;
@@ -46,22 +48,36 @@ function voiceFor(settings: Settings, language: string): Voice {
 }
 
 /**
- * The most relevant visual we can get for a scene:
- * 1. a real photo of the place the scene names,
- * 2. another photo of one of the story's places (temple, court, city...) so the video stays on topic,
- * 3. a matching stock clip, 4. a plain background.
+ * The most relevant visual we can get for a scene, mixing real photos and moving clips:
+ * 1. a real photo of the place the scene names (but not 3 photos in a row if a clip fits),
+ * 2. a stock clip that matches the scene's keywords (only clips whose tags match are used),
+ * 3. another photo of one of the story's places (temple, court, city...) so the video stays on topic,
+ * 4. a plain background.
  */
-async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number): Promise<Visual | null> {
+async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number,
+  before: (Visual | null)[]): Promise<Visual | null> {
+  const photoRun = before.slice(-2).filter((v) => v?.kind === "image").length === 2;
+  const clip = async () => {
+    const file = await footage.clipFor(scene.visual_keywords);
+    return file ? ({ kind: "video", file } as Visual) : null;
+  };
+  if (photoRun) {
+    const c = await clip();
+    if (c) return c;
+  }
   if (scene.photo) {
     const img = await photos.imageFor(scene.photo);
     if (img) return { kind: "image", file: img };
+  }
+  if (!photoRun) {
+    const c = await clip();
+    if (c) return c;
   }
   for (let k = 0; k < places.length; k++) {
     const img = await photos.imageFor(places[(index + k) % places.length]);
     if (img) return { kind: "image", file: img };
   }
-  const clip = await footage.clipFor(scene.visual_keywords);
-  return clip ? { kind: "video", file: clip } : null;
+  return null;
 }
 
 /** The named places/institutions of a story, from all its scenes. */
@@ -78,11 +94,13 @@ async function renderVideo(o: {
   settings: Settings;
   workDir: string;
   out: string;
+  theme: Theme;
   reuseClips?: (Visual | null)[];
 }): Promise<(Visual | null)[]> {
   const dir = join(o.workDir, o.name);
   mkdirSync(dir, { recursive: true });
-  const style: CaptionStyle = { ...o.layout, font: o.settings.video.fonts[o.language] ?? "Noto Sans" };
+  const fontsDir = join(o.workDir, "fonts");
+  const style: CaptionStyle = { ...o.layout, ...themeStyle(o.theme) };
   const voice = voiceFor(o.settings, o.language);
   const clips: (Visual | null)[] = [];
   const parts: string[] = [];
@@ -94,13 +112,13 @@ async function renderVideo(o: {
     await speak(scene.text, voice, audio, mockVoice);
     const spoken = await duration(audio);
 
-    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage, o.places, i);
+    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage, o.places, i, clips);
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
     writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: scene.card ?? undefined }));
     const part = join(dir, `s${n}.mp4`);
-    await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part });
+    await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir });
     parts.push(part);
     const what = !clip ? "plain background" : clip.kind === "video" ? "stock clip" : `photo${scene.photo ? `: ${scene.photo}` : " of the story's places"}`;
     console.log(`    ${o.name}: scene ${i + 1}/${o.scenes.length} (${what})`);
@@ -109,6 +127,15 @@ async function renderVideo(o: {
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
+}
+
+const themeStyle = (t: Theme) => ({ font: t.font, cardText: assColour(t.textColor), cardBox: assColour(t.boxColor), cardScale: t.scale });
+
+/** The video's text look for one language (a Telugu short needs a Telugu font even if the English video has a Latin one). */
+async function themeFor(script: Script, language: string, settings: Settings, workDir: string): Promise<Theme> {
+  const fallback = settings.video.fonts[language] ?? "Noto Sans";
+  const theme = resolveTheme(script.theme, language, fallback);
+  return ensureFont(theme, join(workDir, "fonts"), fallback);
 }
 
 async function main(): Promise<number> {
@@ -145,6 +172,8 @@ async function main(): Promise<number> {
   const widePhotos = new Photos(photoDir, mock);
   const tallPhotos = new Photos(photoDir, mock);
   let longClips: (Visual | null)[] = [];
+  const mainTheme = await themeFor(script, script.language, settings, workDir);
+  console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
   // 1. YouTube long video + thumbnail
   if (shortsOnly) console.log("1/3 YouTube video: skipped (--shorts-only)");
@@ -152,7 +181,7 @@ async function main(): Promise<number> {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
     longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
-      layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4") });
+      layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme });
     manifest.long = "youtube-long.mp4";
   }
 
@@ -164,7 +193,8 @@ async function main(): Promise<number> {
   let shortClips: (Visual | null)[] | undefined;
   for (const [lang, short] of shorts) {
     const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
-      footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips });
+      footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips,
+      theme: lang === script.language ? mainTheme : await themeFor(script, lang, settings, workDir) });
     shortClips ??= clips;
   }
 
@@ -181,10 +211,10 @@ async function main(): Promise<number> {
 
   if (manifest.long) {
     const thumbAss = join(workDir, "thumb.ass");
-    writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
-      fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
+    writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, ...themeStyle(mainTheme),
+      fontSize: 64, alignment: 5, marginV: 0, wordsPerLine: 99 }, true));
     const firstPhoto = longClips.find((c) => c?.kind === "image") ?? longClips.find(Boolean) ?? null;
-    await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
+    await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg"), fontsDir: join(workDir, "fonts") });
     manifest.thumbnail = "youtube-thumbnail.jpg";
     writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${manifest.description}\n\nTAGS:\n${script.tags.join(", ")}\n`);
   }

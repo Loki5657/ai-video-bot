@@ -59,7 +59,7 @@ async function main(): Promise<number> {
 
   // 4. Scripts
   console.log("4/6 Writing scripts...");
-  const outline = await writeOutline(story.angle, facts, system);
+  const outline = await writeOutline(story.angle, facts, system, settings.language);
   const longScenes = await writeLong(outline, facts, settings, system);
   const short = await writeShort(outline, facts, settings, system);
   const longWords = countWords(longScenes);
@@ -93,6 +93,7 @@ async function main(): Promise<number> {
     title: outline.title,
     description: `${outline.description}\n\nSources:\n${sourceUrls.map((u) => `- ${u}`).join("\n")}\n\n${settings.aiDisclosure}`,
     tags: outline.tags,
+    theme: outline.theme,
     sources: sourceUrls,
     facts: facts.facts,
     long: { wordCount: longWords, scenes: longScenes },

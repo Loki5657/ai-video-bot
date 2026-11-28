@@ -14,8 +14,11 @@ Rules:
   or a different kind of event (a concert crowd for a protest), which would mislead viewers.
 - photo (optional): when a scene is about a specific, real, named place, building, landmark or institution that has
   public photos, give its name plus city, e.g. "Charminar Hyderabad", "Supreme Court of India", "Telangana Secretariat".
-  Use it in as many scenes as it fits truthfully (it is the most relevant visual). Never a person, never victims, accused
-  or a crime scene; leave it out when nothing named fits.
+  Use it in about half of the scenes where it fits truthfully; the other scenes show moving stock clips found with
+  visual_keywords, so the video mixes real photos and video. Never a person, never victims, accused or a crime scene;
+  leave it out when nothing named fits.
+- visual_keywords must belong to THIS story (for a lamp festival: "oil lamp flame", "diya lamps", "temple bells"; for a court
+  case: "judge gavel", "law books"), so the clips found are clearly about the topic.
 - card (optional, max 6 words): on-screen text with the scene's key number or fact, e.g. "43 women rescued".
   It must say exactly what the narration says, nothing new. Use it in about one scene in three.
 Topic of this video: ${topic}.`;

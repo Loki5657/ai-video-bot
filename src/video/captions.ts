@@ -7,6 +7,10 @@ export interface CaptionStyle {
   alignment: number;
   marginV: number;
   wordsPerLine: number;
+  /** Fact card colours (ASS &H00BBGGRR) and size multiplier; default white on blue. */
+  cardText?: string;
+  cardBox?: string;
+  cardScale?: number;
 }
 
 const ts = (s: number) => {
@@ -29,7 +33,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,${st.font},${st.fontSize},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,${Math.round(st.fontSize / 12)},2,${st.alignment},60,60,${st.marginV},1
-Style: Card,${st.font},${Math.round(st.fontSize * 1.25)},&H00FFFFFF,&H00FFFFFF,&H00C06A1D,&H00000000,1,0,0,0,100,100,0,0,3,${Math.round(st.fontSize / 4)},0,8,80,80,${Math.round(st.height * (st.height > st.width ? 0.16 : 0.08))},1
+Style: Card,${st.font},${Math.round(st.fontSize * 1.25 * (st.cardScale ?? 1))},${st.cardText ?? "&H00FFFFFF"},&H00FFFFFF,${st.cardBox ?? "&H00C06A1D"},&H00000000,1,0,0,0,100,100,0,0,3,${Math.round(st.fontSize / 4)},0,8,80,80,${Math.round(st.height * (st.height > st.width ? 0.16 : 0.08))},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -68,7 +72,9 @@ export function sceneText(o: { text: string; seconds: number; style: CaptionStyl
   return base + card;
 }
 
-/** A single big caption shown for the whole clip (used for the thumbnail title). */
-export function titleCaption(text: string, seconds: number, st: CaptionStyle): string {
-  return header(st) + `Dialogue: 0,${ts(0)},${ts(seconds)},Default,,0,0,0,,${escape(text)}\n`;
+/** A single big caption shown for the whole clip (used for the thumbnail title), in the card box when `boxed`. */
+export function titleCaption(text: string, seconds: number, st: CaptionStyle, boxed = false): string {
+  if (!boxed) return header(st) + `Dialogue: 0,${ts(0)},${ts(seconds)},Default,,0,0,0,,${escape(text)}\n`;
+  // Card style, but centred on screen.
+  return header(st) + `Dialogue: 0,${ts(0)},${ts(seconds)},Card,,0,0,0,,{\\an5}${escape(text)}\n`;
 }
