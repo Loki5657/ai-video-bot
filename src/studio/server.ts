@@ -158,14 +158,32 @@ const draftFile = (id: string) => {
   return existsSync(ok) ? ok : existsSync(rejected) ? rejected : null;
 };
 
+/** Finished runs that made videos, newest first: draft id -> run ids (the run that wrote the draft, plus re-renders). */
+async function videoRuns(): Promise<Map<string, { id: string; at: string }[]>> {
+  type Run = { databaseId: number; displayTitle: string; status: string; conclusion: string; createdAt: string };
+  const list = async (wf: string) => JSON.parse(await gh("run", "list", "--workflow", wf, "--limit", "60", "--json",
+    "databaseId,displayTitle,status,conclusion,createdAt").catch(() => "[]")) as Run[];
+  const [renders, scripts] = await Promise.all([list("render.yml"), list("script.yml")]);
+  const map = new Map<string, { id: string; at: string }[]>();
+  const add = (draft: string, r: Run) => map.set(draft, [...(map.get(draft) ?? []), { id: String(r.databaseId), at: r.createdAt }]);
+  for (const r of renders) {
+    const m = /^draft (\S+) \|/.exec(r.displayTitle);
+    if (m && r.conclusion === "success" && !r.displayTitle.includes("script only")) add(m[1], r);
+  }
+  for (const r of scripts) if (r.conclusion === "success" && !r.displayTitle.includes("script only")) add(String(r.databaseId), r);
+  for (const v of map.values()) v.sort((a, b) => b.at.localeCompare(a.at));
+  return map;
+}
+
 async function drafts(channel: string) {
   await pull();
   if (!existsSync(DRAFTS)) return [];
+  const videos = await videoRuns();
   return readdirSync(DRAFTS).filter((id) => draftFile(id)).map((id) => {
     const f = draftFile(id)!;
     const s = JSON.parse(readFileSync(f, "utf8"));
     return { id, channel: s.channel ?? "news", title: s.title, date: s.date, kind: s.kind ?? s.topic, revisions: s.revisions ?? 0,
-      rejected: f.endsWith("rejected.json"), issues: s.safety?.issues ?? [] };
+      rejected: f.endsWith("rejected.json"), issues: s.safety?.issues ?? [], latestVideoRun: videos.get(id)?.[0]?.id ?? null };
   }).filter((d) => !channel || d.channel === channel).sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true })).slice(0, 40);
 }
 

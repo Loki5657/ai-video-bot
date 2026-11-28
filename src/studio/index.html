@@ -137,6 +137,20 @@
     <h2 id="draftTitle"></h2>
     <div id="draftWarn"></div>
 
+    <div id="watchBox" style="display:none">
+      <h3>▶ Watch the video</h3>
+      <div id="playerBox">
+        <video id="player" controls></video>
+        <div class="chips" id="playerFiles"></div>
+      </div>
+      <label for="videoFeedback" style="margin-top:12px">What should change? <span class="muted" style="font-weight:400">(type your corrections, in English or Telugu)</span></label>
+      <textarea id="videoFeedback" rows="3" placeholder="e.g. Scene 3 picture is wrong. Make Bunny talk more. Make the words bigger. Shorter ending."></textarea>
+      <div class="actions">
+        <button class="primary" onclick="feedback('videoFeedback', document.getElementById('makeWhat').value)">Fix it and make the video again</button>
+        <span class="note">The AI changes the script, checks it, then makes the video again (about 10–15 minutes). It appears here when ready.</span>
+      </div>
+    </div>
+
     <h3><span class="step" style="background:#2f6fed;color:#fff;border-radius:99px;padding:0 8px">2</span> Check the script</h3>
     <div id="scriptForm"></div>
     <div class="actions">
@@ -155,19 +169,8 @@
       <button class="primary" onclick="makeVideo()">Approve → make video</button>
     </div>
 
-    <h3><span class="step" style="background:#2f6fed;color:#fff;border-radius:99px;padding:0 8px">3</span> Check the video</h3>
-    <table><thead><tr><th>Run</th><th>Started</th><th>Status</th><th></th></tr></thead><tbody id="draftRuns"></tbody></table>
-    <div id="playerBox" style="display:none;margin-top:12px">
-      <video id="player" controls></video>
-      <div class="chips" id="playerFiles"></div>
-    </div>
-
-    <h3><span class="step" style="background:#2f6fed;color:#fff;border-radius:99px;padding:0 8px">4</span> Feedback on the video</h3>
-    <textarea id="videoFeedback" placeholder="e.g. Scene 3 picture is wrong, show the hill lamp. Make the text bigger and yellow. Cut the last scene."></textarea>
-    <div class="actions">
-      <button class="primary" onclick="feedback('videoFeedback', document.getElementById('makeWhat').value)">Fix it and make the video again</button>
-      <span class="note">The AI changes the script, checks it again, then the video is made again (about 10 minutes).</span>
-    </div>
+    <h3><span class="step" style="background:#2f6fed;color:#fff;border-radius:99px;padding:0 8px">3</span> All versions of this video</h3>
+    <table><thead><tr><th>Version</th><th>Started</th><th>Status</th><th></th></tr></thead><tbody id="draftRuns"></tbody></table>
     <details id="historyBox"><summary>Change history</summary><div id="history" class="note"></div></details>
   </section>
 
@@ -288,6 +291,7 @@ async function loadDrafts() {
   $("drafts").innerHTML =
     writing.map((r) => `<div class="item"><b>${esc(r.topic || "today's topic")}</b><span class="badge run">writing…</span><small>${when(r.createdAt)}</small></div>`).join("") +
     list.map((d) => `<div class="item ${DRAFT?.id === d.id ? "on" : ""}" onclick="openDraft('${d.id}')">
+      ${d.latestVideoRun ? `<button class="primary" style="float:right;padding:4px 12px" onclick="event.stopPropagation();playDraft('${d.id}')">▶ Play</button>` : ""}
       <b>${esc(d.title)}</b>${d.rejected ? `<span class="badge bad">failed checks</span>` : ""}${d.revisions ? `<span class="badge">${d.revisions} change${d.revisions > 1 ? "s" : ""}</span>` : ""}
       <small>${esc(d.kind || "")} · ${esc(d.date)} · draft ${d.id}</small></div>`).join("") +
     failed.map((r) => `<div class="item" onclick="window.open('${esc(r.url)}')"><b>${esc(r.topic || "today's topic")}</b><span class="badge bad">could not write</span><small>${when(r.createdAt)} · click for details</small></div>`).join("")
@@ -328,7 +332,7 @@ async function openDraft(id, keepPlayer) {
   $("history").innerHTML = DRAFT.history.length
     ? DRAFT.history.map((h) => `${when(h.at)}: ${esc(h.feedback)} ${h.applied ? "✓" : `✗ not applied (${esc((h.issues || []).join("; "))})`}`).join("<br>") : "No changes yet.";
   renderRuns();
-  if (!keepPlayer) $("playerBox").style.display = "none";
+  if (!keepPlayer) $("watchBox").style.display = "none";
   loadDrafts();
   if (!keepPlayer) $("draftBox").scrollIntoView({ behavior: "smooth" });
 }
@@ -384,7 +388,7 @@ function renderRuns() {
     const madeVideo = !/script only/.test(r.displayTitle || "");
     return `<tr><td>${esc(runLabel(r))}</td><td>${when(r.createdAt)}</td><td>${statusBadge(r)}</td><td style="white-space:nowrap;text-align:right">
       ${r.status === "completed" && r.conclusion === "success" && madeVideo ? `
-        <button onclick="watch(${i})">${r.downloaded ? "Watch" : "Download & watch"}</button>
+        <button onclick="watch(${i})">▶ Play</button>
         <button class="good" onclick="post(${i})">Post</button>` : ""}
       <a href="${esc(r.url)}" target="_blank">details</a></td></tr>`;
   }).join("") || `<tr><td colspan="4" class="muted">No video yet. Check the script, then click “Approve → make video”.</td></tr>`;
@@ -403,12 +407,20 @@ async function watch(i) {
   }
   const vids = files.filter((f) => f.name.endsWith(".mp4"));
   if (!vids.length) return toast("This run has no video files.", 8000);
-  $("playerBox").style.display = "";
+  $("watchBox").style.display = "";
   $("playerFiles").innerHTML = files.map((f) => f.name.endsWith(".mp4")
     ? `<button class="chip" onclick="playVideo('${esc(f.url)}')">▶ ${esc(f.name)}</button>` : `<a class="chip" href="${esc(f.url)}" target="_blank">${esc(f.name)}</a>`).join("");
-  playVideo(vids[0].url);
-  $("playerBox").scrollIntoView({ behavior: "smooth" });
+  playVideo((vids.find((f) => f.name.includes("long")) ?? vids[0]).url);
+  $("watchBox").scrollIntoView({ behavior: "smooth" });
 }
+/** Opens a draft and plays its newest finished video (downloading it the first time). */
+async function playDraft(id) {
+  await openDraft(id, true);
+  const i = DRAFT.runs.findIndex((r) => r.status === "completed" && r.conclusion === "success" && !/script only/.test(r.displayTitle || ""));
+  if (i < 0) return toast("No finished video for this draft yet.");
+  await watch(i);
+}
+
 function playVideo(u) { const v = $("player"); v.src = u; v.play().catch(() => {}); }
 
 async function post(i) {
