@@ -1,0 +1,386 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-28",
+  "topic": "story",
+  "language": "English",
+  "title": "Four Friends Build a Sandcastle",
+  "description": "Join four cheerful friends as they dig, pour and pat sand into a grand castle by the sea. A gentle, sunny story that shows little ones how sharing and teamwork make every project more fun. Perfect for teaching kindness and cooperation.\n\nMoral: When we share and work together, we build something wonderful.\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "sandcastle",
+    "beach",
+    "friends",
+    "sharing",
+    "teamwork",
+    "kids story",
+    "ducks",
+    "frog",
+    "rabbit",
+    "tiger cub",
+    "kindness",
+    "seaside"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FF5A3C",
+    "box_color": "#FFE37A",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like, big shiny eyes, soft rounded shapes, vivid saturated colours, sunny beach daylight",
+  "characters": [
+    {
+      "name": "Dibby",
+      "look": "small fluffy yellow duckling with a round orange beak, tiny orange feet, big shiny dark eyes, a little blue sunhat, soft rounded body"
+    },
+    {
+      "name": "Fib",
+      "look": "small bright green frog with a cream tummy, big round shiny eyes, wide friendly smile, little webbed feet, cheerful bouncy posture"
+    },
+    {
+      "name": "Bunny",
+      "look": "soft white rabbit with long floppy ears, pink inner ears, a fluffy round tail, big shiny brown eyes, a pink polka-dot bow"
+    },
+    {
+      "name": "Tiki",
+      "look": "small orange tiger cub with black stripes, a cream tummy, big shiny golden eyes, tiny round ears, a stripy red swim ring around tummy"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A Sunny Day at the Beach",
+      "happens": "Dibby, Fib, Bunny and Tiki arrive at the sunny beach with buckets and spades, and decide to build the biggest sandcastle together."
+    },
+    {
+      "title": "Digging and Scooping",
+      "happens": "The friends dig, scoop and pour wet sand, sharing their tools and taking turns, helping each other fill the buckets."
+    },
+    {
+      "title": "Building the Castle",
+      "happens": "They pat, pile and pat the sand into tall towers, adding shells and a seaweed flag, laughing as the castle grows."
+    },
+    {
+      "title": "The Happy Finish",
+      "happens": "The grand sandcastle is finished and the four friends cheer, learning that sharing and teamwork make something wonderful."
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 149,
+    "scenes": [
+      {
+        "text": "The sun was shining bright and gold. Four little friends ran down to the soft, warm sand, carrying buckets and spades. What would they make today?",
+        "visual_keywords": [
+          "sunny beach",
+          "four friends"
+        ],
+        "picture": "Sunny beach at midday. Dibby the yellow duckling in a blue sunhat, Fib the green frog, Bunny the white rabbit with a pink bow, and Tiki the orange tiger cub with a red swim ring run across golden sand holding colourful buckets and spades, all smiling with big shiny eyes, blue sea behind them.",
+        "speaker": "narrator",
+        "motion": "The four friends run across the sand, buckets swinging, waves rolling behind them.",
+        "card": null
+      },
+      {
+        "text": "Let's build the biggest sandcastle ever! If we all help, it will be grand and tall!",
+        "visual_keywords": [
+          "duckling beach",
+          "happy friends"
+        ],
+        "picture": "Close view on the sunny beach of Dibby the duckling pointing happily at an empty patch of smooth sand, the other three friends gathered around listening with excited faces, bright blue sky above.",
+        "speaker": "Dibby",
+        "motion": "Dibby flaps her little wings, the friends nod and cheer together.",
+        "card": "Build it together!"
+      },
+      {
+        "text": "I'll dig the sand! Here, Tiki, you can share my spade. We can take turns scooping!",
+        "visual_keywords": [
+          "digging sand",
+          "sharing spade"
+        ],
+        "picture": "Sunny beach. Fib the green frog digs a hole with a blue spade and hands it to Tiki the tiger cub, who holds a yellow bucket, both smiling, soft sand piled around them.",
+        "speaker": "Fib",
+        "motion": "Fib digs and passes the spade, Tiki scoops sand into the bucket.",
+        "card": null
+      },
+      {
+        "text": "Bunny poured wet sand, splish and splosh. Everyone helped fill the buckets high. Sharing the tools made the work feel like play.",
+        "visual_keywords": [
+          "pouring sand",
+          "wet bucket"
+        ],
+        "picture": "Sunny beach. Bunny the white rabbit pours wet sand from a bucket, water glistening, while Dibby and Fib hold more buckets, all four friends working close together, happy faces.",
+        "speaker": "narrator",
+        "motion": "Bunny tips the bucket, wet sand pours out, the friends giggle.",
+        "card": null
+      },
+      {
+        "text": "Now we pat and pile! Up, up, up go the towers, nice and tall and round!",
+        "visual_keywords": [
+          "sandcastle towers",
+          "patting sand"
+        ],
+        "picture": "Sunny beach. Bunny pats a tall sand tower with her paws while Tiki and Dibby pile more sand, a growing sandcastle with several towers in front of them, bright sunshine.",
+        "speaker": "Bunny",
+        "motion": "The friends pat and pile sand, the castle towers rise higher.",
+        "card": null
+      },
+      {
+        "text": "Let's add pretty shells! And look, a wiggly seaweed flag for the very top!",
+        "visual_keywords": [
+          "seashells castle",
+          "seaweed flag"
+        ],
+        "picture": "Sunny beach. Tiki the tiger cub places seashells on the big sandcastle and pokes a green seaweed flag into the tallest tower, the other three friends watching and laughing joyfully.",
+        "speaker": "Tiki",
+        "motion": "Tiki presses shells on and plants the seaweed flag, the friends clap.",
+        "card": null
+      },
+      {
+        "text": "The grand sandcastle was finished at last! Four happy friends cheered and hugged in the golden sunshine.",
+        "visual_keywords": [
+          "finished sandcastle",
+          "cheering friends"
+        ],
+        "picture": "Sunny beach in warm afternoon light. Dibby, Fib, Bunny and Tiki stand beside a magnificent tall sandcastle decorated with shells and a seaweed flag, all four cheering with paws and wings raised, huge joyful smiles.",
+        "speaker": "narrator",
+        "motion": "The four friends jump and cheer beside the finished sandcastle, waves sparkle.",
+        "card": "We did it together!"
+      },
+      {
+        "text": "When we share and work together, we build something wonderful. Come back soon for another happy story with our four little friends!",
+        "visual_keywords": [
+          "friends waving",
+          "beach sunset"
+        ],
+        "picture": "Sunny beach at golden hour. The four friends sit in a cosy row in front of their sandcastle, waving goodbye to the viewer with warm, gentle smiles, soft pink sky.",
+        "speaker": "narrator",
+        "motion": "The four friends wave happily as gentle waves roll in behind them.",
+        "card": "Share and work together"
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 77,
+    "hook": "Four friends want to build the biggest sandcastle ever!",
+    "scenes": [
+      {
+        "text": "The sun was shining bright and gold. Four little friends ran down to the soft, warm sand, carrying buckets and spades.",
+        "card": null,
+        "picture": "Sunny beach at midday. Dibby the yellow duckling in a blue sunhat, Fib the green frog, Bunny the white rabbit with a pink bow, and Tiki the orange tiger cub with a red swim ring run across golden sand holding colourful buckets and spades, all smiling with big shiny eyes, blue sea behind them.",
+        "motion": "The four friends run across the sand, buckets swinging, waves rolling behind them.",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "sunny beach",
+          "four friends"
+        ],
+        "photo": null
+      },
+      {
+        "text": "Let's build the biggest sandcastle ever! If we all help, it will be grand and tall!",
+        "card": "Biggest castle ever!",
+        "picture": "Close view on the sunny beach of Dibby the duckling pointing happily at an empty patch of smooth sand, the other three friends gathered around listening with excited faces, bright blue sky above.",
+        "motion": "Dibby flaps her little wings, the friends nod and cheer together.",
+        "speaker": "Dibby",
+        "visual_keywords": [
+          "duckling beach",
+          "happy friends"
+        ],
+        "photo": null
+      },
+      {
+        "text": "I'll dig the sand! Here, Tiki, you can share my spade. We can take turns scooping!",
+        "card": null,
+        "picture": "Sunny beach. Fib the green frog digs a hole with a blue spade and hands it to Tiki the tiger cub, who holds a yellow bucket, both smiling, soft sand piled around them.",
+        "motion": "Fib digs and passes the spade, Tiki scoops sand into the bucket.",
+        "speaker": "Fib",
+        "visual_keywords": [
+          "digging sand",
+          "sharing spade"
+        ],
+        "photo": null
+      },
+      {
+        "text": "Bunny poured wet sand, splish and splosh. Everyone helped fill the buckets high. What will they make?",
+        "card": null,
+        "picture": "Sunny beach. Bunny the white rabbit pours wet sand from a bucket, water glistening, while Dibby and Fib hold more buckets, all four friends working close together, happy faces.",
+        "motion": "Bunny tips the bucket, wet sand pours out, the friends giggle.",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "pouring sand",
+          "wet bucket"
+        ],
+        "photo": null
+      },
+      {
+        "text": "Watch the whole story on our channel!",
+        "card": null,
+        "picture": "Sunny beach. Bunny pats a tall sand tower with her paws while Tiki and Dibby pile more sand, a growing sandcastle with several towers in front of them, bright sunshine.",
+        "motion": "The friends pat and pile sand, the castle towers rise higher.",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "sandcastle towers",
+          "patting sand"
+        ],
+        "photo": null
+      }
+    ],
+    "caption": "Dibby, Fib, Bunny and Tiki start a big beach adventure. Watch the full gentle story on our channel!",
+    "hashtags": [
+      "kidsvideos",
+      "sandcastle",
+      "sharing",
+      "preschool",
+      "beachfun",
+      "storytime",
+      "toddlerlearning"
+    ]
+  },
+  "moreShorts": [
+    {
+      "wordCount": 59,
+      "hook": "Up, up, up go the sandcastle towers!",
+      "scenes": [
+        {
+          "text": "Now we pat and pile! Up, up, up go the towers, nice and tall and round!",
+          "card": "Up, up, up!",
+          "picture": "Sunny beach. Bunny pats a tall sand tower with her paws while Tiki and Dibby pile more sand, a growing sandcastle with several towers in front of them, bright sunshine.",
+          "motion": "The friends pat and pile sand, the castle towers rise higher.",
+          "speaker": "Bunny",
+          "visual_keywords": [
+            "sandcastle towers",
+            "patting sand"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Let's add pretty shells! And look, a wiggly seaweed flag for the very top!",
+          "card": null,
+          "picture": "Sunny beach. Tiki the tiger cub places seashells on the big sandcastle and pokes a green seaweed flag into the tallest tower, the other three friends watching and laughing joyfully.",
+          "motion": "Tiki presses shells on and plants the seaweed flag, the friends clap.",
+          "speaker": "Tiki",
+          "visual_keywords": [
+            "seashells castle",
+            "seaweed flag"
+          ],
+          "photo": null
+        },
+        {
+          "text": "The grand sandcastle was finished at last! Four happy friends cheered and hugged in the golden sunshine.",
+          "card": null,
+          "picture": "Sunny beach in warm afternoon light. Dibby, Fib, Bunny and Tiki stand beside a magnificent tall sandcastle decorated with shells and a seaweed flag, all four cheering with paws and wings raised, huge joyful smiles.",
+          "motion": "The four friends jump and cheer beside the finished sandcastle, waves sparkle.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "finished sandcastle",
+            "cheering friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "We did it! The biggest sandcastle ever, and we made it together!",
+          "card": "We did it!",
+          "picture": "Sunny beach in warm afternoon light. Dibby, Fib, Bunny and Tiki stand beside a magnificent tall sandcastle decorated with shells and a seaweed flag, all four cheering with paws and wings raised, huge joyful smiles.",
+          "motion": "The four friends jump and cheer beside the finished sandcastle, waves sparkle.",
+          "speaker": "Dibby",
+          "visual_keywords": [
+            "finished sandcastle",
+            "cheering friends"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "The four friends finish their tallest sandcastle with shells and a flag. A joyful moment of teamwork!",
+      "hashtags": [
+        "kidsvideos",
+        "sandcastle",
+        "teamwork",
+        "preschool",
+        "beachfun",
+        "happykids",
+        "cartoonforkids"
+      ]
+    },
+    {
+      "wordCount": 69,
+      "hook": "What happens when friends share and help each other?",
+      "scenes": [
+        {
+          "text": "I'll dig the sand! Here, Tiki, you can share my spade. We can take turns scooping!",
+          "card": null,
+          "picture": "Sunny beach. Fib the green frog digs a hole with a blue spade and hands it to Tiki the tiger cub, who holds a yellow bucket, both smiling, soft sand piled around them.",
+          "motion": "Fib digs and passes the spade, Tiki scoops sand into the bucket.",
+          "speaker": "Fib",
+          "visual_keywords": [
+            "digging sand",
+            "sharing spade"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Sharing the tools made the work feel like play. Everyone helped fill the buckets high.",
+          "card": "Sharing is fun",
+          "picture": "Sunny beach. Bunny the white rabbit pours wet sand from a bucket, water glistening, while Dibby and Fib hold more buckets, all four friends working close together, happy faces.",
+          "motion": "Bunny tips the bucket, wet sand pours out, the friends giggle.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "pouring sand",
+            "wet bucket"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Now we pat and pile! Up, up, up go the towers, nice and tall and round!",
+          "card": null,
+          "picture": "Sunny beach. Bunny pats a tall sand tower with her paws while Tiki and Dibby pile more sand, a growing sandcastle with several towers in front of them, bright sunshine.",
+          "motion": "The friends pat and pile sand, the castle towers rise higher.",
+          "speaker": "Bunny",
+          "visual_keywords": [
+            "sandcastle towers",
+            "patting sand"
+          ],
+          "photo": null
+        },
+        {
+          "text": "When we share and work together, we build something wonderful.",
+          "card": "Work together!",
+          "picture": "Sunny beach in warm afternoon light. Dibby, Fib, Bunny and Tiki stand beside a magnificent tall sandcastle decorated with shells and a seaweed flag, all four cheering with paws and wings raised, huge joyful smiles.",
+          "motion": "The four friends jump and cheer beside the finished sandcastle, waves sparkle.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "finished sandcastle",
+            "cheering friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "Come back soon for another happy story with our four little friends!",
+          "card": null,
+          "picture": "Sunny beach at golden hour. The four friends sit in a cosy row in front of their sandcastle, waving goodbye to the viewer with warm, gentle smiles, soft pink sky.",
+          "motion": "The four friends wave happily as gentle waves roll in behind them.",
+          "speaker": "Tiki",
+          "visual_keywords": [
+            "friends waving",
+            "beach sunset"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "A warm story showing little ones how sharing and teamwork make wonderful things. Perfect for gentle screen time.",
+      "hashtags": [
+        "kidsvideos",
+        "sharing",
+        "kindness",
+        "teamwork",
+        "preschool",
+        "lifelessons",
+        "storytime",
+        "toddlerlearning"
+      ]
+    }
+  ],
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 4
+}
