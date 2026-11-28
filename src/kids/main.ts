@@ -108,7 +108,7 @@ Return JSON: {"scenes":[{"text":"narration","picture":"...","visual_keywords":["
   // 3. Shorts for Instagram / Facebook / YouTube Shorts, cut from the story (they reuse its pictures).
   const count = Math.max(1, settings.shortsPerVideo);
   console.log(`3/5 Writing ${count} short${count > 1 ? "s" : ""}...`);
-  const kinds = ["a teaser of the beginning that stops at an exciting moment and says the full story is on our YouTube channel",
+  const kinds = ["a teaser of the beginning that stops at an exciting moment and ends with one friendly line: watch the whole story on our channel",
     "the funniest or most exciting moment of the story", "the lesson of the story, told through its best moment"];
   const shortsRaw = await geminiJson(`Here is a kids story, scene by scene (number: narration | picture):
 ${scenes.map((x, n) => `${n + 1}: ${x.text} | ${x.picture}`).join("\n")}
@@ -130,7 +130,7 @@ Return JSON: {"shorts":[{"hook":"...","scenes":[{"text":"...","from_scene":1,"ca
   console.log("4/5 Safety review for children...");
   const all = [...story.scenes, ...shorts.flatMap((x) => x.scenes)].map((x) => `${x.text} [picture: ${x.picture}]${x.card ? ` [on screen: ${x.card}]` : ""}`).join("\n");
   const review = await geminiJson(`Review this video for children aged 3-7 strictly. Fail it for: violence or anything scary, unsafe behaviour a child could copy,
-existing copyrighted or brand characters, real or famous people, adult themes, mean jokes or stereotypes, wrong facts or counting, rhymes that do not rhyme, or text in pictures.
+existing copyrighted or brand characters, real or famous people, adult themes, mean jokes or stereotypes, wrong facts or counting, rhymes that do not rhyme, or text in pictures. [on screen: ...] marks our own big word cards shown over the picture (allowed, like lyrics); only fail "text in pictures" when a [picture: ...] description asks the drawing itself to contain written words. One friendly line inviting viewers to watch the whole story on our channel is allowed.
 Title: ${story.title}\nCharacters: ${JSON.stringify(story.characters)}\n${all}
 Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperature: 0 });
 

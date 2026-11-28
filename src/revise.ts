@@ -66,7 +66,7 @@ Return the complete script JSON in the same shape, with the feedback applied.`, 
   const text = [...revised.long_scenes, ...revised.short.scenes]
     .map((s) => `${s.text}${s.card ? ` [on screen: ${s.card}]` : ""}${s.picture ? ` [picture: ${s.picture}]` : ""}`).join("\n");
   const review = await geminiJson(kids
-    ? `Review this children's video (ages 3-7) strictly. Fail it for anything violent, scary or unsafe to copy, existing or brand characters, real people, adult themes, mean jokes, wrong counting, or text in pictures.\nTitle: ${revised.title}\n${text}\nReturn JSON: {"passed":true|false,"issues":["..."]}`
+    ? `Review this children's video (ages 3-7) strictly. Fail it for anything violent, scary or unsafe to copy, existing or brand characters, real people, adult themes, mean jokes, wrong counting, or text in pictures. [on screen: ...] marks our own big word cards shown over the picture (allowed, like lyrics); only fail "text in pictures" when a [picture: ...] description asks the drawing itself to contain written words. One friendly line inviting viewers to watch the whole story on our channel is allowed.\nTitle: ${revised.title}\n${text}\nReturn JSON: {"passed":true|false,"issues":["..."]}`
     : `Check this news script against the fact list. Fail it if any statement, number, name, date or on-screen card is not supported by the facts, if it states guilt before a court has, or if it names private individuals.\nFacts:\n${facts.map((f) => `- ${f.claim}`).join("\n")}\nScript:\nTitle: ${revised.title}\n${text}\nReturn JSON: {"passed":true|false,"issues":["..."]}`,
   SafetySchema, { temperature: 0 });
 
