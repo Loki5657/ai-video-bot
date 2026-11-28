@@ -6,8 +6,11 @@ export const SceneSchema = z.object({
   visual_keywords: z.array(z.string()).min(1).max(6),
   // A real, named place/building/institution to show a real photo of (Wikimedia Commons).
   photo: z.string().nullish(),
-  // Kids videos: what to draw for this scene (an AI picture).
+  // Kids videos: what to draw for this scene (an AI picture), who speaks it ("narrator" or a character's name),
+  // and how things move if the scene is animated.
   picture: z.string().nullish(),
+  speaker: z.string().nullish(),
+  motion: z.string().nullish(),
   // Short on-screen text for the scene's key number or fact.
   card: z.string().nullish().transform((v) => (v ? v.trim().slice(0, 60) : v)),
 });

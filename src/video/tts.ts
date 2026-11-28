@@ -9,6 +9,7 @@ export interface Voice {
   name?: string;
   edgeVoice?: string;
   speakingRate: number;
+  pitch?: string; // Edge only, e.g. "+30Hz" for a cartoon voice
 }
 
 /** Default Edge voices when settings name none. */
@@ -73,7 +74,8 @@ async function speakEdge(text: string, voice: Voice, outFile: string): Promise<v
   const bin = process.env.EDGE_TTS_BIN || "edge-tts";
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
-      await run(bin, ["--voice", name, `--rate=${pct >= 0 ? "+" : ""}${pct}%`, "--text", text, "--write-media", mp3]);
+      await run(bin, ["--voice", name, `--rate=${pct >= 0 ? "+" : ""}${pct}%`, ...(voice.pitch ? [`--pitch=${voice.pitch}`] : []),
+        "--text", text, "--write-media", mp3]);
       await run("ffmpeg", ["-y", "-v", "error", "-i", mp3, "-ar", "44100", "-ac", "1", outFile]);
       rmSync(mp3, { force: true });
       return;

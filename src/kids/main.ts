@@ -34,7 +34,7 @@ const ScenesOnly = z.object({ scenes: z.array(KidsScene).min(2) });
 const ShortsSchema = z.object({
   shorts: z.array(z.object({
     hook: z.string(),
-    scenes: z.array(z.object({ text: z.string().min(3), from_scene: z.number().int(), card: z.string().nullish() })).min(3),
+    scenes: z.array(z.object({ speaker: z.string().nullish(), text: z.string().min(3), from_scene: z.number().int(), card: z.string().nullish() })).min(3),
     caption: z.string(),
     hashtags: z.array(z.string()).min(3).max(10),
   })).min(1),
@@ -50,6 +50,9 @@ Rules:
 - picture (every scene): a detailed description of the illustration to draw: the setting, which characters are in it (by name), what they do,
   their expressions, time of day. Never any text, letters or numbers written in the picture.
 - visual_keywords: 2-3 simple stock-footage words for the scene (e.g. "rabbit meadow", "starry sky"), used only if a picture fails.
+- Tell it like a cartoon episode: mix narrator scenes with dialogue scenes. speaker = "narrator", or a character's name when that
+  character says the line in first person (1-2 short, lively sentences, no "he said"). Every character speaks at least twice.
+- motion (every scene): what moves if the picture is animated, in one short sentence (e.g. "the four friends dig in the sand and laugh, waves roll in").
 - card (optional, max 5 words): big friendly on-screen text, e.g. the moral, a number being counted, or the rhyme's chorus line. Use in about 1 scene in 3.`;
 
 export async function makeKidsScript(settings: Settings, o: { date: string; dryRun: boolean; query?: string; minutes?: number }): Promise<number> {
@@ -97,7 +100,7 @@ Write ONLY these chapters now: ${JSON.stringify(chunk)}
 About ${target} words, as scenes of 20-35 words (one picture each, so a new picture every few sentences).
 ${prev ? `Continue smoothly from: "${prev}"` : "Start with a hook that makes kids want to keep watching."}
 ${i + per >= plan.chapters.length ? `End happily${plan.moral ? ` and say the lesson simply: ${plan.moral}` : ""}, then invite kids to watch the next story.` : "Do not end the story yet."}
-Return JSON: {"scenes":[{"text":"narration","picture":"...","visual_keywords":["..."],"card":"... or null"}]}`,
+Return JSON: {"scenes":[{"speaker":"narrator or a character's name","text":"...","picture":"...","motion":"...","visual_keywords":["..."],"card":"... or null"}]}`,
       ScenesOnly, { system: system(settings), temperature: 0.8 });
     scenes.push(...part.scenes);
     console.log(`    chapters ${i + 1}-${i + chunk.length}: ${countWords(part.scenes)} words, ${part.scenes.length} scenes`);
@@ -116,13 +119,15 @@ Make ${count} vertical short video${count > 1 ? "s" : ""}, each ${settings.short
 ${kinds.slice(0, count).map((k, n) => `${n + 1}. ${k}`).join("\n")}
 Each starts with a hook of at most 10 words. For every scene give from_scene = the number of the story scene whose picture fits it.
 Each also has a caption for parents (max 2 sentences) and 5-8 hashtags (without #).
-Return JSON: {"shorts":[{"hook":"...","scenes":[{"text":"...","from_scene":1,"card":"... or null"}],"caption":"...","hashtags":["..."]}]}`,
+Keep the characters' own lines where they fit (speaker = the character's name, else "narrator").
+Return JSON: {"shorts":[{"hook":"...","scenes":[{"speaker":"narrator","text":"...","from_scene":1,"card":"... or null"}],"caption":"...","hashtags":["..."]}]}`,
     ShortsSchema, { system: system(settings), temperature: 0.7 });
   const shorts = shortsRaw.shorts.slice(0, count).map((sh) => ({
     ...sh,
     scenes: sh.scenes.map((x) => {
       const src = scenes[Math.min(Math.max(x.from_scene, 1), scenes.length) - 1];
-      return { text: x.text, card: x.card ?? null, picture: src.picture, visual_keywords: src.visual_keywords, photo: null };
+      return { text: x.text, card: x.card ?? null, picture: src.picture, motion: src.motion, speaker: x.speaker ?? "narrator",
+        visual_keywords: src.visual_keywords, photo: null };
     }),
   }));
   const short = shorts[0];

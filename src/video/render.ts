@@ -35,6 +35,8 @@ export async function renderScene(o: {
   fontsDir?: string;
   /** Movement on a still picture: 0 zoom in, 1 zoom out, 2 pan right, 3 pan left (varied scene to scene). */
   motion?: number;
+  /** Show a video clip whole (letterboxed over a blur) instead of cropping it to fill the frame. */
+  fit?: boolean;
 }): Promise<void> {
   const { width: w, height: h } = o;
   const frames = Math.ceil(o.seconds * 30) + 1;
@@ -48,6 +50,14 @@ export async function renderScene(o: {
       `[fgsrc]scale=${w}:${h}:force_original_aspect_ratio=decrease[fg];` +
       `[bg][fg]overlay=(W-w)/2:(H-h)/2,` +
       zoom(o.motion ?? 0, frames, w, h);
+  } else if (o.visual && o.fit) {
+    // Whole clip visible (e.g. an animated group scene in a tall Short) over a blurred copy of itself.
+    input = ["-stream_loop", "-1", "-i", o.visual.file];
+    fill =
+      `setsar=1,split[bgsrc][fgsrc];` +
+      `[bgsrc]scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},boxblur=30:2,eq=brightness=-0.25[bg];` +
+      `[fgsrc]scale=${w}:${h}:force_original_aspect_ratio=decrease[fg];` +
+      `[bg][fg]overlay=(W-w)/2:(H-h)/2,`;
   } else if (o.visual) {
     input = ["-stream_loop", "-1", "-i", o.visual.file];
     fill = `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},`;
