@@ -34,12 +34,22 @@ async function rawCall(prompt: string, system: string | undefined, temperature: 
       throw new Error(`Gemini call cap reached (${cap} per run). Raise maxGeminiCallsPerRun if your quota allows.`);
     }
     used++;
-    const res = await fetch(`${API}/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(120_000),
-    });
+    let res: Response;
+    try {
+      res = await fetch(`${API}/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(240_000),
+      });
+    } catch (e) {
+      // Timeouts and network errors are usually temporary: retry them like a 503.
+      if (attempt === 3) throw e;
+      const wait = 2000 * 2 ** attempt + Math.random() * 1000;
+      console.warn(`  ! Gemini request failed (${(e as Error).message}), retrying in ${Math.round(wait / 1000)}s...`);
+      await sleep(wait);
+      continue;
+    }
 
     if (res.ok) {
       const data = (await res.json()) as {
