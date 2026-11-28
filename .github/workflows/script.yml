@@ -1,7 +1,12 @@
 name: Generate script
 
 on:
-  workflow_dispatch: {}          # the "Run workflow" button
+  workflow_dispatch:             # the "Run workflow" button
+    inputs:
+      shorts_only:
+        description: "Test: make only the Shorts (no long YouTube video) and do not auto-publish"
+        type: boolean
+        default: false
   # Runs every day at 06:00 IST (00:30 UTC). Comment these two lines out to pause.
   schedule:
     - cron: "30 0 * * *"
@@ -59,7 +64,7 @@ jobs:
         id: vid
         if: steps.gen.outcome == 'success'
         continue-on-error: true
-        run: npm run video
+        run: npm run video -- ${{ inputs.shorts_only && '--shorts-only' || '' }}
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -80,7 +85,7 @@ jobs:
 
       - name: Publish (only if autoPublish is true in config/settings.json)
         id: pub
-        if: steps.vid.outcome == 'success'
+        if: steps.vid.outcome == 'success' && !inputs.shorts_only
         continue-on-error: true
         run: npm run publish -- --auto
         env:

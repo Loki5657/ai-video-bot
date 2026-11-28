@@ -14,6 +14,8 @@ const args = process.argv.slice(2);
 const mock = args.includes("--mock");
 // --mock-voice: real footage, but a tone instead of the voice (tests footage without a TTS key).
 const mockVoice = mock || args.includes("--mock-voice");
+// --shorts-only: skip the long YouTube video and thumbnail (quicker test of the Shorts).
+const shortsOnly = args.includes("--shorts-only");
 const dateArg = args.find((a) => a.startsWith("--date="))?.split("=")[1];
 const scriptArg = args.find((a) => a.startsWith("--script="))?.split("=")[1]; // render any script file (used by the test workflow)
 
@@ -107,23 +109,28 @@ async function main(): Promise<number> {
   const workDir = join(outDir, "work");
   console.log(`\n== Videos for ${date}${mock ? " | MOCK (no API calls)" : mockVoice ? " | test tone instead of voice" : ""}`);
 
-  // 1. YouTube long video + thumbnail
-  console.log("1/3 YouTube video...");
-  const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
-  const longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
-    layout: LONG, footage: wide, settings, workDir, out: join(outDir, "youtube-long.mp4") });
-
-  const thumbAss = join(workDir, "thumb.ass");
-  writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
-    fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
-  await thumbnail({ clip: longClips.find(Boolean) ?? null, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
   const credit = mock ? "" : `\n\nStock footage: ${footageSource() === "Pexels" ? "Pexels (pexels.com)" : "Pixabay (pixabay.com)"}`;
   const ytDescription = `${script.description}${credit}`;
-  writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${ytDescription}\n\nTAGS:\n${script.tags.join(", ")}\n`);
   const manifest: PublishManifest = {
-    date, title: script.title, description: ytDescription, tags: script.tags, language: script.language,
-    long: "youtube-long.mp4", thumbnail: "youtube-thumbnail.jpg", shorts: {},
+    date, title: script.title, description: ytDescription, tags: script.tags, language: script.language, shorts: {},
   };
+
+  // 1. YouTube long video + thumbnail
+  if (shortsOnly) console.log("1/3 YouTube video: skipped (--shorts-only)");
+  else {
+    console.log("1/3 YouTube video...");
+    const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
+    const longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
+      layout: LONG, footage: wide, settings, workDir, out: join(outDir, "youtube-long.mp4") });
+
+    const thumbAss = join(workDir, "thumb.ass");
+    writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
+      fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
+    await thumbnail({ clip: longClips.find(Boolean) ?? null, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
+    writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${ytDescription}\n\nTAGS:\n${script.tags.join(", ")}\n`);
+    manifest.long = "youtube-long.mp4";
+    manifest.thumbnail = "youtube-thumbnail.jpg";
+  }
 
   // 2. Shorts: the original language first, then each translation using the same clips
   console.log("2/3 Shorts...");

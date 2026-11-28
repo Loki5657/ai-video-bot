@@ -81,10 +81,12 @@ async function main(): Promise<number> {
   };
 
   // YouTube: the long video, then Shorts
-  if (cfg.youtube.uploadLong) {
+  const long = m.long;
+  if (cfg.youtube.uploadLong && long) {
     await job("youtube", "long", m.language, youtubeConfigured(), () =>
-      uploadToYoutube({ file: join(dir, m.long), title: m.title, description: m.description, tags: m.tags,
-        language: langCode(settings, m.language), privacy: cfg.youtube.privacy, thumbnail: join(dir, m.thumbnail) }));
+      uploadToYoutube({ file: join(dir, long), title: m.title, description: m.description, tags: m.tags,
+        language: langCode(settings, m.language), privacy: cfg.youtube.privacy,
+        thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined }));
   }
   for (const lang of cfg.youtube.shortLanguages) {
     const s = m.shorts[lang];

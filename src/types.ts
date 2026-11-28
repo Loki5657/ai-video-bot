@@ -77,7 +77,7 @@ export interface PublishManifest {
   description: string;
   tags: string[];
   language: string;
-  long: string;
-  thumbnail: string;
+  long?: string; // missing when only Shorts were made (--shorts-only)
+  thumbnail?: string;
   shorts: Record<string, { file: string; hook: string; caption: string }>;
 }
