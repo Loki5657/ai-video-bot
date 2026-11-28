@@ -1,0 +1,19 @@
+{
+  "language": "English",
+  "channelName": "My News Channel",
+  "topicsByWeekday": {
+    "0": "tech",
+    "1": "tech",
+    "2": "farming",
+    "3": "crime",
+    "4": "tech",
+    "5": "farming",
+    "6": "crime"
+  },
+  "maxStoryAgeHours": 36,
+  "minSources": 2,
+  "longWords": { "min": 1200, "max": 1500 },
+  "shortWords": { "min": 110, "max": 140 },
+  "maxGeminiCallsPerRun": 12,
+  "aiDisclosure": "This video was made with the help of AI (script, voice and visuals) and is based on the sources listed above."
+}

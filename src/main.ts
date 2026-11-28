@@ -1,0 +1,107 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { loadFeeds, loadSettings } from "./config";
+import { callsUsed, setCallCap } from "./gemini";
+import { fetchTopicNews } from "./news/fetch";
+import { fetchArticle } from "./news/article";
+import { pickStory } from "./news/pick";
+import { extractFacts } from "./script/facts";
+import { systemPrompt } from "./script/prompts";
+import { countWords, writeLong, writeOutline, writeShort } from "./script/write";
+import { checkScripts } from "./script/safety";
+import { loadSeenIds, markSeen } from "./state";
+
+const args = process.argv.slice(2);
+const dryRun = args.includes("--dry-run");
+const topicArg = args.find((a) => a.startsWith("--topic="))?.split("=")[1];
+
+async function main(): Promise<number> {
+  const settings = loadSettings();
+  const feeds = loadFeeds();
+  setCallCap(settings.maxGeminiCallsPerRun);
+
+  const today = new Date();
+  const date = today.toISOString().slice(0, 10);
+  const topic = topicArg ?? settings.topicsByWeekday[String(today.getUTCDay())];
+  if (!topic) throw new Error("No topic set for today in config/settings.json");
+  console.log(`\n== ${date} | topic: ${topic} | language: ${settings.language}${dryRun ? " | DRY RUN" : ""}`);
+
+  // 1. News
+  console.log("1/6 Fetching news...");
+  const seen = loadSeenIds();
+  const fresh = (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
+  console.log(`    ${fresh.length} fresh stories`);
+
+  // 2. Pick a story reported by 2+ sources
+  console.log("2/6 Picking a story...");
+  const story = await pickStory(fresh, topic, settings);
+  console.log(`    Angle: ${story.angle}`);
+  console.log(`    Sources: ${story.items.map((i) => i.source).join(", ")}`);
+
+  // 3. Facts
+  console.log("3/6 Reading articles and extracting facts...");
+  const articles = await Promise.all(story.items.map(fetchArticle));
+  const system = systemPrompt(settings, topic);
+  const facts = await extractFacts(story.angle, articles, system);
+  console.log(`    ${facts.facts.length} verified facts`);
+
+  // 4. Scripts
+  console.log("4/6 Writing scripts...");
+  const outline = await writeOutline(story.angle, facts, system);
+  const longScenes = await writeLong(outline, facts, settings, system);
+  const short = await writeShort(outline, facts, settings, system);
+  const longWords = countWords(longScenes);
+  const shortWords = countWords(short.scenes);
+  console.log(`    Long: ${longWords} words (~${(longWords / 150).toFixed(1)} min) | Short: ${shortWords} words`);
+
+  // 5. Safety checks
+  console.log("5/6 Safety review...");
+  const sourceUrls = [...new Set(articles.map((a) => a.url))];
+  const safety = await checkScripts(topic, facts, longScenes, short, new Set(story.items.map((i) => i.source)).size, settings, system);
+  safety.warnings.forEach((w) => console.warn(`    warning: ${w}`));
+
+  const result = {
+    date,
+    topic,
+    language: settings.language,
+    title: outline.title,
+    description: `${outline.description}\n\nSources:\n${sourceUrls.map((u) => `- ${u}`).join("\n")}\n\n${settings.aiDisclosure}`,
+    tags: outline.tags,
+    sources: sourceUrls,
+    facts: facts.facts,
+    long: { wordCount: longWords, scenes: longScenes },
+    short: { wordCount: shortWords, ...short },
+    safety,
+    geminiCalls: callsUsed(),
+  };
+
+  // 6. Save
+  console.log("6/6 Saving...");
+  if (dryRun) {
+    console.log("    Dry run: nothing saved. Title:", outline.title);
+    console.log("    Hook:", short.hook);
+    console.log(`    Safety: ${safety.passed ? "PASSED" : "FAILED"} | Gemini calls used: ${callsUsed()}`);
+    safety.issues.forEach((i) => console.error(`    issue: ${i}`));
+    return safety.passed ? 0 : 2;
+  }
+
+  const outDir = join(process.cwd(), "out", date);
+  mkdirSync(outDir, { recursive: true });
+  if (!safety.passed) {
+    writeFileSync(join(outDir, "script.rejected.json"), JSON.stringify(result, null, 2));
+    console.error("    Safety review FAILED. Saved as script.rejected.json. Issues:");
+    safety.issues.forEach((i) => console.error(`      - ${i}`));
+    return 2;
+  }
+  writeFileSync(join(outDir, "script.json"), JSON.stringify(result, null, 2));
+  markSeen(story.items, date);
+  console.log(`    Saved out/${date}/script.json | Gemini calls used: ${callsUsed()}`);
+  return 0;
+}
+
+main()
+  .then((code) => process.exit(code))
+  .catch((e: Error) => {
+    console.error("\nFAILED:", e.message);
+    process.exit(1);
+  });

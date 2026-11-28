@@ -1,0 +1,28 @@
+{
+  "tech": {
+    "keywords": [],
+    "feeds": [
+      { "name": "TechCrunch", "url": "https://techcrunch.com/feed/" },
+      { "name": "The Verge", "url": "https://www.theverge.com/rss/index.xml" },
+      { "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index" },
+      { "name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml" },
+      { "name": "The Hindu Technology", "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss" }
+    ]
+  },
+  "farming": {
+    "keywords": [],
+    "feeds": [
+      { "name": "The Hindu Agri-Business", "url": "https://www.thehindu.com/business/agri-business/feeder/default.rss" },
+      { "name": "BBC Science and Environment", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
+      { "name": "Down To Earth", "url": "https://www.downtoearth.org.in/rss/agriculture" }
+    ]
+  },
+  "crime": {
+    "keywords": ["police", "arrest", "court", "fraud", "scam", "cyber", "investigation", "murder", "theft", "smuggling"],
+    "feeds": [
+      { "name": "The Hindu National", "url": "https://www.thehindu.com/news/national/feeder/default.rss" },
+      { "name": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+      { "name": "BBC UK", "url": "https://feeds.bbci.co.uk/news/uk/rss.xml" }
+    ]
+  }
+}

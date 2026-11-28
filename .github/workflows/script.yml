@@ -1,0 +1,54 @@
+name: Generate script
+
+on:
+  workflow_dispatch: {}          # the "Run workflow" button
+  # Uncomment the next two lines to run every day at 06:00 IST (00:30 UTC):
+  # schedule:
+  #   - cron: "30 0 * * *"
+
+permissions:
+  contents: write                # lets the job save state/seen.json back to the repo
+
+concurrency:
+  group: script
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate script
+        id: gen
+        continue-on-error: true
+        run: npm run script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+
+      - name: Keep the output files
+        uses: actions/upload-artifact@v4
+        with:
+          name: script-output
+          path: out/
+          if-no-files-found: ignore
+
+      - name: Save state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet || (git commit -m "Update seen stories" && git push)
+
+      - name: Fail the run if generation failed
+        if: steps.gen.outcome == 'failure'
+        run: exit 1

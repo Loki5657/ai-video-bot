@@ -1,0 +1,71 @@
+import { z } from "zod";
+
+export const SceneSchema = z.object({
+  text: z.string().min(5),
+  visual_keywords: z.array(z.string()).min(1).max(6),
+});
+export type Scene = z.infer<typeof SceneSchema>;
+
+export const CandidatesSchema = z.object({
+  candidates: z
+    .array(
+      z.object({
+        indexes: z.array(z.number().int()).min(1),
+        angle: z.string(),
+        why: z.string(),
+      }),
+    )
+    .min(1)
+    .max(5),
+});
+
+export const FactsSchema = z.object({
+  facts: z
+    .array(z.object({ claim: z.string(), sourceUrls: z.array(z.string()).min(1) }))
+    .min(3),
+  unclear: z.array(z.string()).default([]),
+});
+export type Facts = z.infer<typeof FactsSchema>;
+
+export const OutlineSchema = z.object({
+  title: z.string().max(100),
+  description: z.string(),
+  tags: z.array(z.string()).max(15),
+  sections: z
+    .array(z.object({ heading: z.string(), points: z.array(z.string()).min(1) }))
+    .min(4)
+    .max(10),
+});
+export type Outline = z.infer<typeof OutlineSchema>;
+
+export const ScenesSchema = z.object({ scenes: z.array(SceneSchema).min(1) });
+
+export const ShortSchema = z.object({
+  hook: z.string(),
+  scenes: z.array(SceneSchema).min(2),
+  caption: z.string(),
+  hashtags: z.array(z.string()).min(3).max(10),
+});
+export type ShortScript = z.infer<typeof ShortSchema>;
+
+export const SafetySchema = z.object({
+  passed: z.boolean(),
+  issues: z.array(z.string()).default([]),
+});
+export type Safety = z.infer<typeof SafetySchema>;
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  link: string;
+  source: string;
+  published: Date;
+  summary: string;
+}
+
+export interface ArticleText {
+  url: string;
+  source: string;
+  title: string;
+  text: string;
+}
