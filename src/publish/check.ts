@@ -1,7 +1,11 @@
 import "dotenv/config";
+import { postFacebookReel, postInstagramReel } from "./meta";
 
 // Read-only test of every key: nothing is posted, and no secret value is printed.
 // Run with "npm run check" or the "Check keys" workflow.
+// --upload-test=FILE also uploads FILE to Facebook and Instagram WITHOUT publishing it
+// (Facebook: uploaded then deleted; Instagram: processed, never published, expires in 24 h).
+const uploadTest = process.argv.find((a) => a.startsWith("--upload-test="))?.split("=")[1];
 
 const v = () => process.env.META_GRAPH_VERSION?.trim() || "v27.0";
 type Result = [name: string, ok: boolean | null, detail: string];
@@ -75,7 +79,32 @@ async function checkMeta(): Promise<Result[]> {
   return results;
 }
 
-const results: Result[] = [await checkTts(), await checkPexels(), await checkYoutube(), ...(await checkMeta())];
+async function uploadChecks(file: string, meta: Result[]): Promise<Result[]> {
+  const out: Result[] = [];
+  const fbOk = meta.find(([n]) => n === "Facebook")?.[1] === true;
+  const igOk = meta.find(([n]) => n === "Instagram")?.[1] === true;
+  if (fbOk) {
+    try {
+      const id = await postFacebookReel(file, "upload test (not published)", false);
+      out.push(["FB upload", true, `uploaded and deleted test video ${id}, nothing published`]);
+    } catch (e) {
+      out.push(["FB upload", false, (e as Error).message]);
+    }
+  }
+  if (igOk) {
+    try {
+      const id = await postInstagramReel(file, "upload test (not published)", false);
+      out.push(["IG upload", true, `processed test container ${id}, nothing published`]);
+    } catch (e) {
+      out.push(["IG upload", false, (e as Error).message]);
+    }
+  }
+  return out;
+}
+
+const meta = await checkMeta();
+const results: Result[] = [await checkTts(), await checkPexels(), await checkYoutube(), ...meta];
+if (uploadTest) results.push(...(await uploadChecks(uploadTest, meta)));
 console.log("\nKey check:");
 for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(11)} ${detail}`);
 process.exit(results.some(([, ok]) => ok === false) ? 1 : 0);

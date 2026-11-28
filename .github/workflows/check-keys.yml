@@ -2,7 +2,12 @@ name: Check keys
 
 # Tests every saved key with read-only calls. Posts nothing, prints no secret values.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      upload_test:
+        description: "Also upload a 5-second test clip to Facebook/Instagram WITHOUT publishing it"
+        type: boolean
+        default: false
 
 jobs:
   check:
@@ -14,7 +19,13 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run check
+      - name: Make a 5-second test clip
+        if: inputs.upload_test
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -v error -f lavfi -i testsrc2=size=1080x1920:rate=30 -f lavfi -i sine=frequency=440 -t 5 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 44100 -shortest -movflags +faststart test-clip.mp4
+      - run: npm run check -- ${{ inputs.upload_test && '--upload-test=test-clip.mp4' || '' }}
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

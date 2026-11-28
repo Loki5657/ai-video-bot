@@ -35,11 +35,18 @@ async function uploadBytes(uploadUrl: string, file: string): Promise<void> {
   if (!res.ok) throw new Error(`Meta upload failed: ${res.status} ${(await res.text()).slice(0, 300)}`);
 }
 
-/** Publishes a Reel on the Facebook Page. Returns the video ID. */
-export async function postFacebookReel(file: string, description: string): Promise<string> {
+/**
+ * Publishes a Reel on the Facebook Page. Returns the video ID.
+ * publish=false (used by the key check) uploads the file but never publishes it, then deletes it.
+ */
+export async function postFacebookReel(file: string, description: string, publish = true): Promise<string> {
   const page = process.env.FB_PAGE_ID ?? "";
   const start = await post<{ video_id: string; upload_url: string }>(graph(`${page}/video_reels`), { upload_phase: "start" });
   await uploadBytes(start.upload_url, file);
+  if (!publish) {
+    await fetch(`${graph(start.video_id)}?access_token=${encodeURIComponent(token())}`, { method: "DELETE" }).catch(() => null);
+    return start.video_id;
+  }
   await post(graph(`${page}/video_reels`), {
     upload_phase: "finish",
     video_id: start.video_id,
@@ -49,8 +56,12 @@ export async function postFacebookReel(file: string, description: string): Promi
   return start.video_id;
 }
 
-/** Publishes a Reel on the Instagram professional account. Returns the media ID. */
-export async function postInstagramReel(file: string, caption: string): Promise<string> {
+/**
+ * Publishes a Reel on the Instagram professional account. Returns the media ID.
+ * publish=false (used by the key check) uploads and waits for processing but never publishes;
+ * Instagram discards unpublished uploads after 24 hours.
+ */
+export async function postInstagramReel(file: string, caption: string, publish = true): Promise<string> {
   const ig = process.env.IG_USER_ID ?? "";
   const container = await post<{ id: string; uri: string }>(graph(`${ig}/media`), {
     media_type: "REELS",
@@ -66,6 +77,7 @@ export async function postInstagramReel(file: string, caption: string): Promise<
     const res = await fetch(`${graph(container.id)}?fields=status_code,status&access_token=${encodeURIComponent(token())}`);
     const s = (await res.json()) as { status_code?: string; status?: string };
     if (s.status_code === "FINISHED") {
+      if (!publish) return container.id;
       const done = await post<{ id: string }>(graph(`${ig}/media_publish`), { creation_id: container.id });
       return done.id;
     }
