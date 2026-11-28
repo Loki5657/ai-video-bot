@@ -14,7 +14,7 @@
   "minSources": 2,
   "longWords": { "min": 1200, "max": 1500 },
   "shortWords": { "min": 110, "max": 140 },
-  "maxGeminiCallsPerRun": 12,
+  "maxGeminiCallsPerRun": 16,
   "aiDisclosure": "This video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
   "video": {
     "shortTranslations": [],

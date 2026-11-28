@@ -44,7 +44,7 @@ export async function writeLong(
     const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Full outline (for context): ${JSON.stringify(outline.sections)}
 Write the narration ONLY for these sections: ${JSON.stringify(chunk)}
-LENGTH IS REQUIRED: write at least ${target} words in total (about ${perSection} per section), as about ${sceneCount} scenes of 30-40 words each.
+LENGTH IS REQUIRED: write ${Math.round(target * 0.95)}-${Math.round(target * 1.1)} words in total (about ${perSection} per section), as about ${sceneCount} scenes of 30-40 words each.
 Reach the length by explaining each fact more deeply: background and context, why it matters to ordinary viewers, what the steps or terms mean, and smooth transitions. Do NOT add facts, names, numbers or quotes that are not in the list.
 ${c === 0 ? "Start with a strong hook in the first sentence." : `Continue smoothly from: "${prev}"`}
 ${c === chunks.length - 1 ? "End with a short wrap-up that invites viewers to subscribe. Mention that sources are in the description." : "Do not wrap up yet."}
@@ -62,6 +62,18 @@ Add length ONLY by explaining the existing facts more deeply (context, why it ma
 Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}]}`;
       const longer = (await geminiJson(expand, ScenesSchema, { system, temperature: 0.5 })).scenes;
       if (countWords(longer) > got) part = longer;
+    }
+    // One shortening pass if the chunk came out clearly long (the video must fit the length asked for).
+    const now = countWords(part);
+    if (now > target * 1.25) {
+      console.log(`    Chunk ${c + 1} is long (${now}/${target} words), shortening...`);
+      const shorten = `Here is narration for part of a video, split into scenes:\n${JSON.stringify(part)}\n
+It is ${now} words but must be about ${target} words (at most ${Math.round(target * 1.1)}). Rewrite it to about ${sceneCount} scenes of 30-40 words each,
+keeping the same order, opening and ending and the most important facts. Do not add anything new. Keep each scene's photo/card if the scene stays.
+Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}]}`;
+      const shorter = (await geminiJson(shorten, ScenesSchema, { system, temperature: 0.4 })).scenes;
+      const got2 = countWords(shorter);
+      if (got2 < now && got2 >= target * 0.8) part = shorter;
     }
     scenes.push(...part);
   }

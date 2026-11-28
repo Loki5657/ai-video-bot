@@ -45,15 +45,27 @@ function voiceFor(settings: Settings, language: string): Voice {
   return { ...v, engine: settings.video.tts };
 }
 
-/** A real photo of the named place when the scene has one, else a matching stock clip, else nothing. */
-async function pickVisual(scene: Scene, photos: Photos, footage: Footage): Promise<Visual | null> {
+/**
+ * The most relevant visual we can get for a scene:
+ * 1. a real photo of the place the scene names,
+ * 2. another photo of one of the story's places (temple, court, city...) so the video stays on topic,
+ * 3. a matching stock clip, 4. a plain background.
+ */
+async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number): Promise<Visual | null> {
   if (scene.photo) {
     const img = await photos.imageFor(scene.photo);
+    if (img) return { kind: "image", file: img };
+  }
+  for (let k = 0; k < places.length; k++) {
+    const img = await photos.imageFor(places[(index + k) % places.length]);
     if (img) return { kind: "image", file: img };
   }
   const clip = await footage.clipFor(scene.visual_keywords);
   return clip ? { kind: "video", file: clip } : null;
 }
+
+/** The named places/institutions of a story, from all its scenes. */
+const storyPlaces = (scenes: Scene[]) => [...new Set(scenes.map((s) => s.photo?.trim()).filter(Boolean) as string[])];
 
 async function renderVideo(o: {
   name: string;
@@ -62,6 +74,7 @@ async function renderVideo(o: {
   layout: Layout;
   footage: Footage;
   photos: Photos;
+  places: string[];
   settings: Settings;
   workDir: string;
   out: string;
@@ -81,7 +94,7 @@ async function renderVideo(o: {
     await speak(scene.text, voice, audio, mockVoice);
     const spoken = await duration(audio);
 
-    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage);
+    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage, o.places, i);
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
@@ -128,6 +141,7 @@ async function main(): Promise<number> {
     date, title: script.title, description: script.description, tags: script.tags, language: script.language, shorts: {},
   };
   const photoDir = join(workDir, "photos");
+  const places = storyPlaces([...script.long.scenes, ...script.short.scenes]);
   const widePhotos = new Photos(photoDir, mock);
   const tallPhotos = new Photos(photoDir, mock);
   let longClips: (Visual | null)[] = [];
@@ -138,7 +152,7 @@ async function main(): Promise<number> {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
     longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
-      layout: LONG, footage: wide, photos: widePhotos, settings, workDir, out: join(outDir, "youtube-long.mp4") });
+      layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4") });
     manifest.long = "youtube-long.mp4";
   }
 
@@ -150,7 +164,7 @@ async function main(): Promise<number> {
   let shortClips: (Visual | null)[] | undefined;
   for (const [lang, short] of shorts) {
     const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
-      footage: tall, photos: tallPhotos, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips });
+      footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips });
     shortClips ??= clips;
   }
 
