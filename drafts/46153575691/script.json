@@ -1,0 +1,226 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-28",
+  "topic": "counting",
+  "language": "English",
+  "title": "Zuzu the Zebra's Counting Song",
+  "description": "Sing and count along with Zuzu the little zebra as she finds birds, frogs, flowers and stars all the way up to ten! A bright, gentle counting song full of happy sounds and a chorus little ones can join. Perfect for teaching numbers one to ten.\n\nMoral: Counting is fun when you do it with friends.\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "counting song",
+    "numbers 1 to 10",
+    "zebra",
+    "kids song",
+    "sing along",
+    "learn to count",
+    "preschool",
+    "jungle animals",
+    "nursery rhyme",
+    "toddler learning"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#FF7A00",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like CGI, big shiny eyes, soft rounded shapes, vivid saturated colours, sunny daylight",
+  "characters": [
+    {
+      "name": "Zuzu",
+      "look": "a small cute cartoon zebra, bright white coat with bold glossy black stripes, big shiny brown eyes, rosy cheeks, tiny black hooves, a cheerful yellow flower tucked behind one ear, short fuzzy black mane"
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 315,
+    "scenes": [
+      {
+        "text": "Hello friends, it's Zuzu here! The sun is bright, the sky is clear. Let's count together, you and me, as high as ten, just wait and see!",
+        "visual_keywords": [
+          "zebra hill",
+          "sunny savanna"
+        ],
+        "picture": "Zuzu the little zebra stands smiling on a green rolling hill in a sunny savanna, waving a hoof at the viewer, blue sky with soft fluffy clouds behind her, bright flowers around her hooves, morning light.",
+        "card": null
+      },
+      {
+        "text": "One red bird sings in the tree, singing happy songs for me. Can you count to number one? Counting things is so much fun!",
+        "visual_keywords": [
+          "red bird tree",
+          "singing bird"
+        ],
+        "picture": "Zuzu the zebra looks up smiling at one plump red bird perched on a leafy green branch, the bird's beak open mid-song, bright blue sky, sunny daylight.",
+        "card": "One"
+      },
+      {
+        "text": "Two green frogs go hop, hop, hop, by the pond they never stop. Splash they jump and splash they play. Two green frogs are here today!",
+        "visual_keywords": [
+          "green frogs pond",
+          "lily pads"
+        ],
+        "picture": "Zuzu the zebra giggles beside a sparkling blue pond where two cheerful green frogs leap, little water splashes rising, lily pads floating, sunny daylight.",
+        "card": null
+      },
+      {
+        "text": "Three bright butterflies float by, orange wings up in the sky. Flutter, flutter, soft and slow, three fine friends put on a show!",
+        "visual_keywords": [
+          "orange butterflies",
+          "flower meadow"
+        ],
+        "picture": "Zuzu the zebra watches three orange butterflies fluttering around her head in a flowery meadow, her eyes wide with delight, blue sky and soft clouds, sunny daylight.",
+        "card": null
+      },
+      {
+        "text": "Four ripe bananas, soft and sweet, a yummy jungle snack to eat. One, two, three, and four, oh my! Four bananas piled up high!",
+        "visual_keywords": [
+          "yellow bananas",
+          "jungle leaf"
+        ],
+        "picture": "Zuzu the zebra stands by a bunch of four bright yellow bananas resting on a green leaf, licking her lips happily, jungle plants behind, sunny daylight.",
+        "card": "Four"
+      },
+      {
+        "text": "Five pink flowers open wide, little bees come peek inside. Smell them, smell them, one by one, five sweet flowers in the sun!",
+        "visual_keywords": [
+          "pink flowers",
+          "sunny garden"
+        ],
+        "picture": "Zuzu the zebra sniffs a row of five big pink flowers blooming in a sunny garden patch, her eyes closed happily, soft petals glowing, blue sky above.",
+        "card": null
+      },
+      {
+        "text": "One, two, three, come count with me! Four and five, as fun can be! Clap your hands and stomp your feet, counting makes our day so sweet!",
+        "visual_keywords": [
+          "dancing zebra",
+          "happy meadow"
+        ],
+        "picture": "Zuzu the zebra dances joyfully on the green hill, hooves up mid-clap, big happy smile, flowers and butterflies around her, bright sunny sky with clouds.",
+        "card": "Count with me!"
+      },
+      {
+        "text": "Six blue fish go swish, swish, swish, splashing round with every wish. In the water cool and clear, six blue fish are swimming here!",
+        "visual_keywords": [
+          "blue fish stream",
+          "swimming fish"
+        ],
+        "picture": "Zuzu the zebra peers into a clear blue stream where six friendly blue fish swim and splash, bubbles rising, green reeds at the edge, sunny daylight.",
+        "card": null
+      },
+      {
+        "text": "Seven monkeys, brown and bright, swinging left and swinging right. Ooh, ooh, ooh, they laugh and play, seven monkeys, hip hooray!",
+        "visual_keywords": [
+          "brown monkeys vines",
+          "jungle trees"
+        ],
+        "picture": "Zuzu the zebra laughs as seven playful brown monkeys swing from leafy jungle vines above her, big grins on their faces, green trees, sunny daylight.",
+        "card": null
+      },
+      {
+        "text": "Eight small bees go buzz, buzz, buzz, in their soft and fuzzy fuzz. Round the flowers up they fly, eight sweet bees go zooming by!",
+        "visual_keywords": [
+          "bees flowers",
+          "buzzing bees"
+        ],
+        "picture": "Zuzu the zebra smiles as eight tiny fuzzy yellow-and-black bees buzz happily around colourful flowers, dotted flight trails, bright blue sky, sunny daylight.",
+        "card": "Eight"
+      },
+      {
+        "text": "Nine red ladybugs appear, tiny spots from far and near. Crawling slow on leaves of green, nine small ladybugs are seen!",
+        "visual_keywords": [
+          "ladybugs leaf",
+          "green leaves"
+        ],
+        "picture": "Zuzu the zebra leans close to nine little red ladybugs with black spots crawling on big green leaves, her nose almost touching them, soft sunny light.",
+        "card": null
+      },
+      {
+        "text": "Ten gold stars come out to glow, high above the hills below. Twinkle, twinkle, shining bright, ten gold stars say sweet goodnight!",
+        "visual_keywords": [
+          "golden stars",
+          "evening sky"
+        ],
+        "picture": "Zuzu the zebra sits on the hill under a soft evening sky, looking up happily at ten bright golden twinkling stars, gentle purple and pink dusk colours.",
+        "card": "Ten"
+      },
+      {
+        "text": "We counted all the way to ten! Let's clap and count it all again! Counting's fun with friends like you, so count out loud in all you do!",
+        "visual_keywords": [
+          "zebra friends",
+          "happy goodbye"
+        ],
+        "picture": "Zuzu the zebra waves goodbye with a big happy smile on the hilltop, surrounded by all her friends: the bird, frogs, butterflies, fish, monkeys, bees and ladybugs, under a warm starry evening sky.",
+        "card": "Count to ten!"
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 73,
+    "hook": "Can you count to five with Zuzu the zebra?",
+    "scenes": [
+      {
+        "text": "Hello friends, it's Zuzu here! Let's count together, loud and clear!",
+        "visual_keywords": [
+          "zebra meadow",
+          "sunny sky"
+        ],
+        "picture": "Zuzu the small cute zebra with white coat, bold black stripes, rosy cheeks and a yellow flower behind one ear, waving happily in a sunny green meadow, bright blue sky, morning.",
+        "card": null
+      },
+      {
+        "text": "One red bird sings in the tree. Two green frogs hop, happy and free!",
+        "visual_keywords": [
+          "red bird",
+          "green frogs"
+        ],
+        "picture": "Zuzu pointing up at one red bird singing in a leafy tree, and two green frogs hopping beside a sparkling blue pond, all smiling, daytime.",
+        "card": "1 and 2"
+      },
+      {
+        "text": "Three butterflies float soft and slow. Four bananas, in a row!",
+        "visual_keywords": [
+          "butterflies sky",
+          "bananas"
+        ],
+        "picture": "Zuzu watching three orange butterflies flutter in the sky, with four ripe yellow bananas stacked neatly on the grass, cheerful jungle setting, daytime.",
+        "card": null
+      },
+      {
+        "text": "Five pink flowers open wide, little bees come peek inside!",
+        "visual_keywords": [
+          "pink flowers",
+          "bees"
+        ],
+        "picture": "Zuzu smelling five open pink flowers while tiny friendly bees hover nearby, Zuzu grinning with delight, bright sunny garden, daytime.",
+        "card": "5"
+      },
+      {
+        "text": "We counted all the way to five! Clap your hands, we're so alive! Counting's fun with friends like you, so count out loud in all you do!",
+        "visual_keywords": [
+          "zebra clapping",
+          "sunset meadow"
+        ],
+        "picture": "Zuzu clapping hooves joyfully in the meadow at golden sunset, surrounded by the bird, frogs, butterflies and flowers, everyone happy.",
+        "card": "Counting is fun!"
+      }
+    ],
+    "caption": "Count from one to five with Zuzu the zebra in this gentle sing-along short. Perfect for little learners who love animals and numbers!",
+    "hashtags": [
+      "kidssongs",
+      "countingforkids",
+      "learntocount",
+      "toddlerlearning",
+      "nurseryrhymes",
+      "preschool",
+      "zebra",
+      "sing­along"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 3
+}
