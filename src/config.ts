@@ -76,7 +76,7 @@ const SettingsSchema = z.object({
     })
     .default({}),
 });
-export type Settings = z.infer<typeof SettingsSchema>;
+export type Settings = z.infer<typeof SettingsSchema> & { channel: string };
 
 const FeedsSchema = z.record(
   z.string(),
@@ -117,7 +117,7 @@ function merge(base: Obj, over: Obj): Obj {
   return out;
 }
 
-export function loadSettings(id = channelId()): Settings & { channel: string } {
+export function loadSettings(id = channelId()): Settings {
   const file = join("channels", `${id}.json`);
   if (!existsSync(join(process.cwd(), "config", file))) {
     throw new Error(`No channel "${id}". Channels: ${listChannels().join(", ") || "(none)"} (config/channels/)`);

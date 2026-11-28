@@ -1,12 +1,13 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { loadSettings, type Settings } from "../config";
 import type { PublishManifest, Scene, ShortScript } from "../types";
 import { sceneText, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
-import { concat, renderScene, thumbnail, type Visual } from "./render";
+import { addMusic, concat, renderScene, thumbnail, type Visual } from "./render";
+import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
 import { speak, type Voice } from "./tts";
 
@@ -34,6 +35,17 @@ interface Script {
   short: ShortScript;
   shortTranslations?: Record<string, ShortScript>;
   theme?: RawTheme; // look of the on-screen text, chosen per video by the script writer
+  kind?: string; // "kids": storybook video with AI pictures
+  artStyle?: string;
+  characters?: { name: string; look: string }[];
+}
+
+/** Kids videos: every scene gets an AI picture drawn from its description, in one art style. */
+interface Storybook {
+  ai: AiImages;
+  artStyle: string;
+  characters: { name: string; look: string }[];
+  seed: number;
 }
 
 type Layout = Omit<CaptionStyle, "font">;
@@ -55,7 +67,12 @@ function voiceFor(settings: Settings, language: string): Voice {
  * 4. a plain background.
  */
 async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number,
-  before: (Visual | null)[]): Promise<Visual | null> {
+  before: (Visual | null)[], book?: Storybook, size?: { width: number; height: number }): Promise<Visual | null> {
+  if (book && scene.picture) {
+    const img = await book.ai.draw(picturePrompt(scene.picture, book.artStyle, book.characters), book.seed,
+      size!.width > size!.height ? 1280 : 720, size!.width > size!.height ? 720 : 1280);
+    if (img) return { kind: "image", file: img };
+  }
   const photoRun = before.slice(-2).filter((v) => v?.kind === "image").length === 2;
   const clip = async () => {
     const file = await footage.clipFor(scene.visual_keywords);
@@ -96,6 +113,7 @@ async function renderVideo(o: {
   out: string;
   theme: Theme;
   reuseClips?: (Visual | null)[];
+  book?: Storybook;
 }): Promise<(Visual | null)[]> {
   const dir = join(o.workDir, o.name);
   mkdirSync(dir, { recursive: true });
@@ -112,21 +130,34 @@ async function renderVideo(o: {
     await speak(scene.text, voice, audio, mockVoice);
     const spoken = await duration(audio);
 
-    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage, o.places, i, clips);
+    const clip = o.reuseClips && i < o.reuseClips.length ? o.reuseClips[i] : await pickVisual(scene, o.photos, o.footage, o.places, i, clips, o.book, style);
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
     writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: scene.card ?? undefined }));
     const part = join(dir, `s${n}.mp4`);
-    await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir });
+    await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir, motion: i });
     parts.push(part);
-    const what = !clip ? "plain background" : clip.kind === "video" ? "stock clip" : `photo${scene.photo ? `: ${scene.photo}` : " of the story's places"}`;
+    const what = !clip ? "plain background" : clip.kind === "video" ? "stock clip"
+      : o.book && scene.picture ? "AI picture" : `photo${scene.photo ? `: ${scene.photo}` : " of the story's places"}`;
     console.log(`    ${o.name}: scene ${i + 1}/${o.scenes.length} (${what})`);
   }
-  await concat(parts, join(dir, "list.txt"), o.out);
+  const music = o.book ? pickMusic(o.out) : null;
+  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : o.out);
+  if (music) {
+    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), o.out);
+    console.log(`    music: ${basename(music)}`);
+  }
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
+}
+
+/** Kids videos: a background tune from assets/music/kids/ (free music you add; none = voice only). */
+function pickMusic(seedText: string): string | null {
+  const dir = join("assets", "music", "kids");
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => /\.(mp3|m4a|wav)$/i.test(f)).sort() : [];
+  return files.length ? join(dir, files[seedFrom(seedText + new Date().toDateString()) % files.length]) : null;
 }
 
 const themeStyle = (t: Theme) => ({ font: t.font, cardText: assColour(t.textColor), cardBox: assColour(t.boxColor), cardScale: t.scale });
@@ -173,6 +204,11 @@ async function main(): Promise<number> {
   const widePhotos = new Photos(photoDir, mock);
   const tallPhotos = new Photos(photoDir, mock);
   let longClips: (Visual | null)[] = [];
+  const book: Storybook | undefined = script.kind === "kids" ? {
+    ai: new AiImages(join(workDir, "pictures"), mock), artStyle: script.artStyle ?? "soft watercolor children's book illustration",
+    characters: script.characters ?? [], seed: seedFrom(script.title),
+  } : undefined;
+  if (book) console.log(`    Pictures: ${aiImageSource()}`);
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
@@ -182,7 +218,7 @@ async function main(): Promise<number> {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
     longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
-      layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme });
+      layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme, book });
     manifest.long = "youtube-long.mp4";
   }
 
@@ -195,13 +231,14 @@ async function main(): Promise<number> {
   for (const [lang, short] of shorts) {
     const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
       footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips,
-      theme: lang === script.language ? mainTheme : await themeFor(script, lang, settings, workDir) });
+      theme: lang === script.language ? mainTheme : await themeFor(script, lang, settings, workDir), book });
     shortClips ??= clips;
   }
 
   // 3. Texts: description and captions, with credits for the photos and footage actually used
   const allClips = [...longClips, ...(shortClips ?? [])];
   const credits: string[] = [];
+  if (book?.ai.count) credits.push(`Pictures: made with AI (${aiImageSource().replace(/ \(no account\)/, "")})`);
   if (allClips.some((c) => c?.kind === "video")) {
     credits.push(`Stock footage: ${footageSource() === "Pexels" ? "Pexels (pexels.com)" : "Pixabay (pixabay.com)"}`);
   }

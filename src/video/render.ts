@@ -33,6 +33,8 @@ export async function renderScene(o: {
   ass: string;
   out: string;
   fontsDir?: string;
+  /** Movement on a still picture: 0 zoom in, 1 zoom out, 2 pan right, 3 pan left (varied scene to scene). */
+  motion?: number;
 }): Promise<void> {
   const { width: w, height: h } = o;
   const frames = Math.ceil(o.seconds * 30) + 1;
@@ -45,7 +47,7 @@ export async function renderScene(o: {
       `[bgsrc]scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},boxblur=30:2,eq=brightness=-0.25[bg];` +
       `[fgsrc]scale=${w}:${h}:force_original_aspect_ratio=decrease[fg];` +
       `[bg][fg]overlay=(W-w)/2:(H-h)/2,` +
-      `zoompan=z='min(1+0.10*on/${frames},1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${w}x${h}:fps=30,`;
+      zoom(o.motion ?? 0, frames, w, h);
   } else if (o.visual) {
     input = ["-stream_loop", "-1", "-i", o.visual.file];
     fill = `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},`;
@@ -59,6 +61,26 @@ export async function renderScene(o: {
 
   await run("ffmpeg", ["-y", "-v", "error", ...input, "-i", o.audio, "-filter_complex", graph,
     "-map", "[v]", "-map", "[a]", "-t", o.seconds.toFixed(3), ...encode, o.out]);
+}
+
+/** Slow camera movement over a still picture, so it feels alive. */
+function zoom(motion: number, frames: number, w: number, h: number): string {
+  const p = `on/${frames}`; // 0 -> 1 over the scene
+  const [z, x] = [
+    [`1+0.12*${p}`, `iw/2-(iw/zoom/2)`], // zoom in
+    [`1.12-0.12*${p}`, `iw/2-(iw/zoom/2)`], // zoom out
+    [`1.12`, `(iw-iw/zoom)*${p}`], // pan right
+    [`1.12`, `(iw-iw/zoom)*(1-${p})`], // pan left
+  ][((motion % 4) + 4) % 4];
+  return `zoompan=z='${z}':x='${x}':y='ih/2-(ih/zoom/2)':d=1:s=${w}x${h}:fps=30,`;
+}
+
+/** Mixes quiet background music (looped, faded out at the end) under the voice. */
+export async function addMusic(video: string, music: string, seconds: number, out: string): Promise<void> {
+  const fadeAt = Math.max(0, seconds - 3).toFixed(2);
+  await run("ffmpeg", ["-y", "-v", "error", "-i", video, "-stream_loop", "-1", "-i", music, "-filter_complex",
+    `[1:a]volume=0.10,afade=t=in:d=2,afade=t=out:st=${fadeAt}:d=3[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]`,
+    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-t", seconds.toFixed(3), "-movflags", "+faststart", out]);
 }
 
 /** Joins scene files (all encoded the same way) without re-encoding. */
