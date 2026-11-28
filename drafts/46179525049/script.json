@@ -1,0 +1,508 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-28",
+  "topic": "story",
+  "language": "Telugu",
+  "title": "నలుగురు స్నేహితులు, చిట్టి పిట్ట",
+  "description": "డిబ్బీ, ఫిబ్, బన్నీ, టికీ అనే నలుగురు చిన్నారి స్నేహితులు పచ్చని అడవిలో దారి తప్పిన ఒక చిట్టి పిట్టకు సహాయం చేసి, దాని అమ్మ దగ్గరకు చేరుస్తారు. చిన్న పిల్లలకు దయ, ధైర్యం, కలిసి పని చేయడం నేర్పే ముద్దైన కథ ఇది.\n\nMoral: కలిసి సహాయం చేస్తే పనులు సులభం అవుతాయి.\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "తెలుగు కథ",
+    "పిల్లల కథ",
+    "చిట్టి పిట్ట",
+    "అడవి",
+    "స్నేహితులు",
+    "దయ",
+    "ధైర్యం",
+    "నీతి కథ",
+    "డిబ్బీ",
+    "బన్నీ",
+    "టికీ",
+    "ఫిబ్"
+  ],
+  "theme": {
+    "font": "Timmana",
+    "text_color": "#FFFFFF",
+    "box_color": "#F4812E",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like CGI, cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny green jungle, blue sky with soft clouds",
+  "characters": [
+    {
+      "name": "డిబ్బీ",
+      "name_en": "Dibby",
+      "look": "small fluffy yellow duckling, bright orange beak and tiny webbed feet, big shiny black eyes, tiny blue bow on head, cheerful"
+    },
+    {
+      "name": "ఫిబ్",
+      "name_en": "Fib",
+      "look": "little round green frog, smooth shiny skin, big yellow eyes, wide happy smile, tiny red scarf around neck"
+    },
+    {
+      "name": "బన్నీ",
+      "name_en": "Bunny",
+      "look": "soft white baby rabbit, long floppy ears with pink inside, fluffy round tail, big sparkly eyes, little pink flower by ear"
+    },
+    {
+      "name": "టికీ",
+      "name_en": "Tiki",
+      "look": "small orange tiger cub with black stripes, chubby cheeks, big round eyes, soft rounded paws, playful friendly grin"
+    },
+    {
+      "name": "చిట్టి",
+      "name_en": "Chitti",
+      "look": "tiny baby bird, fluffy sky-blue feathers, small orange beak, big teary shiny eyes, tiny soft wings"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "దారి తప్పిన చిట్టి",
+      "happens": "ఎండ అడవిలో నలుగురు స్నేహితులు ఆడుకుంటూ ఉండగా, ఒక చెట్టు కింద ఏడుస్తున్న చిట్టి అనే చిన్న నీలి పిట్ట కనిపిస్తుంది. తన గూడు, అమ్మ కనిపించడం లేదని చిట్టి చెప్పుతుంది."
+    },
+    {
+      "title": "కలిసి వెతుకుదాం",
+      "happens": "నలుగురు స్నేహితులు చిట్టికి ధైర్యం చెప్పి, కలిసి గూటిని వెతకాలని నిర్ణయించుకుంటారు. బన్నీ ఎత్తుగా చూస్తుంది, టికీ దారి చూపిస్తుంది, ఫిబ్ గెంతుతూ ముందుకెళతాడు, డిబ్బీ చిట్టిని ఓదార్చుతుంది."
+    },
+    {
+      "title": "గూడు దొరికింది",
+      "happens": "ఒక పెద్ద చెట్టు పైన చిట్టి అమ్మ పిలుస్తూ కనిపిస్తుంది. స్నేహితులు కలిసి చిట్టిని జాగ్రత్తగా గూటి వద్దకు చేరుస్తారు. చిట్టి తన అమ్మను కౌగలించుకుంటుంది."
+    },
+    {
+      "title": "సంతోషంగా",
+      "happens": "చిట్టి, దాని అమ్మ స్నేహితులకు కృతజ్ఞతలు చెప్పి ఆనందంగా పాడతారు. కలిసి సహాయం చేస్తే ఏ పనైనా సులభం అవుతుందని నలుగురు స్నేహితులు నేర్చుకుంటారు."
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 126,
+    "scenes": [
+      {
+        "text": "ఎండ అడవిలో ఒక చిన్న ఏడుపు వినిపించింది! ఎవరు అలా ఏడుస్తున్నారు? చూద్దాం పదండి!",
+        "visual_keywords": [
+          "jungle tree",
+          "crying bird"
+        ],
+        "picture": "Sunny green jungle with tall trees and blue sky, soft clouds. A tiny sky-blue baby bird Chitti sits crying under a big tree, teary shiny eyes.",
+        "speaker": "narrator",
+        "motion": "Chitti's tiny wings tremble, tears roll, leaves sway gently in the breeze.",
+        "card": null
+      },
+      {
+        "text": "అక్కడ ఆడుకుంటున్న నలుగురు స్నేహితులు డిబ్బీ, ఫిబ్, బన్నీ, టికీ పరుగెత్తి చిట్టి దగ్గరకు వచ్చారు.",
+        "visual_keywords": [
+          "duckling tiger",
+          "running friends"
+        ],
+        "picture": "Dibby the yellow duckling and Tiki the orange tiger cub run toward the little crying blue bird Chitti under the tree, worried faces, sunny day.",
+        "speaker": "narrator",
+        "motion": "Dibby waddles fast, Tiki bounds beside her, both looking concerned.",
+        "card": null
+      },
+      {
+        "text": "చిట్టీ, ఎందుకు ఏడుస్తున్నావు? మేము నీ స్నేహితులం. చెప్పు.",
+        "visual_keywords": [
+          "duckling comfort",
+          "baby bird"
+        ],
+        "picture": "Yellow duckling Dibby with blue bow gently leans near the tiny blue bird Chitti, kind smile, soft eyes, green jungle background.",
+        "speaker": "డిబ్బీ",
+        "motion": "Dibby tilts her head kindly, Chitti sniffles and looks up.",
+        "card": null
+      },
+      {
+        "text": "నా గూడు ఎక్కడో పోయింది. మా అమ్మ కనిపించడం లేదు. నాకు భయంగా ఉంది!",
+        "visual_keywords": [
+          "sad bird",
+          "big eyes"
+        ],
+        "picture": "Close-up of tiny blue bird Chitti with big teary eyes talking sadly, friends listening around under the tree, sunny jungle.",
+        "speaker": "చిట్టి",
+        "motion": "Chitti's wings droop, big tears shine as she speaks.",
+        "card": null
+      },
+      {
+        "text": "ఏడవకు చిట్టీ! మనమంతా కలిసి నీ అమ్మను, గూటిని వెతుకుదాం.",
+        "visual_keywords": [
+          "rabbit hug",
+          "green frog"
+        ],
+        "picture": "White baby rabbit Bunny with pink flower by ear hugs the little blue bird Chitti warmly, green frog Fib smiling beside, bright jungle.",
+        "speaker": "బన్నీ",
+        "motion": "Bunny wraps soft paws around Chitti, Fib nods happily.",
+        "card": "కలిసి వెతుకుదాం"
+      },
+      {
+        "text": "నేను ముందు గెంతుతూ దారి చూస్తాను! రండి స్నేహితులారా!",
+        "visual_keywords": [
+          "jumping frog",
+          "jungle path"
+        ],
+        "picture": "Green frog Fib with red scarf leaps happily forward on a jungle path, the other friends following behind, sunny bright day.",
+        "speaker": "ఫిబ్",
+        "motion": "Fib hops high with joy, friends walk after him along the path.",
+        "card": null
+      },
+      {
+        "text": "నేను దారి చూపిస్తాను! ఈ వైపు పెద్ద చెట్టు ఉంది, అక్కడ చూద్దాం.",
+        "visual_keywords": [
+          "tiger pointing",
+          "tall tree"
+        ],
+        "picture": "Orange tiger cub Tiki points a soft paw toward a big tall tree, white rabbit Bunny looking up high, sunny green jungle.",
+        "speaker": "టికీ",
+        "motion": "Tiki points ahead, Bunny stretches up on her toes to look far.",
+        "card": null
+      },
+      {
+        "text": "బన్నీ ఎత్తుగా చూసింది. అప్పుడే పెద్ద చెట్టు పైన ఒక పిట్ట పిలవడం వినిపించింది!",
+        "visual_keywords": [
+          "bird nest",
+          "mother bird"
+        ],
+        "picture": "On top of a big tree, a blue mother bird in a nest calls out; below, Bunny looks up pointing excitedly, bright sunny sky.",
+        "speaker": "narrator",
+        "motion": "The mother bird flaps wings and calls, Bunny jumps with excitement.",
+        "card": null
+      },
+      {
+        "text": "అదిగో మా అమ్మ! మా గూడు! నాకు చాలా సంతోషంగా ఉంది!",
+        "visual_keywords": [
+          "happy bird",
+          "nest tree"
+        ],
+        "picture": "Tiny blue bird Chitti looks up joyfully at the nest high in the tree, happy friends around her, sunny jungle.",
+        "speaker": "చిట్టి",
+        "motion": "Chitti flutters her little wings happily, eyes sparkling.",
+        "card": null
+      },
+      {
+        "text": "స్నేహితులు కలిసి చిట్టిని జాగ్రత్తగా గూటి వద్దకు చేర్చారు. చిట్టి అమ్మను గట్టిగా కౌగలించుకుంది.",
+        "visual_keywords": [
+          "bird hug",
+          "mother nest"
+        ],
+        "picture": "At the nest, tiny blue bird Chitti hugs her blue mother bird lovingly, friends smiling below the tree, warm sunny light.",
+        "speaker": "narrator",
+        "motion": "Chitti snuggles into her mother's wings, both glowing with joy.",
+        "card": null
+      },
+      {
+        "text": "మీరంతా నాకు సహాయం చేశారు. ధన్యవాదాలు నా మంచి స్నేహితులారా!",
+        "visual_keywords": [
+          "waving birds",
+          "happy friends"
+        ],
+        "picture": "Mother bird and little Chitti in the nest wave thankfully to Dibby, Fib, Bunny, Tiki standing happily below, bright jungle.",
+        "speaker": "చిట్టి",
+        "motion": "Chitti and mother wave wings, the four friends wave back cheerfully.",
+        "card": null
+      },
+      {
+        "text": "నలుగురు స్నేహితులు ఆనందంగా పాడారు. కలిసి సహాయం చేస్తే పనులు సులభం అవుతాయి.",
+        "visual_keywords": [
+          "friends dancing",
+          "sunny jungle"
+        ],
+        "picture": "Dibby, Fib, Bunny and Tiki dance and sing together in a circle under the sunny tree, big smiles, nest above with birds watching.",
+        "speaker": "narrator",
+        "motion": "The four friends hold hands, spin and sing joyfully in the sunshine.",
+        "card": "కలిసి సహాయం చేద్దాం"
+      },
+      {
+        "text": "మన కథ నచ్చిందా? మళ్ళీ కలుద్దాం, ఇంకో మంచి కథతో! అంతవరకు బై బై!",
+        "visual_keywords": [
+          "waving goodbye",
+          "happy animals"
+        ],
+        "picture": "All five characters Dibby, Fib, Bunny, Tiki and Chitti smiling and waving together in the bright sunny jungle, blue sky.",
+        "speaker": "narrator",
+        "motion": "All the friends wave their hands and paws cheerfully at the viewer.",
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 75,
+    "hook": "అడవిలో ఎవరో ఏడుస్తున్నారు! ఎవరో చూద్దాం పదండి!",
+    "scenes": [
+      {
+        "text": "ఎండ అడవిలో ఒక చిన్న ఏడుపు వినిపించింది. పెద్ద చెట్టు కింద చిట్టి అనే చిన్న నీలి పిట్ట ఒంటరిగా కూర్చుని ఏడుస్తోంది.",
+        "card": null,
+        "picture": "Sunny green jungle with tall trees and blue sky, soft clouds. A tiny sky-blue baby bird Chitti sits crying under a big tree, teary shiny eyes.",
+        "motion": "Chitti's tiny wings tremble, tears roll, leaves sway gently in the breeze.",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "jungle tree",
+          "crying bird"
+        ],
+        "photo": null
+      },
+      {
+        "text": "అక్కడ ఆడుకుంటున్న నలుగురు స్నేహితులు డిబ్బీ, ఫిబ్, బన్నీ, టికీ ఏడుపు విని వెంటనే పరుగెత్తి చిట్టి దగ్గరకు వచ్చారు.",
+        "card": null,
+        "picture": "Dibby the yellow duckling and Tiki the orange tiger cub run toward the little crying blue bird Chitti under the tree, worried faces, sunny day.",
+        "motion": "Dibby waddles fast, Tiki bounds beside her, both looking concerned.",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "duckling tiger",
+          "running friends"
+        ],
+        "photo": null
+      },
+      {
+        "text": "చిట్టీ, ఎందుకు ఏడుస్తున్నావు? ఏడవకు, మేము నీ స్నేహితులం. ఏమైందో మాకు చెప్పు.",
+        "card": null,
+        "picture": "Yellow duckling Dibby with blue bow gently leans near the tiny blue bird Chitti, kind smile, soft eyes, green jungle background.",
+        "motion": "Dibby tilts her head kindly, Chitti sniffles and looks up.",
+        "speaker": "డిబ్బీ",
+        "visual_keywords": [
+          "duckling comfort",
+          "baby bird"
+        ],
+        "photo": null
+      },
+      {
+        "text": "నా చిన్ని గూడు ఎక్కడో పోయింది. మా అమ్మ ఎక్కడా కనిపించడం లేదు. నాకు చాలా భయంగా ఉంది!",
+        "card": null,
+        "picture": "Close-up of tiny blue bird Chitti with big teary eyes talking sadly, friends listening around under the tree, sunny jungle.",
+        "motion": "Chitti's wings droop, big tears shine as she speaks.",
+        "speaker": "చిట్టి",
+        "visual_keywords": [
+          "sad bird",
+          "big eyes"
+        ],
+        "photo": null
+      },
+      {
+        "text": "ఏడవకు చిట్టీ! మనమంతా కలిసి నీ అమ్మను, నీ గూటిని వెతుకుదాం.",
+        "card": null,
+        "picture": "White baby rabbit Bunny with pink flower by ear hugs the little blue bird Chitti warmly, green frog Fib smiling beside, bright jungle.",
+        "motion": "Bunny wraps soft paws around Chitti, Fib nods happily.",
+        "speaker": "బన్నీ",
+        "visual_keywords": [
+          "rabbit hug",
+          "green frog"
+        ],
+        "photo": null
+      },
+      {
+        "text": "మరి చిట్టి అమ్మను కనుక్కుంటుందా? మొత్తం కథ చూడాలంటే మా ఛానెల్‌లో చూడండి!",
+        "card": null,
+        "picture": "Green frog Fib with red scarf leaps happily forward on a jungle path, the other friends following behind, sunny bright day.",
+        "motion": "Fib hops high with joy, friends walk after him along the path.",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "jumping frog",
+          "jungle path"
+        ],
+        "photo": null
+      }
+    ],
+    "caption": "చిన్ని చిట్టి తన అమ్మను కోల్పోయి ఏడుస్తోంది, స్నేహితులు సహాయం చేయడానికి వచ్చారు. పూర్తి కథ మా ఛానెల్‌లో చూడండి.",
+    "hashtags": [
+      "తెలుగుకథలు",
+      "పిల్లలకథలు",
+      "చిన్నారులు",
+      "స్నేహం",
+      "అడవికథ",
+      "మైకిడ్స్‌ఛానెల్"
+    ]
+  },
+  "moreShorts": [
+    {
+      "wordCount": 73,
+      "hook": "చిట్టి అమ్మ ఎక్కడ దాక్కుంది? చూద్దాం రండి!",
+      "scenes": [
+        {
+          "text": "నేను ముందు గెంతుతూ గెంతుతూ దారి చూస్తాను! రండి స్నేహితులారా, త్వరగా రండి!",
+          "card": null,
+          "picture": "Green frog Fib with red scarf leaps happily forward on a jungle path, the other friends following behind, sunny bright day.",
+          "motion": "Fib hops high with joy, friends walk after him along the path.",
+          "speaker": "ఫిబ్",
+          "visual_keywords": [
+            "jumping frog",
+            "jungle path"
+          ],
+          "photo": null
+        },
+        {
+          "text": "నేను కూడా దారి చూపిస్తాను! ఈ వైపు ఒక పెద్ద చెట్టు ఉంది, అక్కడ ఒకసారి చూద్దాం.",
+          "card": null,
+          "picture": "Orange tiger cub Tiki points a soft paw toward a big tall tree, white rabbit Bunny looking up high, sunny green jungle.",
+          "motion": "Tiki points ahead, Bunny stretches up on her toes to look far.",
+          "speaker": "టికీ",
+          "visual_keywords": [
+            "tiger pointing",
+            "tall tree"
+          ],
+          "photo": null
+        },
+        {
+          "text": "బన్నీ మెడ పైకెత్తి ఎత్తుగా చూసింది. అప్పుడే పెద్ద చెట్టు పైనుండి ఒక పిట్ట చిట్టీ అని పిలవడం వినిపించింది!",
+          "card": "అదిగో అమ్మ!",
+          "picture": "On top of a big tree, a blue mother bird in a nest calls out; below, Bunny looks up pointing excitedly, bright sunny sky.",
+          "motion": "The mother bird flaps wings and calls, Bunny jumps with excitement.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "bird nest",
+            "mother bird"
+          ],
+          "photo": null
+        },
+        {
+          "text": "అదిగో మా అమ్మ! అదే మా గూడు! నాకు చాలా చాలా సంతోషంగా ఉంది, అమ్మా!",
+          "card": null,
+          "picture": "Tiny blue bird Chitti looks up joyfully at the nest high in the tree, happy friends around her, sunny jungle.",
+          "motion": "Chitti flutters her little wings happily, eyes sparkling.",
+          "speaker": "చిట్టి",
+          "visual_keywords": [
+            "happy bird",
+            "nest tree"
+          ],
+          "photo": null
+        },
+        {
+          "text": "స్నేహితులందరూ కలిసి చిట్టిని చాలా జాగ్రత్తగా ఆ గూటి వద్దకు చేర్చారు. చిట్టి ఎగిరి తన అమ్మను గట్టిగా కౌగలించుకుంది.",
+          "card": null,
+          "picture": "At the nest, tiny blue bird Chitti hugs her blue mother bird lovingly, friends smiling below the tree, warm sunny light.",
+          "motion": "Chitti snuggles into her mother's wings, both glowing with joy.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "bird hug",
+            "mother nest"
+          ],
+          "photo": null
+        },
+        {
+          "text": "మీరంతా నాకు సహాయం చేశారు. ధన్యవాదాలు నా మంచి స్నేహితులారా!",
+          "card": null,
+          "picture": "Mother bird and little Chitti in the nest wave thankfully to Dibby, Fib, Bunny, Tiki standing happily below, bright jungle.",
+          "motion": "Chitti and mother wave wings, the four friends wave back cheerfully.",
+          "speaker": "చిట్టి",
+          "visual_keywords": [
+            "waving birds",
+            "happy friends"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "స్నేహితులు కలిసి వెతికి చిట్టి అమ్మను కనుక్కున్నారు, ఆ క్షణం ఎంత సంతోషం! పిల్లలకు నచ్చే మధురమైన ముగింపు.",
+      "hashtags": [
+        "తెలుగుకథలు",
+        "పిల్లలకథలు",
+        "సహాయం",
+        "అమ్మప్రేమ",
+        "అడవికథ",
+        "చిన్నారులు",
+        "మైకిడ్స్‌ఛానెల్"
+      ]
+    },
+    {
+      "wordCount": 76,
+      "hook": "కలిసి చేస్తే ఏ పనైనా సులభం!",
+      "scenes": [
+        {
+          "text": "ఎండ అడవిలో చిట్టి అనే చిన్న నీలి పిట్ట తన అమ్మను, తన గూటిని పోగొట్టుకుని ఒంటరిగా ఏడుస్తోంది.",
+          "card": null,
+          "picture": "Sunny green jungle with tall trees and blue sky, soft clouds. A tiny sky-blue baby bird Chitti sits crying under a big tree, teary shiny eyes.",
+          "motion": "Chitti's tiny wings tremble, tears roll, leaves sway gently in the breeze.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "jungle tree",
+            "crying bird"
+          ],
+          "photo": null
+        },
+        {
+          "text": "ఏడవకు చిట్టీ! మనమంతా కలిసి నీ అమ్మను, నీ గూటిని వెతుకుదాం. నీకు మేము తోడుగా ఉన్నాం.",
+          "card": null,
+          "picture": "White baby rabbit Bunny with pink flower by ear hugs the little blue bird Chitti warmly, green frog Fib smiling beside, bright jungle.",
+          "motion": "Bunny wraps soft paws around Chitti, Fib nods happily.",
+          "speaker": "బన్నీ",
+          "visual_keywords": [
+            "rabbit hug",
+            "green frog"
+          ],
+          "photo": null
+        },
+        {
+          "text": "నేను ముందు గెంతుతూ దారి చూస్తాను! రండి స్నేహితులారా!",
+          "card": null,
+          "picture": "Green frog Fib with red scarf leaps happily forward on a jungle path, the other friends following behind, sunny bright day.",
+          "motion": "Fib hops high with joy, friends walk after him along the path.",
+          "speaker": "ఫిబ్",
+          "visual_keywords": [
+            "jumping frog",
+            "jungle path"
+          ],
+          "photo": null
+        },
+        {
+          "text": "అందరూ కలిసి వెతికారు. బన్నీ పైకి చూసింది, పెద్ద చెట్టు పైన అమ్మ పిట్ట కనిపించింది!",
+          "card": null,
+          "picture": "On top of a big tree, a blue mother bird in a nest calls out; below, Bunny looks up pointing excitedly, bright sunny sky.",
+          "motion": "The mother bird flaps wings and calls, Bunny jumps with excitement.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "bird nest",
+            "mother bird"
+          ],
+          "photo": null
+        },
+        {
+          "text": "స్నేహితులు చిట్టిని జాగ్రత్తగా గూటి వద్దకు చేర్చారు. చిట్టి ఎగిరి తన అమ్మను గట్టిగా కౌగలించుకుంది.",
+          "card": null,
+          "picture": "At the nest, tiny blue bird Chitti hugs her blue mother bird lovingly, friends smiling below the tree, warm sunny light.",
+          "motion": "Chitti snuggles into her mother's wings, both glowing with joy.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "bird hug",
+            "mother nest"
+          ],
+          "photo": null
+        },
+        {
+          "text": "మీరంతా నాకు సహాయం చేశారు. ధన్యవాదాలు నా మంచి స్నేహితులారా!",
+          "card": null,
+          "picture": "Mother bird and little Chitti in the nest wave thankfully to Dibby, Fib, Bunny, Tiki standing happily below, bright jungle.",
+          "motion": "Chitti and mother wave wings, the four friends wave back cheerfully.",
+          "speaker": "చిట్టి",
+          "visual_keywords": [
+            "waving birds",
+            "happy friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "చూశారా? కలిసి సహాయం చేస్తే ఏ పని అయినా చాలా సులభం అవుతుంది.",
+          "card": "కలిసి చేస్తే సులభం",
+          "picture": "Dibby, Fib, Bunny and Tiki dance and sing together in a circle under the sunny tree, big smiles, nest above with birds watching.",
+          "motion": "The four friends hold hands, spin and sing joyfully in the sunshine.",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "friends dancing",
+            "sunny jungle"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "స్నేహితులు కలిసి పనిచేస్తే కష్టమైన పని కూడా సులభం అవుతుందని ఈ కథ నేర్పుతుంది. పిల్లలకు సహాయం, స్నేహం విలువను చూపిస్తుంది.",
+      "hashtags": [
+        "తెలుగుకథలు",
+        "పిల్లలకథలు",
+        "నీతికథ",
+        "స్నేహం",
+        "సహాయం",
+        "మంచిఅలవాట్లు",
+        "మైకిడ్స్‌ఛానెల్"
+      ]
+    }
+  ],
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 4
+}
