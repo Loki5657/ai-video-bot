@@ -1,0 +1,22 @@
+{
+  "channel": "awareness",
+  "name": "My Awareness Channel",
+  "updatedAt": "2026-11-28T13:47:23.713Z",
+  "period": {
+    "from": "2026-10-31",
+    "to": "2026-11-28",
+    "days": 28
+  },
+  "youtube": {
+    "ok": false,
+    "reason": "YouTube account not connected"
+  },
+  "instagram": {
+    "ok": false,
+    "reason": "Instagram account not connected"
+  },
+  "facebook": {
+    "ok": false,
+    "reason": "Facebook Page not connected"
+  }
+}
