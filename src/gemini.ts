@@ -29,11 +29,12 @@ async function rawCall(prompt: string, system: string | undefined, temperature: 
   };
   if (system) body.systemInstruction = { parts: [{ text: system }] };
 
-  for (let attempt = 0; attempt < 4; attempt++) {
+  const MAX_ATTEMPTS = 6;
+  const backoff = (attempt: number) => Math.min(5000 * 2 ** attempt, 60_000) + Math.random() * 1000;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     if (used >= cap) {
       throw new Error(`Gemini call cap reached (${cap} per run). Raise maxGeminiCallsPerRun if your quota allows.`);
     }
-    used++;
     let res: Response;
     try {
       res = await fetch(`${API}/${encodeURIComponent(model)}:generateContent`, {
@@ -44,14 +45,15 @@ async function rawCall(prompt: string, system: string | undefined, temperature: 
       });
     } catch (e) {
       // Timeouts and network errors are usually temporary: retry them like a 503.
-      if (attempt === 3) throw e;
-      const wait = 2000 * 2 ** attempt + Math.random() * 1000;
+      if (attempt === MAX_ATTEMPTS - 1) throw e;
+      const wait = backoff(attempt);
       console.warn(`  ! Gemini request failed (${(e as Error).message}), retrying in ${Math.round(wait / 1000)}s...`);
       await sleep(wait);
       continue;
     }
 
     if (res.ok) {
+      used++; // only successful calls count toward the per-run cap
       const data = (await res.json()) as {
         candidates?: { content?: { parts?: { text?: string }[] } }[];
       };
@@ -62,8 +64,8 @@ async function rawCall(prompt: string, system: string | undefined, temperature: 
 
     const errText = (await res.text()).slice(0, 300);
     const retryable = [429, 500, 503].includes(res.status);
-    if (!retryable || attempt === 3) throw new Error(`Gemini error ${res.status}: ${errText}`);
-    const wait = 2000 * 2 ** attempt + Math.random() * 1000;
+    if (!retryable || attempt === MAX_ATTEMPTS - 1) throw new Error(`Gemini error ${res.status}: ${errText}`);
+    const wait = backoff(attempt);
     console.warn(`  ! Gemini ${res.status}, retrying in ${Math.round(wait / 1000)}s...`);
     await sleep(wait);
   }
