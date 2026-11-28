@@ -32,6 +32,7 @@ export class Footage {
     private cacheDir: string,
     private mock = false,
     private avoid: string[] = [],
+    private region = "",
   ) {
     mkdirSync(cacheDir, { recursive: true });
   }
@@ -40,7 +41,10 @@ export class Footage {
     if (this.mock) return null;
     if (!footageSource()) throw new Error("No footage key: set PIXABAY_API_KEY (free at https://pixabay.com/api/docs/)");
 
-    const queries = [...keywords, keywords.slice(0, 2).join(" ")].filter(Boolean);
+    const plain = [...keywords, keywords.slice(0, 2).join(" ")].filter(Boolean);
+    // Try "India temple" before "temple" so local footage wins when the library has it.
+    const r = this.region.trim().toLowerCase();
+    const queries = [...(r ? keywords.filter(Boolean).map((k) => `${r} ${k}`) : []), ...plain];
     for (const q of queries) {
       // Keep clips whose tags match at least a third of the search words and nothing on the avoid list;
       // best match first, then clips already in the right shape (others get cropped).
@@ -74,6 +78,8 @@ export class Footage {
   private async pixabay(q: string): Promise<Candidate[]> {
     const key = process.env.PIXABAY_API_KEY;
     if (!key || this.limited.has("pixabay")) return [];
+    const cached = searchCache.get(`pixabay:${q}`);
+    if (cached) return cached;
     const url = `https://pixabay.com/api/videos/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(q.slice(0, 100))}` +
       `&video_type=film&safesearch=true&per_page=20`;
     const res = await fetch(url, { signal: AbortSignal.timeout(30_000) }).catch(() => null);
@@ -86,13 +92,15 @@ export class Footage {
     }
     type Size = { url: string; width: number; height: number };
     const { hits } = (await res.json()) as { hits?: { id: number; duration: number; tags?: string; videos: Record<string, Size> }[] };
-    return (hits ?? []).map((h) => ({
+    const found = (hits ?? []).map((h) => ({
       id: `pixabay-${h.id}`,
       duration: h.duration,
       tags: h.tags ?? "",
       files: Object.values(h.videos ?? {}).filter((s) => s?.url && s.width && s.height)
         .map((s) => ({ link: s.url, width: s.width, height: s.height })),
     }));
+    searchCache.set(`pixabay:${q}`, found);
+    return found;
   }
 
   private async pexels(q: string): Promise<Candidate[]> {
@@ -140,6 +148,13 @@ export class Footage {
   }
 }
 
+/** Search results for this run (Pixabay asks apps to cache; also saves calls when Shorts reuse keywords). */
+const searchCache = new Map<string, Candidate[]>();
+
+/** Vague words that should not, on their own, make a clip count as a match ("court building" needs "court"). */
+const VAGUE = new Set(["building", "buildings", "exterior", "interior", "outside", "inside", "night", "morning", "evening",
+  "day", "wide", "aerial", "scene", "background", "landscape", "people", "person", "man", "woman", "area", "place", "site",
+  "early", "old", "new", "modern", "large", "small", "top", "front"]);
 const STOP = new Set(["the", "and", "with", "for", "from", "into", "over", "close", "closeup", "view", "shot", "footage", "video", "of", "on", "in", "at", "a", "an"]);
 const words = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
 /** Loose word match: "protesters" matches "protest", "courtroom" matches "court". */
@@ -147,7 +162,9 @@ const same = (a: string, b: string) => a.slice(0, 5) === b.slice(0, 5) || a.star
 
 /** Share of the search words (ignoring filler words) that appear in the clip's tags, 0 to 1. */
 export function relevance(query: string, tags: string): number {
-  const q = words(query).filter((w) => w.length > 2 && !STOP.has(w));
+  const all = words(query).filter((w) => w.length > 2 && !STOP.has(w));
+  const specific = all.filter((w) => !VAGUE.has(w));
+  const q = specific.length ? specific : all;
   if (!q.length) return 1;
   const t = words(tags);
   return q.filter((w) => t.some((x) => x.length > 2 && same(w, x))).length / q.length;

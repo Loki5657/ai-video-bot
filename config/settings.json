@@ -25,7 +25,8 @@
     "fonts": {
       "English": "Noto Sans",
       "Telugu": "Noto Sans Telugu"
-    }
+    },
+    "footageRegion": "India"
   },
   "publish": {
     "autoPublish": false,
