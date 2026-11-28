@@ -234,7 +234,7 @@ async function main(): Promise<number> {
     })),
   } : undefined;
   if (book) {
-    if (!mock && !(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !process.env.POLLINATIONS_TOKEN) {
+    if (!mock && !(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !process.env.POLLINATIONS_TOKEN && !process.env.REPLICATE_API_TOKEN) {
       throw new Error("Kids videos need AI pictures: add the free Cloudflare keys CF_ACCOUNT_ID and CF_API_TOKEN (see docs/CHANNELS.md, \"Kids pictures\").");
     }
     console.log(`    Pictures: ${aiImageSource()} | Animation: ${book.animator.enabled ? `${animationProvider()} ${settings.video.animationResolution}, up to ${settings.video.maxAnimatedClips} clips (max ~$${(settings.video.maxAnimatedClips * pricePerClip(settings.video.animationResolution)).toFixed(2)})` : "off (add REPLICATE_API_TOKEN to animate)"}`);
@@ -279,6 +279,7 @@ async function main(): Promise<number> {
   if (book?.animator.made) {
     credits.push("Animation: made with AI (Wan 2.2)");
     console.log(`    Animated clips made: ${book.animator.made} (about $${(book.animator.made * pricePerClip(settings.video.animationResolution)).toFixed(2)})`);
+    if (book.ai.paid) console.log(`    Pictures made on Replicate: ${book.ai.paid} (about $${(book.ai.paid * 0.003).toFixed(2)})`);
   }
   if (book?.ai.count) credits.push(`Pictures: made with AI (${aiImageSource().replace(/ \(no account\)/, "")})`);
   if (allClips.some((c) => c?.kind === "video")) {
