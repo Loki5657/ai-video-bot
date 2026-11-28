@@ -97,7 +97,8 @@
         }
       ]
     },
-    "maxAnimatedClips": 12
+    "maxAnimatedClips": 15,
+    "animationResolution": "480p"
   },
   "publish": {
     "autoPublish": false

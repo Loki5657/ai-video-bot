@@ -50,7 +50,8 @@ Rules:
 - Simple words a 4-year-old understands, short sentences, a clear beginning, middle and happy ending. Show kindness, sharing, honesty, courage, curiosity.
 - Rhymes and poems must really rhyme and keep a steady, sing-along rhythm. Counting/alphabet videos must be correct.
 - Narration only: no stage directions, no emojis, no sound effects written out.
-- picture (every scene): a detailed description of the illustration to draw: the setting, which characters are in it (by name), what they do,
+- picture (every scene): a detailed description of the illustration to draw: the setting, which characters are in it (by name; AT MOST 2 or 3
+  characters per picture, the ones that matter in that moment, even if more are in the story), what they do,
   their expressions, time of day. Never any text, letters or numbers written in the picture.
 - visual_keywords: 2-3 simple stock-footage words for the scene (e.g. "rabbit meadow", "starry sky"), used only if a picture fails.
 - Tell it like a cartoon episode: mix narrator scenes with dialogue scenes. speaker = "narrator", or a character's name when that

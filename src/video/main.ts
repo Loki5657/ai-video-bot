@@ -8,7 +8,7 @@ import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
 import { addMusic, concat, renderScene, thumbnail, type Visual } from "./render";
 import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
-import { Animator, PRICE_PER_CLIP } from "./animate";
+import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
 import { speak, type Voice } from "./tts";
 
@@ -131,7 +131,8 @@ async function renderVideo(o: {
   const style: CaptionStyle = { ...o.layout, ...themeStyle(o.theme),
     // Kids: bright words in the video's colour with a thick white outline, at the bottom (like rhyme channels).
     // Card colours are checked for contrast, so box colour as text with the card's text colour as outline always reads well.
-    ...(o.book ? { capText: assColour(o.theme.boxColor), capOutline: assColour(o.theme.textColor), alignment: 2, marginV: Math.round(o.layout.height * 0.06) } : {}) };
+    ...(o.book ? { capText: assColour(o.theme.boxColor), capOutline: assColour(o.theme.textColor), alignment: 2, marginV: Math.round(o.layout.height * 0.06),
+      fontSize: Math.round(o.layout.fontSize * 1.3), wordsPerLine: Math.max(3, o.layout.wordsPerLine - 2) } : {}) };
   const voice = voiceFor(o.settings, o.language);
   const clips: (Visual | null)[] = [];
   const parts: string[] = [];
@@ -224,7 +225,7 @@ async function main(): Promise<number> {
   const book: Storybook | undefined = script.kind === "kids" ? {
     ai: new AiImages(join(workDir, "pictures"), mock), artStyle: script.artStyle ?? "soft watercolor children's book illustration",
     characters: script.characters ?? [], seed: seedFrom(script.title),
-    animator: new Animator(join(workDir, "animations"), mock ? 0 : settings.video.maxAnimatedClips),
+    animator: new Animator(join(workDir, "animations"), mock ? 0 : settings.video.maxAnimatedClips, settings.video.animationResolution),
     voices: new Map((script.characters ?? []).map((c, i) => {
       const pool = settings.video.characterVoices[script.language] ?? [];
       const cv = pool[i % Math.max(1, pool.length)];
@@ -236,7 +237,7 @@ async function main(): Promise<number> {
     if (!mock && !(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !process.env.POLLINATIONS_TOKEN) {
       throw new Error("Kids videos need AI pictures: add the free Cloudflare keys CF_ACCOUNT_ID and CF_API_TOKEN (see docs/CHANNELS.md, \"Kids pictures\").");
     }
-    console.log(`    Pictures: ${aiImageSource()} | Animation: ${book.animator.enabled ? `on, up to ${settings.video.maxAnimatedClips} clips (~$${(settings.video.maxAnimatedClips * PRICE_PER_CLIP).toFixed(2)})` : "off (add FAL_KEY to animate)"}`);
+    console.log(`    Pictures: ${aiImageSource()} | Animation: ${book.animator.enabled ? `${animationProvider()} ${settings.video.animationResolution}, up to ${settings.video.maxAnimatedClips} clips (max ~$${(settings.video.maxAnimatedClips * pricePerClip(settings.video.animationResolution)).toFixed(2)})` : "off (add REPLICATE_API_TOKEN to animate)"}`);
     console.log(`    Voices: ${[...book.voices].map(([n, v]) => `${n}=${v.edgeVoice}${v.pitch ? ` ${v.pitch}` : ""}`).join(", ")}`);
   }
   const mainTheme = await themeFor(script, script.language, settings, workDir);
@@ -277,7 +278,7 @@ async function main(): Promise<number> {
   const credits: string[] = [];
   if (book?.animator.made) {
     credits.push("Animation: made with AI (Wan 2.2)");
-    console.log(`    Animated clips made: ${book.animator.made} (about $${(book.animator.made * PRICE_PER_CLIP).toFixed(2)})`);
+    console.log(`    Animated clips made: ${book.animator.made} (about $${(book.animator.made * pricePerClip(settings.video.animationResolution)).toFixed(2)})`);
   }
   if (book?.ai.count) credits.push(`Pictures: made with AI (${aiImageSource().replace(/ \(no account\)/, "")})`);
   if (allClips.some((c) => c?.kind === "video")) {

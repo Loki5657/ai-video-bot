@@ -149,6 +149,15 @@ async function checkCloudflare(): Promise<Result> {
     : ["Kids pictures", false, `Cloudflare HTTP ${r.status}: ${JSON.stringify(r.body.errors ?? r.body).slice(0, 200)}`];
 }
 
+/** Kids animation: is the Replicate token valid? (Reads the account only; costs nothing.) */
+async function checkReplicate(): Promise<Result> {
+  const tok = process.env.REPLICATE_API_TOKEN;
+  if (!tok) return ["Animation", null, "REPLICATE_API_TOKEN not set (kids videos use pictures only)"];
+  const r = await json("https://api.replicate.com/v1/account", { headers: { Authorization: `Bearer ${tok}` } });
+  return r.status === 200 ? ["Animation", true, `Replicate account "${r.body.username}" works`]
+    : ["Animation", false, `Replicate HTTP ${r.status}: ${String(r.body.detail ?? "").slice(0, 160)}`];
+}
+
 /** Is image generation available on the Gemini key (free tier or not)? */
 async function checkImages(): Promise<Result[]> {
   const key = process.env.GEMINI_API_KEY;
@@ -176,7 +185,7 @@ async function checkImages(): Promise<Result[]> {
 const meta = await checkMeta();
 const results: Result[] = [await checkTts(), ...(await checkFootage()), await checkYoutube(), ...meta];
 if (uploadTest) results.push(...(await uploadChecks(uploadTest, meta)));
-results.push(await checkCloudflare());
+results.push(await checkCloudflare(), await checkReplicate());
 console.log("\nKey check:");
 for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(12)} ${detail}`);
 process.exit(results.some(([, ok]) => ok === false) ? 1 : 0);
