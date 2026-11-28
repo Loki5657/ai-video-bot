@@ -14,7 +14,10 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function rawCall(prompt: string, system: string | undefined, temperature: number): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL;
+  // Accept "models/xyz", surrounding quotes or stray whitespace when the ID is pasted from AI Studio.
+  const model = process.env.GEMINI_MODEL?.trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/^models\//, "");
   if (!key) throw new Error("GEMINI_API_KEY is missing. Add it to your .env file.");
   if (!model) {
     throw new Error("GEMINI_MODEL is missing. Copy the exact model ID from Google AI Studio into .env.");
