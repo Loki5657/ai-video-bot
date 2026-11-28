@@ -1,5 +1,4 @@
-import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
+import { ask, setSecret } from "./cli";
 
 // One-time helper: "npm run meta:setup"
 // Asks for your Meta App ID, App Secret and a user token from the Graph API Explorer,
@@ -10,37 +9,11 @@ import { createInterface } from "node:readline";
 const V = process.env.META_GRAPH_VERSION?.trim() || "v27.0";
 const NEEDED = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "business_management", "instagram_basic", "instagram_content_publish"];
 
-function ask(question: string, hidden = false): Promise<string> {
-  return new Promise((resolve) => {
-    const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-    if (hidden) {
-      // Print the question on its own line (readline clears the line it prompts on),
-      // then swallow everything readline echoes back so the pasted value never shows.
-      console.log(`${question}(paste it and press Enter; nothing will show)`);
-      (rl as unknown as { _writeToOutput: (s: string) => void })._writeToOutput = () => {};
-    }
-    rl.question(hidden ? "" : question, (answer) => {
-      rl.close();
-      if (hidden) console.log("  ✓ received");
-      resolve(answer.trim().replace(/^"|"$/g, ""));
-    });
-  });
-}
-
 async function get(path: string, params: Record<string, string>): Promise<Record<string, unknown>> {
   const res = await fetch(`https://graph.facebook.com/${V}/${path}?${new URLSearchParams(params)}`);
   const body = (await res.json()) as Record<string, unknown>;
   if (!res.ok || body.error) throw new Error((body.error as { message?: string })?.message ?? `HTTP ${res.status}`);
   return body;
-}
-
-function setSecret(name: string, value: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const gh = spawn("gh", ["secret", "set", name], { stdio: ["pipe", "inherit", "inherit"] });
-    gh.on("error", (e) => reject(new Error(`gh could not start: ${e.message}`)));
-    gh.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`gh secret set ${name} failed`))));
-    gh.stdin.end(value);
-  });
 }
 
 async function main() {

@@ -1,55 +1,83 @@
 import "dotenv/config";
+import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
+import { ask, setSecret } from "./cli";
 
-// One-time helper: run "npm run youtube:auth" on your computer with YT_CLIENT_ID and
-// YT_CLIENT_SECRET set (in .env). It opens Google's consent page and prints the
-// refresh token to save as the YT_REFRESH_TOKEN GitHub secret.
-
-const clientId = process.env.YT_CLIENT_ID;
-const clientSecret = process.env.YT_CLIENT_SECRET;
-if (!clientId || !clientSecret) {
-  console.error("Set YT_CLIENT_ID and YT_CLIENT_SECRET in .env first (see docs/SETUP.md).");
-  process.exit(1);
-}
+// One-time helper: "npm run youtube:auth"
+// Asks for the OAuth client ID and secret (Google Cloud > Google Auth Platform > Clients,
+// type "Desktop app"), opens Google's sign-in page, and saves YT_CLIENT_ID,
+// YT_CLIENT_SECRET and YT_REFRESH_TOKEN as GitHub secrets. Secrets are never printed.
 
 const port = 53682;
 const redirect = `http://127.0.0.1:${port}/callback`;
-const url =
-  "https://accounts.google.com/o/oauth2/v2/auth?" +
-  new URLSearchParams({
+
+async function main() {
+  console.log("YouTube setup for ai-video-bot. Nothing secret is shown on screen.\n");
+  console.log("Client ID and Client secret: Google Cloud > Google Auth Platform > Clients > your Desktop client.");
+  const clientId = process.env.YT_CLIENT_ID || (await ask("Client ID: "));
+  const clientSecret = process.env.YT_CLIENT_SECRET || (await ask("Client secret: ", true));
+  if (!clientId || !clientSecret) throw new Error("Both are needed.");
+
+  const state = randomBytes(16).toString("hex");
+  const url = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirect,
     response_type: "code",
     scope: "https://www.googleapis.com/auth/youtube.upload",
     access_type: "offline",
     prompt: "consent",
+    state,
   });
 
-const server = createServer(async (req, res) => {
-  const code = new URL(req.url ?? "/", redirect).searchParams.get("code");
-  if (!code) {
-    res.end("No code in the request.");
-    return;
-  }
-  const tok = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ code, client_id: clientId, client_secret: clientSecret, redirect_uri: redirect, grant_type: "authorization_code" }),
+  const refresh = await new Promise<string>((resolve, reject) => {
+    const server = createServer(async (req, res) => {
+      const q = new URL(req.url ?? "/", redirect).searchParams;
+      if (!q.get("code") && !q.get("error")) return res.end(); // e.g. favicon
+      server.close();
+      if (q.get("state") !== state) {
+        res.end("Something went wrong (state mismatch). Run it again.");
+        return reject(new Error("state mismatch"));
+      }
+      if (q.get("error")) {
+        res.end("Access was not allowed. Go back to the terminal.");
+        return reject(new Error(`Google said: ${q.get("error")}`));
+      }
+      const tok = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ code: q.get("code") ?? "", client_id: clientId, client_secret: clientSecret,
+          redirect_uri: redirect, grant_type: "authorization_code" }),
+      });
+      const data = (await tok.json()) as { refresh_token?: string; scope?: string; error?: string; error_description?: string };
+      if (!data.refresh_token) {
+        res.end("Failed. Go back to the terminal.");
+        return reject(new Error(`No refresh token: ${data.error_description ?? data.error ?? "unknown"}`));
+      }
+      if (!data.scope?.includes("youtube.upload")) {
+        res.end("Upload permission was not ticked. Go back to the terminal.");
+        return reject(new Error("The YouTube upload permission was not allowed. Run again and tick it."));
+      }
+      res.end("Done! You can close this tab and go back to the terminal.");
+      resolve(data.refresh_token);
+    });
+    server.on("error", reject);
+    server.listen(port, "127.0.0.1", () => {
+      console.log("\nOpening Google in your browser. Sign in with the account that owns your YouTube channel,");
+      console.log("pick the channel if asked, and allow access. If the browser does not open, use this link:\n");
+      console.log(url + "\n");
+      spawn("open", [url], { stdio: "ignore" }).on("error", () => {});
+    });
   });
-  const data = (await tok.json()) as { refresh_token?: string; error_description?: string };
-  if (data.refresh_token) {
-    res.end("Done. Go back to the terminal.");
-    console.log("\nYour refresh token (save it as the YT_REFRESH_TOKEN secret, keep it private):\n");
-    console.log(data.refresh_token + "\n");
-    console.log("Next: gh secret set YT_REFRESH_TOKEN   (and paste it)");
-  } else {
-    res.end("Failed, see the terminal.");
-    console.error("No refresh token returned:", data.error_description ?? data);
-  }
-  server.close();
-});
 
-server.listen(port, "127.0.0.1", () => {
-  console.log("Open this link in your browser and allow access with the Google account that owns the channel:\n");
-  console.log(url + "\n");
+  console.log("✓ YouTube access allowed\n\nSaving GitHub secrets...");
+  await setSecret("YT_CLIENT_ID", clientId);
+  await setSecret("YT_CLIENT_SECRET", clientSecret);
+  await setSecret("YT_REFRESH_TOKEN", refresh);
+  console.log("\nDone. Tell Claude, or run the \"Check keys\" workflow to test.");
+}
+
+main().catch((e: Error) => {
+  console.error("\nFAILED:", e.message);
+  process.exit(1);
 });

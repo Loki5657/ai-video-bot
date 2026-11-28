@@ -55,28 +55,21 @@ can also add it with `gh secret set PEXELS_API_KEY`; the bot then searches both.
 
 Uses the same Google Cloud project as step 1.
 
-1. **APIs & Services > Library**, enable **YouTube Data API v3**.
-2. **Google Auth Platform** (or **OAuth consent screen**): choose **External**, fill in
-   an app name and your email, and add your own Google account as a test user.
-3. **Publish the app** ("Publishing status" > **Publish app** / **In production**).
-   This matters: while the app is in "Testing", Google's login expires after 7 days and
-   uploads stop. You don't need Google's verification for your own channel; you'll just
-   see an "unverified app" warning once, click **Advanced > Go to ...**.
-4. **Credentials > Create credentials > OAuth client ID > Desktop app**. Copy the
-   client ID and client secret.
-5. On your computer, put them in `.env` in this folder:
-   ```
-   YT_CLIENT_ID=...
-   YT_CLIENT_SECRET=...
-   ```
-   then run `npm run youtube:auth`. Open the link it prints, sign in with the account
-   that owns your channel and allow access. It prints a refresh token.
-6. Save all three:
-   ```
-   gh secret set YT_CLIENT_ID
-   gh secret set YT_CLIENT_SECRET
-   gh secret set YT_REFRESH_TOKEN
-   ```
+1. Enable **YouTube Data API v3**:
+   https://console.cloud.google.com/apis/library/youtube.googleapis.com (no billing needed).
+2. **Google Auth Platform** (https://console.cloud.google.com/auth/overview) > **Get started**:
+   app name `ai-video-bot`, your email, Audience **External**, contact email, agree, Create.
+3. **Audience > Publish app** so the status is **In production**. This matters: while the
+   app is in "Testing", Google's login expires after 7 days and uploads stop. You don't need
+   Google's verification for your own channel; you'll see an "unverified app" warning once,
+   click **Advanced > Go to ai-video-bot (unsafe)**.
+4. **Clients > Create client > Desktop app** > Create. Keep the window with the
+   client ID and client secret open.
+5. In this folder run `npm run youtube:auth`. Paste the client ID and secret, sign in with
+   the account that owns your channel in the browser that opens, choose the channel, tick
+   the upload permission and allow. It saves `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and
+   `YT_REFRESH_TOKEN` as GitHub secrets. Nothing secret is shown.
+6. Test: **Actions > Check keys > Run workflow**.
 7. Verify your channel at https://www.youtube.com/verify (phone number). This allows
    custom thumbnails and videos over 15 minutes.
 
