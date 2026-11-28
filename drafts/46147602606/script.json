@@ -20,8 +20,8 @@
   ],
   "theme": {
     "font": "Lobster",
-    "text_color": "#FFF3D6",
-    "box_color": "#7A1E12",
+    "text_color": "#4A0E0E",
+    "box_color": "#FFD700",
     "size": "medium"
   },
   "sources": [
@@ -140,10 +140,10 @@
     }
   ],
   "long": {
-    "wordCount": 326,
+    "wordCount": 330,
     "scenes": [
       {
-        "text": "A single flame on a hilltop drew thousands of eyes on Saturday, November 28, 2026. The Karthigai Deepam was lit atop the Deepathoon, a stone pillar on Thiruparankundram hill in Madurai, Tamil Nadu, at five in the evening.",
+        "text": "One blazing flame roared to life on a hilltop and seized thousands of eyes on Saturday, November 28, 2026. The Karthigai Deepam was lit atop the Deepathoon, a stone pillar on Thiruparankundram hill in Madurai, Tamil Nadu, at five in the evening.",
         "visual_keywords": [
           "oil lamp flame",
           "hilltop temple",
@@ -325,5 +325,6 @@
     "issues": [],
     "warnings": []
   },
-  "modelCalls": 8
+  "modelCalls": 8,
+  "revisions": 1
 }
