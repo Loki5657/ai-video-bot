@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadFeeds, loadSettings } from "./config";
-import { callsUsed, setCallCap } from "./gemini";
+import { callsUsed, providerName, setCallCap } from "./gemini";
 import { fetchTopicNews } from "./news/fetch";
 import { fetchArticle } from "./news/article";
 import { pickStory } from "./news/pick";
@@ -24,7 +24,7 @@ async function main(): Promise<number> {
   const date = today.toISOString().slice(0, 10);
   const topic = topicArg ?? settings.topicsByWeekday[String(today.getUTCDay())];
   if (!topic) throw new Error("No topic set for today in config/settings.json");
-  console.log(`\n== ${date} | topic: ${topic} | language: ${settings.language}${dryRun ? " | DRY RUN" : ""}`);
+  console.log(`\n== ${date} | topic: ${topic} | language: ${settings.language} | model: ${providerName()}${dryRun ? " | DRY RUN" : ""}`);
 
   // 1. News
   console.log("1/6 Fetching news...");

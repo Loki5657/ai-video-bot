@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { z } from "zod";
 
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
@@ -12,7 +13,76 @@ export const callsUsed = (): number => used;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// Which model provider to use: "claude" runs the Claude Code CLI on your Claude subscription
+// (needs CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`); "gemini" uses the Gemini API.
+const provider = (): "claude" | "gemini" =>
+  (process.env.LLM_PROVIDER ?? (process.env.CLAUDE_CODE_OAUTH_TOKEN ? "claude" : "gemini")).trim().toLowerCase() ===
+  "claude"
+    ? "claude"
+    : "gemini";
+
+export const providerName = (): string =>
+  provider() === "claude" ? `Claude (${process.env.CLAUDE_MODEL?.trim() || "opus"})` : `Gemini (${process.env.GEMINI_MODEL?.trim()})`;
+
+interface CliResult {
+  ok: boolean;
+  text: string;
+}
+
+function runClaudeCli(prompt: string, system: string | undefined): Promise<CliResult> {
+  const args = [
+    "-p",
+    "--output-format", "json",
+    "--model", process.env.CLAUDE_MODEL?.trim() || "opus",
+    "--tools", "", // no file, shell or web access: text in, text out
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--system-prompt",
+    `${system ?? "You are a careful assistant."}\n\nReply with ONLY the requested JSON. No prose, no code fences.`,
+  ];
+  return new Promise((resolve) => {
+    const child = spawn("claude", args, { stdio: ["pipe", "pipe", "pipe"], timeout: 600_000 });
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (err += d));
+    child.on("error", (e) =>
+      resolve({ ok: false, text: `could not start the claude CLI (${e.message}). Install it with: npm i -g @anthropic-ai/claude-code` }),
+    );
+    child.on("close", (code) => {
+      try {
+        const r = JSON.parse(out) as { is_error?: boolean; result?: string; subtype?: string };
+        if (!r.is_error && r.result) return resolve({ ok: true, text: r.result });
+        resolve({ ok: false, text: `${r.subtype ?? "error"}: ${(r.result ?? err).slice(0, 300)}` });
+      } catch {
+        resolve({ ok: false, text: `exit ${code}: ${(err || out).slice(0, 300)}` });
+      }
+    });
+    child.stdin.end(prompt);
+  });
+}
+
+async function claudeCall(prompt: string, system: string | undefined): Promise<string> {
+  const MAX_ATTEMPTS = 4;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    if (used >= cap) {
+      throw new Error(`Model call cap reached (${cap} per run). Raise maxGeminiCallsPerRun if your quota allows.`);
+    }
+    const r = await runClaudeCli(prompt, system);
+    if (r.ok) {
+      used++;
+      return r.text;
+    }
+    if (attempt === MAX_ATTEMPTS - 1) throw new Error(`Claude CLI failed: ${r.text}`);
+    const wait = Math.min(10_000 * 2 ** attempt, 60_000);
+    console.warn(`  ! Claude CLI failed (${r.text.slice(0, 120)}), retrying in ${wait / 1000}s...`);
+    await sleep(wait);
+  }
+  throw new Error("Unreachable");
+}
+
 async function rawCall(prompt: string, system: string | undefined, temperature: number): Promise<string> {
+  if (provider() === "claude") return claudeCall(prompt, system);
   const key = process.env.GEMINI_API_KEY;
   // Accept "models/xyz", surrounding quotes or stray whitespace when the ID is pasted from AI Studio.
   const model = process.env.GEMINI_MODEL?.trim()

@@ -27,11 +27,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
       - name: Generate script
         id: gen
         continue-on-error: true
         run: npm run script
         env:
+          # "claude" = your Claude subscription via CLAUDE_CODE_OAUTH_TOKEN; "gemini" = Gemini API
+          LLM_PROVIDER: claude
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
 
