@@ -36,10 +36,14 @@ export async function checkScripts(
   const allText = [...longScenes, ...short.scenes].map((s) => s.text).join(" ");
   if (topic === "crime") {
     const factText = facts.facts.map((f) => f.claim).join(" ").toLowerCase();
+    // Check sentence by sentence and skip careful disclaimers such as
+    // "innocent until proven guilty" or "he has not been convicted".
+    const negation = /\b(not|no|never|until|innocent|unless|yet to be|n't)\b|n't\b/;
+    const sentences = allText.toLowerCase().split(/(?<=[.!?])\s+/);
     for (const word of ["guilty", "convicted", "murderer", "criminal mastermind"]) {
-      if (allText.toLowerCase().includes(word) && !factText.includes(word)) {
-        issues.push(`Crime script uses "${word}", which is not in the verified facts.`);
-      }
+      if (factText.includes(word)) continue;
+      const bad = sentences.find((s) => s.includes(word) && !negation.test(s));
+      if (bad) issues.push(`Crime script uses "${word}", which is not in the verified facts: "${bad.slice(0, 160)}"`);
     }
   }
 
