@@ -130,7 +130,8 @@ async function renderVideo(o: {
   const fontsDir = join(o.workDir, "fonts");
   const style: CaptionStyle = { ...o.layout, ...themeStyle(o.theme),
     // Kids: bright words in the video's colour with a thick white outline, at the bottom (like rhyme channels).
-    ...(o.book ? { capText: assColour(o.theme.boxColor), capOutline: "&H00FFFFFF", alignment: 2, marginV: Math.round(o.layout.height * 0.06) } : {}) };
+    // Card colours are checked for contrast, so box colour as text with the card's text colour as outline always reads well.
+    ...(o.book ? { capText: assColour(o.theme.boxColor), capOutline: assColour(o.theme.textColor), alignment: 2, marginV: Math.round(o.layout.height * 0.06) } : {}) };
   const voice = voiceFor(o.settings, o.language);
   const clips: (Visual | null)[] = [];
   const parts: string[] = [];
