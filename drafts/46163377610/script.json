@@ -1,0 +1,446 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-28",
+  "topic": "story",
+  "language": "Telugu",
+  "title": "నలుగురు స్నేహితుల ఇసుక కోట",
+  "description": "నలుగురు ముద్దు స్నేహితులు బీచ్‌లో కలిసి ఇసుక కోట కట్టే ఆనందకరమైన కథ. పిల్లలకు కలిసి పంచుకోవడం, సహాయం చేయడం నేర్పుతుంది. ప్రకాశవంతమైన రంగులతో, మెత్తని మాటలతో చిన్నారులకు ఇష్టమైన వీడియో.\n\nMoral: కలిసి పనిచేస్తే ఏదైనా సాధ్యం\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "పిల్లల కథ",
+    "ఇసుక కోట",
+    "బీచ్",
+    "స్నేహం",
+    "పంచుకోవడం",
+    "డిబ్బీ",
+    "ఫిబ్",
+    "బన్నీ",
+    "టికీ",
+    "తెలుగు కథలు",
+    "చిన్నారులు",
+    "కలిసి పని"
+  ],
+  "theme": {
+    "font": "Timmana",
+    "text_color": "#FF4E8A",
+    "box_color": "#FFF4C2",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like CGI, cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny beach daylight, blue sky with soft clouds",
+  "characters": [
+    {
+      "name": "డిబ్బీ",
+      "name_en": "Dibby",
+      "look": "small fluffy yellow duckling, big shiny black eyes, tiny orange beak and orange webbed feet, wears a little blue sun hat, cheerful"
+    },
+    {
+      "name": "ఫిబ్",
+      "name_en": "Fib",
+      "look": "small round green frog, big shiny eyes, smooth shiny skin, pink cheeks, wears tiny red swim shorts, happy smile"
+    },
+    {
+      "name": "బన్నీ",
+      "name_en": "Bunny",
+      "look": "soft white baby rabbit, long floppy ears, big shiny brown eyes, pink nose, tiny cotton tail, wears a yellow flower tucked behind ear"
+    },
+    {
+      "name": "టికీ",
+      "name_en": "Tiki",
+      "look": "little orange tiger cub, soft black stripes, big shiny green eyes, round fluffy cheeks, small paws, wears a green beach scarf, playful"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "బీచ్‌కు వెళ్లారు",
+      "happens": "డిబ్బీ, ఫిబ్, బన్నీ, టికీ ఎండ బీచ్‌కు వచ్చి, అలలు చూసి సంతోషంగా ఇసుక కోట కట్టాలని నిర్ణయించుకుంటారు."
+    },
+    {
+      "title": "కలిసి కడతారు",
+      "happens": "ఫిబ్ ఇసుక తవ్వుతాడు, డిబ్బీ నీళ్లు తెస్తుంది, బన్నీ గోడలు చేస్తుంది, టికీ శంకులతో అలంకరిస్తాడు. అందరూ కలిసి పని పంచుకుంటారు."
+    },
+    {
+      "title": "చిన్న సమస్య",
+      "happens": "ఒక అల వచ్చి కోట కొంచెం కూలిపోతుంది. నలుగురూ బాధపడకుండా, మళ్లీ కలిసి సరిచేసి ఇంకా పెద్ద కోట కడతారు."
+    },
+    {
+      "title": "సంతోష ముగింపు",
+      "happens": "అందమైన ఇసుక కోట పూర్తవుతుంది. నలుగురు స్నేహితులు చప్పట్లు కొట్టి, కలిసి పనిచేస్తే ఏదైనా చేయగలమని నేర్చుకుంటారు."
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 108,
+    "scenes": [
+      {
+        "text": "ఈ రోజు నలుగురు స్నేహితులు బీచ్‌కు వచ్చారు! వాళ్లు ఏం కడతారో తెలుసా? చూద్దాం రండి!",
+        "visual_keywords": [
+          "sunny beach",
+          "blue sea"
+        ],
+        "picture": "Sunny beach with blue sea and soft clouds. Dibby the yellow duckling in blue sun hat and Tiki the orange tiger cub in green scarf run on golden sand, happy faces",
+        "speaker": "narrator",
+        "motion": "Dibby and Tiki run on the sand, waves roll gently behind them",
+        "card": null
+      },
+      {
+        "text": "చూడండి! ఎంత పెద్ద అలలు! మనం ఇసుకతో ఒక పెద్ద కోట కడదామా?",
+        "visual_keywords": [
+          "ocean waves",
+          "beach sand"
+        ],
+        "picture": "Dibby the duckling points happily at the waves. Bunny the white rabbit with yellow flower behind ear stands beside her, big shiny eyes wide with joy",
+        "speaker": "డిబ్బీ",
+        "motion": "Dibby points at the sea, Bunny's ears bounce with excitement",
+        "card": null
+      },
+      {
+        "text": "అవును! అందరం కలిసి కడదాం! నేను ఇసుక తవ్వుతా. రండి పని మొదలుపెడదాం!",
+        "visual_keywords": [
+          "digging sand",
+          "beach"
+        ],
+        "picture": "Fib the green frog in red swim shorts digs sand with tiny paws, pink cheeks smiling. Tiki the tiger cub watches eagerly nearby",
+        "speaker": "ఫిబ్",
+        "motion": "Fib digs sand happily, little sand piles form around him",
+        "card": null
+      },
+      {
+        "text": "ఫిబ్ ఇసుక తవ్వాడు. డిబ్బీ చిన్న బకెట్‌లో నీళ్లు తెచ్చింది. అందరూ తమ పని చేశారు.",
+        "visual_keywords": [
+          "water bucket",
+          "wet sand"
+        ],
+        "picture": "Dibby the duckling carries a small blue bucket of water, waddling on her orange feet. Fib the frog waits by a pile of wet sand, both smiling",
+        "speaker": "narrator",
+        "motion": "Dibby waddles with the water bucket, water splashes gently",
+        "card": "కలిసి పని చేద్దాం"
+      },
+      {
+        "text": "నేను గోడలు చేస్తా! టికీ, నువ్వు అందమైన శంకులతో అలంకరించు!",
+        "visual_keywords": [
+          "sandcastle",
+          "seashells"
+        ],
+        "picture": "Bunny the rabbit pats sand into castle walls with soft paws. Tiki the tiger cub places pretty seashells on the walls, both grinning",
+        "speaker": "బన్నీ",
+        "motion": "Bunny pats the walls, Tiki presses shiny shells onto the castle",
+        "card": null
+      },
+      {
+        "text": "అయ్యో! ఒక పెద్ద అల వచ్చి కోటను కొంచెం కూల్చేసింది. నలుగురూ ఆగిపోయారు.",
+        "visual_keywords": [
+          "wave splash",
+          "sandcastle"
+        ],
+        "picture": "A gentle wave washes over part of the sandcastle. Dibby and Bunny look surprised as a corner of the castle crumbles, soft worried faces",
+        "speaker": "narrator",
+        "motion": "A wave rolls in and a part of the castle gently crumbles",
+        "card": null
+      },
+      {
+        "text": "బాధపడకండి, స్నేహితులారా! మళ్లీ కలిసి సరిచేద్దాం. ఈసారి ఇంకా పెద్దది కడదాం!",
+        "visual_keywords": [
+          "happy tiger",
+          "beach"
+        ],
+        "picture": "Tiki the tiger cub smiles bravely, paw raised. Fib the frog beside him nods happily, both ready to rebuild the castle",
+        "speaker": "టికీ",
+        "motion": "Tiki raises his paw cheerfully, Fib nods and smiles",
+        "card": null
+      },
+      {
+        "text": "అందరూ మళ్లీ కలిసి పని చేశారు. ఈసారి కోట ఇంకా పెద్దదిగా, ఇంకా అందంగా తయారైంది!",
+        "visual_keywords": [
+          "big sandcastle",
+          "happy friends"
+        ],
+        "picture": "A big beautiful sandcastle with tall towers and shells. All four friends work together around it, bright happy faces in sunny light",
+        "speaker": "narrator",
+        "motion": "The four friends pat and decorate the big castle together",
+        "card": null
+      },
+      {
+        "text": "హుర్రే! మన కోట తయారైంది! చూడండి ఎంత అందంగా ఉందో!",
+        "visual_keywords": [
+          "clapping",
+          "sandcastle"
+        ],
+        "picture": "Fib the frog claps his paws with joy next to the finished sandcastle. Bunny the rabbit claps too, flower bright behind her ear",
+        "speaker": "ఫిబ్",
+        "motion": "Fib and Bunny clap their paws, tiny sand sparkles fly up",
+        "card": null
+      },
+      {
+        "text": "కలిసి పనిచేస్తే ఏదైనా సాధ్యం! మనం చేశాం!",
+        "visual_keywords": [
+          "friends cheering",
+          "sunny beach"
+        ],
+        "picture": "All four friends Dibby, Fib, Bunny and Tiki stand together beside the grand sandcastle, cheering with big smiles under the blue sky",
+        "speaker": "డిబ్బీ",
+        "motion": "The four friends jump and cheer together, waves sparkle behind",
+        "card": "కలిసి పనిచేస్తే ఏదైనా సాధ్యం"
+      },
+      {
+        "text": "చూశారా పిల్లలూ, కలిసి పనిచేస్తే ఎంత బాగుంటుందో! తదుపరి కథ కూడా చూద్దాం, రండి!",
+        "visual_keywords": [
+          "sunset beach",
+          "waving goodbye"
+        ],
+        "picture": "Sunset beach, the four friends wave goodbye happily beside their beautiful sandcastle, warm golden light and soft clouds",
+        "speaker": "narrator",
+        "motion": "The four friends wave their paws goodbye as the sun sets",
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 62,
+    "hook": "నలుగురు స్నేహితులు బీచ్‌లో ఏం కడతారో తెలుసా?",
+    "scenes": [
+      {
+        "text": "ఈ రోజు నలుగురు స్నేహితులు బీచ్‌కు వచ్చారు! బంగారు ఇసుకలో పరుగెత్తుతూ ఎంత సంతోషంగా ఉన్నారో చూడండి!",
+        "card": null,
+        "picture": "Sunny beach with blue sea and soft clouds. Dibby the yellow duckling in blue sun hat and Tiki the orange tiger cub in green scarf run on golden sand, happy faces",
+        "motion": "Dibby and Tiki run on the sand, waves roll gently behind them",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "sunny beach",
+          "blue sea"
+        ],
+        "photo": null
+      },
+      {
+        "text": "చూడండి! ఎంత పెద్ద అలలు! మనం ఇసుకతో ఒక పెద్ద కోట కడదామా?",
+        "card": "పెద్ద కోట కడదామా?",
+        "picture": "Dibby the duckling points happily at the waves. Bunny the white rabbit with yellow flower behind ear stands beside her, big shiny eyes wide with joy",
+        "motion": "Dibby points at the sea, Bunny's ears bounce with excitement",
+        "speaker": "Dibby",
+        "visual_keywords": [
+          "ocean waves",
+          "beach sand"
+        ],
+        "photo": null
+      },
+      {
+        "text": "అవును! అందరం కలిసి కడదాం! నేను ఇసుక తవ్వుతా. రండి పని మొదలుపెడదాం!",
+        "card": null,
+        "picture": "Fib the green frog in red swim shorts digs sand with tiny paws, pink cheeks smiling. Tiki the tiger cub watches eagerly nearby",
+        "motion": "Fib digs sand happily, little sand piles form around him",
+        "speaker": "Fib",
+        "visual_keywords": [
+          "digging sand",
+          "beach"
+        ],
+        "photo": null
+      },
+      {
+        "text": "ఫిబ్ ఇసుక తవ్వాడు. డిబ్బీ బకెట్‌లో నీళ్లు తెచ్చింది. అందరూ తమ పని చేశారు.",
+        "card": null,
+        "picture": "Dibby the duckling carries a small blue bucket of water, waddling on her orange feet. Fib the frog waits by a pile of wet sand, both smiling",
+        "motion": "Dibby waddles with the water bucket, water splashes gently",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "water bucket",
+          "wet sand"
+        ],
+        "photo": null
+      },
+      {
+        "text": "నేను గోడలు చేస్తా! టికీ, నువ్వు అందమైన శంకులతో అలంకరించు!",
+        "card": null,
+        "picture": "Bunny the rabbit pats sand into castle walls with soft paws. Tiki the tiger cub places pretty seashells on the walls, both grinning",
+        "motion": "Bunny pats the walls, Tiki presses shiny shells onto the castle",
+        "speaker": "Bunny",
+        "visual_keywords": [
+          "sandcastle",
+          "seashells"
+        ],
+        "photo": null
+      },
+      {
+        "text": "మరి వాళ్ల కోట ఎలా తయారైందో? పూర్తి కథ మా ఛానెల్‌లో చూడండి!",
+        "card": null,
+        "picture": "Bunny the rabbit pats sand into castle walls with soft paws. Tiki the tiger cub places pretty seashells on the walls, both grinning",
+        "motion": "Bunny pats the walls, Tiki presses shiny shells onto the castle",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "sandcastle",
+          "seashells"
+        ],
+        "photo": null
+      }
+    ],
+    "caption": "చిన్నారులు కలిసి ఇసుక కోట కట్టే ముద్దు ముద్దు కథ. పూర్తి వీడియో మా ఛానెల్‌లో చూడండి.",
+    "hashtags": [
+      "తెలుగుకథలు",
+      "పిల్లలవీడియో",
+      "బీచ్కథ",
+      "ఇసుకకోట",
+      "స్నేహం",
+      "మైకిడ్స్ఛానెల్"
+    ]
+  },
+  "moreShorts": [
+    {
+      "wordCount": 48,
+      "hook": "అయ్యో! పెద్ద అల వచ్చి కోటను కూల్చింది!",
+      "scenes": [
+        {
+          "text": "నలుగురూ కలిసి అందమైన ఇసుక కోట కడుతున్నారు. అంతలో ఒక పెద్ద అల వచ్చింది!",
+          "card": null,
+          "picture": "Bunny the rabbit pats sand into castle walls with soft paws. Tiki the tiger cub places pretty seashells on the walls, both grinning",
+          "motion": "Bunny pats the walls, Tiki presses shiny shells onto the castle",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "sandcastle",
+            "seashells"
+          ],
+          "photo": null
+        },
+        {
+          "text": "అయ్యో! అల వచ్చి కోటను కొంచెం కూల్చేసింది. నలుగురూ ఆగిపోయారు.",
+          "card": "అయ్యో!",
+          "picture": "A gentle wave washes over part of the sandcastle. Dibby and Bunny look surprised as a corner of the castle crumbles, soft worried faces",
+          "motion": "A wave rolls in and a part of the castle gently crumbles",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "wave splash",
+            "sandcastle"
+          ],
+          "photo": null
+        },
+        {
+          "text": "బాధపడకండి, స్నేహితులారా! మళ్లీ కలిసి సరిచేద్దాం. ఈసారి ఇంకా పెద్దది కడదాం!",
+          "card": null,
+          "picture": "Tiki the tiger cub smiles bravely, paw raised. Fib the frog beside him nods happily, both ready to rebuild the castle",
+          "motion": "Tiki raises his paw cheerfully, Fib nods and smiles",
+          "speaker": "Tiki",
+          "visual_keywords": [
+            "happy tiger",
+            "beach"
+          ],
+          "photo": null
+        },
+        {
+          "text": "అందరూ మళ్లీ కలిసి పని చేశారు. ఈసారి కోట ఇంకా పెద్దదిగా, ఇంకా అందంగా తయారైంది!",
+          "card": null,
+          "picture": "A big beautiful sandcastle with tall towers and shells. All four friends work together around it, bright happy faces in sunny light",
+          "motion": "The four friends pat and decorate the big castle together",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "big sandcastle",
+            "happy friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "హుర్రే! మన కోట తయారైంది! చూడండి ఎంత అందంగా ఉందో!",
+          "card": "హుర్రే!",
+          "picture": "Fib the frog claps his paws with joy next to the finished sandcastle. Bunny the rabbit claps too, flower bright behind her ear",
+          "motion": "Fib and Bunny clap their paws, tiny sand sparkles fly up",
+          "speaker": "Fib",
+          "visual_keywords": [
+            "clapping",
+            "sandcastle"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "అల కోటను కూల్చినా స్నేహితులు ధైర్యంగా మళ్లీ కట్టారు. చిన్నారులకు ధైర్యం నేర్పే చక్కని క్షణం.",
+      "hashtags": [
+        "తెలుగుకథలు",
+        "పిల్లలవీడియో",
+        "ధైర్యం",
+        "ఇసుకకోట",
+        "బీచ్కథ",
+        "స్నేహం",
+        "మైకిడ్స్ఛానెల్"
+      ]
+    },
+    {
+      "wordCount": 38,
+      "hook": "కలిసి పనిచేస్తే ఏదైనా సాధ్యం!",
+      "scenes": [
+        {
+          "text": "కోట కూలిపోయినా నలుగురు స్నేహితులు బాధపడలేదు. మళ్లీ కలిసి పని మొదలుపెట్టారు.",
+          "card": null,
+          "picture": "Tiki the tiger cub smiles bravely, paw raised. Fib the frog beside him nods happily, both ready to rebuild the castle",
+          "motion": "Tiki raises his paw cheerfully, Fib nods and smiles",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "happy tiger",
+            "beach"
+          ],
+          "photo": null
+        },
+        {
+          "text": "అందరూ కలిసి కష్టపడ్డారు. ఈసారి కోట ఇంకా పెద్దదిగా, ఇంకా అందంగా తయారైంది!",
+          "card": null,
+          "picture": "A big beautiful sandcastle with tall towers and shells. All four friends work together around it, bright happy faces in sunny light",
+          "motion": "The four friends pat and decorate the big castle together",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "big sandcastle",
+            "happy friends"
+          ],
+          "photo": null
+        },
+        {
+          "text": "హుర్రే! మనం కలిసి ఇంత అందమైన కోట కట్టాం!",
+          "card": null,
+          "picture": "Fib the frog claps his paws with joy next to the finished sandcastle. Bunny the rabbit claps too, flower bright behind her ear",
+          "motion": "Fib and Bunny clap their paws, tiny sand sparkles fly up",
+          "speaker": "Bunny",
+          "visual_keywords": [
+            "clapping",
+            "sandcastle"
+          ],
+          "photo": null
+        },
+        {
+          "text": "కలిసి పనిచేస్తే ఏదైనా సాధ్యం! మనం చేశాం!",
+          "card": "కలిసి పనిచేస్తే సాధ్యం!",
+          "picture": "All four friends Dibby, Fib, Bunny and Tiki stand together beside the grand sandcastle, cheering with big smiles under the blue sky",
+          "motion": "The four friends jump and cheer together, waves sparkle behind",
+          "speaker": "Tiki",
+          "visual_keywords": [
+            "friends cheering",
+            "sunny beach"
+          ],
+          "photo": null
+        },
+        {
+          "text": "చూశారా పిల్లలూ, కలిసి పనిచేస్తే ఎంత బాగుంటుందో!",
+          "card": null,
+          "picture": "Sunset beach, the four friends wave goodbye happily beside their beautiful sandcastle, warm golden light and soft clouds",
+          "motion": "The four friends wave their paws goodbye as the sun sets",
+          "speaker": "narrator",
+          "visual_keywords": [
+            "sunset beach",
+            "waving goodbye"
+          ],
+          "photo": null
+        }
+      ],
+      "caption": "కలిసి పనిచేస్తే కష్టమైనా సులువవుతుంది అని నేర్పే చిట్టి కథ. పిల్లలకు ఐక్యత విలువ తెలియజేస్తుంది.",
+      "hashtags": [
+        "తెలుగుకథలు",
+        "పిల్లలవీడియో",
+        "ఐక్యత",
+        "కలిసిపనిచేద్దాం",
+        "బీచ్కథ",
+        "స్నేహం",
+        "మంచికథ",
+        "మైకిడ్స్ఛానెల్"
+      ]
+    }
+  ],
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 4
+}
