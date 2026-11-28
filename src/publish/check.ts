@@ -136,7 +136,20 @@ async function uploadChecks(file: string, meta: Result[]): Promise<Result[]> {
   return out;
 }
 
-/** Kids videos need AI pictures: is image generation available on the Gemini key (free tier or not)? */
+/** Kids pictures: Cloudflare Workers AI (free daily allowance). */
+async function checkCloudflare(): Promise<Result> {
+  const { CF_ACCOUNT_ID: acct, CF_API_TOKEN: tok } = process.env;
+  if (!acct || !tok) return ["Kids pictures", null, "CF_ACCOUNT_ID / CF_API_TOKEN not set"];
+  const r = await json(`https://api.cloudflare.com/client/v4/accounts/${acct}/ai/run/@cf/black-forest-labs/flux-1-schnell`, {
+    method: "POST", headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt: "a cute cartoon sun", steps: 1 }),
+  });
+  const img = (r.body.result as { image?: string } | undefined)?.image;
+  return img ? ["Kids pictures", true, `Cloudflare made a test picture (${Math.round((img.length * 3) / 4 / 1024)} KB)`]
+    : ["Kids pictures", false, `Cloudflare HTTP ${r.status}: ${JSON.stringify(r.body.errors ?? r.body).slice(0, 200)}`];
+}
+
+/** Is image generation available on the Gemini key (free tier or not)? */
 async function checkImages(): Promise<Result[]> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return [["AI images", null, "GEMINI_API_KEY not set"]];
@@ -163,7 +176,7 @@ async function checkImages(): Promise<Result[]> {
 const meta = await checkMeta();
 const results: Result[] = [await checkTts(), ...(await checkFootage()), await checkYoutube(), ...meta];
 if (uploadTest) results.push(...(await uploadChecks(uploadTest, meta)));
-results.push(...(await checkImages()));
+results.push(await checkCloudflare());
 console.log("\nKey check:");
 for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(12)} ${detail}`);
 process.exit(results.some(([, ok]) => ok === false) ? 1 : 0);
