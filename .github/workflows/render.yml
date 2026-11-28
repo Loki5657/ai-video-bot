@@ -1,0 +1,110 @@
+name: Render draft
+# Started by the Studio app: applies your feedback to a draft script (drafts/<id>/script.json)
+# and/or makes the video from it. Never posts anything.
+run-name: "draft ${{ inputs.draft }} | ${{ inputs.feedback != '' && 'feedback, ' || '' }}${{ inputs.make }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: "Draft id (folder name in drafts/)"
+        type: string
+        required: true
+      make:
+        description: "What to make after the changes"
+        type: choice
+        options: [everything, shorts only, long video only, script only]
+        default: everything
+      feedback:
+        description: "Optional: what to change (the AI rewrites the script)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write                # saves the changed draft back to the repo
+
+concurrency:
+  group: render-${{ inputs.draft }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+
+      - name: Check the draft
+        env:
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          [[ "$DRAFT" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "Bad draft id"; exit 1; }
+          [ -f "drafts/$DRAFT/script.json" ] || { echo "drafts/$DRAFT/script.json not found"; exit 1; }
+
+      - name: Pick channel (from the draft)
+        id: ch
+        run: npx tsx src/channels.ts pick
+        env:
+          SCRIPT_FILE: drafts/${{ inputs.draft }}/script.json
+
+      - name: Install Claude Code CLI
+        if: inputs.feedback != ''
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Apply feedback
+        id: rev
+        if: inputs.feedback != ''
+        run: npx tsx src/revise.ts "--draft=$DRAFT"
+        env:
+          DRAFT: ${{ inputs.draft }}
+          FEEDBACK: ${{ inputs.feedback }}
+          CHANNEL: ${{ steps.ch.outputs.id }}
+          LLM_PROVIDER: claude
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+
+      - name: Save the draft
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A drafts
+          git diff --cached --quiet || (git commit -m "Draft ${{ inputs.draft }}: feedback applied" && git pull --rebase -q && git push)
+
+      - name: Install video tools
+        if: inputs.make != 'script only'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+          pipx install edge-tts==7.3.1 > /dev/null
+
+      - name: Make videos
+        if: inputs.make != 'script only'
+        run: npx tsx src/video/main.ts "--script=drafts/$DRAFT/script.json" ${{ inputs.make == 'shorts only' && '--shorts-only' || inputs.make == 'long video only' && '--long-only' || '' }}
+        env:
+          DRAFT: ${{ inputs.draft }}
+          CHANNEL: ${{ steps.ch.outputs.id }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+
+      - name: Keep the videos
+        if: inputs.make != 'script only'
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          retention-days: 3
+          path: |
+            out/*/*.mp4
+            out/*/*.jpg
+            out/*/*.txt
+            out/*/publish.json
+          if-no-files-found: ignore

@@ -1,6 +1,6 @@
 import { execFile, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { homedir } from "node:os";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -135,6 +135,89 @@ async function download(runId: string, channel: string) {
   return videosIn(folder, channel, runId);
 }
 
+// --- drafts: every script is saved in drafts/<id>/ (id = the run that wrote it) -----------------
+const DRAFTS = join(ROOT, "drafts");
+let gitQueue: Promise<unknown> = Promise.resolve();
+/** Git steps one at a time (the page may ask for two things at once). */
+const serial = <T>(fn: () => Promise<T>): Promise<T> => {
+  const next = gitQueue.then(fn, fn);
+  gitQueue = next.catch(() => {});
+  return next;
+};
+let lastPull = 0;
+const pull = () => serial(async () => {
+  if (Date.now() - lastPull < 15_000) return;
+  await git("pull", "--rebase", "--autostash", "-q").catch(() => {});
+  lastPull = Date.now();
+});
+
+const draftFile = (id: string) => {
+  if (!/^[\w-]+$/.test(id)) throw new Error("Bad draft id");
+  const ok = join(DRAFTS, id, "script.json");
+  const rejected = join(DRAFTS, id, "script.rejected.json");
+  return existsSync(ok) ? ok : existsSync(rejected) ? rejected : null;
+};
+
+async function drafts(channel: string) {
+  await pull();
+  if (!existsSync(DRAFTS)) return [];
+  return readdirSync(DRAFTS).filter((id) => draftFile(id)).map((id) => {
+    const f = draftFile(id)!;
+    const s = JSON.parse(readFileSync(f, "utf8"));
+    return { id, channel: s.channel ?? "news", title: s.title, date: s.date, kind: s.kind ?? s.topic, revisions: s.revisions ?? 0,
+      rejected: f.endsWith("rejected.json"), issues: s.safety?.issues ?? [] };
+  }).filter((d) => !channel || d.channel === channel).sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true })).slice(0, 40);
+}
+
+async function draft(id: string) {
+  await pull();
+  const f = draftFile(id);
+  if (!f) throw new Error("Draft not found (it may still be writing).");
+  const history = existsSync(join(DRAFTS, id, "history.jsonl"))
+    ? readFileSync(join(DRAFTS, id, "history.jsonl"), "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const renders = (JSON.parse(await gh("run", "list", "--workflow", "render.yml", "--limit", "60", "--json",
+    "databaseId,displayTitle,status,conclusion,createdAt,url")) as { displayTitle: string }[])
+    .filter((r) => r.displayTitle.startsWith(`draft ${id} |`));
+  const first = JSON.parse(await gh("run", "view", id, "--json", "databaseId,displayTitle,status,conclusion,createdAt,url").catch(() => "null"));
+  const script = JSON.parse(readFileSync(f, "utf8"));
+  const runs = [...renders, ...(first ? [first] : [])].map((r) => {
+    const rid = String((r as { databaseId: number }).databaseId);
+    const folder = join(VIDEOS, script.channel ?? "news", rid);
+    return { ...r, downloaded: existsSync(folder) ? videosIn(folder, script.channel ?? "news", rid) : null };
+  });
+  return { id, rejected: f.endsWith("rejected.json"), script, history, runs };
+}
+
+/** Saves your own edits to a draft (text, cards, photos/pictures, title...), then uploads it. */
+async function saveDraft(id: string, edits: Record<string, unknown>) {
+  const f = draftFile(id);
+  if (!f || f.endsWith("rejected.json")) throw new Error("Only approved drafts can be edited.");
+  const script = JSON.parse(readFileSync(f, "utf8"));
+  const sceneFields = (list: unknown, old: Record<string, unknown>[]) => {
+    if (!Array.isArray(list)) return old;
+    return list.map((x: Record<string, unknown>, i) => {
+      const o = old[i] ?? { visual_keywords: ["background"] };
+      const t = (k: string, max: number) => (typeof x[k] === "string" ? (x[k] as string).trim().slice(0, max) || null : o[k] ?? null);
+      return { ...o, text: t("text", 2000) ?? o.text, card: t("card", 60), photo: t("photo", 120), picture: t("picture", 1000) };
+    }).filter((sc) => typeof sc.text === "string" && sc.text.length >= 5);
+  };
+  if (typeof edits.title === "string" && edits.title.trim()) script.title = edits.title.trim().slice(0, 100);
+  if (typeof edits.description === "string") script.description = edits.description.slice(0, 5000);
+  script.long.scenes = sceneFields(edits.longScenes, script.long.scenes);
+  script.short.scenes = sceneFields(edits.shortScenes, script.short.scenes);
+  if (typeof edits.hook === "string" && edits.hook.trim()) script.short.hook = edits.hook.trim();
+  if (typeof edits.caption === "string") script.short.caption = edits.caption;
+  script.revisions = (script.revisions ?? 0) + 1;
+  await serial(async () => {
+    writeFileSync(f, JSON.stringify(script, null, 2));
+    appendFileSync(join(DRAFTS, id, "history.jsonl"), JSON.stringify({ at: new Date().toISOString(), feedback: "(your own edits)", applied: true }) + "\n");
+    await git("add", join(DRAFTS, id));
+    await git("commit", "-q", "-m", `Draft ${id}: edited in the Studio`);
+    await git("pull", "--rebase", "-q");
+    await git("push", "-q");
+  });
+}
+
 // --- http -----------------------------------------------------------------------------------
 const TYPES: Record<string, string> = { ".mp4": "video/mp4", ".jpg": "image/jpeg", ".txt": "text/plain; charset=utf-8" };
 
@@ -198,13 +281,15 @@ createServer(async (req, res) => {
       return json(res, 200, items.slice(0, 12).map((i) => ({ title: i.title, source: i.source, url: i.link, published: i.published })));
     }
     if (req.method === "GET" && p === "/api/runs") return json(res, 200, await runs());
+    if (req.method === "GET" && p === "/api/drafts") return json(res, 200, await drafts(str(url.searchParams.get("channel"), 40)));
+    if (req.method === "GET" && p === "/api/draft") return json(res, 200, await draft(str(url.searchParams.get("id"), 40)));
 
     if (req.method !== "POST") return json(res, 404, { error: "not found" });
     const b = await body(req);
     if (p === "/api/generate") {
       const channel = str(b.channel, 40);
       if (!listChannels().includes(channel)) throw new Error("Pick a channel");
-      const make = ["everything", "shorts only", "long video only"].includes(str(b.make)) ? str(b.make) : "everything";
+      const make = ["everything", "shorts only", "long video only", "script only"].includes(str(b.make)) ? str(b.make) : "everything";
       const minutes = str(b.minutes, 4);
       if (minutes && !(+minutes >= 1 && +minutes <= 15)) throw new Error("Minutes must be 1 to 15");
       await gh("workflow", "run", "script.yml", "-f", `channel=${channel}`, "-f", `make=${make}`,
@@ -216,6 +301,18 @@ createServer(async (req, res) => {
       if (!/^\d+$/.test(runId)) throw new Error("Bad run");
       const channel = listChannels().includes(str(b.channel, 40)) ? str(b.channel, 40) : "news";
       return json(res, 200, await download(runId, channel));
+    }
+    if (p === "/api/draft/save") {
+      await saveDraft(str(b.id, 40), (b.edits ?? {}) as Record<string, unknown>);
+      return json(res, 200, { ok: true });
+    }
+    if (p === "/api/draft/render") {
+      const id = str(b.id, 40);
+      const f = draftFile(id);
+      if (!f || f.endsWith("rejected.json")) throw new Error("This draft did not pass the checks; write a new one.");
+      const make = ["everything", "shorts only", "long video only", "script only"].includes(str(b.make)) ? str(b.make) : "everything";
+      await gh("workflow", "run", "render.yml", "-f", `draft=${id}`, "-f", `make=${make}`, "-f", `feedback=${str(b.feedback, 1000)}`);
+      return json(res, 200, { ok: true });
     }
     if (p === "/api/publish") {
       if (!/^\d+$/.test(runId)) throw new Error("Bad run");

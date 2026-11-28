@@ -1,6 +1,6 @@
 name: Generate script
 # Shown in the run list (and in the Studio app): which channel and subject.
-run-name: "${{ inputs.channel || github.event.schedule }} | ${{ inputs.query || 'daily topic' }}"
+run-name: "${{ inputs.channel || github.event.schedule }} | ${{ inputs.query || 'daily topic' }}${{ inputs.make == 'script only' && ' | script only' || '' }}"
 
 on:
   workflow_dispatch:             # the "Run workflow" button
@@ -13,7 +13,7 @@ on:
       make:
         description: "What to make (a manual run never auto-publishes)"
         type: choice
-        options: [everything, shorts only, long video only]
+        options: [everything, shorts only, long video only, script only]
         default: everything
       query:
         description: "Optional: make a video about this subject instead of today's topic, e.g. Karthigai Deepam Tamil Nadu"
@@ -75,6 +75,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
 
+      - name: Save the draft (the Studio shows it for review and changes)
+        if: always()
+        run: |
+          D="drafts/${{ github.run_id }}"
+          mkdir -p "$D"
+          for f in out/*/script.json out/*/script.rejected.json; do [ -f "$f" ] && cp "$f" "$D/"; done
+          rmdir "$D" 2>/dev/null || true
+
       - name: Keep the script
         uses: actions/upload-artifact@v4
         with:
@@ -83,7 +91,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Install video tools
-        if: steps.gen.outcome == 'success'
+        if: steps.gen.outcome == 'success' && inputs.make != 'script only'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
@@ -91,7 +99,7 @@ jobs:
 
       - name: Make videos
         id: vid
-        if: steps.gen.outcome == 'success'
+        if: steps.gen.outcome == 'success' && inputs.make != 'script only'
         continue-on-error: true
         run: npm run video -- ${{ inputs.make == 'shorts only' && '--shorts-only' || inputs.make == 'long video only' && '--long-only' || '' }}
         env:
@@ -137,7 +145,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state
+          git add -A state drafts
           git diff --cached --quiet || (git commit -m "Update state" && git pull --rebase -q && git push)
 
       - name: Fail the run if something failed

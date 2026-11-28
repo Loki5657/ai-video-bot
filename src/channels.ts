@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { listChannels, loadSettings } from "./config";
 
 // Used by the workflows to decide which channel a run is for:
-//   tsx src/channels.ts pick   reads CHANNEL_INPUT (Run workflow button), SCHEDULE (the cron that fired)
-//                              or MANIFEST_DIR (downloaded videos), and writes id=, prefix=, kind= to $GITHUB_OUTPUT.
+//   tsx src/channels.ts pick   reads CHANNEL_INPUT (Run workflow button), SCRIPT_FILE (a draft), SCHEDULE (the cron
+//                              that fired) or MANIFEST_DIR (downloaded videos), and writes id=, prefix=, kind= to $GITHUB_OUTPUT.
 //   tsx src/channels.ts list   prints every channel as JSON (used by the Studio app).
 
 function fromManifest(dir: string): string | undefined {
@@ -17,7 +17,9 @@ function fromManifest(dir: string): string | undefined {
 const cmd = process.argv[2];
 if (cmd === "pick") {
   const schedule = process.env.SCHEDULE?.trim();
-  const id = process.env.CHANNEL_INPUT?.trim()
+  const fromScript = process.env.SCRIPT_FILE && existsSync(process.env.SCRIPT_FILE)
+    ? (JSON.parse(readFileSync(process.env.SCRIPT_FILE, "utf8")) as { channel?: string }).channel ?? "news" : undefined;
+  const id = process.env.CHANNEL_INPUT?.trim() || fromScript
     || (process.env.MANIFEST_DIR ? fromManifest(process.env.MANIFEST_DIR) : undefined)
     || (schedule ? listChannels().find((c) => loadSettings(c).schedule.trim() === schedule) : undefined)
     || "news";
