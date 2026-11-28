@@ -30,11 +30,21 @@ async function checkTts(): Promise<Result> {
   return ["Google TTS", true, out.join(", ")];
 }
 
-async function checkPexels(): Promise<Result> {
-  const key = process.env.PEXELS_API_KEY;
-  if (!key) return ["Pexels", null, "PEXELS_API_KEY not set"];
-  const r = await json("https://api.pexels.com/videos/search?query=news&per_page=1", { headers: { Authorization: key } });
-  return r.status === 200 ? ["Pexels", true, "search works"] : ["Pexels", false, `HTTP ${r.status}`];
+async function checkFootage(): Promise<Result[]> {
+  const out: Result[] = [];
+  const pix = process.env.PIXABAY_API_KEY;
+  const pex = process.env.PEXELS_API_KEY;
+  if (pix) {
+    const r = await json(`https://pixabay.com/api/videos/?key=${encodeURIComponent(pix)}&q=city&per_page=3`);
+    const hits = (r.body.hits as unknown[] | undefined)?.length ?? 0;
+    out.push(r.status === 200 ? ["Pixabay", true, `search works (${hits} clips for "city")`] : ["Pixabay", false, `HTTP ${r.status} (check the key)`]);
+  }
+  if (pex) {
+    const r = await json("https://api.pexels.com/videos/search?query=news&per_page=1", { headers: { Authorization: pex } });
+    out.push(r.status === 200 ? ["Pexels", true, "search works"] : ["Pexels", false, `HTTP ${r.status}`]);
+  }
+  if (!out.length) out.push(["Footage", null, "PIXABAY_API_KEY not set"]);
+  return out;
 }
 
 async function checkYoutube(): Promise<Result> {
@@ -103,7 +113,7 @@ async function uploadChecks(file: string, meta: Result[]): Promise<Result[]> {
 }
 
 const meta = await checkMeta();
-const results: Result[] = [await checkTts(), await checkPexels(), await checkYoutube(), ...meta];
+const results: Result[] = [await checkTts(), ...(await checkFootage()), await checkYoutube(), ...meta];
 if (uploadTest) results.push(...(await uploadChecks(uploadTest, meta)));
 console.log("\nKey check:");
 for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(11)} ${detail}`);

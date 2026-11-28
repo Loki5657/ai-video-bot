@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mock:
-        description: "Mock mode (no TTS/Pexels calls). Untick to test with real voice and footage."
+        description: "Mock mode (no voice/footage API calls). Untick to test with real voice and footage."
         type: boolean
         default: true
 
@@ -28,6 +28,7 @@ jobs:
         run: npx tsx src/video/main.ts --script=test/sample-script.json ${{ inputs.mock && '--mock' || '' }}
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:

@@ -12,7 +12,7 @@ the rest still runs. To test the keys you've saved: **Actions > Check keys > Run
 |---|---|---|
 | `CLAUDE_CODE_OAUTH_TOKEN` | Writing scripts (done) | Your Claude plan |
 | `GOOGLE_TTS_API_KEY` | Voiceover (English + Telugu) | Free tier |
-| `PEXELS_API_KEY` | Stock footage | Free |
+| `PIXABAY_API_KEY` | Stock footage | Free |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Uploading to YouTube | Free |
 | `META_ACCESS_TOKEN`, `FB_PAGE_ID`, `IG_USER_ID` | Posting Reels to Facebook and Instagram | Free |
 
@@ -35,10 +35,15 @@ Voices are set in `config/settings.json` under `video.voices` (`en-IN` for Engli
 To choose one, add for example `"name": "en-IN-Standard-B"`. The voice list is at
 https://cloud.google.com/text-to-speech/docs/voices
 
-## 2. Pexels (stock footage)
+## 2. Pixabay (stock footage)
 
-1. Sign up at https://www.pexels.com/api/ and request an API key (instant, free).
-2. `gh secret set PEXELS_API_KEY` and paste it.
+1. Create a free account at https://pixabay.com/accounts/register/ (confirm the email).
+2. While logged in, open https://pixabay.com/api/docs/ and scroll to **Parameters**:
+   next to `key` (required) it shows **your API key** in green.
+3. `gh secret set PIXABAY_API_KEY` and paste it.
+
+Pexels stopped giving out new API keys in 2026. If you already have a Pexels key, you
+can also add it with `gh secret set PEXELS_API_KEY`; the bot then searches both.
 
 ## 3. YouTube
 

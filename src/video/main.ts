@@ -4,7 +4,7 @@ import { loadSettings, type Settings } from "../config";
 import type { PublishManifest, Scene, ShortScript } from "../types";
 import { sceneCaptions, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
-import { Footage } from "./footage";
+import { Footage, footageSource } from "./footage";
 import { concat, renderScene, thumbnail } from "./render";
 import { speak, type Voice } from "./tts";
 
@@ -82,7 +82,10 @@ async function renderVideo(o: {
 async function main(): Promise<number> {
   const settings = loadSettings();
   if (!mock) {
-    const missing = ["GOOGLE_TTS_API_KEY", "PEXELS_API_KEY"].filter((k) => !process.env[k]);
+    const missing = [
+      ...(process.env.GOOGLE_TTS_API_KEY ? [] : ["GOOGLE_TTS_API_KEY"]),
+      ...(footageSource() ? [] : ["PIXABAY_API_KEY"]),
+    ];
     if (missing.length) {
       console.log(`Skipping videos: ${missing.join(" and ")} not set yet (see docs/SETUP.md). The script was still saved.`);
       return 0;
@@ -112,7 +115,8 @@ async function main(): Promise<number> {
   writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, font: settings.video.fonts[script.language] ?? "Noto Sans",
     fontSize: 78, alignment: 5, marginV: 0, wordsPerLine: 99 }));
   await thumbnail({ clip: longClips.find(Boolean) ?? null, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg") });
-  const ytDescription = `${script.description}\n\nStock footage: Pexels (pexels.com)`;
+  const credit = mock ? "" : `\n\nStock footage: ${footageSource() === "Pexels" ? "Pexels (pexels.com)" : "Pixabay (pixabay.com)"}`;
+  const ytDescription = `${script.description}${credit}`;
   writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${ytDescription}\n\nTAGS:\n${script.tags.join(", ")}\n`);
   const manifest: PublishManifest = {
     date, title: script.title, description: ytDescription, tags: script.tags, language: script.language,
