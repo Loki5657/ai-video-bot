@@ -111,6 +111,12 @@
     </div>
     <div class="list" id="found" style="display:none"></div>
     <div class="row">
+      <div><label for="language">Language</label>
+        <select id="language">
+          <option value="default">Channel's language</option>
+          <option value="Telugu">Telugu (తెలుగు)</option>
+          <option value="English">English</option>
+        </select></div>
       <div><label for="minutes">Long video minutes</label><input id="minutes" type="text" placeholder="default"></div>
       <div><label for="flow">Then</label>
         <select id="flow">
@@ -200,7 +206,7 @@ async function loadChannels() {
   try { CHANNELS = await api("/api/channels"); } catch (e) { $("channels").textContent = e.message; return; }
   $("channels").innerHTML = CHANNELS.map((c) => `
     <button class="tab" data-id="${c.id}" onclick="pick('${c.id}')">
-      <b>${esc(c.name)}</b><small>${esc(c.kind)} · ${esc(c.language)} · ${c.time ? "daily " + c.time : "no daily run"}${c.autoPublish ? " · auto-post" : ""}</small>
+      <b>${esc(c.name)}</b><small>${esc(c.kind)} · ${esc(c.language === "Telugu" ? "Telugu (తెలుగు)" : c.language)} · ${c.time ? "daily " + c.time : "no daily run"}${c.autoPublish ? " · auto-post" : ""}</small>
       <div class="acc">${["youtube", "facebook", "instagram"].map((p) => `<span class="${c.accounts[p] ? "yes" : "no"}">${c.accounts[p] ? "✓" : "✗"} ${p}</span>`).join("")}</div>
     </button>`).join("");
   pick(current?.id || CHANNELS[0]?.id);
@@ -262,7 +268,7 @@ async function writeScript() {
   if (!current) return toast("Pick a channel first");
   $("go").disabled = true;
   try {
-    await api("/api/generate", { channel: current.id, make: $("flow").value, query: $("topic").value, minutes: $("minutes").value });
+    await api("/api/generate", { channel: current.id, make: $("flow").value, query: $("topic").value, minutes: $("minutes").value, language: $("language").value });
     toast("Writing the script… it appears in Drafts in about 3 minutes.");
     setTimeout(loadDrafts, 6000);
   } catch (e) { toast(e.message, 8000); }

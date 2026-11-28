@@ -306,8 +306,9 @@ createServer(async (req, res) => {
       const make = ["everything", "shorts only", "long video only", "script only"].includes(str(b.make)) ? str(b.make) : "everything";
       const minutes = str(b.minutes, 4);
       if (minutes && !(+minutes >= 1 && +minutes <= 15)) throw new Error("Minutes must be 1 to 15");
+      const language = ["default", "English", "Telugu"].includes(str(b.language)) ? str(b.language) : "default";
       await gh("workflow", "run", "script.yml", "-f", `channel=${channel}`, "-f", `make=${make}`,
-        "-f", `query=${str(b.query, 200)}`, "-f", `minutes=${minutes}`);
+        "-f", `query=${str(b.query, 200)}`, "-f", `minutes=${minutes}`, "-f", `language=${language}`);
       return json(res, 200, { ok: true });
     }
     const runId = str(b.runId, 20);

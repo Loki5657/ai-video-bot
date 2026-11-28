@@ -52,7 +52,7 @@ const SettingsSchema = z.object({
         )
         .default({}),
       // Kids: a different voice for each character, in the order the characters are listed (narrator = voices.<language>).
-      characterVoices: z.array(z.object({ edgeVoice: z.string(), pitch: z.string().optional(), speakingRate: z.number().default(1) })).default([]),
+      characterVoices: z.record(z.string(), z.array(z.object({ edgeVoice: z.string(), pitch: z.string().optional(), speakingRate: z.number().default(1) }))).default({}),
       // Kids: turn the AI pictures into real animated clips with a paid video model (needs FAL_KEY); max clips per run (cost control).
       maxAnimatedClips: z.number().int().min(0).default(0),
       // Caption font per language (must be installed; the workflow installs Noto fonts).

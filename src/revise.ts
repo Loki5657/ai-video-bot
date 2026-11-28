@@ -34,6 +34,7 @@ async function main(): Promise<number> {
   if (!existsSync(file)) throw new Error(`${file} not found`);
   const script = JSON.parse(readFileSync(file, "utf8"));
   const settings = loadSettings(script.channel ?? "news");
+  settings.language = script.language ?? settings.language; // the draft's own language
   setCallCap(6);
   const kids = script.kind === "kids";
   console.log(`\n== Revising draft ${draft} (${settings.channel}): ${script.title}\nFeedback: ${feedback}`);

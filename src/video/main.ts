@@ -39,7 +39,7 @@ interface Script {
   theme?: RawTheme; // look of the on-screen text, chosen per video by the script writer
   kind?: string; // "kids": storybook video with AI pictures
   artStyle?: string;
-  characters?: { name: string; look: string }[];
+  characters?: { name: string; name_en?: string | null; look: string }[];
 }
 
 /** Kids videos: every scene gets an AI picture drawn from its description, in one art style. */
@@ -49,7 +49,7 @@ interface Storybook {
   /** Character name (lower case, first word) -> its own voice. */
   voices: Map<string, Voice>;
   artStyle: string;
-  characters: { name: string; look: string }[];
+  characters: { name: string; name_en?: string | null; look: string }[];
   seed: number;
 }
 
@@ -226,7 +226,8 @@ async function main(): Promise<number> {
     characters: script.characters ?? [], seed: seedFrom(script.title),
     animator: new Animator(join(workDir, "animations"), mock ? 0 : settings.video.maxAnimatedClips),
     voices: new Map((script.characters ?? []).map((c, i) => {
-      const cv = settings.video.characterVoices[i % Math.max(1, settings.video.characterVoices.length)];
+      const pool = settings.video.characterVoices[script.language] ?? [];
+      const cv = pool[i % Math.max(1, pool.length)];
       const base = voiceFor(settings, script.language);
       return [c.name.trim().toLowerCase().split(/\s+/)[0], cv ? { ...base, edgeVoice: cv.edgeVoice, pitch: cv.pitch, speakingRate: cv.speakingRate } : base];
     })),

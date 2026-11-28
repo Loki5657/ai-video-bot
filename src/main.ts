@@ -19,9 +19,15 @@ const topicArg = args.find((a) => a.startsWith("--topic="))?.split("=")[1];
 // One-off video about a subject you choose, e.g. --query="Karthigai Deepam Tamil Nadu" --minutes=2
 const queryArg = args.find((a) => a.startsWith("--query="))?.slice("--query=".length).trim() || undefined;
 const minutesArg = Number(args.find((a) => a.startsWith("--minutes="))?.split("=")[1]) || undefined;
+// Language for this one video (e.g. --language=Telugu); default = the channel's language.
+const languageArg = args.find((a) => a.startsWith("--language="))?.split("=")[1]?.trim() || undefined;
 
 async function main(): Promise<number> {
   const settings = loadSettings();
+  if (languageArg && languageArg !== "default") {
+    if (!settings.video.voices[languageArg]) throw new Error(`No voice set up for ${languageArg} (video.voices in the settings)`);
+    settings.language = languageArg;
+  }
   const feeds = loadFeeds();
   setCallCap(settings.maxGeminiCallsPerRun);
 

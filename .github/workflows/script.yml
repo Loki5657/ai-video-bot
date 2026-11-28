@@ -23,6 +23,11 @@ on:
         description: "Optional: length of the long video in minutes, e.g. 2"
         type: string
         default: ""
+      language:
+        description: "Language of this video (default = the channel's language)"
+        type: choice
+        options: [default, English, Telugu]
+        default: default
   # One line per channel with a daily time (UTC; 00:30 UTC = 06:00 IST). Each must equal "schedule" in
   # config/channels/<id>.json. The Studio app rewrites the lines between BEGIN and END.
   # BEGIN schedules
@@ -64,11 +69,12 @@ jobs:
       - name: Generate script
         id: gen
         continue-on-error: true
-        run: npm run script -- ${QUERY:+"--query=$QUERY"} ${MINUTES:+"--minutes=$MINUTES"}
+        run: npm run script -- ${QUERY:+"--query=$QUERY"} ${MINUTES:+"--minutes=$MINUTES"} ${LANGUAGE:+"--language=$LANGUAGE"}
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           QUERY: ${{ inputs.query }}
           MINUTES: ${{ inputs.minutes }}
+          LANGUAGE: ${{ inputs.language }}
           # "claude" = your Claude subscription via CLAUDE_CODE_OAUTH_TOKEN; "gemini" = Gemini API
           LLM_PROVIDER: claude
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

@@ -24,7 +24,7 @@ const StorySchema = z.object({
   tags: z.array(z.string()).max(15),
   theme: ThemeSchema,
   art_style: z.string(),
-  characters: z.array(z.object({ name: z.string(), look: z.string() })).min(1).max(5),
+  characters: z.array(z.object({ name: z.string(), name_en: z.string().nullish(), look: z.string() })).min(1).max(5),
   scenes: z.array(KidsScene).min(5),
 });
 const PlanSchema = StorySchema.omit({ scenes: true }).extend({
@@ -40,7 +40,10 @@ const ShortsSchema = z.object({
   })).min(1),
 });
 
-const system = (s: Settings) => `You write ORIGINAL videos for "${s.channelName}", a YouTube channel for children aged 3 to 7. Language: ${s.language}.
+const system = (s: Settings) => `You write ORIGINAL videos for "${s.channelName}", a YouTube channel for children aged 3 to 7.
+LANGUAGE: everything viewers hear or read is in ${s.language}${s.language === "English" ? "" : ` (in ${s.language} script, simple spoken ${s.language} that small children use at home, no English words)`}:
+title, summary, description, tags, narration text, character names and speaker names, card, hook, caption and hashtags.
+Only the drawing notes stay in English for the picture AI: art_style, each character's look and name_en, picture and motion.
 Rules:
 - Only your own new characters. Never existing cartoon, film, game, book or brand characters, never real or famous people, no brand names.
 - Gentle and warm: no violence, nothing scary, no danger children could copy (no climbing high, playing with fire, talking to strangers as a good thing), no mean jokes or stereotypes.
@@ -76,12 +79,14 @@ Total length: ${words.min}-${words.max} words of narration${long ? ", so plan on
 It must be completely different from these earlier videos (new characters, setting and plot; never a retelling):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 art_style: one line describing a consistent illustration style for every picture${settings.styleGuide ? ", following the channel style" : ""} (e.g. "bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid colours, sunny").
-characters: each main character with a detailed, fixed look (species or kid, colours, clothes, size, special features) so every picture draws them the same way.
+characters: each main character with name (as said in the story), name_en (the same name in English letters, used in pictures) and a detailed,
+fixed look in English (species or kid, colours, clothes, size, special features) so every picture draws them the same way.
+In picture descriptions, call characters by name_en.
 chapters: ${long ? "6 to 8" : "3 or 4"} chapters in order, each with what happens in it.
 theme: on-screen text look for this video: a playful font from ${fontChoices(settings.language)}; bright, cheerful colours with strong contrast.
 Return JSON: {"title":"...","summary":"one line: who, where, what happens","kind":"story|rhyme|poem|song|counting|alphabet","moral":"... or null",
 "description":"2-3 friendly sentences for parents","tags":["up to 12"],"theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"large"},
-"art_style":"...","characters":[{"name":"...","look":"..."}],"chapters":[{"title":"...","happens":"..."}]}`,
+"art_style":"...","characters":[{"name":"...","name_en":"...","look":"..."}],"chapters":[{"title":"...","happens":"..."}]}`,
     PlanSchema, { system: system(settings), temperature: 0.9 });
   console.log(`    "${plan.title}" (${plan.kind}, ${plan.chapters.length} chapters)`);
 

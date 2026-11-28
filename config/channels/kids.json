@@ -1,7 +1,7 @@
 {
   "channelName": "My Kids Channel",
   "kind": "kids",
-  "language": "English",
+  "language": "Telugu",
   "schedule": "",
   "secretPrefix": "KIDS_",
   "longWords": {
@@ -30,40 +30,73 @@
         "languageCode": "en-IN",
         "edgeVoice": "en-IN-NeerjaExpressiveNeural",
         "speakingRate": 0.95
+      },
+      "Telugu": {
+        "languageCode": "te-IN",
+        "edgeVoice": "te-IN-MohanNeural",
+        "speakingRate": 0.95
       }
     },
     "footageRegion": "",
     "burnCaptions": true,
-    "characterVoices": [
-      {
-        "edgeVoice": "en-US-AnaNeural",
-        "speakingRate": 1.0
-      },
-      {
-        "edgeVoice": "en-US-GuyNeural",
-        "pitch": "+40Hz",
-        "speakingRate": 1.05
-      },
-      {
-        "edgeVoice": "en-GB-MaisieNeural",
-        "speakingRate": 1.0
-      },
-      {
-        "edgeVoice": "en-GB-RyanNeural",
-        "pitch": "+30Hz",
-        "speakingRate": 1.05
-      },
-      {
-        "edgeVoice": "en-US-EricNeural",
-        "pitch": "+45Hz",
-        "speakingRate": 1.0
-      },
-      {
-        "edgeVoice": "en-IN-PrabhatNeural",
-        "pitch": "+25Hz",
-        "speakingRate": 1.0
-      }
-    ],
+    "characterVoices": {
+      "English": [
+        {
+          "edgeVoice": "en-US-AnaNeural",
+          "speakingRate": 1.0
+        },
+        {
+          "edgeVoice": "en-US-GuyNeural",
+          "pitch": "+40Hz",
+          "speakingRate": 1.05
+        },
+        {
+          "edgeVoice": "en-GB-MaisieNeural",
+          "speakingRate": 1.0
+        },
+        {
+          "edgeVoice": "en-GB-RyanNeural",
+          "pitch": "+30Hz",
+          "speakingRate": 1.05
+        },
+        {
+          "edgeVoice": "en-US-EricNeural",
+          "pitch": "+45Hz",
+          "speakingRate": 1.0
+        },
+        {
+          "edgeVoice": "en-IN-PrabhatNeural",
+          "pitch": "+25Hz",
+          "speakingRate": 1.0
+        }
+      ],
+      "Telugu": [
+        {
+          "edgeVoice": "te-IN-ShrutiNeural",
+          "speakingRate": 1.0
+        },
+        {
+          "edgeVoice": "te-IN-MohanNeural",
+          "pitch": "+45Hz",
+          "speakingRate": 1.05
+        },
+        {
+          "edgeVoice": "te-IN-ShrutiNeural",
+          "pitch": "+35Hz",
+          "speakingRate": 1.05
+        },
+        {
+          "edgeVoice": "te-IN-MohanNeural",
+          "pitch": "+25Hz",
+          "speakingRate": 1.0
+        },
+        {
+          "edgeVoice": "te-IN-ShrutiNeural",
+          "pitch": "-15Hz",
+          "speakingRate": 0.95
+        }
+      ]
+    },
     "maxAnimatedClips": 12
   },
   "publish": {

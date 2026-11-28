@@ -82,11 +82,12 @@ export class AiImages {
 }
 
 /** The full picture prompt for a scene: art style + the scene + the fixed look of each character in it. */
-export function picturePrompt(picture: string, artStyle: string, characters: { name: string; look: string }[]): string {
-  const named = characters.filter((c) => picture.toLowerCase().includes(c.name.toLowerCase().split(" ")[0]));
+export function picturePrompt(picture: string, artStyle: string, characters: { name: string; name_en?: string | null; look: string }[]): string {
+  const en = (c: { name: string; name_en?: string | null }) => c.name_en || c.name;
+  const named = characters.filter((c) => picture.toLowerCase().includes(en(c).toLowerCase().split(" ")[0]));
   // "the four friends" names nobody: then everyone is in the picture (otherwise the model invents strangers).
   const inScene = named.length ? named : characters;
-  const looks = inScene.map((c) => `${c.name}: ${c.look}`).join(". ");
+  const looks = inScene.map((c) => `${en(c)}: ${c.look}`).join(". ");
   const only = inScene.length ? ` Only these ${inScene.length} characters, each drawn exactly once, no humans or extra animals.` : "";
   return `${artStyle}. ${picture}${looks ? `. Characters: ${looks}.${only}` : ""} Children's picture book illustration, gentle and friendly, `
     + `full scene, no text, no letters, no words, no watermark.`;
