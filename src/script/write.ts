@@ -38,16 +38,32 @@ export async function writeLong(
   const scenes: Scene[] = [];
   for (let c = 0; c < chunks.length; c++) {
     const chunk = chunks[c];
+    const target = perSection * chunk.length;
+    const sceneCount = Math.round(target / 35);
     const prev = scenes.slice(-2).map((s) => s.text).join(" ");
     const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Full outline (for context): ${JSON.stringify(outline.sections)}
 Write the narration ONLY for these sections: ${JSON.stringify(chunk)}
-Target about ${perSection * chunk.length} words in total (about ${perSection} per section).
+LENGTH IS REQUIRED: write at least ${target} words in total (about ${perSection} per section), as about ${sceneCount} scenes of 30-40 words each.
+Reach the length by explaining each fact more deeply: background and context, why it matters to ordinary viewers, what the steps or terms mean, and smooth transitions. Do NOT add facts, names, numbers or quotes that are not in the list.
 ${c === 0 ? "Start with a strong hook in the first sentence." : `Continue smoothly from: "${prev}"`}
 ${c === chunks.length - 1 ? "End with a short wrap-up that invites viewers to subscribe. Mention that sources are in the description." : "Do not wrap up yet."}
-Split the narration into scenes of 25-45 words each. Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."]}]}`;
-    const res = await geminiJson(prompt, ScenesSchema, { system, temperature: 0.6 });
-    scenes.push(...res.scenes);
+Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."]}]}`;
+    let part = (await geminiJson(prompt, ScenesSchema, { system, temperature: 0.6 })).scenes;
+
+    // One expansion pass if the chunk came out clearly short.
+    const got = countWords(part);
+    if (got < target * 0.85) {
+      console.log(`    Chunk ${c + 1} is short (${got}/${target} words), expanding...`);
+      const expand = `Facts you may use:\n${factsBlock(facts)}\n
+Here is narration for part of a video, split into scenes:\n${JSON.stringify(part)}\n
+It is ${got} words but must be at least ${target} words. Rewrite it to about ${sceneCount} scenes of 30-40 words each, keeping the same order, opening and ending.
+Add length ONLY by explaining the existing facts more deeply (context, why it matters, what terms mean, transitions). Do NOT add any new facts, names, numbers or quotes.
+Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."]}]}`;
+      const longer = (await geminiJson(expand, ScenesSchema, { system, temperature: 0.5 })).scenes;
+      if (countWords(longer) > got) part = longer;
+    }
+    scenes.push(...part);
   }
   return scenes;
 }
@@ -60,7 +76,7 @@ export async function writeShort(
 ): Promise<ShortScript> {
   const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Long video title: ${outline.title}
-Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords.max} words of narration in total (about 45-55 seconds).
+Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords.max} words of narration in total (about 45-55 seconds). It must be at least ${settings.shortWords.min} words.
 Structure: a hook of at most 12 words that makes people keep watching, then the key facts, then a one-line ending.
 The first scene's text must be exactly the hook. Scenes are 1-2 sentences each.
 Also write a caption (max 2 sentences) and 5-8 hashtags (without the # sign).

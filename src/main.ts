@@ -72,7 +72,7 @@ async function main(): Promise<number> {
     long: { wordCount: longWords, scenes: longScenes },
     short: { wordCount: shortWords, ...short },
     safety,
-    geminiCalls: callsUsed(),
+    modelCalls: callsUsed(),
   };
 
   // 6. Save
@@ -80,7 +80,7 @@ async function main(): Promise<number> {
   if (dryRun) {
     console.log("    Dry run: nothing saved. Title:", outline.title);
     console.log("    Hook:", short.hook);
-    console.log(`    Safety: ${safety.passed ? "PASSED" : "FAILED"} | Gemini calls used: ${callsUsed()}`);
+    console.log(`    Safety: ${safety.passed ? "PASSED" : "FAILED"} | Model calls used: ${callsUsed()}`);
     safety.issues.forEach((i) => console.error(`    issue: ${i}`));
     return safety.passed ? 0 : 2;
   }
@@ -95,7 +95,7 @@ async function main(): Promise<number> {
   }
   writeFileSync(join(outDir, "script.json"), JSON.stringify(result, null, 2));
   markSeen(story.items, date);
-  console.log(`    Saved out/${date}/script.json | Gemini calls used: ${callsUsed()}`);
+  console.log(`    Saved out/${date}/script.json | Model calls used: ${callsUsed()}`);
   return 0;
 }
 

@@ -2,9 +2,9 @@ name: Generate script
 
 on:
   workflow_dispatch: {}          # the "Run workflow" button
-  # Uncomment the next two lines to run every day at 06:00 IST (00:30 UTC):
-  # schedule:
-  #   - cron: "30 0 * * *"
+  # Runs every day at 06:00 IST (00:30 UTC). Comment these two lines out to pause.
+  schedule:
+    - cron: "30 0 * * *"
 
 permissions:
   contents: write                # lets the job save state/seen.json back to the repo
