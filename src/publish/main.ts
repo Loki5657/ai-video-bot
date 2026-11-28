@@ -93,23 +93,23 @@ async function main(): Promise<number> {
         language: langCode(settings, m.language), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids",
         thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined }));
   }
+  // Every short of a language: "English", plus extra shorts "English-2", "English-3" (e.g. kids teaser / best moment / lesson).
+  const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k]) => k === lang || k.startsWith(`${lang}-`));
   for (const lang of cfg.youtube.shortLanguages) {
-    const s = m.shorts[lang];
-    if (!s) continue;
-    const title = `${s.hook.length > 88 ? `${s.hook.slice(0, 85)}...` : s.hook} #Shorts`;
-    await job("youtube", "short", lang, youtubeConfigured(), () =>
-      uploadToYoutube({ file: join(dir, s.file), title, description: s.caption, tags: m.tags,
-        language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
+    for (const [key, s] of shortsOf(lang)) {
+      const title = `${s.hook.length > 88 ? `${s.hook.slice(0, 85)}...` : s.hook} #Shorts`;
+      await job("youtube", "short", key, youtubeConfigured(), () =>
+        uploadToYoutube({ file: join(dir, s.file), title, description: s.caption, tags: m.tags,
+          language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
+    }
   }
 
   // Facebook and Instagram Reels
   for (const lang of cfg.facebook.languages) {
-    const s = m.shorts[lang];
-    if (s) await job("facebook", "reel", lang, facebookConfigured(), () => postFacebookReel(join(dir, s.file), s.caption));
+    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), s.caption));
   }
   for (const lang of cfg.instagram.languages) {
-    const s = m.shorts[lang];
-    if (s) await job("instagram", "reel", lang, instagramConfigured(), () => postInstagramReel(join(dir, s.file), s.caption));
+    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), s.caption));
   }
 
   if (failures.length) {

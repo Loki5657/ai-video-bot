@@ -27,11 +27,17 @@ const StorySchema = z.object({
   characters: z.array(z.object({ name: z.string(), look: z.string() })).min(1).max(5),
   scenes: z.array(KidsScene).min(5),
 });
-const ShortSchema = z.object({
-  hook: z.string(),
-  scenes: z.array(KidsScene).min(3),
-  caption: z.string(),
-  hashtags: z.array(z.string()).min(3).max(10),
+const PlanSchema = StorySchema.omit({ scenes: true }).extend({
+  chapters: z.array(z.object({ title: z.string(), happens: z.string() })).min(2).max(10),
+});
+const ScenesOnly = z.object({ scenes: z.array(KidsScene).min(2) });
+const ShortsSchema = z.object({
+  shorts: z.array(z.object({
+    hook: z.string(),
+    scenes: z.array(z.object({ text: z.string().min(3), from_scene: z.number().int(), card: z.string().nullish() })).min(3),
+    caption: z.string(),
+    hashtags: z.array(z.string()).min(3).max(10),
+  })).min(1),
 });
 
 const system = (s: Settings) => `You write ORIGINAL videos for "${s.channelName}", a YouTube channel for children aged 3 to 7. Language: ${s.language}.
@@ -58,32 +64,71 @@ export async function makeKidsScript(settings: Settings, o: { date: string; dryR
     : "";
   console.log(`\n== ${o.date} | channel: ${settings.channel} (kids) | ${idea ? `idea: ${idea}` : `type: ${kind}`}${o.dryRun ? " | DRY RUN" : ""}`);
 
-  console.log("1/4 Writing the story...");
-  const prompt = `${idea ? `Make a video from this idea: "${idea}".` : `Make a ${kind}.`}
+  // 1. Plan: title, characters, art style and chapters (one connected story).
+  const long = words.max > 600;
+  console.log(`1/5 Planning the ${long ? "episode" : "story"}...`);
+  const plan = await geminiJson(`${idea ? `Make a video from this idea: "${idea}".` : `Make a ${kind}.`}
 ${style}${cast}
-Length: ${words.min}-${words.max} words of narration in total, as 8 to 14 scenes (a rhyme: one verse or chorus per scene).
+Total length: ${words.min}-${words.max} words of narration${long ? ", so plan one big, exciting story with a clear goal, twists, a funny moment, a brave moment and a happy ending" : ""}.
 It must be completely different from these earlier videos (new characters, setting and plot; never a retelling):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 art_style: one line describing a consistent illustration style for every picture${settings.styleGuide ? ", following the channel style" : ""} (e.g. "bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid colours, sunny").
 characters: each main character with a detailed, fixed look (species or kid, colours, clothes, size, special features) so every picture draws them the same way.
+chapters: ${long ? "6 to 8" : "3 or 4"} chapters in order, each with what happens in it.
 theme: on-screen text look for this video: a playful font from ${fontChoices(settings.language)}; bright, cheerful colours with strong contrast.
 Return JSON: {"title":"...","summary":"one line: who, where, what happens","kind":"story|rhyme|poem|song|counting|alphabet","moral":"... or null",
 "description":"2-3 friendly sentences for parents","tags":["up to 12"],"theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"large"},
-"art_style":"...","characters":[{"name":"...","look":"..."}],
-"scenes":[{"text":"narration","picture":"...","visual_keywords":["..."],"card":"... or null"}]}`;
-  const story = await geminiJson(prompt, StorySchema, { system: system(settings), temperature: 0.9 });
-  console.log(`    "${story.title}" (${story.kind}, ${countWords(story.scenes)} words, ${story.scenes.length} scenes)`);
+"art_style":"...","characters":[{"name":"...","look":"..."}],"chapters":[{"title":"...","happens":"..."}]}`,
+    PlanSchema, { system: system(settings), temperature: 0.9 });
+  console.log(`    "${plan.title}" (${plan.kind}, ${plan.chapters.length} chapters)`);
 
-  console.log("2/4 Writing the short version...");
-  const short = await geminiJson(`Here is a kids video:\n${JSON.stringify({ title: story.title, characters: story.characters, scenes: story.scenes.map((s) => s.text) })}
-Make a vertical short of the SAME ${story.kind} with the same characters: ${settings.shortWords.min}-${settings.shortWords.max} words (about 45 seconds), 4-7 scenes,
-starting with a hook of at most 10 words that makes kids and parents keep watching${story.kind === "rhyme" || story.kind === "song" ? " (for a rhyme: its best verse and chorus)" : ""}.
-Also a caption for parents (max 2 sentences) and 5-8 hashtags (without #).
-Return JSON: {"hook":"...","scenes":[{"text":"...","picture":"...","visual_keywords":["..."],"card":"... or null"}],"caption":"...","hashtags":["..."]}`,
-    ShortSchema, { system: system(settings), temperature: 0.7 });
+  // 2. Write the chapters, a few at a time, each part continuing from the last.
+  console.log("2/5 Writing the chapters...");
+  const parts = Math.max(1, Math.ceil(words.max / 450));
+  const per = Math.ceil(plan.chapters.length / parts);
+  const scenes: z.infer<typeof KidsScene>[] = [];
+  for (let i = 0; i < plan.chapters.length; i += per) {
+    const chunk = plan.chapters.slice(i, i + per);
+    const target = Math.round(((words.min + words.max) / 2) * (chunk.length / plan.chapters.length));
+    const prev = scenes.slice(-2).map((x) => x.text).join(" ");
+    const part = await geminiJson(`Story: "${plan.title}". Characters: ${JSON.stringify(plan.characters)}. Art style: ${plan.art_style}
+All chapters: ${JSON.stringify(plan.chapters)}
+Write ONLY these chapters now: ${JSON.stringify(chunk)}
+About ${target} words, as scenes of 20-35 words (one picture each, so a new picture every few sentences).
+${prev ? `Continue smoothly from: "${prev}"` : "Start with a hook that makes kids want to keep watching."}
+${i + per >= plan.chapters.length ? `End happily${plan.moral ? ` and say the lesson simply: ${plan.moral}` : ""}, then invite kids to watch the next story.` : "Do not end the story yet."}
+Return JSON: {"scenes":[{"text":"narration","picture":"...","visual_keywords":["..."],"card":"... or null"}]}`,
+      ScenesOnly, { system: system(settings), temperature: 0.8 });
+    scenes.push(...part.scenes);
+    console.log(`    chapters ${i + 1}-${i + chunk.length}: ${countWords(part.scenes)} words, ${part.scenes.length} scenes`);
+  }
+  const story = { ...plan, scenes };
+  console.log(`    total: ${countWords(scenes)} words, ${scenes.length} scenes`);
 
-  console.log("3/4 Safety review for children...");
-  const all = [...story.scenes, ...short.scenes].map((s) => `${s.text} [picture: ${s.picture}]${s.card ? ` [on screen: ${s.card}]` : ""}`).join("\n");
+  // 3. Shorts for Instagram / Facebook / YouTube Shorts, cut from the story (they reuse its pictures).
+  const count = Math.max(1, settings.shortsPerVideo);
+  console.log(`3/5 Writing ${count} short${count > 1 ? "s" : ""}...`);
+  const kinds = ["a teaser of the beginning that stops at an exciting moment and says the full story is on our YouTube channel",
+    "the funniest or most exciting moment of the story", "the lesson of the story, told through its best moment"];
+  const shortsRaw = await geminiJson(`Here is a kids story, scene by scene (number: narration | picture):
+${scenes.map((x, n) => `${n + 1}: ${x.text} | ${x.picture}`).join("\n")}
+Make ${count} vertical short video${count > 1 ? "s" : ""}, each ${settings.shortWords.min}-${settings.shortWords.max} words (about 45 seconds), 4-7 scenes:
+${kinds.slice(0, count).map((k, n) => `${n + 1}. ${k}`).join("\n")}
+Each starts with a hook of at most 10 words. For every scene give from_scene = the number of the story scene whose picture fits it.
+Each also has a caption for parents (max 2 sentences) and 5-8 hashtags (without #).
+Return JSON: {"shorts":[{"hook":"...","scenes":[{"text":"...","from_scene":1,"card":"... or null"}],"caption":"...","hashtags":["..."]}]}`,
+    ShortsSchema, { system: system(settings), temperature: 0.7 });
+  const shorts = shortsRaw.shorts.slice(0, count).map((sh) => ({
+    ...sh,
+    scenes: sh.scenes.map((x) => {
+      const src = scenes[Math.min(Math.max(x.from_scene, 1), scenes.length) - 1];
+      return { text: x.text, card: x.card ?? null, picture: src.picture, visual_keywords: src.visual_keywords, photo: null };
+    }),
+  }));
+  const short = shorts[0];
+
+  console.log("4/5 Safety review for children...");
+  const all = [...story.scenes, ...shorts.flatMap((x) => x.scenes)].map((x) => `${x.text} [picture: ${x.picture}]${x.card ? ` [on screen: ${x.card}]` : ""}`).join("\n");
   const review = await geminiJson(`Review this video for children aged 3-7 strictly. Fail it for: violence or anything scary, unsafe behaviour a child could copy,
 existing copyrighted or brand characters, real or famous people, adult themes, mean jokes or stereotypes, wrong facts or counting, rhymes that do not rhyme, or text in pictures.
 Title: ${story.title}\nCharacters: ${JSON.stringify(story.characters)}\n${all}
@@ -101,15 +146,17 @@ Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperatur
     theme: story.theme,
     artStyle: story.art_style,
     characters: story.characters,
+    chapters: story.chapters,
     sources: [] as string[],
     long: { wordCount: countWords(story.scenes), scenes: story.scenes },
     short: { wordCount: countWords(short.scenes), ...short },
+    moreShorts: shorts.slice(1).map((x) => ({ wordCount: countWords(x.scenes), ...x })),
     shortTranslations: {},
     safety: { passed: review.passed, issues: review.issues, warnings: [] as string[] },
     modelCalls: callsUsed(),
   };
 
-  console.log("4/4 Saving...");
+  console.log("5/5 Saving...");
   if (o.dryRun) {
     console.log(JSON.stringify({ title: story.title, summary: story.summary, first: story.scenes[0]?.text, safety: review }, null, 2));
     return review.passed ? 0 : 2;

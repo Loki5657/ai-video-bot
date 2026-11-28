@@ -34,6 +34,7 @@ interface Script {
   long: { scenes: Scene[] };
   short: ShortScript;
   shortTranslations?: Record<string, ShortScript>;
+  moreShorts?: ShortScript[]; // extra shorts from the same video (kids: teaser, best moment, lesson)
   theme?: RawTheme; // look of the on-screen text, chosen per video by the script writer
   kind?: string; // "kids": storybook video with AI pictures
   artStyle?: string;
@@ -69,8 +70,8 @@ function voiceFor(settings: Settings, language: string): Voice {
 async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number,
   before: (Visual | null)[], book?: Storybook, size?: { width: number; height: number }): Promise<Visual | null> {
   if (book && scene.picture) {
-    const img = await book.ai.draw(picturePrompt(scene.picture, book.artStyle, book.characters), book.seed,
-      size!.width > size!.height ? 1280 : 720, size!.width > size!.height ? 720 : 1280);
+    // Always landscape: Shorts reuse the long video's pictures (same prompt = cached file), shown over a blurred copy.
+    const img = await book.ai.draw(picturePrompt(scene.picture, book.artStyle, book.characters), book.seed, 1280, 720);
     if (img) return { kind: "image", file: img };
   }
   // Kids: never a random stock clip (it could be anything); reuse the last picture with a new camera move.
@@ -234,18 +235,25 @@ async function main(): Promise<number> {
   // 2. Shorts: the original language first, then any translations using the same visuals
   console.log(longOnly ? "2/3 Shorts: skipped (--long-only)" : "2/3 Shorts...");
   const tall = new Footage("portrait", join(workDir, "clips-tall"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
-  const shorts: [string, ShortScript][] = longOnly ? []
-    : [[script.language, script.short], ...Object.entries(script.shortTranslations ?? {})];
+  // key = file name part and manifest key: "English", a translation ("Telugu"), or extra shorts ("English-2", "English-3").
+  const shorts: { key: string; lang: string; short: ShortScript; reuse: boolean }[] = longOnly ? [] : [
+    { key: script.language, lang: script.language, short: script.short, reuse: false },
+    ...Object.entries(script.shortTranslations ?? {}).map(([lang, short]) => ({ key: lang, lang, short, reuse: true })),
+    ...(script.moreShorts ?? []).map((short, i) => ({ key: `${script.language}-${i + 2}`, lang: script.language, short, reuse: false })),
+  ];
   let shortClips: (Visual | null)[] | undefined;
-  for (const [lang, short] of shorts) {
-    const clips = await renderVideo({ name: `short-${lang}`, scenes: short.scenes, language: lang, layout: SHORT,
-      footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${lang}.mp4`), reuseClips: shortClips,
+  const allShortClips: (Visual | null)[] = [];
+  for (const { key, lang, short, reuse } of shorts) {
+    const clips = await renderVideo({ name: `short-${key}`, scenes: short.scenes, language: lang, layout: SHORT,
+      footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${key}.mp4`),
+      reuseClips: reuse ? shortClips : undefined,
       theme: lang === script.language ? mainTheme : await themeFor(script, lang, settings, workDir), book });
     shortClips ??= clips;
+    allShortClips.push(...clips);
   }
 
   // 3. Texts: description and captions, with credits for the photos and footage actually used
-  const allClips = [...longClips, ...(shortClips ?? [])];
+  const allClips = [...longClips, ...allShortClips];
   const credits: string[] = [];
   if (book?.ai.count) credits.push(`Pictures: made with AI (${aiImageSource().replace(/ \(no account\)/, "")})`);
   if (allClips.some((c) => c?.kind === "video")) {
@@ -265,13 +273,13 @@ async function main(): Promise<number> {
     manifest.thumbnail = "youtube-thumbnail.jpg";
     writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${manifest.description}\n\nTAGS:\n${script.tags.join(", ")}\n`);
   }
-  for (const [lang, short] of shorts) {
+  for (const { key, short } of shorts) {
     const caption =
       `${short.caption}\n\n${short.hashtags.map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ")}\n\n` +
-      `Made with the help of AI (script, voice and visuals).\n\n` +
-      `Sources:\n${script.sources.map((s) => `- ${s}`).join("\n")}${creditText}`;
-    writeFileSync(join(outDir, `short-${lang}.txt`), caption + "\n");
-    manifest.shorts[lang] = { file: `short-${lang}.mp4`, hook: short.hook, caption };
+      `Made with the help of AI (script, voice and visuals).` +
+      `${script.sources.length ? `\n\nSources:\n${script.sources.map((s) => `- ${s}`).join("\n")}` : ""}${creditText}`;
+    writeFileSync(join(outDir, `short-${key}.txt`), caption + "\n");
+    manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, caption };
   }
   // Read by the publisher (npm run publish).
   writeFileSync(join(outDir, "publish.json"), JSON.stringify(manifest, null, 2));

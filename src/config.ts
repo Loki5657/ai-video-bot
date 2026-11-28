@@ -15,6 +15,8 @@ const SettingsSchema = z.object({
   styleGuide: z.string().default(""),
   // kids: recurring main characters (our own), used in every story so kids recognise them. Empty = new characters each time.
   cast: z.array(z.object({ name: z.string(), look: z.string() })).default([]),
+  // Shorts/Reels made from each video (kids: a teaser, the best moment, the lesson).
+  shortsPerVideo: z.number().int().min(1).max(3).default(1),
   // Daily run time as a GitHub cron in UTC (e.g. "30 0 * * *" = 06:00 IST); "" = only when you start it.
   schedule: z.string().default(""),
   // Its accounts' GitHub secrets start with this, e.g. "KIDS_" -> KIDS_YT_REFRESH_TOKEN, KIDS_FB_PAGE_ID.
