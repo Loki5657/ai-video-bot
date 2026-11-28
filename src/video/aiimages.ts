@@ -39,6 +39,7 @@ export class AiImages {
         }
       } catch (e) {
         console.warn(`    picture try ${attempt} failed: ${(e as Error).message.slice(0, 120)}`);
+        if ((e as { fatal?: boolean }).fatal) return null; // this request cannot work; no use retrying
       }
       await sleep(attempt * 8000);
     }
@@ -50,11 +51,16 @@ export class AiImages {
     const res = await fetch(url, {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: prompt.slice(0, 2000), steps: 6, seed }),
+      // This model takes only prompt and steps (no seed); the fixed art style and character looks keep pictures consistent.
+      body: JSON.stringify({ prompt: prompt.slice(0, 2000), steps: 6 }),
       signal: AbortSignal.timeout(120_000),
     });
     const body = (await res.json().catch(() => ({}))) as { result?: { image?: string }; errors?: { message?: string }[] };
-    if (!res.ok || !body.result?.image) throw new Error(`Cloudflare HTTP ${res.status} ${body.errors?.[0]?.message ?? ""}`);
+    if (!res.ok || !body.result?.image) {
+      const err = new Error(`Cloudflare HTTP ${res.status} ${body.errors?.[0]?.message ?? ""}`) as Error & { fatal?: boolean };
+      err.fatal = res.status === 400 || res.status === 401 || res.status === 403; // wrong request or key: retrying will not help
+      throw err;
+    }
     return Buffer.from(body.result.image, "base64");
   }
 

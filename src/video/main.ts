@@ -147,6 +147,7 @@ async function renderVideo(o: {
       : o.book && scene.picture ? "AI picture" : `photo${scene.photo ? `: ${scene.photo}` : " of the story's places"}`;
     console.log(`    ${o.name}: scene ${i + 1}/${o.scenes.length} (${what})`);
   }
+  if (o.book && !clips.some((c) => c?.kind === "image")) throw new Error("No AI pictures could be made, so the kids video was stopped (see the picture errors above).");
   const music = o.book ? pickMusic(o.out) : null;
   await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : o.out);
   if (music) {

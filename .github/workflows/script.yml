@@ -146,7 +146,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A state drafts
-          git diff --cached --quiet || (git commit -m "Update state" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "Update state" && git pull --rebase -X theirs -q && git push)
 
       - name: Fail the run if something failed
         if: steps.gen.outcome == 'failure' || steps.vid.outcome == 'failure' || steps.pub.outcome == 'failure'

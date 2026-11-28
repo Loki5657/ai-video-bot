@@ -74,7 +74,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A drafts
-          git diff --cached --quiet || (git commit -m "Draft ${{ inputs.draft }}: feedback applied" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "Draft ${{ inputs.draft }}: feedback applied" && git pull --rebase -X theirs -q && git push)
 
       - name: Install video tools
         if: inputs.make != 'script only'
