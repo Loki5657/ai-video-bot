@@ -68,3 +68,26 @@ The kids channel draws one picture per scene with AI:
 YouTube Audio Library or Pixabay Music. Kids videos play one quietly under the voice.
 
 **Made for kids:** kids videos are uploaded to YouTube marked as made for kids, as YouTube requires.
+
+## Stats screen
+
+In the Studio, click **Stats**. You see one tab per channel and, inside each, YouTube / Instagram / Facebook:
+videos, views, likes, comments, shares, revenue, new followers and unfollows for the last 28 days,
+a follower chart (one point per day) and a table of the videos.
+The numbers are collected on GitHub every night (22:45 India time) and when you click **Refresh stats**.
+
+**One-time permissions (per channel):**
+
+- **YouTube:**
+  1. Google Cloud > APIs & Services > Library > search **YouTube Analytics API** > **Enable**.
+  2. In Terminal, run `npm run youtube:auth` (add `-- --channel=kids` for another channel).
+  3. On Google's page, tick **every** box.
+
+  Revenue appears only after the channel joins the YouTube Partner Program.
+- **Instagram and Facebook:**
+  1. In the Graph API Explorer, add the permissions **read_insights** and **instagram_manage_insights**
+     (next to the ones you added before), then click **Generate Access Token**.
+  2. Run `npm run meta:setup` (add `-- --channel=kids` for another channel).
+
+  Instagram does not share earnings through its API. Instagram may only report new followers and unfollows
+  for accounts with 100+ followers. Facebook revenue appears only for monetized Pages.
