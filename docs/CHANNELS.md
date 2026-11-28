@@ -1,0 +1,70 @@
+# Channels and the Video Studio
+
+The bot runs several channels. Each one has its own settings file, its own memory
+(so it never repeats itself) and its own YouTube, Facebook and Instagram accounts.
+
+| Channel | File | What it makes | Its account keys start with |
+|---|---|---|---|
+| News | `config/channels/news.json` | Daily news explainer from 2+ news sources | (nothing: `YT_REFRESH_TOKEN`, `FB_PAGE_ID` ...) |
+| Awareness | `config/channels/awareness.json` | Safety and public-interest explainers, one subject a day from its `topics` list | `AWARE_` |
+| Kids | `config/channels/kids.json` | Original stories, rhymes and poems for ages 3-7, AI storybook pictures | `KIDS_` |
+
+Anything not set in a channel file comes from `config/settings.json`.
+
+## The Video Studio (on your Mac)
+
+```
+cd ~/Desktop/ai-video-bot
+npm run studio
+```
+
+Your browser opens the Studio. There you can:
+1. pick a channel,
+2. type a topic, click a suggestion, or use **Trending now** / **Search** to find one,
+3. click **Make video** (it takes about 10 minutes on GitHub),
+4. in **Recent videos**, click **Download & watch**, then **Post** when you like it,
+5. in **Channel settings**, change the name, the daily time and auto-posting. Saving uploads the change to GitHub.
+
+Keep the Terminal window open while you use the Studio, and press Ctrl+C to stop it.
+The daily videos run on GitHub even when your Mac is off.
+
+## Connect a channel's own accounts (one time per channel)
+
+1. Create the accounts:
+   - **YouTube:** a new channel, either under a new Google account or as a "Brand account" channel under your current one.
+   - **Facebook:** a new Page.
+   - **Instagram:** a new professional (Business or Creator) account, linked to that Page
+     (Instagram app > Settings > Accounts Center, or Page settings > Linked accounts).
+2. In Terminal, in the ai-video-bot folder:
+   ```
+   npm run youtube:auth -- --channel=kids
+   npm run meta:setup -- --channel=kids
+   ```
+   - **YouTube step:** pick the kids channel's account or channel on Google's page. You can reuse the
+     same OAuth client ID and secret as the news channel, or create a new Desktop client.
+   - **Meta step:** in the Graph API Explorer, allow the new Page when asked. The helper lists your Pages,
+     so choose the kids Page.
+3. In GitHub, open Actions > **Check keys** > Run workflow, and choose the channel.
+
+The Studio shows ✓ or ✗ for each account.
+
+## Kids pictures (free)
+
+The kids channel draws one picture per scene with AI:
+
+- **Without any setup**, it uses Pollinations.ai. That is slow (about 15 seconds per picture) and adds a small logo.
+- **Better (free):** a Cloudflare account.
+  1. Sign up at https://dash.cloudflare.com/sign-up.
+  2. Copy the **Account ID** from the right side of the dashboard home (or from Workers & Pages).
+  3. Go to My Profile > API Tokens > Create Token, and use the **"Workers AI"** template.
+  4. Save both in Terminal:
+     ```
+     gh secret set CF_ACCOUNT_ID
+     gh secret set CF_API_TOKEN
+     ```
+- **Or:** a free Pollinations account (https://enter.pollinations.ai). Save its key with `gh secret set POLLINATIONS_TOKEN`.
+
+**Background music (optional):** put free music files (.mp3) in `assets/music/kids/`, for example from the
+YouTube Audio Library or Pixabay Music. Kids videos play one quietly under the voice.
+
+**Made for kids:** kids videos are uploaded to YouTube marked as made for kids, as YouTube requires.

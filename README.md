@@ -1,15 +1,21 @@
 # AI Video Bot
 
-Makes one news video a day, on GitHub Actions:
+A video studio for several channels (news, awareness, kids), each with its own accounts,
+running daily on GitHub Actions. Open the **Video Studio** on your Mac with `npm run studio`
+to pick a channel and topic, make a video, watch it and post it.
+**Channels, Studio and kids pictures: see [docs/CHANNELS.md](docs/CHANNELS.md).**
+
+How a news video is made:
 
 1. **Script** - fetches fresh news for the day's topic, picks a story reported by 2+
    different outlets (skipping anything covered in the last 14 days), extracts verified
    facts, writes a long script (8-10 min) and a short one (under 60 s), runs a safety
-   review, and rewrites the short in Telugu.
-2. **Video** - free Edge voice (Google TTS optional), real photos of named places (Wikimedia Commons), fact cards and Pixabay stock footage per scene,
-   captions, assembled with FFmpeg into:
+   review. Kids channel: writes an original story, rhyme or poem instead (never repeating) and reviews it for child safety.
+2. **Video** - free Edge voice (Google TTS optional), real photos of named places (Wikimedia Commons) mixed with
+   matching Pixabay stock clips (kids: AI storybook pictures), fact cards in a font and colours chosen for each topic,
+   assembled with FFmpeg into:
    - `youtube-long.mp4` (1920x1080) + `youtube-thumbnail.jpg`
-   - `short-English.mp4` and `short-Telugu.mp4` (1080x1920) for Shorts and Reels
+   - `short-English.mp4` (1080x1920) for Shorts and Reels (YouTube and Meta can translate/dub it)
 3. **Publish** - uploads to YouTube (long + Shorts), Facebook Page Reels and Instagram
    Reels. By default it waits for you to review the videos first.
 
@@ -19,6 +25,8 @@ Makes one news video a day, on GitHub Actions:
 
 | Command | What it does |
 |---|---|
+| `npm run studio` | Opens the Video Studio in your browser (Mac) |
+| `... -- --channel=kids` | Add to any command to use another channel (default: news) |
 | `npm run script` | Phase 1. Writes `out/YYYY-MM-DD/script.json` |
 | `npm run script:dry` | Phase 1 without saving anything |
 | `npm run script -- --topic=farming` | Force a topic |
