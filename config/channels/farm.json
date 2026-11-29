@@ -35,6 +35,7 @@
       "instagram": "https://www.instagram.com/farmtechi"
     },
     "autoPublishTo": [
+      "youtube",
       "facebook",
       "instagram"
     ]
