@@ -4,6 +4,7 @@ import { loadFeeds, loadSettings } from "./config";
 import { callsUsed, providerName, setCallCap } from "./gemini";
 import { fetchTopicNews, searchNews } from "./news/fetch";
 import { fetchArticle } from "./news/article";
+import { referencePages } from "./news/reference";
 import { pickStory } from "./news/pick";
 import { extractFacts } from "./script/facts";
 import { systemPrompt } from "./script/prompts";
@@ -50,7 +51,7 @@ async function main(): Promise<number> {
   const seen = loadSeenIds();
   // A requested subject may be covered again (you asked for it); the daily run skips what it already used.
   const fresh = queryArg
-    ? await searchNews(queryArg, 7 * 24)
+    ? await searchNews(queryArg, settings.kind === "awareness" ? Math.max(7 * 24, settings.maxStoryAgeHours) : 7 * 24)
     : settings.kind === "awareness"
       ? (await searchNews(topic, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id))
       : (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
@@ -58,7 +59,16 @@ async function main(): Promise<number> {
 
   // 2. Pick a story reported by 2+ sources
   console.log("2/6 Picking a story...");
-  const story = await pickStory(fresh, topic, settings, queryArg ? [] : recentlyCovered());
+  // Awareness channels (e.g. FarmTechi): a how-to subject that is not in the news is explained from reference pages.
+  const fromReference = async (why: string) => {
+    const items = settings.kind === "awareness" ? await referencePages(queryArg ?? topic).catch(() => []) : [];
+    if (items.length < settings.minSources) throw new Error(why);
+    console.log(`    Not enough news: explaining it from reference pages (${items.map((i) => i.title).join(", ")})`);
+    return { angle: `A simple, practical guide for viewers: ${queryArg ?? topic}`, items };
+  };
+  const story = fresh.length < 2 && settings.kind === "awareness"
+    ? await fromReference(`Only ${fresh.length} fresh stories and no reference pages found for "${topic}".`)
+    : await pickStory(fresh, topic, settings, queryArg ? [] : recentlyCovered()).catch((e: Error) => fromReference(e.message));
   console.log(`    Angle: ${story.angle}`);
   console.log(`    Sources: ${story.items.map((i) => i.source).join(", ")}`);
 

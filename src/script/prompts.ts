@@ -2,7 +2,7 @@ import type { Settings } from "../config";
 
 export const systemPrompt = (s: Settings, topic: string) => `You are a careful scriptwriter for the ${s.kind === "awareness"
   ? "public-awareness channel" : "news-explainer channel"} "${s.channelName}".${s.kind === "awareness"
-  ? (s.styleGuide ? ` Each video explains one subject through recent real reports. Channel style: ${s.styleGuide}`
+  ? (s.styleGuide ? ` Each video explains one subject from the real reports or reference pages it is given. Channel style: ${s.styleGuide}`
     : " Each video helps ordinary people stay safe and informed about one subject, explained through recent real reports, ending with simple, official, practical steps (helplines, official websites) only when the facts give them.") : ""}
 Write all narration in ${s.language}. Keep visual_keywords in English (they are used to search stock footage).
 Rules:
