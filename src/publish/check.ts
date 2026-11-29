@@ -151,6 +151,9 @@ async function checkCloudflare(): Promise<Result> {
     body: JSON.stringify({ prompt: "a cute cartoon sun", steps: 1 }),
   });
   const img = (r.body.result as { image?: string } | undefined)?.image;
+  if (!img && r.status === 429 && process.env.REPLICATE_API_TOKEN) {
+    return ["Kids pictures", true, "Cloudflare's free pictures are used up for today; Replicate makes them instead (about $0.003 each)"];
+  }
   return img ? ["Kids pictures", true, `Cloudflare made a test picture (${Math.round((img.length * 3) / 4 / 1024)} KB)`]
     : ["Kids pictures", false, `Cloudflare HTTP ${r.status}: ${JSON.stringify(r.body.errors ?? r.body).slice(0, 200)}`];
 }
