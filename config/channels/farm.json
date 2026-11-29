@@ -5,7 +5,10 @@
   "schedule": "",
   "secretPrefix": "FARM_",
   "maxStoryAgeHours": 720,
-  "longWords": { "min": 600, "max": 750 },
+  "longWords": {
+    "min": 600,
+    "max": 750
+  },
   "styleGuide": "FarmTechi: modern farming meets technology, for Indian farmers. Practical and encouraging: what the new method, machine or scheme is, how it works, what it costs and saves according to the reports, who it suits, and the problems to watch for. Use only facts from the reports; never promise profits.",
   "topics": [
     "drip irrigation farmers India",
@@ -24,5 +27,12 @@
     "soil health card testing",
     "Telangana farmers agriculture technology"
   ],
-  "publish": { "autoPublish": false }
+  "publish": {
+    "autoPublish": false,
+    "links": {
+      "youtube": "https://www.youtube.com/@Farm_techi",
+      "facebook": "https://www.facebook.com/profile.php?id=1407621772442539",
+      "instagram": "https://www.instagram.com/farmtechi"
+    }
+  }
 }

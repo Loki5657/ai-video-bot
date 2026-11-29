@@ -78,6 +78,8 @@ const SettingsSchema = z.object({
       // false: videos wait for you to review them and run the "Publish videos" workflow.
       // true: the daily run posts them right after rendering.
       autoPublish: z.boolean().default(false),
+      // The channel's own pages; each post links to the OTHER platforms so viewers can find them.
+      links: z.object({ youtube: z.string(), facebook: z.string(), instagram: z.string() }).partial().default({}),
       youtube: z
         .object({
           uploadLong: z.boolean().default(true),

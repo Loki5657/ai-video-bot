@@ -70,6 +70,17 @@ async function main(): Promise<number> {
 
   const done = loadPosts();
   const failures: string[] = [];
+  // Links to the channel's other platforms, right under the "Like · Share · Subscribe" line (or the first paragraph).
+  const withLinks = (text: string, platform: "youtube" | "facebook" | "instagram") => {
+    const names = { youtube: "▶️ YouTube", facebook: "📘 Facebook", instagram: "📸 Instagram" } as const;
+    const lines = (Object.keys(names) as (keyof typeof names)[])
+      .filter((p) => p !== platform && cfg.links[p]).map((p) => `${names[p]}: ${cfg.links[p]}`);
+    if (!lines.length) return text;
+    const parts = text.split("\n\n");
+    const at = parts.findIndex((p) => p.includes("Subscribe"));
+    parts.splice((at >= 0 ? at : 0) + 1, 0, lines.join("\n"));
+    return parts.join("\n\n");
+  };
   const job = async (platform: string, kind: string, language: string, configured: boolean, fn: () => Promise<string>) => {
     const label = `${platform} ${kind} (${language})`;
     if (only.length && !only.includes(platform)) return console.log(`  - ${label}: skipped (not chosen this time)`);
@@ -92,7 +103,7 @@ async function main(): Promise<number> {
   const long = m.long;
   if (cfg.youtube.uploadLong && long) {
     await job("youtube", "long", m.language, youtubeConfigured(), () =>
-      uploadToYoutube({ file: join(dir, long), title: m.title, description: m.description, tags: m.tags,
+      uploadToYoutube({ file: join(dir, long), title: m.title, description: withLinks(m.description, "youtube"), tags: m.tags,
         language: langCode(settings, m.language), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids",
         thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined }));
   }
@@ -105,17 +116,17 @@ async function main(): Promise<number> {
       const name = s.title?.trim() || s.hook;
       const title = `${name.length > 88 ? `${name.slice(0, 85)}...` : name} #Shorts`;
       await job("youtube", "short", key, youtubeConfigured(), () =>
-        uploadToYoutube({ file: join(dir, s.file), title, description: s.caption, tags: m.tags,
+        uploadToYoutube({ file: join(dir, s.file), title, description: withLinks(s.caption, "youtube"), tags: m.tags,
           language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
     }
   }
 
   // Facebook and Instagram Reels
   for (const lang of withOwn(cfg.facebook.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), s.caption));
+    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), withLinks(s.caption, "facebook")));
   }
   for (const lang of withOwn(cfg.instagram.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), s.caption));
+    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), withLinks(s.caption, "instagram")));
   }
 
   if (failures.length) {
