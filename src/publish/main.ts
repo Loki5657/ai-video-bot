@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { channelId, loadSettings, type Settings } from "../config";
 import type { PublishManifest } from "../types";
-import { facebookConfigured, instagramConfigured, postFacebookReel, postInstagramReel } from "./meta";
+import { facebookConfigured, facebookVideoSource, instagramConfigured, postFacebookReel, postInstagramReel } from "./meta";
 import { uploadToYoutube, youtubeConfigured } from "./youtube";
 
 // Phase 3: posts a day's videos. Platforms without keys are skipped, so this is safe to run any time.
@@ -126,7 +126,11 @@ async function main(): Promise<number> {
     for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), withLinks(s.caption, "facebook")));
   }
   for (const lang of withOwn(cfg.instagram.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), withLinks(s.caption, "instagram")));
+    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), withLinks(s.caption, "instagram"), true, async () => {
+      // The same short's Facebook Reel (posted just before, or on an earlier run)
+      const fb = loadPosts().find((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === "facebook" && p.language === key);
+      return fb ? facebookVideoSource(fb.id) : null;
+    }));
   }
 
   if (failures.length) {

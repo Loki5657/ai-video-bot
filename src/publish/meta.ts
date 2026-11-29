@@ -56,18 +56,33 @@ export async function postFacebookReel(file: string, description: string, publis
   return start.video_id;
 }
 
+/** A public download address of a video already posted on the Page (Instagram can fetch the video from it). */
+export async function facebookVideoSource(videoId: string): Promise<string | null> {
+  const res = await fetch(`${graph(videoId)}?fields=source&access_token=${encodeURIComponent(token())}`);
+  const body = (await res.json().catch(() => ({}))) as { source?: string };
+  return body.source ?? null;
+}
+
 /**
  * Publishes a Reel on the Instagram professional account. Returns the media ID.
  * publish=false (used by the key check) uploads and waits for processing but never publishes;
  * Instagram discards unpublished uploads after 24 hours.
  */
-export async function postInstagramReel(file: string, caption: string, publish = true): Promise<string> {
-  // Instagram's upload server sometimes answers "ProcessingFailedError" for no lasting reason: start over a few times.
+export async function postInstagramReel(file: string, caption: string, publish = true, backupUrl?: () => Promise<string | null>): Promise<string> {
+  // Instagram's upload server sometimes answers "ProcessingFailedError" (for some accounts every time). Then let
+  // Instagram fetch the same video from its Facebook copy instead (backupUrl), else start over a few times.
   for (let attempt = 1; ; attempt++) {
     try {
       return await instagramOnce(file, caption, publish);
     } catch (e) {
       const msg = (e as Error).message;
+      if (/ProcessingFailed/.test(msg) && backupUrl) {
+        const url = await backupUrl().catch(() => null);
+        if (url) {
+          console.warn("    Instagram upload server refused the file: letting Instagram fetch it from the Facebook copy instead");
+          return await instagramOnce(file, caption, publish, url);
+        }
+      }
       if (attempt >= 3 || !/ProcessingFailed|retriable|timed out|ECONNRESET|5\d\d /.test(msg)) throw e;
       console.warn(`    Instagram try ${attempt} failed (${msg.slice(0, 120)}), trying again in ${attempt * 30}s...`);
       await sleep(attempt * 30_000);
@@ -75,15 +90,15 @@ export async function postInstagramReel(file: string, caption: string, publish =
   }
 }
 
-async function instagramOnce(file: string, caption: string, publish: boolean): Promise<string> {
+async function instagramOnce(file: string, caption: string, publish: boolean, videoUrl?: string): Promise<string> {
   const ig = process.env.IG_USER_ID ?? "";
   const container = await post<{ id: string; uri: string }>(graph(`${ig}/media`), {
     media_type: "REELS",
-    upload_type: "resumable",
+    ...(videoUrl ? { video_url: videoUrl } : { upload_type: "resumable" }),
     caption: caption.slice(0, 2200),
     share_to_feed: "true",
   });
-  await uploadBytes(container.uri, file);
+  if (!videoUrl) await uploadBytes(container.uri, file);
 
   // Instagram processes the video before it can be published (usually under a minute).
   for (let i = 0; i < 60; i++) {
