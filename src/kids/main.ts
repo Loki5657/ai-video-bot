@@ -77,7 +77,10 @@ export async function makeKidsScript(settings: Settings, o: { date: string; dryR
   const plan = await geminiJson(`${idea ? `Make a video from this idea: "${idea}".` : `Make a ${kind}.`}
 ${style}${cast}
 Total length: ${words.min}-${words.max} words of narration${long ? ", so plan one big, exciting story with a clear goal, twists, a funny moment, a brave moment and a happy ending" : ""}.
-It must be completely different from these earlier videos (new characters, setting and plot; never a retelling):
+${idea
+    // The owner's own idea always wins: keep its characters, place and plot even if an earlier video was similar.
+    ? `Follow this idea exactly: keep its characters, its place and what happens in it. Do not change the plot. Earlier videos, only so you can word it freshly (still follow the idea even if it matches one of them):`
+    : `It must be completely different from these earlier videos (new characters, setting and plot; never a retelling):`}
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 art_style: one line describing a consistent illustration style for every picture${settings.styleGuide ? ", following the channel style" : ""} (e.g. "bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid colours, sunny").
 characters: each main character with name (as said in the story), name_en (the same name in English letters, used in pictures) and a detailed,
