@@ -106,7 +106,8 @@
   "publish": {
     "autoPublish": true,
     "links": {
-      "youtube": "https://www.youtube.com/@LittleMindsTeluguEnglish"
+      "youtube": "https://www.youtube.com/@LittleMindsTeluguEnglish",
+      "facebook": "https://www.facebook.com/profile.php?id=1505381369321891"
     },
     "autoPublishTo": [
       "facebook",
