@@ -86,7 +86,9 @@ async function checkYoutube(): Promise<Result> {
     ? await json("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${r.body.access_token}` } })
     : null;
   const title = (me?.body as { items?: { snippet?: { title?: string } }[] } | undefined)?.items?.[0]?.snippet?.title;
-  const where = title ? ` to the channel "${title}"` : " (log in again to see which channel)";
+  const where = (title ? ` to the channel "${title}"` : " (log in again to see which channel)")
+    // The Client ID starts with the Google Cloud project number (public, it is in every login link): shows which project to manage.
+    + `; Google Cloud project number ${id.split("-")[0]}`;
   return ["YouTube", scope.includes("youtube.upload"), scope.includes("youtube.upload") ? `login works, upload allowed${where}` : `missing upload scope (${scope})`];
 }
 
