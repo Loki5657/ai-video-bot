@@ -396,7 +396,7 @@ async function loadHome() {
     const s = c.stats;
     const pt = (p, big, lab, sm) => s[p].ok
       ? `<div class="pt"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${big}</div><div class="lab">${lab}</div><div class="sm">${sm}</div></div>`
-      : `<div class="pt off"><div class="h"><span class="ic ${p}" style="opacity:.4">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${c.accounts[p] ? "Numbers coming" : "Not connected"}</div><div class="lab">${c.accounts[p] ? "after the next update" : "see channel settings"}</div></div>`;
+      : `<div class="pt off"><div class="h"><span class="ic ${p}" style="opacity:.4">${ICON[p]}</span>${PNAME[p]}</div><div class="big" ${/impersonat|rejected|scopes/i.test(s[p].reason || "") ? 'style="color:var(--bad)"' : ""}>${/impersonat|rejected/i.test(s[p].reason || "") ? "Reconnect needed" : /scopes/i.test(s[p].reason || "") ? "Allow statistics" : c.accounts[p] ? "Numbers coming" : "Not connected"}</div><div class="lab">${c.accounts[p] && !s[p].reason ? "after the next update" : "open Stats for the steps"}</div></div>`;
     const yt = s.youtube, ig = s.instagram, fb = s.facebook;
     return `<div class="card">
       <div class="ch-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
@@ -651,12 +651,24 @@ const CONNECT = {
   facebook: (ch) => `To see more Facebook numbers: run <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>read_insights</b> permission added in the Graph API Explorer.`,
 };
 
+/** Turns a technical "why there are no numbers" reason into plain steps. */
+function friendly(p, reason, ch) {
+  const r = String(reason || "");
+  const flag = ch === "news" ? "" : ` -- --channel=${ch}`;
+  if (/impersonat|token rejected|Session has expired|OAuthException|Error validating access token/i.test(r)) return `<b>Facebook removed the bot's access to this Page.</b> This happens when another Page was connected and this one was left unticked.<br>
+    Fix: open <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Graph API Explorer</a> → Generate Access Token → in the Facebook window tick <b>all your Pages and Instagram accounts</b> → copy the token → in Terminal run <code>npm run meta:setup${flag}</code>.`;
+  if (/insufficient authentication scopes|Reconnect YouTube/i.test(r)) return `<b>YouTube statistics are not allowed yet for this channel.</b><br>
+    Fix: in Terminal run <code>npm run youtube:auth${flag}</code>, sign in, and tick <b>every</b> box on Google's page.`;
+  if (/not connected/i.test(r)) return `<b>${PNAME[p]} is not connected for this channel.</b><br>${CONNECT[p](ch)}`;
+  return `${esc(r || "No numbers yet.")}<br>${CONNECT[p](ch)}`;
+}
+
 function platform(p) {
   plat = p;
   document.querySelectorAll("#platformTabs button").forEach((t) => t.classList.toggle("on", t.dataset.p === p));
   const L = STATS?.latest, d = L?.[p];
   if (!L) return $("platformBody").innerHTML = `<p class="muted">No numbers yet for this channel. Click <b>↻ Update</b> (takes about 1 minute).</p>`;
-  if (!d?.ok) return $("platformBody").innerHTML = `<div class="warnbox">${esc(d?.reason || "Not connected")}<br>${CONNECT[p](statsChannel)}</div>`;
+  if (!d?.ok) return $("platformBody").innerHTML = `<div class="warnbox">${friendly(p, d?.reason, statsChannel)}</div>`;
   const t = d.totals || {}, a = d.allTime || {};
   const yt = p === "youtube";
   const fw = yt ? "subscribers" : "followers";
