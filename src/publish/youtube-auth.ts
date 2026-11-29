@@ -40,6 +40,7 @@ async function main() {
     state,
   });
 
+  let access = "";
   const refresh = await new Promise<string>((resolve, reject) => {
     const server = createServer(async (req, res) => {
       const q = new URL(req.url ?? "/", redirect).searchParams;
@@ -59,7 +60,8 @@ async function main() {
         body: new URLSearchParams({ code: q.get("code") ?? "", client_id: clientId, client_secret: clientSecret,
           redirect_uri: redirect, grant_type: "authorization_code" }),
       });
-      const data = (await tok.json()) as { refresh_token?: string; scope?: string; error?: string; error_description?: string };
+      const data = (await tok.json()) as { refresh_token?: string; access_token?: string; scope?: string; error?: string; error_description?: string };
+      access = data.access_token ?? "";
       if (!data.refresh_token) {
         res.end("Failed. Go back to the terminal.");
         return reject(new Error(`No refresh token: ${data.error_description ?? data.error ?? "unknown"}`));
@@ -83,7 +85,14 @@ async function main() {
     });
   });
 
-  console.log("✓ YouTube access allowed\n\nSaving GitHub secrets...");
+  console.log("✓ YouTube access allowed");
+  // Show which channel was picked, so a wrong account is caught now (needs the read-only permission).
+  const me = (await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true",
+    { headers: { Authorization: `Bearer ${access}` } })).json().catch(() => ({}))) as { items?: { snippet?: { title?: string; customUrl?: string }; statistics?: { subscriberCount?: string } }[] };
+  const ch = me.items?.[0];
+  console.log(ch ? `  Connected to YouTube channel: ${ch.snippet?.title} (${ch.snippet?.customUrl ?? "no handle"}, ${ch.statistics?.subscriberCount ?? "?"} subscribers)`
+    : "  (Could not read the channel name; uploads still work.)");
+  console.log("\nSaving GitHub secrets...");
   await setSecret(secretName("YT_CLIENT_ID"), clientId);
   await setSecret(secretName("YT_CLIENT_SECRET"), clientSecret);
   await setSecret(secretName("YT_REFRESH_TOKEN"), refresh);

@@ -8,7 +8,7 @@ on:
       channel:
         description: "Which channel (config/channels/)"
         type: choice
-        options: [news, kids, awareness]
+        options: [news, kids, awareness, farm]
         default: news
       make:
         description: "What to make (a manual run never auto-publishes)"

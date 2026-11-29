@@ -1,0 +1,28 @@
+{
+  "channelName": "FarmTechi",
+  "kind": "awareness",
+  "language": "Telugu",
+  "schedule": "",
+  "secretPrefix": "FARM_",
+  "maxStoryAgeHours": 720,
+  "longWords": { "min": 600, "max": 750 },
+  "styleGuide": "FarmTechi: modern farming meets technology, for Indian farmers. Practical and encouraging: what the new method, machine or scheme is, how it works, what it costs and saves according to the reports, who it suits, and the problems to watch for. Use only facts from the reports; never promise profits.",
+  "topics": [
+    "drip irrigation farmers India",
+    "agriculture drone spraying India",
+    "poultry farming India",
+    "egg incubator hatchery",
+    "solar water pump farmers PM-KUSUM",
+    "smart farming sensors India",
+    "hydroponics farming India",
+    "farm machinery new tractor India",
+    "natural farming Andhra Pradesh",
+    "PM-KISAN farmers scheme",
+    "crop insurance PMFBY",
+    "mushroom farming India",
+    "dairy farming technology India",
+    "soil health card testing",
+    "Telangana farmers agriculture technology"
+  ],
+  "publish": { "autoPublish": false }
+}

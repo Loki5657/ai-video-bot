@@ -9,7 +9,7 @@ on:
       channel:
         description: "Which channel"
         type: choice
-        options: [all, news, kids, awareness]
+        options: [all, news, kids, awareness, farm]
         default: all
   schedule:
     - cron: "15 17 * * *"   # every day at 22:45 India time
@@ -29,7 +29,7 @@ jobs:
       max-parallel: 1       # one at a time, so saving the results never clashes
       fail-fast: false
       matrix:
-        channel: [news, kids, awareness]
+        channel: [news, kids, awareness, farm]
     steps:
       - name: Skip channels not asked for
         id: want

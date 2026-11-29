@@ -81,7 +81,13 @@ async function checkYoutube(): Promise<Result> {
   });
   if (!r.body.access_token) return ["YouTube", false, `${r.body.error}: ${r.body.error_description}`];
   const scope = String(r.body.scope ?? "");
-  return ["YouTube", scope.includes("youtube.upload"), scope.includes("youtube.upload") ? "login works, upload allowed" : `missing upload scope (${scope})`];
+  // Which channel? Needs the read-only permission (added in the newer login); older logins only say "upload allowed".
+  const me = scope.includes("youtube.readonly")
+    ? await json("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${r.body.access_token}` } })
+    : null;
+  const title = (me?.body as { items?: { snippet?: { title?: string } }[] } | undefined)?.items?.[0]?.snippet?.title;
+  const where = title ? ` to the channel "${title}"` : " (log in again to see which channel)";
+  return ["YouTube", scope.includes("youtube.upload"), scope.includes("youtube.upload") ? `login works, upload allowed${where}` : `missing upload scope (${scope})`];
 }
 
 async function checkMeta(): Promise<Result[]> {

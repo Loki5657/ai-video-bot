@@ -7,7 +7,7 @@ on:
       channel:
         description: "Which channel's accounts to check"
         type: choice
-        options: [news, kids, awareness]
+        options: [news, kids, awareness, farm]
         default: news
       upload_test:
         description: "Also upload a 5-second test clip to Facebook/Instagram WITHOUT publishing it"
