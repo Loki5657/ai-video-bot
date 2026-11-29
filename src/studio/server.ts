@@ -39,8 +39,17 @@ const fromCron = (cron: string) => {
 };
 
 // --- channels -----------------------------------------------------------------------------
+// Which accounts are connected changes rarely: ask GitHub at most every 5 minutes.
+let secretCache: { at: number; names: Set<string> } | null = null;
+async function secretNames() {
+  if (!secretCache || Date.now() - secretCache.at > 5 * 60_000) {
+    secretCache = { at: Date.now(), names: new Set((JSON.parse(await gh("secret", "list", "--json", "name")) as { name: string }[]).map((s) => s.name)) };
+  }
+  return secretCache.names;
+}
+
 async function channels() {
-  const secrets = new Set((JSON.parse(await gh("secret", "list", "--json", "name")) as { name: string }[]).map((s) => s.name));
+  const secrets = await secretNames();
   return listChannels().sort((a, b) => Number(b === "news") - Number(a === "news")).map((id) => {
     const s = loadSettings(id);
     const has = (n: string) => secrets.has(`${s.secretPrefix}${n}`);
@@ -146,7 +155,7 @@ const serial = <T>(fn: () => Promise<T>): Promise<T> => {
 };
 let lastPull = 0;
 const pull = () => serial(async () => {
-  if (Date.now() - lastPull < 15_000) return;
+  if (Date.now() - lastPull < 60_000) return; // at most once a minute: keeps every page fast
   await git("pull", "--rebase", "--autostash", "-q").catch(() => {});
   lastPull = Date.now();
 });
@@ -237,9 +246,9 @@ async function saveDraft(id: string, edits: Record<string, unknown>) {
 }
 
 // --- stats (collected on GitHub by the Stats workflow into stats/<channel>/) -------------------
-async function stats(channel: string) {
+async function stats(channel: string, fresh = false) {
   if (!listChannels().includes(channel)) throw new Error("Unknown channel");
-  lastPull = 0; // always fetch the newest numbers
+  if (fresh) lastPull = 0; // a stats update just finished: fetch the new numbers now
   await pull();
   const dir = join(ROOT, "stats", channel);
   const latest = existsSync(join(dir, "latest.json")) ? JSON.parse(readFileSync(join(dir, "latest.json"), "utf8")) : null;
@@ -332,7 +341,7 @@ createServer(async (req, res) => {
     }
     if (req.method === "GET" && p === "/api/runs") return json(res, 200, await runs());
     if (req.method === "GET" && p === "/api/overview") return json(res, 200, await overview());
-    if (req.method === "GET" && p === "/api/stats") return json(res, 200, await stats(str(url.searchParams.get("channel"), 40)));
+    if (req.method === "GET" && p === "/api/stats") return json(res, 200, await stats(str(url.searchParams.get("channel"), 40), url.searchParams.get("fresh") === "1"));
     if (req.method === "GET" && p === "/api/drafts") return json(res, 200, await drafts(str(url.searchParams.get("channel"), 40)));
     if (req.method === "GET" && p === "/api/draft") return json(res, 200, await draft(str(url.searchParams.get("id"), 40)));
 

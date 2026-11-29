@@ -66,6 +66,10 @@ async function youtube() {
     metrics: "views,likes,comments,shares,subscribersGained,subscribersLost,estimatedMinutesWatched" })))[0] ?? {};
   const perVideo = new Map(rows(await attempt(notes, "per-video shares", () => analytics({
     dimensions: "video", metrics: "views,likes,shares", sort: "-views", maxResults: "200" }))).map((r) => [r.video, r]));
+  // Each video's whole life (not only 28 days): subscribers it brought in and hours watched.
+  const lifetime = new Map(rows(await attempt(notes, "per-video subscribers", () => getJson(`https://youtubeanalytics.googleapis.com/v2/reports?${new URLSearchParams({
+    ids: "channel==MINE", startDate: "2006-01-01", endDate: day(today), dimensions: "video",
+    metrics: "subscribersGained,estimatedMinutesWatched", sort: "-estimatedMinutesWatched", maxResults: "200" })}`, auth))).map((r) => [r.video, r]));
   const daily = rows(await attempt(notes, "daily", () => analytics({ dimensions: "day", metrics: "views,subscribersGained,subscribersLost", sort: "day" })));
   const money = rows(await attempt(notes, "revenue (only for monetized channels)", () => analytics({ metrics: "estimatedRevenue" })))[0];
 
@@ -73,6 +77,8 @@ async function youtube() {
     id: v.id, title: v.snippet.title, url: `https://youtu.be/${v.id}`, published: v.snippet.publishedAt, privacy: v.status?.privacyStatus,
     views: num(v.statistics.viewCount), likes: num(v.statistics.likeCount), comments: num(v.statistics.commentCount),
     shares: num(perVideo.get(v.id)?.shares),
+    subscribers: num(lifetime.get(v.id)?.subscribersGained),
+    watchHours: lifetime.get(v.id) ? Math.round((Number(lifetime.get(v.id)!.estimatedMinutesWatched) || 0) / 6) / 10 : null,
   }));
   const recent = videos.filter((v) => new Date(v.published) >= from);
   return {

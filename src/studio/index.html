@@ -119,6 +119,21 @@
   .thumb { width:96px; height:54px; border-radius:8px; object-fit:cover; background:#eef0f4; display:block; }
   .vt { display:flex; align-items:center; gap:12px; } .vt span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
+  /* friendly loading: grey placeholders the first time, a small "Updating" tag afterwards */
+  .skel { background:linear-gradient(90deg,#eceef3 25%,#f6f7fa 50%,#eceef3 75%); background-size:200% 100%; animation:sh 1.3s infinite; border-radius:10px; }
+  @keyframes sh { from { background-position:200% 0; } to { background-position:-200% 0; } }
+  .skel.l { height:14px; margin:8px 0; } .skel.big { height:34px; width:60%; margin:8px 0; } .skel.box { height:110px; }
+  #sync { position:fixed; top:16px; right:22px; z-index:9; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); border-radius:99px; padding:6px 13px; font-size:13px; color:var(--muted); display:none; align-items:center; gap:7px; }
+  #sync i { width:12px; height:12px; border:2px solid #c7cbd6; border-top-color:var(--accent); border-radius:99px; animation:spin .8s linear infinite; display:block; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .chgrid .card { display:flex; flex-direction:column; } .chgrid .card .actions { margin-top:auto; padding-top:14px; }
+  .today { display:flex; align-items:center; gap:8px; font-size:13.5px; padding:9px 12px; border-radius:10px; margin:0 0 14px; background:#f6f7fb; color:var(--ink2); }
+  .today.ok { background:var(--ok-soft); color:#065f46; } .today.warn { background:var(--warn-soft); color:#7c4a03; }
+  .vrow { padding:9px 0; border-top:1px solid var(--line); } .vrow .t { font-size:13.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; align-items:center; }
+  .tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; padding:2px 8px 2px 3px; border-radius:99px; background:#f3f4f8; color:var(--ink2); }
+  .tag:hover { background:#e9ebf3; text-decoration:none; }
+  .pt.fix { background:#fff7f7; border-color:#f6d2d2; cursor:pointer; } .pt.fix .big { color:var(--bad); font-size:15px; }
   footer { margin:30px 0 0; padding:14px 0 0; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
   @media (max-width:1100px) { .grid2, .charts { grid-template-columns:1fr; } .summary, .tiles { grid-template-columns:repeat(2,1fr); } }
   @media (max-width:760px) { .app { grid-template-columns:1fr; } aside { position:static; height:auto; } .chgrid { grid-template-columns:1fr; } .plat { grid-template-columns:1fr; } }
@@ -144,8 +159,8 @@
     <span class="grow"></span>
     <button onclick="refreshAllStats()" id="refreshAll">↻ Update numbers</button>
   </div>
-  <div class="summary" id="summary"></div>
-  <div class="chgrid" id="homeCards"><div class="card muted">Loading…</div></div>
+  <div class="summary" id="summary"><div class="sum"><div class="skel l" style="width:50%"></div><div class="skel big"></div><div class="skel l" style="width:40%"></div></div><div class="sum"><div class="skel l" style="width:50%"></div><div class="skel big"></div><div class="skel l" style="width:40%"></div></div><div class="sum"><div class="skel l" style="width:50%"></div><div class="skel big"></div><div class="skel l" style="width:40%"></div></div><div class="sum"><div class="skel l" style="width:50%"></div><div class="skel big"></div><div class="skel l" style="width:40%"></div></div></div>
+  <div class="chgrid" id="homeCards"><div class="card"><div class="skel l" style="width:45%;height:22px"></div><div class="skel l" style="width:30%"></div><div class="plat" style="margin-top:14px"><div class="skel box"></div><div class="skel box"></div><div class="skel box"></div></div><div class="skel l" style="margin-top:18px"></div><div class="skel l"></div></div><div class="card"><div class="skel l" style="width:45%;height:22px"></div><div class="skel l" style="width:30%"></div><div class="plat" style="margin-top:14px"><div class="skel box"></div><div class="skel box"></div><div class="skel box"></div></div><div class="skel l" style="margin-top:18px"></div><div class="skel l"></div></div></div>
 </div>
 
 <!-- ================= MAKE VIDEOS ================= -->
@@ -252,7 +267,7 @@
     </div>
     <button onclick="refreshStats()" id="refreshBtn">↻ Update</button>
   </div>
-  <div class="card" id="platformBody">Loading…</div>
+  <div class="card" id="platformBody"><div class="skel big"></div><div class="tiles"><div class="skel box"></div><div class="skel box"></div><div class="skel box"></div><div class="skel box"></div></div></div>
 </div>
 
 <footer>
@@ -269,6 +284,7 @@
 </div>
 
 <div id="toast"></div>
+<div id="sync"><i></i>Updating…</div>
 
 <script>
 const TOKEN = "__TOKEN__";
@@ -284,6 +300,22 @@ const colorOf = (id) => COLORS[id] || "#64748b";
 const initials = (n) => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 const time12 = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 const KIND_NAME = { news: "News", awareness: "Explainers", kids: "Kids" };
+
+// Friendly loading: show what we had last time at once (saved in this browser), then update quietly.
+const cache = {
+  get: (k) => { try { return JSON.parse(localStorage.getItem("vs:" + k)); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem("vs:" + k, JSON.stringify(v)); } catch {} },
+};
+let syncs = 0;
+const syncing = (d) => { syncs = Math.max(0, syncs + d); $("sync").style.display = syncs ? "flex" : "none"; };
+async function load(key, path, render) {
+  const old = cache.get(key);
+  if (old) render(old, true);
+  syncing(1);
+  try { const fresh = await api(path); cache.set(key, fresh); render(fresh, false); return fresh; }
+  catch (e) { if (!old) throw e; toast("Could not update right now: " + e.message, 6000); return old; }
+  finally { syncing(-1); }
+}
 
 async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Studio-Token": TOKEN }, body: JSON.stringify(body) }
@@ -311,15 +343,25 @@ function view(v) {
 
 // ---------- channels (sidebar) ----------
 async function loadChannels() {
-  try { CHANNELS = await api("/api/channels"); } catch (e) { $("channels").textContent = e.message; return; }
+  let first = true;
+  try { await load("channels", "/api/channels", (list) => { CHANNELS = list; renderChannels(first); first = false; }); }
+  catch (e) { $("channels").textContent = e.message; }
+}
+
+function renderChannels(first) {
   $("channels").innerHTML = CHANNELS.map((c) => `
     <button class="chan" data-id="${c.id}" onclick="pick('${c.id}', true)">
       <span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
       <span><b>${esc(c.name)}</b><small>${c.time ? "Daily " + time12(c.time) : "No daily run"}</small>
         <span class="dots"><i class="${c.accounts.youtube ? "y" : ""}" title="YouTube"></i><i class="${c.accounts.facebook ? "f" : ""}" title="Facebook"></i><i class="${c.accounts.instagram ? "g" : ""}" title="Instagram"></i></span></span>
     </button>`).join("");
-  pick(current?.id || CHANNELS.find((c) => c.time)?.id || CHANNELS[0]?.id, false);
-  if (VIEW === "home") loadHome();
+  if (first) {
+    pick(current?.id || cache.get("current") || CHANNELS.find((c) => c.time)?.id || CHANNELS[0]?.id, false);
+    if (VIEW === "home") loadHome();
+  } else if (current) {
+    current = CHANNELS.find((c) => c.id === current.id) || current;
+    document.querySelectorAll(".chan").forEach((t) => t.classList.toggle("on", t.dataset.id === current.id));
+  }
 }
 
 const chanOptions = () => CHANNELS.map((c) => `<option value="${c.id}" ${c.id === current?.id ? "selected" : ""}>${esc(c.name)}${c.time ? " · daily " + time12(c.time) : ""}</option>`).join("");
@@ -327,6 +369,7 @@ const chanOptions = () => CHANNELS.map((c) => `<option value="${c.id}" ${c.id ==
 function pick(id, fromClick) {
   current = CHANNELS.find((c) => c.id === id);
   if (!current) return;
+  cache.set("current", id);
   document.querySelectorAll(".chan").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
   for (const sel of ["studioPick", "statsPick"]) $(sel).innerHTML = chanOptions();
   $("studioTitle").textContent = `Make videos · ${current.name}`;
@@ -371,32 +414,68 @@ function postLink(c, p) {
 }
 
 async function loadHome() {
-  let list;
-  try { list = await api("/api/overview"); } catch (e) { $("homeCards").innerHTML = `<div class="card">${esc(e.message)}</div>`; return; }
+  try { await load("overview", "/api/overview", renderHome); }
+  catch (e) { $("homeCards").innerHTML = `<div class="card">${esc(e.message)}</div>`; }
+}
+
+const NEEDS_FIX = /imperson|must be granted|rejected|expired|scopes/i;
+function todayLine(c) {
+  const today = new Date().toISOString().slice(0, 10);
+  const done = [...new Set(c.posts.filter((p) => (p.at || "").slice(0, 10) === today).map((p) => PNAME[p.platform]))];
+  const now = new Date().toTimeString().slice(0, 5);
+  if (done.length) return `<div class="today ok">✅ Today's video is posted on ${done.join(", ")}</div>`;
+  if (!c.time) return `<div class="today">⏸ No daily video (paused)</div>`;
+  if (now < c.time) return `<div class="today">⏰ Today's video will be made at ${time12(c.time)}</div>`;
+  const [h, m] = c.time.split(":").map(Number);
+  const late = (Date.now() - new Date().setHours(h, m, 0, 0)) / 60000;
+  return late < 120 ? `<div class="today">⏳ Today's video is being made right now…</div>`
+    : `<div class="today warn">⚠️ No post yet today. Open “Make videos” to check what happened.</div>`;
+}
+function groupedPosts(c) {
+  const groups = [];
+  for (const p of c.posts) {
+    const key = `${p.date}|${p.title || ""}`;
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push(g = { key, title: p.title || "Video", at: p.at, items: [] });
+    g.items.push(p);
+  }
+  const label = (p) => p.platform === "youtube" ? (p.kind === "long" ? "Long video" : "Short") : "Reel";
+  return groups.slice(0, 3).map((g) => `<div class="vrow"><div class="t" title="${esc(g.title)}">${esc(g.title)}</div>
+    <div class="tags">${g.items.map((p) => { const u = postLink(c, p);
+      return `<${u ? `a href="${esc(u)}" target="_blank"` : "span"} class="tag"><span class="ic ${p.platform}">${ICON[p.platform] || "•"}</span>${PNAME[p.platform]} · ${label(p)}</${u ? "a" : "span"}>`; }).join("")}
+      <span class="d muted" style="font-size:12px;margin-left:auto">${g.at ? ago(g.at) : ""}</span></div></div>`).join("")
+    || `<div class="vrow muted" style="font-size:13.5px">Nothing posted yet.</div>`;
+}
+function openFix(id, p) { pick(id); plat = p; view("stats"); }
+
+function renderHome(list) {
   const live = list.filter((c) => c.time || c.posts.length);
   const shown = (live.length ? live : list).sort((x, y) => Number(y.autoPublish) - Number(x.autoPublish) || Number(!!y.time) - Number(!!x.time));
-  // summary
   const totalSubs = shown.reduce((n, c) => n + (num(c.stats.youtube.allTime?.subscribers) ?? 0), 0);
   const totalFollowers = shown.reduce((n, c) => n + (num(c.stats.instagram.allTime?.followers) ?? 0) + (num(c.stats.facebook.allTime?.followers) ?? 0), 0);
   const views28 = shown.reduce((n, c) => n + (num(c.stats.youtube.totals?.views) ?? 0), 0);
   const today = new Date().toISOString().slice(0, 10);
   const postsToday = shown.reduce((n, c) => n + c.posts.filter((p) => (p.at || "").slice(0, 10) === today).length, 0);
-  const next = shown.filter((c) => c.time).map((c) => ({ c, t: c.time })).sort((a, b) => a.t.localeCompare(b.t))
-    .find(({ t }) => t > new Date().toTimeString().slice(0, 5)) || shown.filter((c) => c.time)[0] && { c: shown.filter((c) => c.time)[0], t: shown.filter((c) => c.time)[0].time };
+  const now = new Date().toTimeString().slice(0, 5);
+  const timed = shown.filter((c) => c.time && c.autoPublish).sort((a, b) => a.time.localeCompare(b.time));
+  const next = timed.find((c) => c.time > now) || timed[0];
   $("summary").innerHTML = [
-    ["YouTube subscribers", short(totalSubs), "all channels"],
-    ["Views · last 28 days", short(views28), "YouTube, all channels"],
-    ["Facebook + Instagram followers", short(totalFollowers), "all channels"],
-    ["Posts today", postsToday, next ? `next video: ${next.c.name} at ${time12(next.t)}` : "no daily runs"],
+    ["▶ YouTube subscribers", short(totalSubs), "all channels together"],
+    ["👀 Views · last 28 days", short(views28), "on YouTube"],
+    ["👥 Facebook + Instagram", short(totalFollowers), "followers"],
+    ["📤 Posts today", postsToday, next ? `next: ${next.name} at ${time12(next.time)}` : "no daily videos"],
   ].map(([k, v, s]) => `<div class="sum"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
   const at = shown.map((c) => c.statsAt).filter(Boolean).sort().pop();
-  $("homeSub").textContent = at ? `Numbers updated ${ago(at)}` : "Your channels at a glance";
+  $("homeSub").textContent = at ? `Numbers from ${ago(at)} · posts are live` : "Your channels at a glance";
 
   $("homeCards").innerHTML = shown.map((c) => {
     const s = c.stats;
-    const pt = (p, big, lab, sm) => s[p].ok
-      ? `<div class="pt"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${big}</div><div class="lab">${lab}</div><div class="sm">${sm}</div></div>`
-      : `<div class="pt off"><div class="h"><span class="ic ${p}" style="opacity:.4">${ICON[p]}</span>${PNAME[p]}</div><div class="big" ${/impersonat|rejected|scopes/i.test(s[p].reason || "") ? 'style="color:var(--bad)"' : ""}>${/impersonat|rejected/i.test(s[p].reason || "") ? "Reconnect needed" : /scopes/i.test(s[p].reason || "") ? "Allow statistics" : c.accounts[p] ? "Numbers coming" : "Not connected"}</div><div class="lab">${c.accounts[p] && !s[p].reason ? "after the next update" : "open Stats for the steps"}</div></div>`;
+    const pt = (p, big, lab, sm) => {
+      if (s[p].ok) return `<div class="pt"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${big}</div><div class="lab">${lab}</div><div class="sm">${sm}</div></div>`;
+      if (c.accounts[p] && NEEDS_FIX.test(s[p].reason || ""))
+        return `<div class="pt fix" onclick="openFix('${c.id}','${p}')" title="Click to see how to fix"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">⚠️ Reconnect needed</div><div class="lab">Click to see the 2-minute fix</div></div>`;
+      return `<div class="pt off"><div class="h"><span class="ic ${p}" style="opacity:.4">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${c.accounts[p] ? "Numbers soon" : "Not connected"}</div><div class="lab">${c.accounts[p] ? "they appear after the next update" : "see Channel settings"}</div></div>`;
+    };
     const yt = s.youtube, ig = s.instagram, fb = s.facebook;
     return `<div class="card">
       <div class="ch-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
@@ -404,16 +483,15 @@ async function loadHome() {
         <span class="pill ${c.time ? "on" : ""}">${c.time ? "● Daily " + time12(c.time) : "Paused"}</span>
         ${c.autoPublish ? `<span class="pill on">Auto-post</span>` : ""}
       </div>
+      ${todayLine(c)}
       <div class="plat">
-        ${pt("youtube", short(yt.allTime?.subscribers), "subscribers", `${short(yt.totals?.views)} views · 28 days`)}
+        ${pt("youtube", short(yt.allTime?.subscribers), "subscribers", `${short(yt.totals?.views)} views in 28 days`)}
         ${pt("instagram", short(ig.allTime?.followers), "followers", `${short(ig.allTime?.posts)} posts`)}
-        ${pt("facebook", short(fb.allTime?.followers), "followers", `${short(fb.totals?.videos)} videos · 28 days`)}
+        ${pt("facebook", short(fb.allTime?.followers), "followers", `${short(fb.totals?.videos)} videos in 28 days`)}
       </div>
       <div class="posts">
-        <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Latest posts</div>
-        ${c.posts.slice(0, 4).map((p) => `<div class="post"><span class="ic ${p.platform}">${ICON[p.platform] || "•"}</span>
-          <span class="t">${postLink(c, p) ? `<a href="${esc(postLink(c, p))}" target="_blank">${esc(p.title || p.kind)}</a>` : esc(p.title || p.kind)} <span class="muted">· ${esc(p.kind)}</span></span>
-          <span class="d">${p.at ? ago(p.at) : esc(p.date)}</span></div>`).join("") || `<div class="post muted">Nothing posted yet.</div>`}
+        <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px">Latest videos</div>
+        ${groupedPosts(c)}
       </div>
       <div class="actions">
         <button class="primary" onclick="pick('${c.id}');view('studio')">✨ Make a video</button>
@@ -625,23 +703,27 @@ async function post(i) {
 // ---------- stats ----------
 let STATS = null, statsChannel = null, plat = "youtube";
 
-async function loadStats(id) {
+async function loadStats(id, fresh) {
   statsChannel = id;
   const ch = CHANNELS.find((c) => c.id === id);
   $("statsTitle").textContent = `Stats · ${ch?.name ?? id}`;
-  $("platformBody").innerHTML = `<span class="muted">Loading…</span>`;
-  try { STATS = await api("/api/stats?channel=" + id); } catch (e) { $("platformBody").textContent = e.message; return; }
-  const r = STATS.lastRun;
-  const busy = r && r.status !== "completed";
-  $("statsUpdated").textContent = busy ? "Updating… (about 1 minute)" : STATS.latest ? `Last ${STATS.latest.period?.days ?? 28} days · updated ${ago(STATS.latest.updatedAt)}` : "No numbers yet";
-  $("refreshBtn").disabled = busy;
-  clearTimeout(loadStats._h);
-  if (busy) loadStats._h = setTimeout(() => loadStats(statsChannel), 20000);
-  platform(plat);
+  if (!cache.get("stats:" + id)) $("platformBody").innerHTML = `<div class="skel big"></div><div class="tiles"><div class="skel box"></div><div class="skel box"></div><div class="skel box"></div><div class="skel box"></div></div>`;
+  try {
+    await load("stats:" + id, `/api/stats?channel=${id}${fresh ? "&fresh=1" : ""}`, (data) => {
+      if (statsChannel !== id) return;
+      STATS = data;
+      const r = STATS.lastRun, busy = r && r.status !== "completed";
+      $("statsUpdated").textContent = busy ? "Getting the newest numbers…" : STATS.latest ? `Last ${STATS.latest.period?.days ?? 28} days · numbers from ${ago(STATS.latest.updatedAt)}` : "No numbers yet";
+      $("refreshBtn").disabled = busy;
+      clearTimeout(loadStats._h);
+      if (busy) loadStats._h = setTimeout(() => loadStats(statsChannel, true), 20000);
+      platform(plat);
+    });
+  } catch (e) { $("platformBody").textContent = e.message; }
 }
 
 async function refreshStats() {
-  try { await api("/api/stats/refresh", { channel: statsChannel }); toast("Getting the newest numbers (about 1 minute)…"); setTimeout(() => loadStats(statsChannel), 8000); }
+  try { await api("/api/stats/refresh", { channel: statsChannel }); toast("Getting the newest numbers (about 1 minute)…"); setTimeout(() => loadStats(statsChannel, true), 8000); }
   catch (e) { toast(e.message, 8000); }
 }
 
@@ -655,7 +737,7 @@ const CONNECT = {
 function friendly(p, reason, ch) {
   const r = String(reason || "");
   const flag = ch === "news" ? "" : ` -- --channel=${ch}`;
-  if (/impersonat|token rejected|Session has expired|OAuthException|Error validating access token/i.test(r)) return `<b>Facebook removed the bot's access to this Page.</b> This happens when another Page was connected and this one was left unticked.<br>
+  if (/imperson|must be granted|token rejected|Session has expired|OAuthException|Error validating access token/i.test(r)) return `<b>Facebook removed the bot's access to this Page.</b> This happens when another Page was connected and this one was left unticked.<br>
     Fix: open <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Graph API Explorer</a> → Generate Access Token → in the Facebook window tick <b>all your Pages and Instagram accounts</b> → copy the token → in Terminal run <code>npm run meta:setup${flag}</code>.`;
   if (/insufficient authentication scopes|Reconnect YouTube/i.test(r)) return `<b>YouTube statistics are not allowed yet for this channel.</b><br>
     Fix: in Terminal run <code>npm run youtube:auth${flag}</code>, sign in, and tick <b>every</b> box on Google's page.`;
@@ -671,6 +753,7 @@ function platform(p) {
   if (!d?.ok) return $("platformBody").innerHTML = `<div class="warnbox">${friendly(p, d?.reason, statsChannel)}</div>`;
   const t = d.totals || {}, a = d.allTime || {};
   const yt = p === "youtube";
+  const kidsCh = CHANNELS.find((c) => c.id === statsChannel)?.kind === "kids";
   const fw = yt ? "subscribers" : "followers";
   const tile = (k, v, s, money) => `<div class="tile"><div class="k">${k}</div><div class="v ${v === null || v === undefined ? "na" : ""}">${fmt(v, money)}</div><div class="s">${s || "&nbsp;"}</div></div>`;
   const heroBig = yt ? a.subscribers : a.followers;
@@ -702,13 +785,14 @@ function platform(p) {
       ${yt ? lineChart(views, "Views per day", `last ${L.period?.days ?? 28} days`) : ""}
     </div>
     <h3>Videos</h3>
-    <table><thead><tr><th>Video</th><th>Posted</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th></tr></thead>
+    <table><thead><tr><th>Video</th><th>Posted</th><th class="n">Views</th><th class="n">Likes</th>${yt ? `<th class="n" title="Subscribers this video brought in (all time)">New subs</th><th class="n" title="Hours people watched this video (all time)">Watch hours</th>` : ""}${kidsCh ? "" : `<th class="n">Comments</th>`}</tr></thead>
     <tbody>${(d.videos || []).sort((x, y) => String(y.published).localeCompare(String(x.published))).slice(0, 25).map((v) => `<tr>
       <td><div class="vt">${yt && v.id ? `<img class="thumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="">` : ""}
         <span><a href="${esc(v.url)}" target="_blank">${esc(v.title || "(no title)")}</a>${v.privacy && v.privacy !== "public" ? ` <span class="badge">${esc(v.privacy)}</span>` : ""}</span></div></td>
       <td>${v.published ? new Date(v.published).toLocaleDateString() : ""}</td>
-      <td class="n">${fmt(v.views)}</td><td class="n">${fmt(v.likes)}</td><td class="n">${fmt(v.comments)}</td></tr>`).join("")
-      || `<tr><td colspan="5" class="muted">No videos yet.</td></tr>`}</tbody></table>
+      <td class="n">${fmt(v.views)}</td><td class="n">${fmt(v.likes)}</td>${yt ? `<td class="n">${v.subscribers ? `<b style="color:var(--ok)">+${fmt(v.subscribers)}</b>` : fmt(v.subscribers)}</td><td class="n">${v.watchHours === null || v.watchHours === undefined ? "—" : v.watchHours.toLocaleString()}</td>` : ""}${kidsCh ? "" : `<td class="n">${fmt(v.comments)}</td>`}</tr>`).join("")
+      || `<tr><td colspan="7" class="muted">No videos yet.</td></tr>`}</tbody></table>
+    ${kidsCh && yt ? `<div class="note">Comments are switched off by YouTube on “made for kids” videos, so that column is hidden. “New subs” and “Watch hours” count the video's whole life.</div>` : ""}
     <details id="whyBox"><summary>What is missing and why</summary><div class="note">${(d.notes || []).map(esc).join("<br>") || "Nothing is missing."}</div><div class="note">${CONNECT[p](statsChannel)}</div></details>`;
   wireCharts();
 }
