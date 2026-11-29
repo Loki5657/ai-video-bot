@@ -28,12 +28,14 @@ export async function kidsPoster(o: {
   const picture = (await o.ai.draw(prompt, o.seed + 7, 1280, 720)) ?? o.fallback ?? null;
   if (!picture) return false;
 
-  // Two lines at most; long words get a smaller size so the text stays on the left half.
-  const words = o.text.trim().split(/\s+/);
-  const cut = Math.ceil(words.length / 2);
-  const lines = words.length > 2 ? [words.slice(0, cut).join(" "), words.slice(cut).join(" ")] : [words.join(" ")];
+  // One big line across the top (two only when it is long), sized to fill the width; faces are usually lower down.
+  const text = o.text.trim();
+  const chars = [...text].length;
+  const words = text.split(/\s+/);
+  const lines = chars > 16 && words.length > 1
+    ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [text];
   const longest = Math.max(...lines.map((l) => [...l].length));
-  const size = longest > 12 ? 96 : longest > 8 ? 116 : 136;
+  const size = Math.round(Math.max(90, Math.min(190, 1180 / (0.6 * longest))));
   const esc = (t: string) => t.replace(/[{}\\]/g, "");
   const ass = join(o.workDir, "poster.ass");
   // Letter spacing must stay 0: libass shapes each letter on its own otherwise, which breaks Telugu.
@@ -45,11 +47,11 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Big,${o.font},${size},&H0000E6FF,&H00FFFFFF,&H00500A2A,&H96000000,1,0,0,0,100,100,0,0,1,${Math.round(size / 9)},6,4,50,600,0,1
+Style: Big,${o.font},${size},&H0000E6FF,&H00FFFFFF,&H00500A2A,&H96000000,1,0,0,0,100,100,0,0,1,${Math.round(size / 7)},7,7,40,40,22,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\frz4}${esc(lines[0])}${lines[1] ? `\\N{\\c&H00FFFFFF&}${esc(lines[1])}` : ""}
+Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\frz2}${esc(lines[0])}${lines[1] ? `\\N{\\c&H00FFFFFF&}${esc(lines[1])}` : ""}
 `);
   const fp = (p: string) => `'${resolve(p).replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
   await run("ffmpeg", ["-y", "-v", "error", "-i", picture, "-frames:v", "1", "-vf",
