@@ -367,7 +367,7 @@ async function loadHome() {
   let list;
   try { list = await api("/api/overview"); } catch (e) { $("homeCards").innerHTML = `<div class="card">${esc(e.message)}</div>`; return; }
   const live = list.filter((c) => c.time || c.posts.length);
-  const shown = live.length ? live : list;
+  const shown = (live.length ? live : list).sort((x, y) => Number(y.autoPublish) - Number(x.autoPublish) || Number(!!y.time) - Number(!!x.time));
   // summary
   const totalSubs = shown.reduce((n, c) => n + (num(c.stats.youtube.allTime?.subscribers) ?? 0), 0);
   const totalFollowers = shown.reduce((n, c) => n + (num(c.stats.instagram.allTime?.followers) ?? 0) + (num(c.stats.facebook.allTime?.followers) ?? 0), 0);
