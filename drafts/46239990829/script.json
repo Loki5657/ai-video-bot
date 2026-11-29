@@ -1,0 +1,621 @@
+{
+  "channel": "news",
+  "date": "2026-11-29",
+  "topic": "tech",
+  "language": "English",
+  "title": "OpenAI Countersues Apple: Trade Secret Theft Claims Explained",
+  "description": "OpenAI has filed a countersuit against Apple in California, alleging Apple stole trade secrets and unlawfully pressured vendors as OpenAI prepared to enter the hardware market. This follows Apple's own July lawsuit accusing OpenAI of theft, marking a sharp souring of a partnership that began in 2024.\n\nSources:\n- https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/\n- https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss\n\nThis video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
+  "tags": [
+    "OpenAI",
+    "Apple",
+    "trade secrets",
+    "lawsuit",
+    "countersuit",
+    "AI hardware",
+    "tech news",
+    "ChatGPT",
+    "Siri",
+    "California court",
+    "io Products",
+    "technology"
+  ],
+  "theme": {
+    "font": "Bebas Neue",
+    "text_color": "#FFFFFF",
+    "box_color": "#2A1A4A",
+    "size": "large"
+  },
+  "thumbnail": {
+    "text": "OpenAI vs Apple"
+  },
+  "sources": [
+    "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+    "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+  ],
+  "facts": [
+    {
+      "claim": "OpenAI has filed a countersuit against Apple, accusing Apple of stealing OpenAI's trade secrets.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "The countersuit was filed in California on Friday, 28 November 2026.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "The countersuit followed a lawsuit Apple filed against OpenAI this summer, in July, alleging the AI company had stolen trade secrets.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "Apple's lawsuit claimed OpenAI engaged in a pattern of theft of proprietary information through two employees who previously worked at Apple.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "OpenAI's countersuit alleges Apple unlawfully pressured vendors not to work with OpenAI and used employment restraints to limit OpenAI's access to engineers.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "The countersuit says the dispute arose as OpenAI prepared to enter the hardware market and develop AI-enabled personal devices.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "OpenAI claims in the countersuit that its planned devices could threaten to outcompete Apple on what Apple views as its own turf.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "OpenAI alleges Apple gained confidential information by rehiring a former employee who had worked at OpenAI for six months.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "OpenAI alleges that this employee gained access to information on a new device and its roadmap for future products, sent dozens of OpenAI documents to his personal phone numbers, and presented OpenAI's plans to senior Apple staff at Apple's request.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "OpenAI also alleges Apple encourages employees to mix work files with their personal iCloud accounts so it could later accuse departing workers of theft.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "Apple denied the counterclaims, calling the countersuit a transparent attempt to distract from the substance of Apple's own case, and noted OpenAI has already been ordered to stop using Apple's confidential information.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "OpenAI said it has no interest in other companies' trade secrets.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    },
+    {
+      "claim": "In 2024 the two companies had partnered to integrate OpenAI's ChatGPT with Apple's Siri, and the lawsuits mark a souring of that relationship.",
+      "sourceUrls": [
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/"
+      ]
+    },
+    {
+      "claim": "Apple's lawsuit also names io Products, a design startup OpenAI acquired last year in a 6.5 billion dollar deal.",
+      "sourceUrls": [
+        "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss"
+      ]
+    }
+  ],
+  "long": {
+    "wordCount": 1308,
+    "scenes": [
+      {
+        "text": "Two of the biggest names in technology are no longer just business partners. They are now fighting each other in court. The maker of a famous phone and the company behind a leading chatbot are trading serious accusations.",
+        "visual_keywords": [
+          "courtroom interior",
+          "legal documents",
+          "gavel closeup"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI has filed a countersuit against Apple. In that filing, OpenAI accuses Apple of stealing its trade secrets. A trade secret is private business information, like designs or plans, that a company keeps hidden to stay ahead of rivals.",
+        "visual_keywords": [
+          "confidential folder",
+          "law books",
+          "office documents"
+        ],
+        "photo": null,
+        "card": "OpenAI countersues Apple"
+      },
+      {
+        "text": "The countersuit was filed in California on Friday, the twenty eighth of November, twenty twenty six. California is home to many major technology firms, so its courts often hear these high stakes disputes between software and hardware giants.",
+        "visual_keywords": [
+          "california courthouse",
+          "legal filing",
+          "signing paperwork"
+        ],
+        "photo": "California State Capitol Sacramento",
+        "card": "Filed 28 November 2026"
+      },
+      {
+        "text": "To understand this moment, we have to rewind a few months. The legal battle did not begin with OpenAI. It began with Apple, and it set off a chain of claims and counter claims between the two companies.",
+        "visual_keywords": [
+          "calendar pages",
+          "clock hands",
+          "timeline graphic"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "This summer, in July, Apple filed its own lawsuit against OpenAI. Apple alleged that OpenAI had stolen trade secrets. In other words, Apple said the AI company had taken confidential information that did not belong to it.",
+        "visual_keywords": [
+          "lawsuit paperwork",
+          "legal stamp",
+          "office meeting"
+        ],
+        "photo": null,
+        "card": "July: Apple sues OpenAI"
+      },
+      {
+        "text": "Apple claimed this was not a one off event. It said OpenAI engaged in a pattern of theft of proprietary information. Apple pointed to two employees who, it said, had previously worked at Apple before joining the AI company.",
+        "visual_keywords": [
+          "employee badge",
+          "office corridor",
+          "computer files"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "Apple's lawsuit also names io Products. That is a design startup which OpenAI acquired last year in a deal worth six and a half billion dollars. Design startups create the look and feel of new physical devices.",
+        "visual_keywords": [
+          "product design sketch",
+          "prototype device",
+          "design studio"
+        ],
+        "photo": null,
+        "card": "io Products: 6.5 billion dollar deal"
+      },
+      {
+        "text": "Now let us look at what OpenAI says in reply. Its countersuit flips the accusation around. Instead of defending only, OpenAI goes on the attack and lists several ways it believes Apple behaved unfairly.",
+        "visual_keywords": [
+          "legal rebuttal",
+          "courtroom bench",
+          "document review"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI alleges Apple unlawfully pressured vendors not to work with OpenAI. Vendors are the outside suppliers and partners that help build products. If a big firm leans on them, a rival can struggle to find the help it needs.",
+        "visual_keywords": [
+          "supply chain",
+          "warehouse boxes",
+          "business handshake"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI also alleges Apple used employment restraints to limit its access to engineers. Employment restraints are rules that can stop workers moving freely between companies. Fewer available engineers can slow a rival's plans to build new technology.",
+        "visual_keywords": [
+          "engineer workstation",
+          "circuit board",
+          "hiring interview"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "The countersuit says this dispute arose as OpenAI prepared to enter the hardware market. That means moving beyond software into physical products, developing artificial intelligence enabled personal devices that people could hold and carry.",
+        "visual_keywords": [
+          "handheld device",
+          "electronics assembly",
+          "gadget closeup"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI claims its planned devices could outcompete Apple on what Apple views as its own turf. In simple terms, OpenAI says it was stepping onto ground Apple considers its core business, and that this triggered the conflict.",
+        "visual_keywords": [
+          "smartphone screen",
+          "product launch",
+          "technology showroom"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "The countersuit then makes a very specific claim about one person. OpenAI alleges Apple gained confidential information by rehiring a former employee. That employee, OpenAI says, had worked at OpenAI for about six months before leaving.",
+        "visual_keywords": [
+          "employee leaving office",
+          "access card",
+          "empty desk"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI alleges this employee gained access to information about a new device and its roadmap for future products. A product roadmap is an internal plan showing what a company intends to build and release over the coming months and years.",
+        "visual_keywords": [
+          "roadmap diagram",
+          "planning board",
+          "blueprint drawing"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI further alleges that the employee sent dozens of OpenAI documents to his personal phone numbers. Moving work files onto a personal device is often seen as a warning sign in trade secret cases.",
+        "visual_keywords": [
+          "smartphone messages",
+          "file transfer",
+          "mobile phone closeup"
+        ],
+        "photo": null,
+        "card": "Dozens of documents alleged"
+      },
+      {
+        "text": "The countersuit also alleges he presented OpenAI's plans to senior Apple staff, and that he did so at Apple's request. OpenAI argues this means the information did not just leak by accident, but was shared deliberately.",
+        "visual_keywords": [
+          "boardroom presentation",
+          "meeting table",
+          "projector screen"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "There is one more striking claim. OpenAI alleges Apple encourages its employees to mix work files with their personal iCloud accounts. An iCloud account is a personal online storage space linked to a user's own devices.",
+        "visual_keywords": [
+          "cloud storage",
+          "data servers",
+          "laptop sync"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "According to OpenAI, this mixing is not harmless. OpenAI alleges it lets Apple later accuse departing workers of theft, because their personal accounts already hold company files. That, OpenAI suggests, is how such disputes can be set in motion.",
+        "visual_keywords": [
+          "folder icons",
+          "computer screen",
+          "data backup"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "These are serious and detailed allegations, but remember they are still only claims from one side. We will next hear how Apple responds, and why this fight matters far beyond these two companies.",
+        "visual_keywords": [
+          "scales of justice",
+          "law office",
+          "document pile"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "So how does Apple answer all of this? The company has not stayed quiet. Apple firmly denied the counterclaims brought by OpenAI, rejecting the idea that it stole anyone's trade secrets or acted unlawfully.",
+        "visual_keywords": [
+          "legal documents",
+          "courthouse steps",
+          "law books"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "Apple went further than a simple denial. It called the countersuit a transparent attempt to distract from the substance of its own case. In plain terms, Apple is saying OpenAI is changing the subject.",
+        "visual_keywords": [
+          "gavel closeup",
+          "signing document",
+          "office desk"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "Apple also pointed to something that has already happened in the legal process. It noted that OpenAI has already been ordered to stop using Apple's confidential information. For Apple, that order supports its original complaint.",
+        "visual_keywords": [
+          "court order",
+          "stamp paper",
+          "judge gavel"
+        ],
+        "photo": null,
+        "card": "Order to stop using info"
+      },
+      {
+        "text": "OpenAI, for its part, pushed back on the whole premise. OpenAI said it has no interest in other companies' trade secrets. So both sides now reject the accusations aimed at them, each insisting the other is in the wrong.",
+        "visual_keywords": [
+          "handshake refused",
+          "boardroom table",
+          "typing laptop"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "That leaves us with two companies trading sharp words in public and detailed filings in court. Nothing here has been proven. Each denial is simply the other side of a dispute that is only beginning.",
+        "visual_keywords": [
+          "press conference",
+          "microphones closeup",
+          "newspaper headline"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "So why should any of this matter to ordinary viewers who are not lawyers? To understand that, it helps to step back and see how close these two companies once were.",
+        "visual_keywords": [
+          "smartphone screen",
+          "city skyline",
+          "office building"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "Back in 2024, Apple and OpenAI were partners, not rivals. The two companies had agreed to integrate OpenAI's ChatGPT with Apple's Siri, bringing an advanced chatbot into a voice assistant used by millions.",
+        "visual_keywords": [
+          "voice assistant",
+          "smartphone microphone",
+          "sound waves"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "That partnership suggested cooperation at the heart of the industry. Now that same relationship has clearly soured. The lawsuits mark a sharp turn from working together to fighting each other in open court.",
+        "visual_keywords": [
+          "broken chain",
+          "handshake",
+          "office corridor"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "The deeper story is about where technology is heading. This case highlights the growing contest over AI-enabled personal devices, gadgets that put artificial intelligence directly into the things people carry every day.",
+        "visual_keywords": [
+          "wearable device",
+          "circuit board",
+          "smart device"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "It is also a fight over the hardware market itself. Whoever builds the next must-have device could shape how we all use artificial intelligence. That is why two giants are willing to clash so publicly.",
+        "visual_keywords": [
+          "assembly line",
+          "microchip closeup",
+          "product design"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "For everyday users, the outcome could influence which devices appear, how they work, and who controls the technology inside them. The stakes reach well beyond these two company names.",
+        "visual_keywords": [
+          "hand holding phone",
+          "retail shelf",
+          "electronics store"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "So what happens from here? Both sides have now made competing claims in California courts. Apple's original lawsuit and OpenAI's countersuit will move forward through the same legal system.",
+        "visual_keywords": [
+          "courthouse exterior",
+          "legal filing",
+          "document stack"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "It is important to repeat a key point. The allegations on both sides are still unproven. They are claims, not findings, and they will be tested through the legal process over time.",
+        "visual_keywords": [
+          "scales of justice",
+          "law library",
+          "pen on paper"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "That process can be slow. Evidence will be gathered, arguments exchanged, and judges will weigh what is credible. Only then can anyone say which accusations, if any, hold up.",
+        "visual_keywords": [
+          "hourglass",
+          "courtroom benches",
+          "clock closeup"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "The final outcome could shape how AI companies and device makers compete and hire. It may influence how firms protect secrets and how freely engineers move between rival employers.",
+        "visual_keywords": [
+          "engineers working",
+          "job interview",
+          "server room"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "So let us bring this together. OpenAI and Apple have moved from partners to courtroom rivals. The companies that once joined their products now face each other across a legal battle.",
+        "visual_keywords": [
+          "two paths diverging",
+          "office glass wall",
+          "city street"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "Each accuses the other of stealing trade secrets. Apple says OpenAI took its proprietary information. OpenAI says Apple pressured vendors and gathered its confidential plans. Both deny the claims against them.",
+        "visual_keywords": [
+          "locked safe",
+          "confidential folder",
+          "padlock closeup"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "For now, these remain allegations that the courts will have to decide. Until then, nothing is settled, and the full story is still unfolding in California.",
+        "visual_keywords": [
+          "courthouse columns",
+          "gavel block",
+          "legal notepad"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "Thank you for watching. If this helped you understand the story, please like, share and subscribe to My News Channel. You can find all our sources in the description below.",
+        "visual_keywords": [
+          "subscribe button",
+          "thumbs up",
+          "notification bell"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 132,
+    "hook": "Two tech giants are now suing each other over secrets.",
+    "title": "OpenAI Countersues Apple: Trade Secret Theft Claims Explained",
+    "scenes": [
+      {
+        "text": "Two tech giants are now suing each other over secrets.",
+        "visual_keywords": [
+          "server room",
+          "circuit board",
+          "data center"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "On Friday, November twenty-eighth, OpenAI filed a countersuit against Apple in California, accusing Apple of stealing its trade secrets.",
+        "visual_keywords": [
+          "legal documents",
+          "courthouse steps",
+          "gavel"
+        ],
+        "photo": null,
+        "card": "Filed Nov 28, 2026"
+      },
+      {
+        "text": "This follows a lawsuit Apple filed this summer, in July, claiming OpenAI stole proprietary information through two former Apple employees.",
+        "visual_keywords": [
+          "law books",
+          "signed contract",
+          "office hallway"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI says the fight began as it prepared to enter the hardware market and build AI-enabled personal devices.",
+        "visual_keywords": [
+          "smart device",
+          "product prototype",
+          "circuit assembly"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "OpenAI alleges Apple pressured vendors not to work with it and used employment restraints to block access to engineers.",
+        "visual_keywords": [
+          "handshake refused",
+          "factory assembly line",
+          "contract signing"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "It also claims Apple rehired a former OpenAI worker who sent dozens of documents to his personal phone.",
+        "visual_keywords": [
+          "smartphone screen",
+          "file folders",
+          "document scan"
+        ],
+        "photo": null,
+        "card": "Dozens of documents alleged"
+      },
+      {
+        "text": "Apple denied the claims, calling the countersuit a transparent attempt to distract from its own case.",
+        "visual_keywords": [
+          "press statement",
+          "office window",
+          "typing keyboard"
+        ],
+        "photo": "Apple Park Cupertino",
+        "card": null
+      },
+      {
+        "text": "Watch the full story on My News Channel and subscribe for more.",
+        "visual_keywords": [
+          "play button",
+          "subscribe graphic",
+          "smartphone video"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ],
+    "caption": "OpenAI has fired back at Apple with a countersuit over alleged trade secret theft, deepening a feud between two of tech's biggest names. We break down both sides of the claims and what started it all. Who do you think is in the right here?",
+    "hashtags": [
+      "OpenAI",
+      "Apple",
+      "AI",
+      "technews",
+      "lawsuit",
+      "tradesecrets",
+      "ChatGPT",
+      "Siri",
+      "techshorts",
+      "artificialintelligence",
+      "Telugu",
+      "India"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 7
+}

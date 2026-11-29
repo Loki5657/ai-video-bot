@@ -179,6 +179,18 @@
       "url": "https://www.indiatoday.in/movies/celebrities/story/hanuman-anshs-shobhinaw-satyaa-compares-his-big-break-to-srks-fauji-debut-3048519-2026-11-27",
       "title": "Hanuman Ansh's Shobhinaw Satyaa compares his big break to SRK's Fauji debut",
       "date": "2026-11-28"
+    },
+    {
+      "id": "5abb7c7837008dae",
+      "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "83723fd30aef772f",
+      "url": "https://www.bbc.co.uk/news/articles/cm15ekqvlezeo?at_medium=RSS&at_campaign=rss",
+      "title": "OpenAI counter-sues Apple over alleged theft of trade secrets",
+      "date": "2026-11-29"
     }
   ],
   "videos": [
@@ -223,6 +235,12 @@
       "topic": "‘Nobody called me’: Hanuman Ansh actor Shobhinaw Satyaa on receiving praise from filmmakers",
       "title": "హనుమాన్ అంశ్ నటుడు శోభినవ్ సత్యా: 'ఎవరూ నాకు ఫోన్ చేయలేదు'",
       "angle": "Hanuman Ansh actor Shobhinaw Satyaa reveals that despite his acclaimed performance, filmmakers praised him publicly but no one called him personally."
+    },
+    {
+      "date": "2026-11-29",
+      "topic": "tech",
+      "title": "OpenAI Countersues Apple: Trade Secret Theft Claims Explained",
+      "angle": "OpenAI's countersuit against Apple alleging the tech giant stole trade secrets and unlawfully pressured vendors."
     }
   ]
 }
