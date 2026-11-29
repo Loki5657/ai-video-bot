@@ -1,7 +1,7 @@
 {
   "channel": "farm",
   "name": "FarmTechi",
-  "updatedAt": "2026-11-29T10:37:03.451Z",
+  "updatedAt": "2026-11-29T10:59:54.884Z",
   "period": {
     "from": "2026-11-01",
     "to": "2026-11-29",
@@ -663,11 +663,83 @@
     ]
   },
   "instagram": {
-    "ok": false,
-    "reason": "account: Any of the pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_show_list or pages_messaging permission(s) must be granted before imperson"
+    "ok": true,
+    "notes": [],
+    "name": "@farmtechi",
+    "url": "https://www.instagram.com/farmtechi/",
+    "allTime": {
+      "followers": 1,
+      "following": 3,
+      "posts": 3
+    },
+    "totals": {
+      "videos": 1,
+      "views": 120,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "revenueNote": "Instagram does not share earnings through its API.",
+    "videos": [
+      {
+        "id": "18174648442481917",
+        "title": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎ",
+        "url": "https://www.instagram.com/reel/DgT9R9ygXL-/",
+        "published": "2026-11-29T04:21:18+0000",
+        "views": 119,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1,
+        "reach": 109
+      },
+      {
+        "id": "18105708626634338",
+        "title": "End of October 🌸",
+        "url": "https://www.instagram.com/reel/DfL2mChAEM1/",
+        "published": "2026-11-01T04:18:05+0000",
+        "views": 6,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 2
+      }
+    ]
   },
   "facebook": {
-    "ok": false,
-    "reason": "page: Any of the pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_show_list or pages_messaging permission(s) must be granted before imperson"
+    "ok": true,
+    "notes": [],
+    "name": "FarmTechi",
+    "url": "https://www.facebook.com/1407621772442539",
+    "allTime": {
+      "followers": 0,
+      "likes": 0
+    },
+    "totals": {
+      "videos": 1,
+      "views": 0,
+      "likes": 1,
+      "comments": null,
+      "shares": null,
+      "newFollowers": 0,
+      "unfollows": 0,
+      "revenue": 0
+    },
+    "videos": [
+      {
+        "id": "2619446525239643",
+        "title": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎ",
+        "url": "https://www.facebook.com/reel/2619446525239643/",
+        "published": "2026-11-29T03:41:11+0000",
+        "views": 0,
+        "likes": 1,
+        "comments": null,
+        "shares": null
+      }
+    ]
   }
 }
