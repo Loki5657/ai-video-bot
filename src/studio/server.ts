@@ -46,7 +46,7 @@ async function channels() {
     const has = (n: string) => secrets.has(`${s.secretPrefix}${n}`);
     return {
       id, name: s.channelName, kind: s.kind, language: s.language, time: fromCron(s.schedule), schedule: s.schedule,
-      autoPublish: s.publish.autoPublish, topics: s.topics,
+      autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links,
       accounts: { youtube: has("YT_REFRESH_TOKEN"), facebook: has("FB_PAGE_ID"), instagram: has("IG_USER_ID") },
       setup: id === "news" ? "" : ` -- --channel=${id}`,
     };
@@ -249,6 +249,25 @@ async function stats(channel: string) {
   return { latest, history, lastRun: run ?? null };
 }
 
+/** Everything the Home screen shows, for every channel at once: accounts, key numbers, latest posts. */
+async function overview() {
+  await pull();
+  const list = await channels();
+  type Post = { date: string; title?: string; platform: string; kind: string; language: string; id: string; at: string };
+  return list.map((c) => {
+    const dir = join(ROOT, "stats", c.id);
+    const latest = existsSync(join(dir, "latest.json")) ? JSON.parse(readFileSync(join(dir, "latest.json"), "utf8")) : null;
+    const pick = (p: string) => {
+      const d = latest?.[p];
+      return d?.ok ? { ok: true, name: d.name, url: d.url, allTime: d.allTime ?? {}, totals: d.totals ?? {} } : { ok: false, reason: d?.reason ?? null };
+    };
+    const file = join(ROOT, "state", c.id, "published.json");
+    const posts = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { posts: Post[] }).posts.slice(-8).reverse() : [];
+    return { ...c, statsAt: latest?.updatedAt ?? null, period: latest?.period ?? null,
+      stats: { youtube: pick("youtube"), instagram: pick("instagram"), facebook: pick("facebook") }, posts };
+  });
+}
+
 // --- http -----------------------------------------------------------------------------------
 const TYPES: Record<string, string> = { ".mp4": "video/mp4", ".jpg": "image/jpeg", ".txt": "text/plain; charset=utf-8" };
 
@@ -312,6 +331,7 @@ createServer(async (req, res) => {
       return json(res, 200, items.slice(0, 12).map((i) => ({ title: i.title, source: i.source, url: i.link, published: i.published })));
     }
     if (req.method === "GET" && p === "/api/runs") return json(res, 200, await runs());
+    if (req.method === "GET" && p === "/api/overview") return json(res, 200, await overview());
     if (req.method === "GET" && p === "/api/stats") return json(res, 200, await stats(str(url.searchParams.get("channel"), 40)));
     if (req.method === "GET" && p === "/api/drafts") return json(res, 200, await drafts(str(url.searchParams.get("channel"), 40)));
     if (req.method === "GET" && p === "/api/draft") return json(res, 200, await draft(str(url.searchParams.get("id"), 40)));

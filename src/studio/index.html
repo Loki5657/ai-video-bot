@@ -5,135 +5,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Studio</title>
 <style>
-  :root { --bg:#f6f7fb; --card:#fff; --ink:#18202f; --muted:#667085; --line:#e4e7ec; --accent:#2f6fed; --ok:#12805c; --bad:#c4320a; --warn:#b54708; --soft:#eef2fb; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:16px 28px; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:5; }
-  header h1 { font-size:20px; margin:0; }
-  header .grow { flex:1; }
-  main { max-width:1240px; margin:0 auto; padding:22px 28px 80px; display:grid; gap:18px; grid-template-columns: 1fr 1fr; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; min-width:0; }
-  .wide { grid-column: 1 / -1; }
-  h2 { font-size:16px; margin:0 0 12px; display:flex; align-items:center; gap:10px; }
-  h2 .step { background:var(--accent); color:#fff; border-radius:999px; width:24px; height:24px; display:inline-grid; place-items:center; font-size:13px; }
-  h3 { font-size:14px; margin:18px 0 8px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
-  .tab { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:10px 14px; cursor:pointer; text-align:left; min-width:200px; }
-  .tab.on { border-color:var(--accent); box-shadow:0 0 0 2px #2f6fed22; }
-  .tab b { display:block; } .tab small { color:var(--muted); }
-  .acc { display:flex; gap:10px; margin-top:4px; font-size:13px; }
-  .yes { color:var(--ok); } .no { color:var(--muted); }
-  label { display:block; font-weight:600; margin:10px 0 4px; font-size:14px; }
-  input[type=text], select, textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
-  textarea { resize:vertical; min-height:64px; }
-  .row { display:flex; gap:10px; align-items:end; } .row > * { flex:1; }
-  button { font:inherit; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; background:var(--soft); color:var(--ink); }
-  button.primary { background:var(--accent); color:#fff; font-weight:600; }
-  button.good { background:var(--ok); color:#fff; font-weight:600; }
-  button:disabled { opacity:.5; cursor:default; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
-  .chip { background:var(--soft); border-radius:999px; padding:4px 11px; cursor:pointer; font-size:13px; border:0; }
-  .list { max-height:300px; overflow:auto; border-top:1px solid var(--line); margin-top:10px; }
-  .item { padding:8px 4px; border-bottom:1px solid var(--line); cursor:pointer; }
-  .item:hover { background:#f8faff; } .item.on { background:#eef3ff; }
-  .item small { color:var(--muted); display:block; }
-  .badge { font-size:12px; padding:1px 8px; border-radius:999px; background:var(--soft); color:var(--muted); margin-left:6px; white-space:nowrap; }
-  .badge.ok { background:#e6f4ee; color:var(--ok); } .badge.bad { background:#fdecea; color:var(--bad); } .badge.run { background:#fff4e5; color:var(--warn); }
-  .scene { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
-  .scene .n { font-weight:700; color:var(--muted); font-size:13px; }
-  .scene .row label { margin-top:6px; }
-  .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
-  .actions select { width:auto; }
-  video { width:100%; max-height:560px; background:#000; border-radius:10px; }
+  :root {
+    --bg:#f4f5f9; --card:#fff; --ink:#111827; --ink2:#374151; --muted:#6b7280; --faint:#9ca3af; --line:#e8eaf0;
+    --accent:#4f46e5; --accent-soft:#eef0ff; --ok:#059669; --ok-soft:#e7f7f0; --bad:#dc2626; --bad-soft:#fdecec;
+    --warn:#b45309; --warn-soft:#fff6e6; --shadow:0 1px 2px rgba(16,24,40,.05), 0 4px 16px rgba(16,24,40,.06);
+    --yt:#ff0033; --fb:#1877f2; --ig:#d62976;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .app { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+
+  /* sidebar */
+  aside { background:#0f172a; color:#cbd5e1; padding:22px 14px; position:sticky; top:0; height:100vh; overflow:auto; display:flex; flex-direction:column; gap:6px; }
+  .brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; font-size:18px; padding:0 8px 16px; }
+  .brand .logo { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#6366f1,#ec4899); display:grid; place-items:center; font-size:18px; }
+  .navbtn { display:flex; align-items:center; gap:10px; width:100%; background:none; border:0; color:#cbd5e1; padding:10px 12px; border-radius:10px; font:inherit; font-weight:500; cursor:pointer; text-align:left; }
+  .navbtn:hover { background:#1e293b; color:#fff; } .navbtn.on { background:#1e293b; color:#fff; box-shadow:inset 3px 0 0 #818cf8; }
+  .side-h { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#64748b; margin:18px 10px 6px; }
+  .chan { display:flex; align-items:center; gap:10px; width:100%; background:none; border:0; color:#e2e8f0; padding:8px 10px; border-radius:10px; cursor:pointer; text-align:left; font:inherit; }
+  .chan:hover { background:#1e293b; } .chan.on { background:#1e293b; }
+  .chan .av { width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:#fff; font-weight:700; font-size:13px; flex:none; }
+  .chan b { display:block; font-size:14px; font-weight:600; line-height:1.25; } .chan small { color:#94a3b8; font-size:12px; }
+  .dots { display:flex; gap:4px; margin-top:3px; } .dots i { width:7px; height:7px; border-radius:99px; background:#334155; display:block; }
+  .dots i.y { background:var(--yt); } .dots i.f { background:var(--fb); } .dots i.g { background:var(--ig); }
+  .side-foot { margin-top:auto; padding-top:16px; }
+  .side-foot button { width:100%; background:#1e293b; color:#e2e8f0; border:0; border-radius:10px; padding:9px; font:inherit; cursor:pointer; }
+
+  /* main */
+  main { padding:26px 32px 40px; min-width:0; }
+  .top { display:flex; align-items:flex-end; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
+  .top h1 { margin:0; font-size:26px; letter-spacing:-.01em; } .top p { margin:2px 0 0; color:var(--muted); }
   .grow { flex:1; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow); min-width:0; }
+  .grid2 { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:start; }
+  .stack { display:grid; gap:18px; }
+  h2 { font-size:17px; margin:0 0 14px; display:flex; align-items:center; gap:10px; }
+  h3 { font-size:12px; margin:22px 0 10px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .step { background:var(--accent); color:#fff; border-radius:99px; width:24px; height:24px; display:inline-grid; place-items:center; font-size:13px; flex:none; }
+  label { display:block; font-weight:600; margin:12px 0 5px; font-size:13.5px; color:var(--ink2); }
+  input[type=text], select, textarea { width:100%; padding:10px 12px; border:1px solid #d9dce5; border-radius:10px; font:inherit; background:#fff; color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px #4f46e522; }
+  textarea { resize:vertical; min-height:70px; }
+  .row { display:flex; gap:12px; align-items:end; flex-wrap:wrap; } .row > * { flex:1; min-width:140px; }
+  button { font:inherit; border:1px solid var(--line); border-radius:10px; padding:9px 15px; cursor:pointer; background:#fff; color:var(--ink); font-weight:500; }
+  button:hover { border-color:#c7cbd6; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; } button.primary:hover { background:#4338ca; }
+  button.good { background:var(--ok); border-color:var(--ok); color:#fff; font-weight:600; }
+  button.ghost { border-color:transparent; background:transparent; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+  .chip { background:var(--accent-soft); color:#3730a3; border:0; border-radius:99px; padding:5px 12px; cursor:pointer; font-size:13px; font-weight:500; }
+  .chip:hover { background:#e0e3ff; }
+  .list { max-height:320px; overflow:auto; margin-top:10px; border:1px solid var(--line); border-radius:12px; }
+  .item { padding:11px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .item:last-child { border-bottom:0; } .item:hover { background:#f8f9ff; } .item.on { background:var(--accent-soft); }
+  .item b { font-weight:600; } .item small { color:var(--muted); display:block; font-size:12.5px; }
+  .badge { font-size:11.5px; font-weight:600; padding:2px 9px; border-radius:99px; background:#f1f2f6; color:var(--muted); margin-left:6px; white-space:nowrap; }
+  .badge.ok { background:var(--ok-soft); color:var(--ok); } .badge.bad { background:var(--bad-soft); color:var(--bad); } .badge.run { background:var(--warn-soft); color:var(--warn); }
+  .scene { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; background:#fcfcfe; }
+  .scene .n { font-weight:700; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; } .actions select { width:auto; }
+  video { width:100%; max-height:560px; background:#000; border-radius:12px; }
   .muted { color:var(--muted); } .note { font-size:13px; color:var(--muted); margin-top:8px; }
-  .warnbox { background:#fff4e5; border:1px solid #fbd9a9; border-radius:8px; padding:10px 12px; margin:8px 0; font-size:14px; }
-  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#18202f; color:#fff; padding:10px 16px; border-radius:8px; display:none; max-width:80vw; z-index:10; }
+  .warnbox { background:var(--warn-soft); border:1px solid #f9d9a8; border-radius:12px; padding:12px 14px; margin:8px 0; font-size:14px; color:#7c4a03; }
+  .okbox { background:var(--ok-soft); border:1px solid #b8e6d2; border-radius:12px; padding:12px 14px; font-size:14px; color:#065f46; }
+  #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:12px 18px; border-radius:12px; display:none; max-width:80vw; z-index:10; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   .switch { display:flex; align-items:center; gap:8px; margin-top:12px; font-weight:600; }
-  code { background:#f1f3f7; padding:1px 5px; border-radius:4px; }
-  details > summary { cursor:pointer; font-weight:600; margin:8px 0; }
-  table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
-  th { color:var(--muted); font-weight:600; font-size:13px; }
-  .nav { display:flex; gap:6px; }
-  .nav button.on { background:var(--accent); color:#fff; font-weight:600; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:12px 0; }
-  .tile { border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
-  .tile .v { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; color:#0b0b0b; }
-  .tile .k { font-size:13px; color:var(--muted); }
-  .tile .v.na { color:#a3a29b; font-weight:600; }
-  .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .chart { border:1px solid var(--line); border-radius:10px; padding:10px 12px; position:relative; background:#fcfcfb; }
+  code { background:#f1f2f6; padding:2px 6px; border-radius:6px; font-size:13px; }
+  details > summary { cursor:pointer; font-weight:600; margin:10px 0; }
+  table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+
+  /* home */
+  .summary { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+  .sum { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow); }
+  .sum .k { color:var(--muted); font-size:13px; font-weight:500; } .sum .v { font-size:30px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .sum .s { font-size:12.5px; color:var(--faint); }
+  .chgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); gap:18px; }
+  .ch-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .ch-head .av { width:46px; height:46px; border-radius:13px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:17px; flex:none; }
+  .ch-head h2 { margin:0; font-size:18px; } .ch-head small { color:var(--muted); }
+  .pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:3px 10px; border-radius:99px; background:#f1f2f6; color:var(--ink2); }
+  .pill.on { background:var(--ok-soft); color:var(--ok); }
+  .plat { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .pt { border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .pt .h { display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink2); }
+  .pt .big { font-size:24px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-top:4px; }
+  .pt .lab { font-size:12px; color:var(--muted); }
+  .pt .sm { font-size:12.5px; color:var(--ink2); margin-top:6px; } .pt.off { background:#fafafa; } .pt.off .big { color:var(--faint); font-size:15px; font-weight:600; }
+  .posts { margin-top:14px; } .post { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:13.5px; }
+  .post .t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .post .d { color:var(--faint); font-size:12px; white-space:nowrap; }
+  .ic { width:18px; height:18px; border-radius:5px; display:inline-grid; place-items:center; color:#fff; font-size:10px; font-weight:800; flex:none; }
+  .ic.youtube { background:var(--yt); } .ic.facebook { background:var(--fb); } .ic.instagram { background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5); }
+
+  /* stats */
+  .seg { display:inline-flex; background:#eceef4; border-radius:12px; padding:4px; gap:4px; }
+  .seg button { border:0; background:none; padding:8px 16px; border-radius:9px; font-weight:600; color:var(--ink2); display:flex; align-items:center; gap:7px; }
+  .seg button.on { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08); color:var(--ink); }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0 6px; }
+  .tile { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:#fff; }
+  .tile .k { font-size:13px; color:var(--muted); font-weight:500; } .tile .v { font-size:28px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .tile .v.na { color:#c3c7d0; font-size:22px; } .tile .s { font-size:12px; color:var(--faint); }
+  .hero { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#eef0ff,#fdf2f8); margin-top:14px; }
+  .hero .v { font-size:34px; font-weight:800; letter-spacing:-.02em; } .hero .k { color:var(--ink2); font-weight:500; }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .chart { border:1px solid var(--line); border-radius:14px; padding:12px 14px; position:relative; background:#fff; }
   .chart .t { font-weight:600; font-size:14px; } .chart .s { font-size:12px; color:var(--muted); }
   .chart svg { width:100%; height:auto; display:block; margin-top:6px; }
-  .tip { position:absolute; pointer-events:none; background:#18202f; color:#fff; font-size:12px; padding:4px 8px; border-radius:6px; display:none; white-space:nowrap; }
-  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
-  @media (max-width: 900px) { .charts { grid-template-columns:1fr; } }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .tip { position:absolute; pointer-events:none; background:#111827; color:#fff; font-size:12px; padding:5px 9px; border-radius:7px; display:none; white-space:nowrap; }
+  .thumb { width:96px; height:54px; border-radius:8px; object-fit:cover; background:#eef0f4; display:block; }
+  .vt { display:flex; align-items:center; gap:12px; } .vt span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  footer { margin:30px 0 0; padding:14px 0 0; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  @media (max-width:1100px) { .grid2, .charts { grid-template-columns:1fr; } .summary, .tiles { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:760px) { .app { grid-template-columns:1fr; } aside { position:static; height:auto; } .chgrid { grid-template-columns:1fr; } .plat { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>🎬 Video Studio</h1>
-  <div class="nav"><button id="navStudio" class="on" onclick="view('studio')">Make videos</button><button id="navStats" onclick="view('stats')">Stats</button></div>
-  <span class="grow muted" id="tagline">Topic → check the script → check the video → post</span>
-  <button onclick="api('/api/open-folder',{})">Open “Bot videos” folder</button>
-</header>
-<main id="viewStats" style="display:none">
-  <section class="wide">
-    <h2>Channel <span class="grow"></span><span class="note" id="statsUpdated" style="margin:0"></span><button onclick="refreshStats()" id="refreshBtn">Refresh stats</button></h2>
-    <div class="tabs" id="statsChannels"></div>
-  </section>
-  <section class="wide">
-    <div class="tabs" id="platformTabs">
-      <button class="tab" data-p="youtube" onclick="platform('youtube')"><b>YouTube</b></button>
-      <button class="tab" data-p="instagram" onclick="platform('instagram')"><b>Instagram</b></button>
-      <button class="tab" data-p="facebook" onclick="platform('facebook')"><b>Facebook</b></button>
-    </div>
-    <div id="platformBody" style="margin-top:12px" class="muted">Loading…</div>
-  </section>
-</main>
-<main id="viewStudio">
-  <section class="wide">
-    <h2>Channel</h2>
-    <div class="tabs" id="channels">Loading…</div>
-  </section>
+<div class="app">
+<aside>
+  <div class="brand"><span class="logo">🎬</span> Video Studio</div>
+  <button class="navbtn on" id="navHome" onclick="view('home')">🏠 Home</button>
+  <button class="navbtn" id="navStudio" onclick="view('studio')">✨ Make videos</button>
+  <button class="navbtn" id="navStats" onclick="view('stats')">📊 Stats</button>
+  <div class="side-h">Channels</div>
+  <div id="channels"><div class="muted" style="padding:8px 10px">Loading…</div></div>
+  <div class="side-foot"><button onclick="api('/api/open-folder',{})">📁 Open “Bot videos” folder</button></div>
+</aside>
 
-  <section>
-    <h2><span class="step">1</span> Topic</h2>
-    <div id="kindHelp" class="note"></div>
-    <label for="topic">Your topic or idea <span class="muted" style="font-weight:400">(empty = the channel's automatic topic)</span></label>
-    <input id="topic" type="text" placeholder="e.g. Karthigai Deepam Tamil Nadu">
-    <div class="chips" id="ideas"></div>
-    <div class="row" style="margin-top:6px">
-      <input id="q" type="text" placeholder="Find a topic: search news…" onkeydown="if(event.key==='Enter')search()">
-      <button style="flex:0" onclick="search()">Search</button>
-      <button style="flex:0;white-space:nowrap" onclick="loadTrends()">Trending now</button>
-    </div>
-    <div class="list" id="found" style="display:none"></div>
-    <div class="row">
-      <div><label for="language">Language</label>
-        <select id="language">
-          <option value="default">Channel's language</option>
-          <option value="Telugu">Telugu (తెలుగు)</option>
-          <option value="English">English</option>
-        </select></div>
-      <div><label for="minutes">Long video minutes</label><input id="minutes" type="text" placeholder="default"></div>
-      <div><label for="flow">Then</label>
-        <select id="flow">
-          <option value="script only">Stop so I can check the script (recommended)</option>
-          <option value="everything">Make the video straight away</option>
-        </select></div>
-    </div>
-    <p><button class="primary" id="go" onclick="writeScript()">Write script</button></p>
-    <div class="note">Writing a script takes about 3 minutes; a video about 8 more. Nothing is posted until you click Post.</div>
-  </section>
+<main>
+<!-- ================= HOME ================= -->
+<div id="viewHome">
+  <div class="top">
+    <div><h1>Home</h1><p id="homeSub">Your channels at a glance</p></div>
+    <span class="grow"></span>
+    <button onclick="refreshAllStats()" id="refreshAll">↻ Update numbers</button>
+  </div>
+  <div class="summary" id="summary"></div>
+  <div class="chgrid" id="homeCards"><div class="card muted">Loading…</div></div>
+</div>
 
-  <section>
-    <h2>Drafts <button style="margin-left:auto" onclick="loadDrafts()">Refresh</button></h2>
-    <div class="list" id="drafts" style="max-height:470px;border-top:0;margin-top:0">Loading…</div>
-  </section>
+<!-- ================= MAKE VIDEOS ================= -->
+<div id="viewStudio" style="display:none">
+  <div class="top">
+    <div><h1 id="studioTitle">Make videos</h1><p>Pick a topic → check the script → watch the video → post</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2><span class="step">1</span> Topic</h2>
+      <div id="kindHelp" class="note" style="margin-top:-6px"></div>
+      <label for="topic">Your topic or idea <span class="muted" style="font-weight:400">(empty = the channel's automatic topic)</span></label>
+      <input id="topic" type="text" placeholder="e.g. Counting 1 to 10 at a fruit market">
+      <div class="chips" id="ideas"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="q" type="text" placeholder="Find a topic in the news…" onkeydown="if(event.key==='Enter')search()">
+        <button style="flex:0" onclick="search()">Search</button>
+        <button style="flex:0;white-space:nowrap" onclick="loadTrends()">🔥 Trending</button>
+      </div>
+      <div class="list" id="found" style="display:none"></div>
+      <div class="row">
+        <div><label for="language">Language</label>
+          <select id="language">
+            <option value="default">Channel's language</option>
+            <option value="Telugu">Telugu (తెలుగు)</option>
+            <option value="English">English</option>
+          </select></div>
+        <div><label for="minutes">Long video (minutes)</label><input id="minutes" type="text" placeholder="default"></div>
+      </div>
+      <label for="flow">After writing</label>
+      <select id="flow">
+        <option value="script only">Stop so I can check the script (recommended)</option>
+        <option value="everything">Make the video straight away</option>
+      </select>
+      <div class="actions"><button class="primary" id="go" onclick="writeScript()">✍️ Write script</button>
+        <span class="note" style="margin:0">Script ≈ 3 min, video ≈ 10 more. Nothing is posted until you click Post.</span></div>
+    </div>
 
-  <section class="wide" id="draftBox" style="display:none">
+    <div class="card">
+      <h2>Drafts <span class="grow"></span><button class="ghost" onclick="loadDrafts()">↻ Refresh</button></h2>
+      <div class="list" id="drafts" style="max-height:520px;margin-top:0">Loading…</div>
+    </div>
+  </div>
+
+  <div class="card" id="draftBox" style="display:none;margin-top:18px">
     <h2 id="draftTitle"></h2>
     <div id="draftWarn"></div>
 
@@ -143,43 +199,59 @@
         <video id="player" controls></video>
         <div class="chips" id="playerFiles"></div>
       </div>
-      <label for="videoFeedback" style="margin-top:12px">What should change? <span class="muted" style="font-weight:400">(type your corrections, in English or Telugu)</span></label>
-      <textarea id="videoFeedback" rows="3" placeholder="e.g. Scene 3 picture is wrong. Make Bunny talk more. Make the words bigger. Shorter ending."></textarea>
+      <label for="videoFeedback" style="margin-top:14px">What should change? <span class="muted" style="font-weight:400">(English or Telugu)</span></label>
+      <textarea id="videoFeedback" rows="3" placeholder="e.g. Scene 3 picture is wrong. Make Bunny talk more. Shorter ending."></textarea>
       <div class="actions">
         <button class="primary" onclick="feedback('videoFeedback', document.getElementById('makeWhat').value)">Fix it and make the video again</button>
-        <span class="note">The AI changes the script, checks it, then makes the video again (about 10–15 minutes). It appears here when ready.</span>
+        <span class="note" style="margin:0">The AI changes the script, checks it, then remakes the video (≈ 10–15 min).</span>
       </div>
     </div>
 
-    <h3><span class="step" style="background:#2f6fed;color:#fff;border-radius:99px;padding:0 8px">2</span> Check the script</h3>
+    <h3><span class="step" style="display:inline-grid;margin-right:6px">2</span> Check the script</h3>
     <div id="scriptForm"></div>
     <div class="actions">
-      <button onclick="saveEdits()">Save my edits</button>
+      <button onclick="saveEdits()">💾 Save my edits</button>
       <span class="muted">or tell the AI what to change:</span>
     </div>
-    <textarea id="scriptFeedback" placeholder="e.g. Make the first sentence more exciting. Scene 4 should show the temple, not the court. Shorter ending."></textarea>
+    <textarea id="scriptFeedback" placeholder="e.g. Make the first sentence more exciting. Shorter ending."></textarea>
     <div class="actions">
       <button onclick="feedback('scriptFeedback','script only')">Ask AI to change the script</button>
       <span class="grow"></span>
       <select id="makeWhat">
-        <option value="everything">Long video + short</option>
+        <option value="everything">Long video + Short</option>
         <option value="shorts only">Short / Reel only</option>
         <option value="long video only">Long video only</option>
       </select>
       <button class="primary" onclick="makeVideo()">Approve → make video</button>
     </div>
 
-    <h3><span class="step" style="background:#2f6fed;color:#fff;border-radius:99px;padding:0 8px">3</span> All versions of this video</h3>
+    <h3><span class="step" style="display:inline-grid;margin-right:6px">3</span> Versions of this video</h3>
     <table><thead><tr><th>Version</th><th>Started</th><th>Status</th><th></th></tr></thead><tbody id="draftRuns"></tbody></table>
     <details id="historyBox"><summary>Change history</summary><div id="history" class="note"></div></details>
-  </section>
+  </div>
 
-  <section class="wide">
-    <h2>Channel settings</h2>
-    <div id="settings" class="muted">Pick a channel above.</div>
-  </section>
-</main>
-<footer style="margin:28px auto 24px;max-width:1200px;padding:14px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+  <div class="card" style="margin-top:18px">
+    <h2>⚙️ Channel settings</h2>
+    <div id="settings" class="muted">Pick a channel on the left.</div>
+  </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<div id="viewStats" style="display:none">
+  <div class="top">
+    <div><h1 id="statsTitle">Stats</h1><p id="statsUpdated">Last 28 days</p></div>
+    <span class="grow"></span>
+    <div class="seg" id="platformTabs">
+      <button data-p="youtube" onclick="platform('youtube')"><span class="ic youtube">▶</span>YouTube</button>
+      <button data-p="instagram" onclick="platform('instagram')"><span class="ic instagram">◎</span>Instagram</button>
+      <button data-p="facebook" onclick="platform('facebook')"><span class="ic facebook">f</span>Facebook</button>
+    </div>
+    <button onclick="refreshStats()" id="refreshBtn">↻ Update</button>
+  </div>
+  <div class="card" id="platformBody">Loading…</div>
+</div>
+
+<footer>
   <span style="display:inline-flex;align-items:center;gap:6px">
     <svg width="26" height="18" viewBox="0 0 28 20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>
     <b style="color:var(--ink)">This tool uses YouTube API Services</b>
@@ -189,17 +261,25 @@
   <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>
   <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
 </footer>
+</main>
+</div>
 
 <div id="toast"></div>
 
 <script>
 const TOKEN = "__TOKEN__";
-let CHANNELS = [], current = null, DRAFT = null, timer = null;
+let CHANNELS = [], current = null, DRAFT = null, timer = null, VIEW = "home";
 
 const $ = (id) => document.getElementById(id);
 const toast = (msg, ms = 4500) => { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms); };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const when = (d) => new Date(d).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+const ago = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+const COLORS = { farm: "#16a34a", kids: "#f97316", news: "#2563eb", awareness: "#7c3aed" };
+const colorOf = (id) => COLORS[id] || "#64748b";
+const initials = (n) => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const time12 = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+const KIND_NAME = { news: "News", awareness: "Explainers", kids: "Kids" };
 
 async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Studio-Token": TOKEN }, body: JSON.stringify(body) }
@@ -211,47 +291,137 @@ async function api(path, body) {
 
 const KIND = {
   news: "News: leave the topic empty for today's news, or type/find a subject. Facts come from 2+ news sources.",
-  awareness: "Awareness: leave empty for the next subject in its list, or type one (e.g. “digital arrest scam”).",
-  kids: "Kids: click a type or type an idea, e.g. “a rhyme about a little elephant who is afraid of water”. Every story is new.",
+  awareness: "Leave empty for the next subject in the channel's list, or type one (e.g. “egg incubator”).",
+  kids: "Click an idea or type your own, e.g. “a rhyme about a little elephant who is afraid of water”. Every story is new.",
 };
 
-// ---------- channels ----------
+// ---------- views ----------
+function view(v) {
+  VIEW = v;
+  for (const [id, name] of [["viewHome", "home"], ["viewStudio", "studio"], ["viewStats", "stats"]]) $(id).style.display = v === name ? "" : "none";
+  $("navHome").classList.toggle("on", v === "home"); $("navStudio").classList.toggle("on", v === "studio"); $("navStats").classList.toggle("on", v === "stats");
+  if (v === "home") loadHome();
+  if (v === "stats" && current) loadStats(current.id);
+  window.scrollTo({ top: 0 });
+}
+
+// ---------- channels (sidebar) ----------
 async function loadChannels() {
   try { CHANNELS = await api("/api/channels"); } catch (e) { $("channels").textContent = e.message; return; }
   $("channels").innerHTML = CHANNELS.map((c) => `
-    <button class="tab" data-id="${c.id}" onclick="pick('${c.id}')">
-      <b>${esc(c.name)}</b><small>${esc(c.kind)} · ${esc(c.language === "Telugu" ? "Telugu (తెలుగు)" : c.language)} · ${c.time ? "daily " + c.time : "no daily run"}${c.autoPublish ? " · auto-post" : ""}</small>
-      <div class="acc">${["youtube", "facebook", "instagram"].map((p) => `<span class="${c.accounts[p] ? "yes" : "no"}">${c.accounts[p] ? "✓" : "✗"} ${p}</span>`).join("")}</div>
+    <button class="chan" data-id="${c.id}" onclick="pick('${c.id}', true)">
+      <span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
+      <span><b>${esc(c.name)}</b><small>${c.time ? "Daily " + time12(c.time) : "No daily run"}</small>
+        <span class="dots"><i class="${c.accounts.youtube ? "y" : ""}" title="YouTube"></i><i class="${c.accounts.facebook ? "f" : ""}" title="Facebook"></i><i class="${c.accounts.instagram ? "g" : ""}" title="Instagram"></i></span></span>
     </button>`).join("");
-  pick(current?.id || CHANNELS[0]?.id);
+  pick(current?.id || CHANNELS.find((c) => c.time)?.id || CHANNELS[0]?.id, false);
+  if (VIEW === "home") loadHome();
 }
 
-function pick(id) {
+function pick(id, fromClick) {
   current = CHANNELS.find((c) => c.id === id);
   if (!current) return;
-  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
+  document.querySelectorAll(".chan").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
+  $("studioTitle").textContent = `Make videos · ${current.name}`;
   $("kindHelp").textContent = KIND[current.kind] || "";
-  $("ideas").innerHTML = (current.topics || []).slice(0, 15).map((t) => `<button class="chip" onclick="setTopic(this.textContent)">${esc(t)}</button>`).join("");
+  $("ideas").innerHTML = (current.topics || []).slice(0, 12).map((t) => `<button class="chip" onclick="setTopic(this.textContent)">${esc(t)}</button>`).join("");
   const missing = ["youtube", "facebook", "instagram"].filter((p) => !current.accounts[p]);
   $("settings").innerHTML = `
     <div class="row">
       <div><label>Channel name</label><input id="sName" type="text" value="${esc(current.name)}"></div>
-      <div><label>Daily time (India time, empty = off)</label><input id="sTime" type="text" value="${esc(current.time)}" placeholder="e.g. 06:00"></div>
+      <div><label>Daily time (India time, empty = off)</label><input id="sTime" type="text" value="${esc(current.time)}" placeholder="e.g. 07:00"></div>
     </div>
     <label class="switch"><input id="sAuto" type="checkbox" ${current.autoPublish ? "checked" : ""}> Post the daily video automatically (otherwise it waits in Drafts for you)</label>
     <p><button class="primary" onclick="saveSettings()">Save settings</button></p>
     <div class="note">${missing.length
       ? `Accounts not connected yet: <b>${missing.join(", ")}</b>. In Terminal, in the ai-video-bot folder, run:<br>
          YouTube: <code>npm run youtube:auth${esc(current.setup)}</code> &nbsp; Facebook + Instagram: <code>npm run meta:setup${esc(current.setup)}</code>`
-      : "All accounts connected."}</div>`;
+      : "✅ YouTube, Facebook and Instagram are connected."}</div>`;
   $("draftBox").style.display = "none"; DRAFT = null;
   loadDrafts();
+  if (fromClick && VIEW === "home") view("studio");
+  else if (VIEW === "stats") loadStats(id);
 }
 
 async function saveSettings() {
   try {
     await api("/api/channel", { id: current.id, name: $("sName").value, time: $("sTime").value, autoPublish: $("sAuto").checked });
     toast("Saved and uploaded to GitHub."); await loadChannels();
+  } catch (e) { toast(e.message, 8000); }
+}
+
+// ---------- home ----------
+const num = (v) => v === null || v === undefined ? null : Number(v);
+const fmt = (v, money) => v === null || v === undefined ? "—" : (money ? "$" : "") + Number(v).toLocaleString(undefined, { maximumFractionDigits: money ? 2 : 0 });
+const short = (v) => v === null || v === undefined ? "—" : v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e4 ? (v / 1e3).toFixed(1) + "K" : Number(v).toLocaleString();
+const ICON = { youtube: "▶", facebook: "f", instagram: "◎" };
+const PNAME = { youtube: "YouTube", facebook: "Facebook", instagram: "Instagram" };
+
+function postLink(c, p) {
+  if (p.platform === "youtube") return `https://youtu.be/${p.id}`;
+  if (p.platform === "facebook") return `https://www.facebook.com/reel/${p.id}`;
+  return c.links?.instagram || "";
+}
+
+async function loadHome() {
+  let list;
+  try { list = await api("/api/overview"); } catch (e) { $("homeCards").innerHTML = `<div class="card">${esc(e.message)}</div>`; return; }
+  const live = list.filter((c) => c.time || c.posts.length);
+  const shown = live.length ? live : list;
+  // summary
+  const totalSubs = shown.reduce((n, c) => n + (num(c.stats.youtube.allTime?.subscribers) ?? 0), 0);
+  const totalFollowers = shown.reduce((n, c) => n + (num(c.stats.instagram.allTime?.followers) ?? 0) + (num(c.stats.facebook.allTime?.followers) ?? 0), 0);
+  const views28 = shown.reduce((n, c) => n + (num(c.stats.youtube.totals?.views) ?? 0), 0);
+  const today = new Date().toISOString().slice(0, 10);
+  const postsToday = shown.reduce((n, c) => n + c.posts.filter((p) => (p.at || "").slice(0, 10) === today).length, 0);
+  const next = shown.filter((c) => c.time).map((c) => ({ c, t: c.time })).sort((a, b) => a.t.localeCompare(b.t))
+    .find(({ t }) => t > new Date().toTimeString().slice(0, 5)) || shown.filter((c) => c.time)[0] && { c: shown.filter((c) => c.time)[0], t: shown.filter((c) => c.time)[0].time };
+  $("summary").innerHTML = [
+    ["YouTube subscribers", short(totalSubs), "all channels"],
+    ["Views · last 28 days", short(views28), "YouTube, all channels"],
+    ["Facebook + Instagram followers", short(totalFollowers), "all channels"],
+    ["Posts today", postsToday, next ? `next video: ${next.c.name} at ${time12(next.t)}` : "no daily runs"],
+  ].map(([k, v, s]) => `<div class="sum"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+  const at = shown.map((c) => c.statsAt).filter(Boolean).sort().pop();
+  $("homeSub").textContent = at ? `Numbers updated ${ago(at)}` : "Your channels at a glance";
+
+  $("homeCards").innerHTML = shown.map((c) => {
+    const s = c.stats;
+    const pt = (p, big, lab, sm) => s[p].ok
+      ? `<div class="pt"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${big}</div><div class="lab">${lab}</div><div class="sm">${sm}</div></div>`
+      : `<div class="pt off"><div class="h"><span class="ic ${p}" style="opacity:.4">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${c.accounts[p] ? "Numbers coming" : "Not connected"}</div><div class="lab">${c.accounts[p] ? "after the next update" : "see channel settings"}</div></div>`;
+    const yt = s.youtube, ig = s.instagram, fb = s.facebook;
+    return `<div class="card">
+      <div class="ch-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
+        <div class="grow"><h2>${esc(c.name)}</h2><small>${KIND_NAME[c.kind] || c.kind} · ${c.language === "Telugu" ? "Telugu (తెలుగు)" : esc(c.language)}</small></div>
+        <span class="pill ${c.time ? "on" : ""}">${c.time ? "● Daily " + time12(c.time) : "Paused"}</span>
+        ${c.autoPublish ? `<span class="pill on">Auto-post</span>` : ""}
+      </div>
+      <div class="plat">
+        ${pt("youtube", short(yt.allTime?.subscribers), "subscribers", `${short(yt.totals?.views)} views · 28 days`)}
+        ${pt("instagram", short(ig.allTime?.followers), "followers", `${short(ig.allTime?.posts)} posts`)}
+        ${pt("facebook", short(fb.allTime?.followers), "followers", `${short(fb.totals?.videos)} videos · 28 days`)}
+      </div>
+      <div class="posts">
+        <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Latest posts</div>
+        ${c.posts.slice(0, 4).map((p) => `<div class="post"><span class="ic ${p.platform}">${ICON[p.platform] || "•"}</span>
+          <span class="t">${postLink(c, p) ? `<a href="${esc(postLink(c, p))}" target="_blank">${esc(p.title || p.kind)}</a>` : esc(p.title || p.kind)} <span class="muted">· ${esc(p.kind)}</span></span>
+          <span class="d">${p.at ? ago(p.at) : esc(p.date)}</span></div>`).join("") || `<div class="post muted">Nothing posted yet.</div>`}
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="pick('${c.id}');view('studio')">✨ Make a video</button>
+        <button onclick="pick('${c.id}');view('stats')">📊 Stats</button>
+        ${c.links?.youtube ? `<a class="grow" style="text-align:right;font-size:13px" href="${esc(c.links.youtube)}" target="_blank">Open channel ↗</a>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function refreshAllStats() {
+  try {
+    for (const c of CHANNELS.filter((c) => c.time)) await api("/api/stats/refresh", { channel: c.id });
+    toast("Getting the newest numbers (about 2 minutes)…", 6000);
+    setTimeout(() => VIEW === "home" && loadHome(), 120000);
   } catch (e) { toast(e.message, 8000); }
 }
 
@@ -299,12 +469,13 @@ async function loadDrafts() {
   const ids = new Set(list.map((d) => d.id));
   const writing = running.filter((r) => r.channel === current.id && r.status !== "completed" && !ids.has(String(r.databaseId)));
   const failed = running.filter((r) => r.channel === current.id && r.status === "completed" && r.conclusion === "failure" && !ids.has(String(r.databaseId))).slice(0, 3);
+  list.sort((a, b) => Number(b.id) - Number(a.id));
   $("drafts").innerHTML =
     writing.map((r) => `<div class="item"><b>${esc(r.topic || "today's topic")}</b><span class="badge run">writing…</span><small>${when(r.createdAt)}</small></div>`).join("") +
     list.map((d) => `<div class="item ${DRAFT?.id === d.id ? "on" : ""}" onclick="openDraft('${d.id}')">
-      ${d.latestVideoRun ? `<button class="primary" style="float:right;padding:4px 12px" onclick="event.stopPropagation();playDraft('${d.id}')">▶ Play</button>` : ""}
+      ${d.latestVideoRun ? `<button class="primary" style="float:right;padding:4px 12px;margin-left:8px" onclick="event.stopPropagation();playDraft('${d.id}')">▶ Play</button>` : ""}
       <b>${esc(d.title)}</b>${d.rejected ? `<span class="badge bad">failed checks</span>` : ""}${d.revisions ? `<span class="badge">${d.revisions} change${d.revisions > 1 ? "s" : ""}</span>` : ""}
-      <small>${esc(d.kind || "")} · ${esc(d.date)} · draft ${d.id}</small></div>`).join("") +
+      <small>${esc(d.kind || "")} · ${esc(d.date)}</small></div>`).join("") +
     failed.map((r) => `<div class="item" onclick="window.open('${esc(r.url)}')"><b>${esc(r.topic || "today's topic")}</b><span class="badge bad">could not write</span><small>${when(r.createdAt)} · click for details</small></div>`).join("")
     || `<div class="item muted">No drafts yet. Write a script on the left.</div>`;
   if (writing.length) { clearTimeout(loadDrafts._h); loadDrafts._h = setTimeout(loadDrafts, 20000); }
@@ -313,7 +484,7 @@ async function loadDrafts() {
 // ---------- 2. script ----------
 const sceneHtml = (s, i, part, kids) => `
   <div class="scene" data-part="${part}">
-    <div class="n">Scene ${i + 1}</div>
+    <div class="n">Scene ${i + 1}${s.speaker ? ` · ${esc(s.speaker)}` : ""}</div>
     <textarea class="f-text" rows="3">${esc(s.text)}</textarea>
     <div class="row">
       <div><label>On-screen text (card)</label><input class="f-card" type="text" value="${esc(s.card || "")}" placeholder="none"></div>
@@ -377,7 +548,7 @@ async function feedback(box, make) {
 async function makeVideo() {
   try {
     await api("/api/draft/render", { id: DRAFT.id, make: $("makeWhat").value, feedback: "" });
-    toast("Making the video (about 8 minutes)…");
+    toast("Making the video (about 10 minutes)…");
     setTimeout(() => openDraft(DRAFT.id, true), 6000);
   } catch (e) { toast(e.message, 8000); }
 }
@@ -401,7 +572,7 @@ function renderRuns() {
       ${r.status === "completed" && r.conclusion === "success" && madeVideo ? `
         <button onclick="watch(${i})">▶ Play</button>
         <button class="good" onclick="post(${i})">Post</button>` : ""}
-      <a href="${esc(r.url)}" target="_blank">details</a></td></tr>`;
+      <a href="${esc(r.url)}" target="_blank" style="margin-left:8px">details</a></td></tr>`;
   }).join("") || `<tr><td colspan="4" class="muted">No video yet. Check the script, then click “Approve → make video”.</td></tr>`;
   clearTimeout(timer);
   if (runs.some((r) => r.status !== "completed")) timer = setTimeout(() => openDraft(DRAFT.id, true), 20000);
@@ -446,28 +617,16 @@ async function post(i) {
 
 // ---------- stats ----------
 let STATS = null, statsChannel = null, plat = "youtube";
-const fmt = (v, money) => v === null || v === undefined ? "—"
-  : (money ? "$" : "") + Number(v).toLocaleString(undefined, { maximumFractionDigits: money ? 2 : 0 });
-
-function view(v) {
-  $("viewStudio").style.display = v === "studio" ? "" : "none";
-  $("viewStats").style.display = v === "stats" ? "" : "none";
-  $("navStudio").classList.toggle("on", v === "studio"); $("navStats").classList.toggle("on", v === "stats");
-  $("tagline").textContent = v === "studio" ? "Topic → check the script → check the video → post" : "Last 28 days for each channel's accounts";
-  if (v === "stats") {
-    $("statsChannels").innerHTML = CHANNELS.map((c) => `<button class="tab" data-id="${c.id}" onclick="loadStats('${c.id}')"><b>${esc(c.name)}</b><small>${esc(c.kind)}</small></button>`).join("");
-    loadStats(statsChannel || current?.id || CHANNELS[0]?.id);
-  }
-}
 
 async function loadStats(id) {
   statsChannel = id;
-  document.querySelectorAll("#statsChannels .tab").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
-  $("platformBody").innerHTML = "Loading…";
+  const ch = CHANNELS.find((c) => c.id === id);
+  $("statsTitle").textContent = `Stats · ${ch?.name ?? id}`;
+  $("platformBody").innerHTML = `<span class="muted">Loading…</span>`;
   try { STATS = await api("/api/stats?channel=" + id); } catch (e) { $("platformBody").textContent = e.message; return; }
   const r = STATS.lastRun;
   const busy = r && r.status !== "completed";
-  $("statsUpdated").textContent = busy ? "Refreshing… (about 1 minute)" : STATS.latest ? "Updated " + when(STATS.latest.updatedAt) : "";
+  $("statsUpdated").textContent = busy ? "Updating… (about 1 minute)" : STATS.latest ? `Last ${STATS.latest.period?.days ?? 28} days · updated ${ago(STATS.latest.updatedAt)}` : "No numbers yet";
   $("refreshBtn").disabled = busy;
   clearTimeout(loadStats._h);
   if (busy) loadStats._h = setTimeout(() => loadStats(statsChannel), 20000);
@@ -475,67 +634,71 @@ async function loadStats(id) {
 }
 
 async function refreshStats() {
-  try { await api("/api/stats/refresh", { channel: statsChannel }); toast("Collecting the newest numbers (about 1 minute)…"); setTimeout(() => loadStats(statsChannel), 8000); }
+  try { await api("/api/stats/refresh", { channel: statsChannel }); toast("Getting the newest numbers (about 1 minute)…"); setTimeout(() => loadStats(statsChannel), 8000); }
   catch (e) { toast(e.message, 8000); }
 }
 
 const CONNECT = {
-  youtube: (ch) => `Connect it: in Terminal run <code>npm run youtube:auth${ch === "news" ? "" : " -- --channel=" + ch}</code> and tick every box on Google's page. Also turn on “YouTube Analytics API” in Google Cloud (APIs &amp; Services › Library).`,
-  instagram: (ch) => `Connect it: <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>instagram_manage_insights</b> permission added in the Graph API Explorer.`,
-  facebook: (ch) => `Connect it: <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>read_insights</b> permission added in the Graph API Explorer.`,
+  youtube: (ch) => `Connect it: in Terminal run <code>npm run youtube:auth${ch === "news" ? "" : " -- --channel=" + ch}</code> and tick every box on Google's page.`,
+  instagram: (ch) => `To see more Instagram numbers: run <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>instagram_manage_insights</b> permission added in the Graph API Explorer.`,
+  facebook: (ch) => `To see more Facebook numbers: run <code>npm run meta:setup${ch === "news" ? "" : " -- --channel=" + ch}</code> with the <b>read_insights</b> permission added in the Graph API Explorer.`,
 };
 
 function platform(p) {
   plat = p;
-  document.querySelectorAll("#platformTabs .tab").forEach((t) => t.classList.toggle("on", t.dataset.p === p));
+  document.querySelectorAll("#platformTabs button").forEach((t) => t.classList.toggle("on", t.dataset.p === p));
   const L = STATS?.latest, d = L?.[p];
-  if (!L) return $("platformBody").innerHTML = `<p class="muted">No stats yet for this channel. Click <b>Refresh stats</b> (takes about 1 minute).</p>`;
+  if (!L) return $("platformBody").innerHTML = `<p class="muted">No numbers yet for this channel. Click <b>↻ Update</b> (takes about 1 minute).</p>`;
   if (!d?.ok) return $("platformBody").innerHTML = `<div class="warnbox">${esc(d?.reason || "Not connected")}<br>${CONNECT[p](statsChannel)}</div>`;
-  const t = d.totals, a = d.allTime || {};
-  const followersWord = p === "youtube" ? "subscribers" : "followers";
-  const tile = (k, v, note, money) => `<div class="tile"><div class="v ${v === null || v === undefined ? "na" : ""}" title="${esc(note || "")}">${fmt(v, money)}</div><div class="k">${k}</div></div>`;
-  const noteFor = (word) => (d.notes || []).find((n) => n.toLowerCase().includes(word)) || "";
-  const allTime = p === "youtube" ? `${fmt(a.subscribers)} subscribers · ${fmt(a.views)} total views · ${fmt(a.videos)} videos`
-    : p === "instagram" ? `${fmt(a.followers)} followers · ${fmt(a.posts)} posts` : `${fmt(a.followers)} followers · ${fmt(a.likes)} page likes`;
+  const t = d.totals || {}, a = d.allTime || {};
+  const yt = p === "youtube";
+  const fw = yt ? "subscribers" : "followers";
+  const tile = (k, v, s, money) => `<div class="tile"><div class="k">${k}</div><div class="v ${v === null || v === undefined ? "na" : ""}">${fmt(v, money)}</div><div class="s">${s || "&nbsp;"}</div></div>`;
+  const heroBig = yt ? a.subscribers : a.followers;
+  const heroSub = yt ? `${fmt(a.views)} views in total · ${fmt(a.videos)} videos` : p === "instagram" ? `${fmt(a.posts)} posts` : `${fmt(a.likes)} page likes`;
 
-  // follower history (one point per day, from the daily stats runs)
-  const key = p === "youtube" ? "subscribers" : "followers";
+  const key = yt ? "subscribers" : "followers";
   const follow = (STATS.history || []).filter((h) => h[p] && h[p][key] !== null && h[p][key] !== undefined).map((h) => ({ x: h.date, y: h[p][key] }));
-  const views = p === "youtube" ? (d.daily || []).map((x) => ({ x: x.date, y: x.views ?? 0 })) : [];
+  const views = yt ? (d.daily || []).map((x) => ({ x: x.date, y: x.views ?? 0 })) : [];
+  const missing = [t.views, t.likes, t.shares, t.newFollowers].filter((v) => v === null || v === undefined).length;
 
   $("platformBody").innerHTML = `
-    <div><b><a href="${esc(d.url)}" target="_blank">${esc(d.name)}</a></b> <span class="muted">· ${allTime}</span></div>
+    <div class="hero"><span class="ic ${p}" style="width:40px;height:40px;border-radius:12px;font-size:18px">${ICON[p]}</span>
+      <div><div class="v">${fmt(heroBig)} <span style="font-size:16px;font-weight:600;color:var(--ink2)">${fw}</span></div>
+      <div class="k"><a href="${esc(d.url)}" target="_blank">${esc(d.name)} ↗</a> · ${heroSub}</div></div></div>
+    <h3>Last ${L.period?.days ?? 28} days</h3>
     <div class="tiles">
       ${tile("Videos posted", t.videos)}
-      ${tile("Views", t.views, noteFor("analytics") || noteFor("views"))}
+      ${tile("Views", t.views, yt ? "people who watched" : "")}
       ${tile("Likes", t.likes)}
       ${tile("Comments", t.comments)}
-      ${tile("Shares", t.shares, noteFor("share") || noteFor("insights") || noteFor("analytics"))}
-      ${tile("Revenue", t.revenue, d.revenueNote || noteFor("revenue"), true)}
-      ${tile("New " + followersWord, t.newFollowers, noteFor("follow") || noteFor("analytics"))}
-      ${tile("Unfollows", t.unfollows, noteFor("unfollow") || noteFor("follow") || noteFor("analytics"))}
+      ${tile("Shares", t.shares)}
+      ${tile("New " + fw, t.newFollowers, "joined")}
+      ${tile("Lost " + fw, t.unfollows, "left")}
+      ${tile("Money earned", t.revenue, yt ? "after YouTube pays you" : "", true)}
     </div>
-    <div class="note" style="margin-top:-4px">Last ${L.period.days} days (${esc(L.period.from)} to ${esc(L.period.to)}). “—” = not available yet; point at it to see why.</div>
-    <div class="charts" style="margin-top:14px">
-      ${lineChart(follow, `${followersWord[0].toUpperCase() + followersWord.slice(1)} over time`, "one point per day; fills in as days pass")}
-      ${p === "youtube" ? lineChart(views, "Views per day", "last 28 days") : ""}
+    ${missing ? `<div class="note">“—” means this number is not available yet (new account, or a permission is missing). <a href="#" onclick="document.getElementById('whyBox').open=true;return false">Why?</a></div>` : ""}
+    <div class="charts">
+      ${lineChart(follow, `${fw[0].toUpperCase() + fw.slice(1)} over time`, "one point per day")}
+      ${yt ? lineChart(views, "Views per day", `last ${L.period?.days ?? 28} days`) : ""}
     </div>
     <h3>Videos</h3>
-    <table><thead><tr><th>Video</th><th>Posted</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th><th class="n">Shares</th></tr></thead>
-    <tbody>${(d.videos || []).sort((x, y) => String(y.published).localeCompare(String(x.published))).map((v) => `<tr>
-      <td><a href="${esc(v.url)}" target="_blank">${esc(v.title || "(no title)")}</a>${v.privacy && v.privacy !== "public" ? ` <span class="badge">${esc(v.privacy)}</span>` : ""}</td>
+    <table><thead><tr><th>Video</th><th>Posted</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th></tr></thead>
+    <tbody>${(d.videos || []).sort((x, y) => String(y.published).localeCompare(String(x.published))).slice(0, 25).map((v) => `<tr>
+      <td><div class="vt">${yt && v.id ? `<img class="thumb" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="">` : ""}
+        <span><a href="${esc(v.url)}" target="_blank">${esc(v.title || "(no title)")}</a>${v.privacy && v.privacy !== "public" ? ` <span class="badge">${esc(v.privacy)}</span>` : ""}</span></div></td>
       <td>${v.published ? new Date(v.published).toLocaleDateString() : ""}</td>
-      <td class="n">${fmt(v.views)}</td><td class="n">${fmt(v.likes)}</td><td class="n">${fmt(v.comments)}</td><td class="n">${fmt(v.shares)}</td></tr>`).join("")
-      || `<tr><td colspan="6" class="muted">No videos yet.</td></tr>`}</tbody></table>
-    ${(d.notes || []).length ? `<details><summary>What is missing and why</summary><div class="note">${d.notes.map(esc).join("<br>")}</div>${CONNECT[p](statsChannel)}</details>` : ""}`;
+      <td class="n">${fmt(v.views)}</td><td class="n">${fmt(v.likes)}</td><td class="n">${fmt(v.comments)}</td></tr>`).join("")
+      || `<tr><td colspan="5" class="muted">No videos yet.</td></tr>`}</tbody></table>
+    <details id="whyBox"><summary>What is missing and why</summary><div class="note">${(d.notes || []).map(esc).join("<br>") || "Nothing is missing."}</div><div class="note">${CONNECT[p](statsChannel)}</div></details>`;
   wireCharts();
 }
 
-/** One series, 2px line, hairline grid, hover crosshair + tooltip. */
+/** One series, 2px line with a soft fill, hairline grid, hover crosshair + tooltip. */
 function lineChart(points, title, sub) {
-  const W = 600, H = 190, l = 46, r = 12, top = 10, b = 24;
+  const W = 600, H = 200, l = 46, r = 12, top = 10, b = 24;
   if (points.length < 2) return `<div class="chart"><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div>
-    <p class="muted" style="font-size:13px">Not enough days yet${points.length ? ` (today: ${fmt(points[0].y)})` : ""}. The chart fills in as the daily stats run.</p></div>`;
+    <p class="muted" style="font-size:13px">Not enough days yet${points.length ? ` (today: ${fmt(points[0].y)})` : ""}. The chart fills in day by day.</p></div>`;
   const ys = points.map((p) => p.y);
   let lo = Math.min(...ys), hi = Math.max(...ys);
   if (lo === hi) { lo = Math.max(0, lo - 1); hi = hi + 1; }
@@ -544,16 +707,19 @@ function lineChart(points, title, sub) {
   const Y = (v) => top + (1 - (v - lo) / (hi - lo)) * (H - top - b);
   const grid = [0, 0.5, 1].map((f) => lo + f * (hi - lo));
   const d = points.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
+  const area = `${d}L${X(points.length - 1).toFixed(1)},${H - b}L${l},${H - b}Z`;
   const data = esc(JSON.stringify(points.map((p, i) => [X(i), Y(p.y), p.x, p.y])));
   return `<div class="chart"><div class="t">${esc(title)}</div><div class="s">${esc(sub)}</div>
     <svg viewBox="0 0 ${W} ${H}" data-pts="${data}" data-w="${W}" role="img" aria-label="${esc(title)}">
-      ${grid.map((g) => `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#e1e0d9" stroke-width="1"/>
-        <text x="${l - 6}" y="${Y(g) + 4}" text-anchor="end" font-size="11" fill="#52514e">${fmt(g)}</text>`).join("")}
-      <text x="${l}" y="${H - 6}" font-size="11" fill="#52514e">${esc(points[0].x)}</text>
-      <text x="${W - r}" y="${H - 6}" font-size="11" fill="#52514e" text-anchor="end">${esc(points[points.length - 1].x)}</text>
-      <path d="${d}" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-      <line class="xh" y1="${top}" y2="${H - b}" stroke="#52514e" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
-      <circle class="dot" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" visibility="hidden"/>
+      <defs><linearGradient id="g${title.length}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".18"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs>
+      ${grid.map((g) => `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#eceef3" stroke-width="1"/>
+        <text x="${l - 6}" y="${Y(g) + 4}" text-anchor="end" font-size="11" fill="#6b7280">${short(Math.round(g))}</text>`).join("")}
+      <text x="${l}" y="${H - 6}" font-size="11" fill="#6b7280">${esc(points[0].x)}</text>
+      <text x="${W - r}" y="${H - 6}" font-size="11" fill="#6b7280" text-anchor="end">${esc(points[points.length - 1].x)}</text>
+      <path d="${area}" fill="url(#g${title.length})"/>
+      <path d="${d}" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <line class="xh" y1="${top}" y2="${H - b}" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle class="dot" r="4.5" fill="#4f46e5" stroke="#fff" stroke-width="2" visibility="hidden"/>
       <rect x="${l}" y="0" width="${W - l - r}" height="${H}" fill="transparent"/>
     </svg><div class="tip"></div></div>`;
 }
