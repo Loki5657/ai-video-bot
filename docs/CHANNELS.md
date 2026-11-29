@@ -8,7 +8,7 @@ The bot runs several channels. Each one has its own settings file, its own memor
 | News | `config/channels/news.json` | Daily news explainer from 2+ news sources | (nothing: `YT_REFRESH_TOKEN`, `FB_PAGE_ID` ...) |
 | Awareness | `config/channels/awareness.json` | Safety and public-interest explainers, one subject a day from its `topics` list | `AWARE_` |
 | FarmTechi | `config/channels/farm.json` | Telugu explainers on farming technology, poultry, equipment and schemes, one subject a day from its `topics` list | `FARM_` |
-| Kids | `config/channels/kids.json` | Original stories, rhymes and poems for ages 3-7, AI storybook pictures | `KIDS_` |
+| Kids (Little Minds Telugu English) | `config/channels/kids.json` | Original stories, rhymes and poems for ages 3-7, AI storybook pictures | `KIDS_` |
 
 Anything not set in a channel file comes from `config/settings.json`.
 

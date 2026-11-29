@@ -1,5 +1,5 @@
 {
-  "channelName": "My Kids Channel",
+  "channelName": "Little Minds Telugu English",
   "kind": "kids",
   "language": "Telugu",
   "schedule": "",
@@ -101,7 +101,10 @@
     "animationResolution": "480p"
   },
   "publish": {
-    "autoPublish": false
+    "autoPublish": false,
+    "links": {
+      "youtube": "https://www.youtube.com/@LittleMindsTeluguEnglish"
+    }
   },
   "styleGuide": "Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, green rolling hills, blue sky with soft clouds, colourful village, farm, jungle or home settings. Format: either a playful rhyme with a repeating chorus kids can join in, or a short adventure where a brave, kind child or animal hero solves a problem with friends; always a clear, gentle lesson (sharing, kindness, honesty, safety, courage) said simply at the end. Lots of fun sounds in words (splash, zoom, ding-dong), counting and repetition. Inspired by popular Indian and international kids channels, but every character, story and line is our own.",
   "cast": [],
