@@ -191,7 +191,8 @@ async function checkImages(): Promise<Result[]> {
 const meta = await checkMeta();
 const results: Result[] = [await checkTts(), ...(await checkFootage()), await checkYoutube(), ...meta];
 if (uploadTest) results.push(...(await uploadChecks(uploadTest, meta)));
-results.push(await checkCloudflare(), await checkReplicate());
+// Pictures and animation are only used by kids channels.
+if (loadSettings().kind === "kids") results.push(await checkCloudflare(), await checkReplicate());
 console.log("\nKey check:");
 for (const [name, ok, detail] of results) console.log(`  ${ok === true ? "OK  " : ok === false ? "FAIL" : "--  "} ${name.padEnd(12)} ${detail}`);
 process.exit(results.some(([, ok]) => ok === false) ? 1 : 0);
