@@ -738,7 +738,7 @@ function friendly(p, reason, ch) {
   const r = String(reason || "");
   const flag = ch === "news" ? "" : ` -- --channel=${ch}`;
   if (/imperson|must be granted|token rejected|Session has expired|OAuthException|Error validating access token/i.test(r)) return `<b>Facebook removed the bot's access to this Page.</b> This happens when another Page was connected and this one was left unticked.<br>
-    Fix: open <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Graph API Explorer</a> → Generate Access Token → in the Facebook window tick <b>all your Pages and Instagram accounts</b> → copy the token → in Terminal run <code>npm run meta:setup${flag}</code>.`;
+    Fix: open <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Graph API Explorer</a> → Generate Access Token → in the Facebook window tick <b>all your Pages and Instagram accounts</b> → copy the token → in Terminal run <code>npm run meta:setup -- --all</code> (sets up every channel at once).`;
   if (/insufficient authentication scopes|Reconnect YouTube/i.test(r)) return `<b>YouTube statistics are not allowed yet for this channel.</b><br>
     Fix: in Terminal run <code>npm run youtube:auth${flag}</code>, sign in, and tick <b>every</b> box on Google's page.`;
   if (/not connected/i.test(r)) return `<b>${PNAME[p]} is not connected for this channel.</b><br>${CONNECT[p](ch)}`;

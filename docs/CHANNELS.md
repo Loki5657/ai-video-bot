@@ -43,8 +43,10 @@ The daily videos run on GitHub even when your Mac is off.
    ```
    - **YouTube step:** pick the kids channel's account or channel on Google's page. You can reuse the
      same OAuth client ID and secret as the news channel, or create a new Desktop client.
-   - **Meta step:** in the Graph API Explorer, allow the new Page when asked. The helper lists your Pages,
-     so choose the kids Page.
+   - **Meta step:** in the Graph API Explorer, tick **all** your Pages and Instagram accounts when asked
+     (Facebook keeps one list per app: a new token that leaves a Page unticked takes the bot's access
+     away from that Page). Then run `npm run meta:setup -- --all` once instead: every channel gets the
+     same token and the Page whose ID is in its `publish.links.facebook` link.
 3. In GitHub, open Actions > **Check keys** > Run workflow, and choose the channel.
 
 The Studio shows ✓ or ✗ for each account.
@@ -93,7 +95,7 @@ The numbers are collected on GitHub every night (22:45 India time) and when you 
 - **Instagram and Facebook:**
   1. In the Graph API Explorer, add the permissions **read_insights** and **instagram_manage_insights**
      (next to the ones you added before), then click **Generate Access Token**.
-  2. Run `npm run meta:setup` (add `-- --channel=kids` for another channel).
+  2. Run `npm run meta:setup -- --all` (sets up every channel from that one token).
 
   Instagram does not share earnings through its API. Instagram may only report new followers and unfollows
   for accounts with 100+ followers. Facebook revenue appears only for monetized Pages.
