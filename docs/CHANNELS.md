@@ -97,3 +97,10 @@ The numbers are collected on GitHub every night (22:45 India time) and when you 
 
   Instagram does not share earnings through its API. Instagram may only report new followers and unfollows
   for accounts with 100+ followers. Facebook revenue appears only for monetized Pages.
+
+## Compilations (kids)
+
+Every long kids video is also kept in the channel's **library** (a GitHub release called `library-kids`, which
+never expires). Every Sunday (and whenever you run **Actions → Make a compilation**) the newest 6 are joined into
+one long video with YouTube chapters, a 2x2 thumbnail and a title. Download it in the Studio or publish it like
+any other video. Long compilations are what parents play on TV, so they bring kids channels most of their watch time.

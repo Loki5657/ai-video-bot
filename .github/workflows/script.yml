@@ -33,6 +33,7 @@ on:
   # BEGIN schedules
   schedule:
     - cron: "30 0 * * *"   # news
+    - cron: "30 6 */2 * *"   # kids
   # END schedules
 
 permissions:
