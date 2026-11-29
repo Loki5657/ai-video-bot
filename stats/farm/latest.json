@@ -1,7 +1,7 @@
 {
   "channel": "farm",
   "name": "FarmTechi",
-  "updatedAt": "2026-11-29T04:17:49.732Z",
+  "updatedAt": "2026-11-29T07:53:34.331Z",
   "period": {
     "from": "2026-11-01",
     "to": "2026-11-29",
@@ -20,11 +20,11 @@
     "allTime": {
       "subscribers": 38,
       "views": 2948,
-      "videos": 46
+      "videos": 47
     },
     "totals": {
-      "videos": 2,
-      "views": 198,
+      "videos": 3,
+      "views": 143,
       "likes": 1,
       "comments": 0,
       "shares": null,
@@ -36,12 +36,34 @@
     "daily": [],
     "videos": [
       {
+        "id": "gRe_BYgBqYE",
+        "title": "Video Studio demo",
+        "url": "https://youtu.be/gRe_BYgBqYE",
+        "published": "2026-11-29T06:21:12Z",
+        "privacy": "unlisted",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "CDHq9qWs7yA",
+        "title": "Egg Incubator: కోడి లేకుండా గుడ్లు పొదగడం ఎలా",
+        "url": "https://youtu.be/CDHq9qWs7yA",
+        "published": "2026-11-29T04:22:58Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
         "id": "aQ0X_q8TyO8",
         "title": "Harvesting 🌾",
         "url": "https://youtu.be/aQ0X_q8TyO8",
         "published": "2026-11-22T02:15:09Z",
         "privacy": "public",
-        "views": 142,
+        "views": 143,
         "likes": 1,
         "comments": 0,
         "shares": null
@@ -544,79 +566,11 @@
     ]
   },
   "instagram": {
-    "ok": true,
-    "notes": [
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "follows/unfollows (Instagram reports these only for accounts with 100+ followers): (#10) Application does not have permission for this action",
-      "account views: (#10) Application does not have permission for this action"
-    ],
-    "name": "@farmtechi",
-    "url": "https://www.instagram.com/farmtechi/",
-    "allTime": {
-      "followers": 1,
-      "following": 3,
-      "posts": 2
-    },
-    "totals": {
-      "videos": 1,
-      "views": null,
-      "likes": 2,
-      "comments": 0,
-      "shares": null,
-      "newFollowers": null,
-      "unfollows": null,
-      "revenue": null
-    },
-    "revenueNote": "Instagram does not share earnings through its API.",
-    "videos": [
-      {
-        "id": "18105708626634338",
-        "title": "End of October 🌸",
-        "url": "https://www.instagram.com/reel/DfL2mChAEM1/",
-        "published": "2026-11-01T04:18:05+0000",
-        "views": null,
-        "likes": 2,
-        "comments": 0,
-        "shares": null,
-        "saves": null,
-        "reach": null
-      }
-    ]
+    "ok": false,
+    "reason": "account: Any of the pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_show_list or pages_messaging permission(s) must be granted before imperson"
   },
   "facebook": {
-    "ok": true,
-    "notes": [
-      "reel insights (needs read_insights): (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-      "new followers (needs read_insights): no data",
-      "unfollows (needs read_insights): no data"
-    ],
-    "name": "FarmTechi",
-    "url": "https://www.facebook.com/1407621772442539",
-    "allTime": {
-      "followers": 0,
-      "likes": 0
-    },
-    "totals": {
-      "videos": 1,
-      "views": null,
-      "likes": null,
-      "comments": null,
-      "shares": null,
-      "newFollowers": null,
-      "unfollows": null,
-      "revenue": null
-    },
-    "videos": [
-      {
-        "id": "2619446525239643",
-        "title": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎ",
-        "url": "https://www.facebook.com/reel/2619446525239643/",
-        "published": "2026-11-29T03:41:11+0000",
-        "views": null,
-        "likes": null,
-        "comments": null,
-        "shares": null
-      }
-    ]
+    "ok": false,
+    "reason": "page: Any of the pages_read_engagement, pages_manage_metadata, pages_read_user_content, pages_manage_ads, pages_show_list or pages_messaging permission(s) must be granted before imperson"
   }
 }
