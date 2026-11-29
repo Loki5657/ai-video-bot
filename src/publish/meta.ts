@@ -1,4 +1,5 @@
 import { readFileSync, statSync } from "node:fs";
+import { run } from "../video/exec";
 
 // Facebook Page Reels and Instagram Reels through Meta's Graph API (see docs/SETUP.md, "Facebook and Instagram").
 // One long-lived Page access token works for both, as long as the Instagram professional
@@ -68,7 +69,26 @@ export async function facebookVideoSource(videoId: string): Promise<string | nul
  * publish=false (used by the key check) uploads and waits for processing but never publishes;
  * Instagram discards unpublished uploads after 24 hours.
  */
+/**
+ * A copy in exactly the format Instagram's servers expect: constant 30 fps (joined scenes drift slightly, e.g.
+ * 29.997 fps, and Instagram rejects that with "ProcessingFailedError" / error 2207076), 48 kHz AAC, H.264 High
+ * 4.0, moderate bitrate, index at the start. Falls back to the original when ffmpeg is not installed.
+ */
+async function instagramSafe(file: string): Promise<string> {
+  const out = file.replace(/\.mp4$/, "") + ".instagram.mp4";
+  try {
+    await run("ffmpeg", ["-y", "-v", "error", "-i", file, "-r", "30", "-fps_mode", "cfr", "-c:v", "libx264", "-profile:v", "high",
+      "-level", "4.0", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
+      "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", out]);
+    return out;
+  } catch (e) {
+    console.warn(`    (could not make an Instagram-format copy, sending the original: ${(e as Error).message.slice(0, 100)})`);
+    return file;
+  }
+}
+
 export async function postInstagramReel(file: string, caption: string, publish = true, backupUrl?: () => Promise<string | null>): Promise<string> {
+  file = await instagramSafe(file);
   // Instagram's upload server sometimes answers "ProcessingFailedError" (for some accounts every time). Then let
   // Instagram fetch the same video from its Facebook copy instead (backupUrl), else start over a few times.
   for (let attempt = 1; ; attempt++) {
