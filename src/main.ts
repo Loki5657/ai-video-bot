@@ -117,6 +117,7 @@ async function main(): Promise<number> {
     description: `${outline.description}\n\nSources:\n${sourceUrls.map((u) => `- ${u}`).join("\n")}\n\n${settings.aiDisclosure}`,
     tags: outline.tags,
     theme: outline.theme,
+    thumbnail: outline.thumbnail_text ? { text: outline.thumbnail_text } : null,
     sources: sourceUrls,
     facts: facts.facts,
     long: { wordCount: longWords, scenes: longScenes },

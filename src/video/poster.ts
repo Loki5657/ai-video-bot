@@ -27,6 +27,16 @@ export async function kidsPoster(o: {
     + `clean simple background; the LEFT half is simple and uncluttered`, o.artStyle, o.characters);
   const picture = (await o.ai.draw(prompt, o.seed + 7, 1280, 720)) ?? o.fallback ?? null;
   if (!picture) return false;
+  await textPoster({ input: picture, text: o.text, font: o.font, fontsDir: o.fontsDir, workDir: o.workDir, out: o.out });
+  return true;
+}
+
+/**
+ * The thumbnail look for every channel: a bright picture (an image, or a frame of a video clip at `seek` seconds)
+ * with 2-4 huge words in yellow (second line white) with a thick dark outline across the top. No darkening, no box.
+ */
+export async function textPoster(o: { input: string; seek?: number; text: string; font: string; fontsDir: string; workDir: string; out: string }) {
+  const picture = o.input;
 
   // One big line across the top (two only when it is long), sized to fill the width; faces are usually lower down.
   const text = o.text.trim();
@@ -54,8 +64,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\frz2}${esc(lines[0])}${lines[1] ? `\\N{\\c&H00FFFFFF&}${esc(lines[1])}` : ""}
 `);
   const fp = (p: string) => `'${resolve(p).replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
-  await run("ffmpeg", ["-y", "-v", "error", "-i", picture, "-frames:v", "1", "-vf",
+  await run("ffmpeg", ["-y", "-v", "error", ...(o.seek ? ["-ss", String(o.seek)] : []), "-i", picture, "-frames:v", "1", "-vf",
     "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,eq=saturation=1.25:contrast=1.05,"
     + `ass=filename=${fp(ass)}:fontsdir=${fp(o.fontsDir)}:shaping=complex`, "-q:v", "2", o.out]);
-  return true;
 }

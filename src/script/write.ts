@@ -20,7 +20,7 @@ export async function writeOutline(angle: string, facts: Facts, system: string, 
   const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Video angle: ${angle}
 Plan a YouTube explainer of 8-10 minutes. Return JSON:
-{"title":"clear, honest, under 90 characters, no clickbait lies","description":"2-3 sentence summary","tags":["up to 12 tags"],"theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"small|medium|large"},"sections":[{"heading":"...","points":["what this section covers, using only the facts"]}]}
+{"title":"clear, honest, under 90 characters, no clickbait lies","description":"2-3 sentence summary","tags":["up to 12 tags"],"thumbnail_text":"2-4 BIG words for the thumbnail that make people click, true to the facts (a number, price or key word works best, e.g. \"₹5,000 Incubator!\" or \"21 రోజుల్లో పిల్లలు!\"), in the video's language, never the full title","theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"small|medium|large"},"sections":[{"heading":"...","points":["what this section covers, using only the facts"]}]}
 Use 6 to 8 sections: a hook/intro, the main story in logical order, why it matters, what happens next, and a short wrap-up.
 theme = the look of the on-screen fact cards and thumbnail title, chosen to match THIS story's mood and subject
 (e.g. a lamp festival: warm saffron or deep maroon box with gold or cream text and a festive font; a court case: navy or charcoal box,

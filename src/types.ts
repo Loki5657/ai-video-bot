@@ -43,6 +43,8 @@ export const OutlineSchema = z.object({
   tags: z.array(z.string()).max(15),
   // On-screen text look for this video (font, colours), matched to the topic.
   theme: ThemeSchema,
+  // 2-4 big words for the YouTube thumbnail (never the full title).
+  thumbnail_text: z.string().max(40).nullish(),
   sections: z
     .array(z.object({ heading: z.string(), points: z.array(z.string()).min(1) }))
     .min(4)

@@ -8,7 +8,7 @@ import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
 import { addMusic, concat, renderScene, thumbnail, type Visual } from "./render";
-import { kidsPoster } from "./poster";
+import { kidsPoster, textPoster } from "./poster";
 import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
@@ -307,7 +307,12 @@ async function main(): Promise<number> {
       picture: script.thumbnail?.picture, text: script.thumbnail?.text || script.title.split(/\s+/).slice(0, 4).join(" "),
       font: mainTheme.font, fontsDir: join(workDir, "fonts"), workDir, out: thumbOut, seed: book.seed,
       fallback: firstPhoto?.kind === "image" ? firstPhoto.file : null }).catch((e: Error) => (console.warn(`    poster failed: ${e.message}`), false));
-    if (!poster) await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: thumbOut, fontsDir: join(workDir, "fonts") });
+    // Other channels: the same look on the first real clip or photo of the video, with the script's 2-4 thumbnail words.
+    const frame = !book && !mock ? longClips.find((c) => c?.kind === "video") ?? firstPhoto : null;
+    const posted = poster || (frame && await textPoster({ input: frame.file, seek: frame.kind === "video" ? 1 : undefined,
+      text: script.thumbnail?.text || script.title.split(/\s+/).slice(0, 4).join(" "), font: mainTheme.font,
+      fontsDir: join(workDir, "fonts"), workDir, out: thumbOut }).then(() => true).catch((e: Error) => (console.warn(`    poster failed: ${e.message}`), false)));
+    if (!posted) await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: thumbOut, fontsDir: join(workDir, "fonts") });
     manifest.thumbnail = "youtube-thumbnail.jpg";
     writeFileSync(join(outDir, "youtube.txt"),
       `TITLE:\n${script.title}\n\nDESCRIPTION:\n${withLinks(manifest.description, "youtube", settings.publish.links)}\n\nTAGS:\n${script.tags.join(", ")}\n`);
