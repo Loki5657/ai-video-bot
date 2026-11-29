@@ -13,16 +13,18 @@
     "max": 110
   },
   "topics": [
-    "moral story",
-    "nursery rhyme",
-    "short poem",
-    "bedtime story",
-    "animal story",
-    "counting song",
-    "alphabet song",
-    "festival story",
-    "kindness story",
-    "nature story"
+    "alphabet learning story (a few English letters with words, explained in Telugu)",
+    "Telugu aksharalu learning song (a few Telugu letters with words)",
+    "counting and numbers story",
+    "simple math story (adding, taking away, bigger and smaller)",
+    "shapes and colours song",
+    "simple science question story (why, how) for kids",
+    "simple physics fun experiment story (floating and sinking, magnets, light, shadows, sound, gravity)",
+    "plants and animals learning story",
+    "body parts and healthy habits song",
+    "days, months and seasons learning rhyme",
+    "kindness or good habits story with a lesson",
+    "nursery rhyme with learning words"
   ],
   "video": {
     "voices": {
@@ -106,7 +108,7 @@
       "youtube": "https://www.youtube.com/@LittleMindsTeluguEnglish"
     }
   },
-  "styleGuide": "Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, green rolling hills, blue sky with soft clouds, colourful village, farm, jungle or home settings. Format: either a playful rhyme with a repeating chorus kids can join in, or a short adventure where a brave, kind child or animal hero solves a problem with friends; always a clear, gentle lesson (sharing, kindness, honesty, safety, courage) said simply at the end. Lots of fun sounds in words (splash, zoom, ding-dong), counting and repetition. Inspired by popular Indian and international kids channels, but every character, story and line is our own.",
+  "styleGuide": "Channel: Little Minds Telugu English, a bilingual learning channel: kids learn alphabets, numbers, math, science and simple physics through stories, songs and little adventures. Language: narrate in simple Telugu, and say each key learning word ALSO in English right after it (e.g. ఆపిల్ - Apple, మూడు - Three, అయస్కాంతం - Magnet), so children learn both. Repeat the key words 2-3 times; end with a quick recap of what we learned. Heroes: a small group of friendly cartoon kids (and sometimes a pet), curious and kind, who discover things together. Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, colourful classroom, home, garden, village or park settings. Fun sounds (splash, zoom, ding-dong), counting and repetition. Every character, story and line is our own.",
   "cast": [],
   "shortsPerVideo": 3
 }
