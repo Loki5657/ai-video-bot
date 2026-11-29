@@ -1,0 +1,45 @@
+name: Channel art
+
+# Makes a profile picture, a YouTube banner and a Facebook cover (a few versions each) for a new channel.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Channel name written on the pictures"
+        type: string
+        default: "కథల తోట"
+      tagline:
+        description: "Small line under the name on the banner"
+        type: string
+        default: "Telugu Kids Stories · Rhymes · Songs"
+
+permissions:
+  contents: read
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+      - name: Make the pictures
+        run: npx tsx src/tools/brand-art.ts "--name=$NAME" "--tagline=$TAGLINE"
+        env:
+          NAME: ${{ inputs.name }}
+          TAGLINE: ${{ inputs.tagline }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: channel-art
+          retention-days: 7
+          path: out/brand/*.png
