@@ -16,16 +16,19 @@ export const countWords = (scenes: Scene[]): number =>
 
 const factsBlock = (f: Facts) => f.facts.map((x, i) => `${i + 1}. ${x.claim}`).join("\n");
 
-export async function writeOutline(angle: string, facts: Facts, system: string, language: string): Promise<Outline> {
+export async function writeOutline(angle: string, facts: Facts, system: string, language: string, shopping = false): Promise<Outline> {
+  const products = shopping
+    ? `\nproducts = 0-3 short ENGLISH Amazon India search terms for things a viewer could buy to do what this video explains (e.g. "egg incubator 48 eggs", "drip irrigation kit 1 acre", "neem oil spray"). Only real, directly useful products; [] if none fit (e.g. a news story or a government scheme).`
+    : "";
   const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Video angle: ${angle}
 Plan a YouTube explainer of 8-10 minutes. Return JSON:
-{"title":"clear, honest, under 90 characters, no clickbait lies","description":"2-3 sentence summary","tags":["up to 12 tags"],"thumbnail_text":"2-4 BIG words for the thumbnail that make people click, true to the facts (a number, price or key word works best, e.g. \"₹5,000 Incubator!\" or \"21 రోజుల్లో పిల్లలు!\"), in the video's language, never the full title","theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"small|medium|large"},"sections":[{"heading":"...","points":["what this section covers, using only the facts"]}]}
+{"title":"clear, honest, under 90 characters, no clickbait lies","description":"2-3 sentence summary","tags":["up to 12 tags"],"thumbnail_text":"2-4 BIG words for the thumbnail that make people click, true to the facts (a number, price or key word works best, e.g. \"₹5,000 Incubator!\" or \"21 రోజుల్లో పిల్లలు!\"), in the video's language, never the full title",${shopping ? '"products":["..."],' : ""}"theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"small|medium|large"},"sections":[{"heading":"...","points":["what this section covers, using only the facts"]}]}
 Use 6 to 8 sections: a hook/intro, the main story in logical order, why it matters, what happens next, and a short wrap-up.
 theme = the look of the on-screen fact cards and thumbnail title, chosen to match THIS story's mood and subject
 (e.g. a lamp festival: warm saffron or deep maroon box with gold or cream text and a festive font; a court case: navy or charcoal box,
 white text, a heavy plain font; a disaster: dark red or black box; health: teal or green; tech: purple or electric blue).
-Pick the font from: ${fontChoices(language)}. Text and box colours must contrast strongly so the text is easy to read.`;
+Pick the font from: ${fontChoices(language)}. Text and box colours must contrast strongly so the text is easy to read.${products}`;
   return geminiJson(prompt, OutlineSchema, { system, temperature: 0.5 });
 }
 

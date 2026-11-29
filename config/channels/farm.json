@@ -38,6 +38,9 @@
       "youtube",
       "facebook",
       "instagram"
-    ]
+    ],
+    "affiliate": {
+      "amazonTag": "farmtechi-21"
+    }
   }
 }

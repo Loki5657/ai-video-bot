@@ -45,6 +45,8 @@ export const OutlineSchema = z.object({
   theme: ThemeSchema,
   // 2-4 big words for the YouTube thumbnail (never the full title).
   thumbnail_text: z.string().max(40).nullish(),
+  // Amazon India search terms for products this video is about (affiliate links); [] when none fit.
+  products: z.array(z.string()).max(3).default([]),
   sections: z
     .array(z.object({ heading: z.string(), points: z.array(z.string()).min(1) }))
     .min(4)
@@ -96,4 +98,5 @@ export interface PublishManifest {
   long?: string; // missing when only Shorts were made (--shorts-only)
   thumbnail?: string;
   shorts: Record<string, { file: string; hook: string; title?: string; caption: string }>;
+  products?: string[]; // Amazon search terms for affiliate links (see src/publish/affiliate.ts)
 }

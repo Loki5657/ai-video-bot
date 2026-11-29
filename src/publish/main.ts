@@ -5,6 +5,7 @@ import type { PublishManifest } from "../types";
 import { facebookConfigured, facebookVideoSource, instagramConfigured, postFacebookReel, postInstagramReel } from "./meta";
 import { uploadToYoutube, youtubeConfigured } from "./youtube";
 import { type Platform, withLinks } from "./links";
+import { withProducts } from "./affiliate";
 
 // Phase 3: posts a day's videos. Platforms without keys are skipped, so this is safe to run any time.
 //   npm run publish                 -> newest folder in out/
@@ -71,7 +72,9 @@ async function main(): Promise<number> {
 
   const done = loadPosts();
   const failures: string[] = [];
-  const links = (text: string, platform: Platform) => withLinks(text, platform, cfg.links);
+  // Channel links, plus Amazon product links where they can be clicked (long YouTube video, Facebook).
+  const links = (text: string, platform: Platform, short = false) =>
+    withProducts(withLinks(text, platform, cfg.links), short && platform === "youtube" ? "youtube-short" : platform, m.products, cfg.affiliate.amazonTag);
   const job = async (platform: string, kind: string, language: string, configured: boolean, fn: () => Promise<string>) => {
     const label = `${platform} ${kind} (${language})`;
     // --only wins; the daily automatic run posts only to settings.publish.autoPublishTo.
@@ -110,7 +113,7 @@ async function main(): Promise<number> {
       const name = s.title?.trim() || s.hook;
       const title = `${name.length > 88 ? `${name.slice(0, 85)}...` : name} #Shorts`;
       await job("youtube", "short", key, youtubeConfigured(), () =>
-        uploadToYoutube({ file: join(dir, s.file), title, description: links(s.caption, "youtube"), tags: m.tags,
+        uploadToYoutube({ file: join(dir, s.file), title, description: links(s.caption, "youtube", true), tags: m.tags,
           language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
     }
   }

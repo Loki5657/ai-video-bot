@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { withLinks } from "../publish/links";
+import { withProducts } from "../publish/affiliate";
 import { basename, join } from "node:path";
 import { loadSettings, type Settings } from "../config";
 import type { PublishManifest, Scene, ShortScript } from "../types";
@@ -43,6 +44,7 @@ interface Script {
   artStyle?: string;
   characters?: { name: string; name_en?: string | null; look: string }[];
   thumbnail?: { picture?: string | null; text?: string | null } | null; // kids: what the thumbnail shows + its 2-4 big words
+  products?: string[]; // Amazon search terms for affiliate links
 }
 
 /** Kids videos: every scene gets an AI picture drawn from its description, in one art style. */
@@ -234,6 +236,7 @@ async function main(): Promise<number> {
   const manifest: PublishManifest = {
     channel: settings.channel,
     date, title: script.title, description: script.description, tags: script.tags, language: script.language, shorts: {},
+    products: script.products ?? [],
   };
   const photoDir = join(workDir, "photos");
   const places = storyPlaces([...script.long.scenes, ...script.short.scenes]);
@@ -328,7 +331,7 @@ async function main(): Promise<number> {
     if (!posted) await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: thumbOut, fontsDir: join(workDir, "fonts") });
     manifest.thumbnail = "youtube-thumbnail.jpg";
     writeFileSync(join(outDir, "youtube.txt"),
-      `TITLE:\n${script.title}\n\nDESCRIPTION:\n${withLinks(manifest.description, "youtube", settings.publish.links)}\n\nTAGS:\n${script.tags.join(", ")}\n`);
+      `TITLE:\n${script.title}\n\nDESCRIPTION:\n${withProducts(withLinks(manifest.description, "youtube", settings.publish.links), "youtube", manifest.products, settings.publish.affiliate.amazonTag)}\n\nTAGS:\n${script.tags.join(", ")}\n`);
   }
   for (const { key, short } of shorts) {
     const caption =
@@ -338,8 +341,9 @@ async function main(): Promise<number> {
     manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption };
     // Ready to copy when uploading by hand: the YouTube Short, and the Instagram/Facebook Reel (links differ).
     writeFileSync(join(outDir, `short-${key}.txt`), `===== YOUTUBE SHORT =====\nTITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n`
-      + `${withLinks(caption, "youtube", settings.publish.links)}\n\n===== INSTAGRAM / FACEBOOK REEL CAPTION =====\n`
-      + `${withLinks(caption, "instagram", settings.publish.links)}\n`);
+      + `${withLinks(caption, "youtube", settings.publish.links)}\n\n===== INSTAGRAM REEL CAPTION =====\n`
+      + `${withLinks(caption, "instagram", settings.publish.links)}\n\n===== FACEBOOK REEL CAPTION =====\n`
+      + `${withProducts(withLinks(caption, "facebook", settings.publish.links), "facebook", manifest.products, settings.publish.affiliate.amazonTag)}\n`);
   }
   // Read by the publisher (npm run publish).
   writeFileSync(join(outDir, "publish.json"), JSON.stringify(manifest, null, 2));

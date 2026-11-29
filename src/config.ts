@@ -89,6 +89,8 @@ const SettingsSchema = z.object({
       autoPublishTo: z.array(z.enum(["youtube", "facebook", "instagram"])).default(["youtube", "facebook", "instagram"]),
       // The channel's own pages; each post links to the OTHER platforms so viewers can find them.
       links: z.object({ youtube: z.string(), facebook: z.string(), instagram: z.string() }).partial().default({}),
+      // Amazon India Associates tracking ID (e.g. "farmtechi-21"). Set = each video's products get affiliate links.
+      affiliate: z.object({ amazonTag: z.string().default("") }).default({}),
       youtube: z
         .object({
           uploadLong: z.boolean().default(true),
