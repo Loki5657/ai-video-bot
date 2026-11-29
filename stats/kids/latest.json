@@ -1,7 +1,7 @@
 {
   "channel": "kids",
   "name": "Little Minds Telugu English",
-  "updatedAt": "2026-11-29T10:36:20.205Z",
+  "updatedAt": "2026-11-29T10:59:12.753Z",
   "period": {
     "from": "2026-11-01",
     "to": "2026-11-29",
@@ -25,7 +25,7 @@
     },
     "totals": {
       "videos": 2,
-      "views": 9,
+      "views": 7,
       "likes": 1,
       "comments": 0,
       "shares": null,
@@ -42,7 +42,7 @@
         "url": "https://youtu.be/lTmrekHpV5k",
         "published": "2026-11-29T07:17:17Z",
         "privacy": "public",
-        "views": 7,
+        "views": 5,
         "likes": 1,
         "comments": 0,
         "shares": null,
@@ -133,8 +133,8 @@
         "url": "https://youtu.be/9pf9PMTeX0M",
         "published": "2025-09-14T18:30:13Z",
         "privacy": "public",
-        "views": 4211621,
-        "likes": 22114,
+        "views": 4211619,
+        "likes": 22113,
         "comments": 0,
         "shares": null,
         "subscribers": null,
@@ -145,9 +145,7 @@
   "instagram": {
     "ok": true,
     "notes": [
-      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
-      "follows/unfollows (Instagram reports these only for accounts with 100+ followers): (#10) Application does not have permission for this action",
-      "account views: (#10) Application does not have permission for this action"
+      "post insights (needs instagram_manage_insights): Invalid parameter"
     ],
     "name": "@little_minds_telugu_english",
     "url": "https://www.instagram.com/little_minds_telugu_english/",
@@ -158,10 +156,10 @@
     },
     "totals": {
       "videos": 1,
-      "views": null,
+      "views": 46,
       "likes": 4,
       "comments": 0,
-      "shares": null,
+      "shares": 0,
       "newFollowers": null,
       "unfollows": null,
       "revenue": null
@@ -173,24 +171,24 @@
         "title": "చిన్నారులతో కలిసి ఒకటి నుంచి పది వరకు తెలుగులో, ఇంగ్లీష్‌లో లెక్కపెట్టడం నేర్పే సరదా కథ. ప",
         "url": "https://www.instagram.com/reel/DgUGnh1NOcP/",
         "published": "2026-11-29T05:42:37+0000",
-        "views": null,
+        "views": 25,
         "likes": 4,
         "comments": 0,
-        "shares": null,
-        "saves": null,
-        "reach": null
+        "shares": 0,
+        "saves": 0,
+        "reach": 17
       },
       {
         "id": "18531615070060867",
         "title": "Get ready for an enchanting adventure from A to Z! ✨ Join Leo the Little Fox and his glowi",
         "url": "https://www.instagram.com/reel/DOoat2zjboB/",
         "published": "2025-09-15T17:37:24+0000",
-        "views": null,
+        "views": 138,
         "likes": 3,
         "comments": 0,
-        "shares": null,
-        "saves": null,
-        "reach": null
+        "shares": 0,
+        "saves": 0,
+        "reach": 127
       },
       {
         "id": "18022994498546992",
@@ -388,11 +386,7 @@
   },
   "facebook": {
     "ok": true,
-    "notes": [
-      "reel insights (needs read_insights): (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-      "new followers (needs read_insights): no data",
-      "unfollows (needs read_insights): no data"
-    ],
+    "notes": [],
     "name": "Little Minds Telugu English",
     "url": "https://www.facebook.com/1505381369321891",
     "allTime": {
@@ -401,13 +395,13 @@
     },
     "totals": {
       "videos": 1,
-      "views": null,
+      "views": 0,
       "likes": null,
       "comments": null,
       "shares": null,
-      "newFollowers": null,
-      "unfollows": null,
-      "revenue": null
+      "newFollowers": 0,
+      "unfollows": 0,
+      "revenue": 0
     },
     "videos": [
       {
@@ -415,7 +409,7 @@
         "title": "చిన్నారులతో కలిసి ఒకటి నుంచి పది వరకు తెలుగులో, ఇంగ్లీష్‌లో లెక్కపెట్టడం నేర్పే సరదా కథ. ప",
         "url": "https://www.facebook.com/reel/1828443361707942/",
         "published": "2026-11-29T05:36:53+0000",
-        "views": null,
+        "views": 0,
         "likes": null,
         "comments": null,
         "shares": null
