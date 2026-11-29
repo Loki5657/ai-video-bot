@@ -37,6 +37,7 @@
   .top { display:flex; align-items:flex-end; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
   .top h1 { margin:0; font-size:26px; letter-spacing:-.01em; } .top p { margin:2px 0 0; color:var(--muted); }
   .grow { flex:1; }
+  .chansel { min-width:260px; } .chansel label { margin:0 0 4px; } .chansel select { font-weight:600; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; box-shadow:var(--shadow); min-width:0; }
   .grid2 { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:start; }
   .stack { display:grid; gap:18px; }
@@ -151,6 +152,8 @@
 <div id="viewStudio" style="display:none">
   <div class="top">
     <div><h1 id="studioTitle">Make videos</h1><p>Pick a topic → check the script → watch the video → post</p></div>
+    <span class="grow"></span>
+    <div class="chansel"><label for="studioPick">Channel</label><select id="studioPick" onchange="pick(this.value)"></select></div>
   </div>
   <div class="grid2">
     <div class="card">
@@ -241,6 +244,7 @@
   <div class="top">
     <div><h1 id="statsTitle">Stats</h1><p id="statsUpdated">Last 28 days</p></div>
     <span class="grow"></span>
+    <div class="chansel"><label for="statsPick">Channel</label><select id="statsPick" onchange="pick(this.value)"></select></div>
     <div class="seg" id="platformTabs">
       <button data-p="youtube" onclick="platform('youtube')"><span class="ic youtube">▶</span>YouTube</button>
       <button data-p="instagram" onclick="platform('instagram')"><span class="ic instagram">◎</span>Instagram</button>
@@ -318,17 +322,20 @@ async function loadChannels() {
   if (VIEW === "home") loadHome();
 }
 
+const chanOptions = () => CHANNELS.map((c) => `<option value="${c.id}" ${c.id === current?.id ? "selected" : ""}>${esc(c.name)}${c.time ? " · daily " + time12(c.time) : ""}</option>`).join("");
+
 function pick(id, fromClick) {
   current = CHANNELS.find((c) => c.id === id);
   if (!current) return;
   document.querySelectorAll(".chan").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
+  for (const sel of ["studioPick", "statsPick"]) $(sel).innerHTML = chanOptions();
   $("studioTitle").textContent = `Make videos · ${current.name}`;
   $("kindHelp").textContent = KIND[current.kind] || "";
   $("ideas").innerHTML = (current.topics || []).slice(0, 12).map((t) => `<button class="chip" onclick="setTopic(this.textContent)">${esc(t)}</button>`).join("");
   const missing = ["youtube", "facebook", "instagram"].filter((p) => !current.accounts[p]);
   $("settings").innerHTML = `
     <div class="row">
-      <div><label>Channel name</label><input id="sName" type="text" value="${esc(current.name)}"></div>
+      <div><label for="sChannel">Channel</label><select id="sChannel" onchange="pick(this.value)">${chanOptions()}</select></div>
       <div><label>Daily time (India time, empty = off)</label><input id="sTime" type="text" value="${esc(current.time)}" placeholder="e.g. 07:00"></div>
     </div>
     <label class="switch"><input id="sAuto" type="checkbox" ${current.autoPublish ? "checked" : ""}> Post the daily video automatically (otherwise it waits in Drafts for you)</label>
@@ -345,7 +352,7 @@ function pick(id, fromClick) {
 
 async function saveSettings() {
   try {
-    await api("/api/channel", { id: current.id, name: $("sName").value, time: $("sTime").value, autoPublish: $("sAuto").checked });
+    await api("/api/channel", { id: current.id, name: current.name, time: $("sTime").value, autoPublish: $("sAuto").checked });
     toast("Saved and uploaded to GitHub."); await loadChannels();
   } catch (e) { toast(e.message, 8000); }
 }
