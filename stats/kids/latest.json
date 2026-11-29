@@ -1,22 +1,408 @@
 {
   "channel": "kids",
-  "name": "My Kids Channel",
-  "updatedAt": "2026-11-28T22:47:13.576Z",
+  "name": "Little Minds Telugu English",
+  "updatedAt": "2026-11-29T07:52:55.254Z",
   "period": {
-    "from": "2026-10-31",
-    "to": "2026-11-28",
+    "from": "2026-11-01",
+    "to": "2026-11-29",
     "days": 28
   },
   "youtube": {
-    "ok": false,
-    "reason": "YouTube account not connected"
+    "ok": true,
+    "notes": [
+      "analytics: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "per-video shares: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "daily: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "revenue (only for monetized channels): YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog"
+    ],
+    "name": "Little Minds Telugu English",
+    "url": "https://www.youtube.com/channel/UCQ9kVbboTsHeP0vfBKnBe3g",
+    "allTime": {
+      "subscribers": 4690,
+      "views": 4212975,
+      "videos": 8
+    },
+    "totals": {
+      "videos": 2,
+      "views": 5,
+      "likes": 1,
+      "comments": 0,
+      "shares": null,
+      "watchMinutes": null,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "daily": [],
+    "videos": [
+      {
+        "id": "lTmrekHpV5k",
+        "title": "ముగ్గురు స్నేహితులు పండ్ల బజార్‌లో ఒకటి నుంచి పది లెక్కపెట్టారు",
+        "url": "https://youtu.be/lTmrekHpV5k",
+        "published": "2026-11-29T07:17:17Z",
+        "privacy": "public",
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "42S8uFnHR3o",
+        "title": "ఒకటి నుంచి పది వరకు లెక్కపెట్టగలరా? పండ్ల బజార్‌కు వెళ్దాం! #Shorts",
+        "url": "https://youtu.be/42S8uFnHR3o",
+        "published": "2026-11-29T07:16:38Z",
+        "privacy": "public",
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "ZDV1G1cb7GI",
+        "title": "🌱 The Whispering Seed | A Heartwarming Animated Short Film ❤️",
+        "url": "https://youtu.be/ZDV1G1cb7GI",
+        "published": "2025-09-17T16:00:26Z",
+        "privacy": "public",
+        "views": 554,
+        "likes": 5,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "ys0aHbtjsho",
+        "title": "Letter B Adventure 🧸 🐼",
+        "url": "https://youtu.be/ys0aHbtjsho",
+        "published": "2025-09-16T13:09:31Z",
+        "privacy": "public",
+        "views": 228,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "fOUTxDMeDU4",
+        "title": "Letter C 🐈 🐈 🐈 🐈 🐈",
+        "url": "https://youtu.be/fOUTxDMeDU4",
+        "published": "2025-09-16T13:02:32Z",
+        "privacy": "public",
+        "views": 122,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "5PcCgqwHF9A",
+        "title": "A is for Apple 🍎 . An apple is amazing !",
+        "url": "https://youtu.be/5PcCgqwHF9A",
+        "published": "2025-09-15T16:22:31Z",
+        "privacy": "public",
+        "views": 194,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "lWryTq6fKDw",
+        "title": "The Magical Alphabet Adventure! 🦊✨ Learn the ABCs with Leo the Fox & Sparkle | A-Z Phonics & Fun!",
+        "url": "https://youtu.be/lWryTq6fKDw",
+        "published": "2025-09-15T12:10:06Z",
+        "privacy": "public",
+        "views": 358,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "9pf9PMTeX0M",
+        "title": "ABC Song for Kids 🎵   Fun Alphabet Song A–Z   Sing Along and Learn!",
+        "url": "https://youtu.be/9pf9PMTeX0M",
+        "published": "2025-09-14T18:30:13Z",
+        "privacy": "public",
+        "views": 4211619,
+        "likes": 22113,
+        "comments": 0,
+        "shares": null
+      }
+    ]
   },
   "instagram": {
-    "ok": false,
-    "reason": "Instagram account not connected"
+    "ok": true,
+    "notes": [
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "follows/unfollows (Instagram reports these only for accounts with 100+ followers): (#10) Application does not have permission for this action",
+      "account views: (#10) Application does not have permission for this action"
+    ],
+    "name": "@little_minds_telugu_english",
+    "url": "https://www.instagram.com/little_minds_telugu_english/",
+    "allTime": {
+      "followers": 4,
+      "following": 6,
+      "posts": 19
+    },
+    "totals": {
+      "videos": 1,
+      "views": null,
+      "likes": 3,
+      "comments": 0,
+      "shares": null,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "revenueNote": "Instagram does not share earnings through its API.",
+    "videos": [
+      {
+        "id": "18102891671414462",
+        "title": "చిన్నారులతో కలిసి ఒకటి నుంచి పది వరకు తెలుగులో, ఇంగ్లీష్‌లో లెక్కపెట్టడం నేర్పే సరదా కథ. ప",
+        "url": "https://www.instagram.com/reel/DgUGnh1NOcP/",
+        "published": "2026-11-29T05:42:37+0000",
+        "views": null,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18531615070060867",
+        "title": "Get ready for an enchanting adventure from A to Z! ✨ Join Leo the Little Fox and his glowi",
+        "url": "https://www.instagram.com/reel/DOoat2zjboB/",
+        "published": "2025-09-15T17:37:24+0000",
+        "views": null,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18022994498546992",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOn0GGajbCn/",
+        "published": "2025-09-15T11:59:55+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17960068115988116",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOnz7bwDRxE/",
+        "published": "2025-09-15T11:58:28+0000",
+        "views": null,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17856802338459072",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOnz3C9jdUL/",
+        "published": "2025-09-15T11:57:52+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17864157543396149",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOnzyGtDW4y/",
+        "published": "2025-09-15T11:57:12+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18095833411710290",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOnztQKDbeR/",
+        "published": "2025-09-15T11:56:32+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18040292381429532",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOnzk61jSWl/",
+        "published": "2025-09-15T11:55:23+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18052262726554303",
+        "title": "AI generated Videos ",
+        "url": "https://www.instagram.com/reel/DOny5q3jbqn/",
+        "published": "2025-09-15T11:49:37+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17859588858484270",
+        "title": "Watch Leo step into a breezy, open field as Sparkle forms the letter ‘F f’ with swirling w",
+        "url": "https://www.instagram.com/reel/DOlLHw0DTfA/",
+        "published": "2025-09-14T11:23:24+0000",
+        "views": null,
+        "likes": 5,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18071966660177159",
+        "title": "Join Leo and Sparkle beneath a grand old tree where glowing dew drops form the letter ‘E e",
+        "url": "https://www.instagram.com/reel/DOlLBXJDdcK/",
+        "published": "2025-09-14T11:22:32+0000",
+        "views": null,
+        "likes": 1,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18361758763158800",
+        "title": "Join Leo by the bubbling stream as Sparkle draws the shimmering letter ‘D d’ right on the ",
+        "url": "https://www.instagram.com/reel/DOlK4_5jRoW/",
+        "published": "2025-09-14T11:21:23+0000",
+        "views": null,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18386465926124654",
+        "title": "🎉 Ready to sing your ABCs? Let’s learn the alphabet together in this cheerful, fun-filled",
+        "url": "https://www.instagram.com/reel/DOlG7BmjVjA/",
+        "published": "2025-09-14T10:46:51+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17965918679956037",
+        "title": "Explore the cozy cave with Leo and Sparkle! Watch as Sparkle draws the glowing letter ‘C c",
+        "url": "https://www.instagram.com/reel/DOlB8mUDdhv/",
+        "published": "2025-09-14T10:03:22+0000",
+        "views": null,
+        "likes": 4,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18135510505448160",
+        "title": "",
+        "url": "https://www.instagram.com/reel/DOlBxzpjfyC/",
+        "published": "2025-09-14T10:01:54+0000",
+        "views": null,
+        "likes": 4,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "17970055637942798",
+        "title": "Watch Leo and Sparkle explore the magic of Letter A! In a glowing meadow, Sparkle reveals ",
+        "url": "https://www.instagram.com/reel/DOlBNc1DdUf/",
+        "published": "2025-09-14T09:56:56+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18076687729990952",
+        "title": "#AI",
+        "url": "https://www.instagram.com/reel/DOJPoiajd0_/",
+        "published": "2025-09-03T15:04:26+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      },
+      {
+        "id": "18113845489463297",
+        "title": "Watch adorable baby Barbil groove to the DJ beats! Turn up the music and let your day be f",
+        "url": "https://www.instagram.com/reel/DOIYD8bjWl1/",
+        "published": "2025-09-03T06:58:38+0000",
+        "views": null,
+        "likes": 4,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      }
+    ]
   },
   "facebook": {
-    "ok": false,
-    "reason": "Facebook Page not connected"
+    "ok": true,
+    "notes": [
+      "reel insights (needs read_insights): (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+      "new followers (needs read_insights): no data",
+      "unfollows (needs read_insights): no data"
+    ],
+    "name": "Little Minds Telugu English",
+    "url": "https://www.facebook.com/1505381369321891",
+    "allTime": {
+      "followers": 0,
+      "likes": 0
+    },
+    "totals": {
+      "videos": 1,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "videos": [
+      {
+        "id": "1828443361707942",
+        "title": "చిన్నారులతో కలిసి ఒకటి నుంచి పది వరకు తెలుగులో, ఇంగ్లీష్‌లో లెక్కపెట్టడం నేర్పే సరదా కథ. ప",
+        "url": "https://www.facebook.com/reel/1828443361707942/",
+        "published": "2026-11-29T05:36:53+0000",
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      }
+    ]
   }
 }
