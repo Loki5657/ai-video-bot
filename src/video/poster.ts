@@ -35,7 +35,7 @@ export async function kidsPoster(o: {
   const lines = chars > 16 && words.length > 1
     ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [text];
   const longest = Math.max(...lines.map((l) => [...l].length));
-  const size = Math.round(Math.max(90, Math.min(190, 1180 / (0.6 * longest))));
+  const size = Math.round(Math.max(100, Math.min(200, 1180 / (0.45 * longest))));
   const esc = (t: string) => t.replace(/[{}\\]/g, "");
   const ass = join(o.workDir, "poster.ass");
   // Letter spacing must stay 0: libass shapes each letter on its own otherwise, which breaks Telugu.
