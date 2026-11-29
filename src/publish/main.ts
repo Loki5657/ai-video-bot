@@ -95,9 +95,12 @@ async function main(): Promise<number> {
   }
   // Every short of a language: "English", plus extra shorts "English-2", "English-3" (e.g. kids teaser / best moment / lesson).
   const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k]) => k === lang || k.startsWith(`${lang}-`));
-  for (const lang of cfg.youtube.shortLanguages) {
+  // The video's own language is always posted (a Telugu channel's shorts are Telugu), plus any listed ones.
+  const withOwn = (list: string[]) => [...new Set([m.language, ...list])];
+  for (const lang of withOwn(cfg.youtube.shortLanguages)) {
     for (const [key, s] of shortsOf(lang)) {
-      const title = `${s.hook.length > 88 ? `${s.hook.slice(0, 85)}...` : s.hook} #Shorts`;
+      const name = s.title?.trim() || s.hook;
+      const title = `${name.length > 88 ? `${name.slice(0, 85)}...` : name} #Shorts`;
       await job("youtube", "short", key, youtubeConfigured(), () =>
         uploadToYoutube({ file: join(dir, s.file), title, description: s.caption, tags: m.tags,
           language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
@@ -105,10 +108,10 @@ async function main(): Promise<number> {
   }
 
   // Facebook and Instagram Reels
-  for (const lang of cfg.facebook.languages) {
+  for (const lang of withOwn(cfg.facebook.languages)) {
     for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), s.caption));
   }
-  for (const lang of cfg.instagram.languages) {
+  for (const lang of withOwn(cfg.instagram.languages)) {
     for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), s.caption));
   }
 

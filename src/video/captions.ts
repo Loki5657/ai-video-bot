@@ -36,6 +36,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Default,${st.font},${st.fontSize},${st.capText ?? "&H00FFFFFF"},&H00FFFFFF,${st.capOutline ?? "&H00000000"},&H80000000,1,0,0,0,100,100,0,0,1,${Math.round(st.fontSize / (st.capOutline ? 9 : 12))},2,${st.alignment},60,60,${st.marginV},1
+Style: Cta,${st.font},${Math.round(st.fontSize * 0.6)},&H00FFFFFF,&H00FFFFFF,&H000000FF,&H00000000,1,0,0,0,100,100,1,0,3,${Math.round(st.fontSize / 6)},0,9,40,40,${Math.round(st.height * (st.height > st.width ? 0.13 : 0.05))},1
 Style: Card,${st.font},${Math.round(st.fontSize * 1.25 * (st.cardScale ?? 1))},${st.cardText ?? "&H00FFFFFF"},&H00FFFFFF,${st.cardBox ?? "&H00C06A1D"},&H00000000,1,0,0,0,100,100,0,0,3,${Math.round(st.fontSize / 4)},0,8,80,80,${Math.round(st.height * (st.height > st.width ? 0.16 : 0.08))},1
 
 [Events]
@@ -69,10 +70,20 @@ export function sceneCaptions(text: string, seconds: number, st: CaptionStyle): 
  * Captions are off by default so YouTube/Facebook/Instagram can translate the video:
  * their own captions follow the translated voice, burned-in text would not.
  */
-export function sceneText(o: { text: string; seconds: number; style: CaptionStyle; captions: boolean; card?: string }): string {
+export function sceneText(o: { text: string; seconds: number; style: CaptionStyle; captions: boolean; card?: string; cta?: string }): string {
   const base = o.captions ? sceneCaptions(o.text, o.seconds, o.style) : header(o.style);
   const card = o.card?.trim() ? `Dialogue: 1,${ts(0)},${ts(o.seconds + 1)},Card,,0,0,0,,${escape(o.card.trim())}\n` : "";
-  return base + card;
+  return base + card + (o.cta?.trim() ? ctaEvent(o.cta, o.seconds + 1, o.style) : "");
+}
+
+/**
+ * The "like, share, subscribe" sign: a small red box in the top-right corner for the last 6 seconds of the
+ * video's final scene, popping in gently so it does not cover the picture or the captions.
+ */
+export function ctaEvent(text: string, seconds: number, st: CaptionStyle): string {
+  const start = Math.max(0, seconds - 6);
+  const pop = "{\\fad(300,200)\\fscx70\\fscy70\\t(0,250,\\fscx100\\fscy100)}";
+  return `Dialogue: 2,${ts(start)},${ts(seconds)},Cta,,0,0,0,,${pop}${escape(text.trim())}\n`;
 }
 
 /** A single big caption shown for the whole clip (used for the thumbnail title), in the card box when `boxed`. */

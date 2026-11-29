@@ -54,9 +54,10 @@ export const ScenesSchema = z.object({ scenes: z.array(SceneSchema).min(1) });
 
 export const ShortSchema = z.object({
   hook: z.string(),
+  title: z.string().nullish(),
   scenes: z.array(SceneSchema).min(2),
   caption: z.string(),
-  hashtags: z.array(z.string()).min(3).max(10),
+  hashtags: z.array(z.string()).min(3).max(15),
 });
 export type ShortScript = z.infer<typeof ShortSchema>;
 
@@ -92,5 +93,5 @@ export interface PublishManifest {
   language: string;
   long?: string; // missing when only Shorts were made (--shorts-only)
   thumbnail?: string;
-  shorts: Record<string, { file: string; hook: string; caption: string }>;
+  shorts: Record<string, { file: string; hook: string; title?: string; caption: string }>;
 }

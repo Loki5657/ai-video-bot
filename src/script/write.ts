@@ -52,7 +52,7 @@ Write the narration ONLY for these sections: ${JSON.stringify(chunk)}
 LENGTH IS REQUIRED: write ${Math.round(target * 0.95)}-${Math.round(target * 1.1)} words in total (about ${perSection} per section), as about ${sceneCount} scenes of 30-40 words each.
 Reach the length by explaining each fact more deeply: background and context, why it matters to ordinary viewers, what the steps or terms mean, and smooth transitions. Do NOT add facts, names, numbers or quotes that are not in the list.
 ${c === 0 ? "Start with a strong hook in the first sentence." : `Continue smoothly from: "${prev}"`}
-${c === chunks.length - 1 ? "End with a short wrap-up that invites viewers to subscribe. Mention that sources are in the description." : "Do not wrap up yet."}
+${c === chunks.length - 1 ? "End with a short wrap-up that asks viewers to like, share and subscribe to ${settings.channelName}. Mention that sources are in the description." : "Do not wrap up yet."}
 Return JSON: {"scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}]}`;
     let part = (await geminiJson(prompt, ScenesSchema, { system, temperature: 0.6 })).scenes;
 
@@ -94,9 +94,15 @@ export async function writeShort(
   const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Long video title: ${outline.title}
 Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords.max} words of narration in total (about 45-55 seconds). It must be at least ${settings.shortWords.min} words.
-Structure: a hook of at most 12 words that makes people keep watching, then the key facts, then a one-line ending.
+Structure: a hook of at most 12 words that makes people keep watching, then the key facts, then a one-line ending${settings.kind === "kids" ? "" : `
+that asks viewers, in one short friendly sentence, to like, share and subscribe to ${settings.channelName}`}.
 The first scene's text must be exactly the hook. Scenes are 1-2 sentences each.
-Also write a caption (max 2 sentences) and 5-8 hashtags (without the # sign).
-Return JSON: {"hook":"...","scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}],"caption":"...","hashtags":["..."]}`;
+Also write, for the best reach:
+- title: the YouTube title, at most 70 characters, starting with the words people actually search for (an English search word like
+  "Egg Incubator" may be mixed into a ${settings.language} title), curious but honest, no clickbait lies, no hashtags.
+- caption: 2-3 sentences that make people want to watch, ending with a simple question that invites comments.
+- hashtags: 8-12, without the # sign: a mix of broad ones, specific ones for this subject, and ones for the audience's language and region
+  (e.g. Telugu). No #Shorts (added automatically), no misleading or unrelated tags.
+Return JSON: {"hook":"...","title":"...","scenes":[{"text":"...","visual_keywords":["..."],"photo":"... or null","card":"... or null"}],"caption":"...","hashtags":["..."]}`;
   return geminiJson(prompt, ShortSchema, { system, temperature: 0.6 });
 }

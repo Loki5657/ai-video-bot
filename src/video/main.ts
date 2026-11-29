@@ -151,7 +151,8 @@ async function renderVideo(o: {
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
-    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: scene.card ?? undefined }));
+    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: scene.card ?? undefined,
+      cta: i === o.scenes.length - 1 ? o.settings.video.cta : undefined }));
     const part = join(dir, `s${n}.mp4`);
     await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir, motion: i, fit: Boolean(o.book) });
     parts.push(part);
@@ -289,7 +290,8 @@ async function main(): Promise<number> {
   const photoCredits = creditLines([...widePhotos.credits, ...tallPhotos.credits]);
   if (photoCredits.length) credits.push(`Photos from Wikimedia Commons:\n${photoCredits.join("\n")}`);
   const creditText = credits.length ? `\n\n${credits.join("\n\n")}` : "";
-  manifest.description = `${script.description}${creditText}`;
+  const ask = settings.kind === "kids" ? "" : `\n\n👍 Like · 🔁 Share · 🔔 Subscribe to ${settings.channelName} for more!`;
+  manifest.description = `${script.description}${ask}${creditText}`;
 
   if (manifest.long) {
     const thumbAss = join(workDir, "thumb.ass");
@@ -302,11 +304,11 @@ async function main(): Promise<number> {
   }
   for (const { key, short } of shorts) {
     const caption =
-      `${short.caption}\n\n${short.hashtags.map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ")}\n\n` +
+      `${short.caption}${ask}\n\n${short.hashtags.map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ")}\n\n` +
       `Made with the help of AI (script, voice and visuals).` +
       `${script.sources.length ? `\n\nSources:\n${script.sources.map((s) => `- ${s}`).join("\n")}` : ""}${creditText}`;
-    writeFileSync(join(outDir, `short-${key}.txt`), caption + "\n");
-    manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, caption };
+    manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption };
+    writeFileSync(join(outDir, `short-${key}.txt`), `TITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n${caption}\n`);
   }
   // Read by the publisher (npm run publish).
   writeFileSync(join(outDir, "publish.json"), JSON.stringify(manifest, null, 2));
