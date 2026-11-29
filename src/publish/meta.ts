@@ -62,6 +62,20 @@ export async function postFacebookReel(file: string, description: string, publis
  * Instagram discards unpublished uploads after 24 hours.
  */
 export async function postInstagramReel(file: string, caption: string, publish = true): Promise<string> {
+  // Instagram's upload server sometimes answers "ProcessingFailedError" for no lasting reason: start over a few times.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await instagramOnce(file, caption, publish);
+    } catch (e) {
+      const msg = (e as Error).message;
+      if (attempt >= 3 || !/ProcessingFailed|retriable|timed out|ECONNRESET|5\d\d /.test(msg)) throw e;
+      console.warn(`    Instagram try ${attempt} failed (${msg.slice(0, 120)}), trying again in ${attempt * 30}s...`);
+      await sleep(attempt * 30_000);
+    }
+  }
+}
+
+async function instagramOnce(file: string, caption: string, publish: boolean): Promise<string> {
   const ig = process.env.IG_USER_ID ?? "";
   const container = await post<{ id: string; uri: string }>(graph(`${ig}/media`), {
     media_type: "REELS",
