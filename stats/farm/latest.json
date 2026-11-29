@@ -1,0 +1,622 @@
+{
+  "channel": "farm",
+  "name": "FarmTechi",
+  "updatedAt": "2026-11-29T04:17:49.732Z",
+  "period": {
+    "from": "2026-11-01",
+    "to": "2026-11-29",
+    "days": 28
+  },
+  "youtube": {
+    "ok": true,
+    "notes": [
+      "analytics: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "per-video shares: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "daily: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "revenue (only for monetized channels): YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog"
+    ],
+    "name": "FarmTechi",
+    "url": "https://www.youtube.com/channel/UCze2aH5yfXiu3rraowyMDpg",
+    "allTime": {
+      "subscribers": 38,
+      "views": 2948,
+      "videos": 46
+    },
+    "totals": {
+      "videos": 2,
+      "views": 198,
+      "likes": 1,
+      "comments": 0,
+      "shares": null,
+      "watchMinutes": null,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "daily": [],
+    "videos": [
+      {
+        "id": "aQ0X_q8TyO8",
+        "title": "Harvesting 🌾",
+        "url": "https://youtu.be/aQ0X_q8TyO8",
+        "published": "2026-11-22T02:15:09Z",
+        "privacy": "public",
+        "views": 142,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "cEqFTwPSXts",
+        "title": "End of October 🌸",
+        "url": "https://youtu.be/cEqFTwPSXts",
+        "published": "2026-11-01T04:21:01Z",
+        "privacy": "public",
+        "views": 56,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "9qn4ITjVDnU",
+        "title": "I'm back at least the zone let me finish the 1v4! 😂",
+        "url": "https://youtu.be/9qn4ITjVDnU",
+        "published": "2023-07-09T16:59:41Z",
+        "privacy": "public",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "3wID9xVzjtc",
+        "title": "Pubg 2018 🥺 share with Your Teammate #oldpubg #pubgmobile #bgmi",
+        "url": "https://youtu.be/3wID9xVzjtc",
+        "published": "2023-02-27T03:08:44Z",
+        "privacy": "public",
+        "views": 4,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "YmFfv15W9TE",
+        "title": "wait For Victor IQ 😂 victor loot trap 🤣 pubg funny video#pubgmobile#short#asteroidgaming #funny",
+        "url": "https://youtu.be/YmFfv15W9TE",
+        "published": "2023-02-25T04:13:23Z",
+        "privacy": "public",
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "jc4bRv7Ejjo",
+        "title": "Pressure 🤯 || asteroid game play ⏯️ || #pubgmobile #pubghighlights #bgmi #pubgfunny #gamexpro",
+        "url": "https://youtu.be/jc4bRv7Ejjo",
+        "published": "2023-02-24T12:00:29Z",
+        "privacy": "public",
+        "views": 91,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "nPDJdFvXxUs",
+        "title": "Asteroid game play ⏯️ full clutch || back to back kills 🔥 || High kills #pubg#pubghighlights",
+        "url": "https://youtu.be/nPDJdFvXxUs",
+        "published": "2023-02-24T02:49:35Z",
+        "privacy": "public",
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "8VxRP0t0lP0",
+        "title": "Impossible Survival 💖#fivefingerclaw #bgmi #pubgmontage #legend #gamexpro #pubg #asteroidgaming",
+        "url": "https://youtu.be/8VxRP0t0lP0",
+        "published": "2023-02-23T09:55:30Z",
+        "privacy": "public",
+        "views": 66,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "pq5AaVKulG0",
+        "title": "Mini14 shots wait for the end #pubgmobile #pubghighlights #bgmi #pubgfunny #asteroidgaming #gamexpro",
+        "url": "https://youtu.be/pq5AaVKulG0",
+        "published": "2023-02-22T02:27:13Z",
+        "privacy": "public",
+        "views": 38,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "aFlMaMEXFSg",
+        "title": "Revenge game || wait for the end 🤣 #pubgmobile #pubghighlights #bgmi #gamexpro #asteroidgaming",
+        "url": "https://youtu.be/aFlMaMEXFSg",
+        "published": "2023-02-22T02:13:48Z",
+        "privacy": "public",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "cBPoINk65pY",
+        "title": "Asteroid game 🔥 || mini14 head shot 🔥 #pubgmobile #pubghighlights #bgmi #pubgmindia #asteroidgaming",
+        "url": "https://youtu.be/cBPoINk65pY",
+        "published": "2023-02-21T09:06:25Z",
+        "privacy": "public",
+        "views": 15,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "M1bg1Ko-obg",
+        "title": "wait for victor IQ 😂 victor heavy driver 🤣 pubg funny video #pubgmobile#short #pubghighlights #bgmi",
+        "url": "https://youtu.be/M1bg1Ko-obg",
+        "published": "2023-02-18T13:09:40Z",
+        "privacy": "public",
+        "views": 10,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "VX7wyrhaiQw",
+        "title": "Asteroid game play 🔥 || AWM short💯💯 #pubgmobile #bgmi  #pubgindia",
+        "url": "https://youtu.be/VX7wyrhaiQw",
+        "published": "2023-02-08T06:30:01Z",
+        "privacy": "public",
+        "views": 9,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "MN7iU25GC8k",
+        "title": "Full clutch chicken dinner #pubgmobile #bgmi #pubgmobile #bgmilite #pubghighlights",
+        "url": "https://youtu.be/MN7iU25GC8k",
+        "published": "2023-02-07T14:50:00Z",
+        "privacy": "public",
+        "views": 150,
+        "likes": 5,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "TaNVLhv-zAM",
+        "title": "AWM head shot 🔥 || #pubgmobile #bgmi #pubghighlights #reels #pubgshorts",
+        "url": "https://youtu.be/TaNVLhv-zAM",
+        "published": "2023-02-07T04:58:01Z",
+        "privacy": "public",
+        "views": 126,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "N459spS1DLA",
+        "title": "677ms ping 🥲 || Asteroid game play #pubg #pubgmobile #pubgping #pubglagfix",
+        "url": "https://youtu.be/N459spS1DLA",
+        "published": "2023-02-04T15:34:23Z",
+        "privacy": "public",
+        "views": 10,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "ttiWjtSCLJw",
+        "title": "If God crazy about you  what will happen? 😂😂#pubgmobile #pubghighlights #pubgfunny",
+        "url": "https://youtu.be/ttiWjtSCLJw",
+        "published": "2023-02-01T16:15:34Z",
+        "privacy": "public",
+        "views": 49,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "oz4iP8S8MzU",
+        "title": "Asteroid game play || full clutch 💯💯 ||chicken dinner 🔥🔥#pubgmobile #pubghighlights #bgmilite #pubg",
+        "url": "https://youtu.be/oz4iP8S8MzU",
+        "published": "2023-01-29T02:59:11Z",
+        "privacy": "public",
+        "views": 19,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "lsgCxffAjHM",
+        "title": "Pubg Full lag😱☹️ || Asteroid game play ⏯️ || subscribe for more videos",
+        "url": "https://youtu.be/lsgCxffAjHM",
+        "published": "2023-01-29T02:48:10Z",
+        "privacy": "public",
+        "views": 13,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "IIdkiTV2S8U",
+        "title": "Head shot with AWM ||patt se head shot💯💯 || subscribe for more videos #pubgmobile #shorts #bgmilite",
+        "url": "https://youtu.be/IIdkiTV2S8U",
+        "published": "2023-01-28T11:48:29Z",
+        "privacy": "public",
+        "views": 13,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "s8KAZcTbdH4",
+        "title": "Cot with ghillie suit snake 😥 || asteroid game play #pubgmobile #pubghighlights  #shorts",
+        "url": "https://youtu.be/s8KAZcTbdH4",
+        "published": "2023-01-28T03:55:16Z",
+        "privacy": "public",
+        "views": 24,
+        "likes": 6,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "KZ-dlsDYyos",
+        "title": "347 meters head shot || Patt se head shot 🔥🔥#pubgmobile #shorts #pubghighlights",
+        "url": "https://youtu.be/KZ-dlsDYyos",
+        "published": "2023-01-28T03:18:33Z",
+        "privacy": "public",
+        "views": 11,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "pjq6x0SLrNU",
+        "title": "Asteroid game Expectations vs Reality 💯 fun part-1|| #pubgmobile",
+        "url": "https://youtu.be/pjq6x0SLrNU",
+        "published": "2023-01-27T06:57:26Z",
+        "privacy": "public",
+        "views": 6,
+        "likes": 0,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "E_k0PYonAhs",
+        "title": "Asteroid game with Pubg BGM 🔥 || #highskilledplayer #pubgmobile #pubghighlights #shorts #pubgfunny",
+        "url": "https://youtu.be/E_k0PYonAhs",
+        "published": "2023-01-27T03:57:19Z",
+        "privacy": "public",
+        "views": 19,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "JHTGdtze0YI",
+        "title": "Pubg respect nood player || #pubgtiktok #pubgmobile",
+        "url": "https://youtu.be/JHTGdtze0YI",
+        "published": "2023-01-27T02:02:15Z",
+        "privacy": "public",
+        "views": 7,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "uEvkQ5Q0aVU",
+        "title": "Head shot highlights 😱 || #theboys #pubgmobile #pubghighlights",
+        "url": "https://youtu.be/uEvkQ5Q0aVU",
+        "published": "2023-01-26T06:04:12Z",
+        "privacy": "public",
+        "views": 17,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "7c87UQIlQfs",
+        "title": "The boys 🔥🔥 montage #pubgmobile #pubghighlights",
+        "url": "https://youtu.be/7c87UQIlQfs",
+        "published": "2023-01-26T04:27:37Z",
+        "privacy": "public",
+        "views": 19,
+        "likes": 3,
+        "comments": 3,
+        "shares": null
+      },
+      {
+        "id": "dz7omzAxSOI",
+        "title": "Noob camper 😂 || boot player #pubgmobile #pubgfunny #shorts #funshorts",
+        "url": "https://youtu.be/dz7omzAxSOI",
+        "published": "2023-01-25T16:25:13Z",
+        "privacy": "public",
+        "views": 12,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "iUuXppfYilU",
+        "title": "pro squad 💯 || #pubgmobile #shorts #viralshorts",
+        "url": "https://youtu.be/iUuXppfYilU",
+        "published": "2023-01-25T13:43:24Z",
+        "privacy": "public",
+        "views": 7,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "1Hg0Q_ITPfE",
+        "title": "Asteroid game play || Pubg mobile 1 vs 4 clutch || #shorts #pubghighlights #pubgshorts  #pubgmobile",
+        "url": "https://youtu.be/1Hg0Q_ITPfE",
+        "published": "2023-01-25T08:30:05Z",
+        "privacy": "public",
+        "views": 14,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "rL9_Dtza4NI",
+        "title": "1 vs 4 full clutch 💯💯|| Asteroid game play || subscribe for more videos 💯💯",
+        "url": "https://youtu.be/rL9_Dtza4NI",
+        "published": "2023-01-25T03:33:36Z",
+        "privacy": "public",
+        "views": 53,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "JtQlX83Yq0o",
+        "title": "Perfect shots 💯💯|| subscribe for more videos @asteroid_game",
+        "url": "https://youtu.be/JtQlX83Yq0o",
+        "published": "2023-01-24T13:18:25Z",
+        "privacy": "public",
+        "views": 34,
+        "likes": 4,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "-IXIb7ipQxk",
+        "title": "New trick for control recoil in pubg mobile || 2x,3x,4x,6x,8x scope settings || please subscribe",
+        "url": "https://youtu.be/-IXIb7ipQxk",
+        "published": "2023-01-24T08:50:51Z",
+        "privacy": "public",
+        "views": 26,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "rHWTHnf6oxo",
+        "title": "asteroid game play || please like share and subscribe for more videos",
+        "url": "https://youtu.be/rHWTHnf6oxo",
+        "published": "2023-01-23T16:32:57Z",
+        "privacy": "public",
+        "views": 22,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "XWeZzVaQvFs",
+        "title": "Asteroid game play 💯 || 15kills😱 back to back|| please like share and subscribe @asteroid_game",
+        "url": "https://youtu.be/XWeZzVaQvFs",
+        "published": "2023-01-23T08:57:51Z",
+        "privacy": "public",
+        "views": 21,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "BhVRrLvxcLQ",
+        "title": "Asteroid game play || 18 kills 😱 || please like share and subscribe to my channel @asteroid_game",
+        "url": "https://youtu.be/BhVRrLvxcLQ",
+        "published": "2023-01-22T13:11:28Z",
+        "privacy": "public",
+        "views": 136,
+        "likes": 7,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "LHl6yC6_F48",
+        "title": "Asteroid game play|| 💯 Accurate shots with Holographic Sight Game play || head shot with SLR sniper",
+        "url": "https://youtu.be/LHl6yC6_F48",
+        "published": "2023-01-22T07:51:19Z",
+        "privacy": "public",
+        "views": 34,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "sPyJCjici3s",
+        "title": "Asteroid game play|| pubg bot head shot 🤣💯 || chotti bachi ho kya meme || subscribe for more videos",
+        "url": "https://youtu.be/sPyJCjici3s",
+        "published": "2023-01-22T04:04:16Z",
+        "privacy": "public",
+        "views": 1296,
+        "likes": 14,
+        "comments": 3,
+        "shares": null
+      },
+      {
+        "id": "RI1U3JcFOPA",
+        "title": "Asteroid game play || Patt se head shot 💯 || head shot with m24",
+        "url": "https://youtu.be/RI1U3JcFOPA",
+        "published": "2023-01-21T16:57:33Z",
+        "privacy": "public",
+        "views": 149,
+        "likes": 9,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "5YN4EicC4Ew",
+        "title": "400 metter head shot #pubghighlights",
+        "url": "https://youtu.be/5YN4EicC4Ew",
+        "published": "2023-01-21T13:08:48Z",
+        "privacy": "public",
+        "views": 60,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "0KViAVErLvo",
+        "title": "400 meter head shot with 2x scope #highlights",
+        "url": "https://youtu.be/0KViAVErLvo",
+        "published": "2023-01-21T05:23:24Z",
+        "privacy": "public",
+        "views": 38,
+        "likes": 3,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "iA9JZSBOtd8",
+        "title": "Pubg game 8 kills 4 vs 4",
+        "url": "https://youtu.be/iA9JZSBOtd8",
+        "published": "2023-01-20T14:28:29Z",
+        "privacy": "public",
+        "views": 45,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "L1fUdOueARc",
+        "title": "Hilights",
+        "url": "https://youtu.be/L1fUdOueARc",
+        "published": "2022-11-25T05:57:01Z",
+        "privacy": "public",
+        "views": 6,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "hV17ID5Z0U8",
+        "title": "Pubg hang",
+        "url": "https://youtu.be/hV17ID5Z0U8",
+        "published": "2022-11-03T05:37:00Z",
+        "privacy": "public",
+        "views": 46,
+        "likes": 2,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "nBo7nrzRA5Q",
+        "title": "Bot player",
+        "url": "https://youtu.be/nBo7nrzRA5Q",
+        "published": "2022-10-21T09:01:32Z",
+        "privacy": "public",
+        "views": 11,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      },
+      {
+        "id": "d6jz3qoWcqw",
+        "title": "Paparayudu Game",
+        "url": "https://youtu.be/d6jz3qoWcqw",
+        "published": "2022-10-20T18:30:46Z",
+        "privacy": "public",
+        "views": 11,
+        "likes": 1,
+        "comments": 0,
+        "shares": null
+      }
+    ]
+  },
+  "instagram": {
+    "ok": true,
+    "notes": [
+      "post insights (needs instagram_manage_insights): (#10) Application does not have permission for this action",
+      "follows/unfollows (Instagram reports these only for accounts with 100+ followers): (#10) Application does not have permission for this action",
+      "account views: (#10) Application does not have permission for this action"
+    ],
+    "name": "@farmtechi",
+    "url": "https://www.instagram.com/farmtechi/",
+    "allTime": {
+      "followers": 1,
+      "following": 3,
+      "posts": 2
+    },
+    "totals": {
+      "videos": 1,
+      "views": null,
+      "likes": 2,
+      "comments": 0,
+      "shares": null,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "revenueNote": "Instagram does not share earnings through its API.",
+    "videos": [
+      {
+        "id": "18105708626634338",
+        "title": "End of October 🌸",
+        "url": "https://www.instagram.com/reel/DfL2mChAEM1/",
+        "published": "2026-11-01T04:18:05+0000",
+        "views": null,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "saves": null,
+        "reach": null
+      }
+    ]
+  },
+  "facebook": {
+    "ok": true,
+    "notes": [
+      "reel insights (needs read_insights): (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
+      "new followers (needs read_insights): no data",
+      "unfollows (needs read_insights): no data"
+    ],
+    "name": "FarmTechi",
+    "url": "https://www.facebook.com/1407621772442539",
+    "allTime": {
+      "followers": 0,
+      "likes": 0
+    },
+    "totals": {
+      "videos": 1,
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "newFollowers": null,
+      "unfollows": null,
+      "revenue": null
+    },
+    "videos": [
+      {
+        "id": "2619446525239643",
+        "title": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎ",
+        "url": "https://www.facebook.com/reel/2619446525239643/",
+        "published": "2026-11-29T03:41:11+0000",
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      }
+    ]
+  }
+}
