@@ -95,7 +95,7 @@ export async function writeShort(
 Long video title: ${outline.title}
 Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords.max} words of narration in total (about 45-55 seconds). It must be at least ${settings.shortWords.min} words.
 Structure: a hook of at most 12 words that makes people keep watching, then the key facts, then a one-line ending${settings.kind === "kids" ? "" : `
-that asks viewers, in one short friendly sentence, to like, share and subscribe to ${settings.channelName}`}.
+that tells viewers, in one short friendly sentence, to watch the full video on the ${settings.channelName} YouTube channel and subscribe`}.
 The first scene's text must be exactly the hook. Scenes are 1-2 sentences each.
 Also write, for the best reach:
 - title: the YouTube title, at most 70 characters, starting with the words people actually search for (an English search word like

@@ -4,6 +4,7 @@ import { channelId, loadSettings, type Settings } from "../config";
 import type { PublishManifest } from "../types";
 import { facebookConfigured, facebookVideoSource, instagramConfigured, postFacebookReel, postInstagramReel } from "./meta";
 import { uploadToYoutube, youtubeConfigured } from "./youtube";
+import { type Platform, withLinks } from "./links";
 
 // Phase 3: posts a day's videos. Platforms without keys are skipped, so this is safe to run any time.
 //   npm run publish                 -> newest folder in out/
@@ -70,20 +71,12 @@ async function main(): Promise<number> {
 
   const done = loadPosts();
   const failures: string[] = [];
-  // Links to the channel's other platforms, right under the "Like · Share · Subscribe" line (or the first paragraph).
-  const withLinks = (text: string, platform: "youtube" | "facebook" | "instagram") => {
-    const names = { youtube: "▶️ YouTube", facebook: "📘 Facebook", instagram: "📸 Instagram" } as const;
-    const lines = (Object.keys(names) as (keyof typeof names)[])
-      .filter((p) => p !== platform && cfg.links[p]).map((p) => `${names[p]}: ${cfg.links[p]}`);
-    if (!lines.length) return text;
-    const parts = text.split("\n\n");
-    const at = parts.findIndex((p) => p.includes("Subscribe"));
-    parts.splice((at >= 0 ? at : 0) + 1, 0, lines.join("\n"));
-    return parts.join("\n\n");
-  };
+  const links = (text: string, platform: Platform) => withLinks(text, platform, cfg.links);
   const job = async (platform: string, kind: string, language: string, configured: boolean, fn: () => Promise<string>) => {
     const label = `${platform} ${kind} (${language})`;
-    if (only.length && !only.includes(platform)) return console.log(`  - ${label}: skipped (not chosen this time)`);
+    // --only wins; the daily automatic run posts only to settings.publish.autoPublishTo.
+    const allowed = only.length ? only : auto ? cfg.autoPublishTo : [];
+    if (allowed.length && !allowed.includes(platform)) return console.log(`  - ${label}: skipped (not chosen this time)`);
     if (!configured) return console.log(`  - ${label}: skipped, keys not set (see docs/SETUP.md)`);
     if (done.some((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === platform && p.kind === kind && p.language === language)) {
       return console.log(`  - ${label}: already posted`);
@@ -103,7 +96,7 @@ async function main(): Promise<number> {
   const long = m.long;
   if (cfg.youtube.uploadLong && long) {
     await job("youtube", "long", m.language, youtubeConfigured(), () =>
-      uploadToYoutube({ file: join(dir, long), title: m.title, description: withLinks(m.description, "youtube"), tags: m.tags,
+      uploadToYoutube({ file: join(dir, long), title: m.title, description: links(m.description, "youtube"), tags: m.tags,
         language: langCode(settings, m.language), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids",
         thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined }));
   }
@@ -116,17 +109,17 @@ async function main(): Promise<number> {
       const name = s.title?.trim() || s.hook;
       const title = `${name.length > 88 ? `${name.slice(0, 85)}...` : name} #Shorts`;
       await job("youtube", "short", key, youtubeConfigured(), () =>
-        uploadToYoutube({ file: join(dir, s.file), title, description: withLinks(s.caption, "youtube"), tags: m.tags,
+        uploadToYoutube({ file: join(dir, s.file), title, description: links(s.caption, "youtube"), tags: m.tags,
           language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
     }
   }
 
   // Facebook and Instagram Reels
   for (const lang of withOwn(cfg.facebook.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), withLinks(s.caption, "facebook")));
+    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), links(s.caption, "facebook")));
   }
   for (const lang of withOwn(cfg.instagram.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), withLinks(s.caption, "instagram"), true, async () => {
+    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), links(s.caption, "instagram"), true, async () => {
       // The same short's Facebook Reel (posted just before, or on an earlier run)
       const fb = loadPosts().find((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === "facebook" && p.language === key);
       return fb ? facebookVideoSource(fb.id) : null;

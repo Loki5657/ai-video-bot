@@ -2,7 +2,7 @@
   "channelName": "Little Minds Telugu English",
   "kind": "kids",
   "language": "Telugu",
-  "schedule": "30 6 */2 * *",
+  "schedule": "0 4 * * *",
   "secretPrefix": "KIDS_",
   "longWords": {
     "min": 1300,
@@ -99,17 +99,21 @@
         }
       ]
     },
-    "maxAnimatedClips": 15,
+    "maxAnimatedClips": 12,
     "animationResolution": "480p",
     "cards": false
   },
   "publish": {
-    "autoPublish": false,
+    "autoPublish": true,
     "links": {
       "youtube": "https://www.youtube.com/@LittleMindsTeluguEnglish"
-    }
+    },
+    "autoPublishTo": [
+      "facebook",
+      "instagram"
+    ]
   },
   "styleGuide": "Channel: Little Minds Telugu English, a bilingual learning channel: kids learn alphabets, numbers, math, science and simple physics through stories, songs and little adventures. Language: narrate in simple Telugu, and say each key learning word ALSO in English right after it (e.g. ఆపిల్ - Apple, మూడు - Three, అయస్కాంతం - Magnet), so children learn both. Repeat the key words 2-3 times; end with a quick recap of what we learned. Heroes: a small group of friendly cartoon kids (and sometimes a pet), curious and kind, who discover things together. Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, colourful classroom, home, garden, village or park settings. Fun sounds (splash, zoom, ding-dong), counting and repetition. Every character, story and line is our own.",
   "cast": [],
-  "shortsPerVideo": 3
+  "shortsPerVideo": 1
 }

@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { withLinks } from "../publish/links";
 import { basename, join } from "node:path";
 import { loadSettings, type Settings } from "../config";
 import type { PublishManifest, Scene, ShortScript } from "../types";
@@ -152,7 +153,7 @@ async function renderVideo(o: {
 
     const ass = join(dir, `c${n}.ass`);
     writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: o.settings.video.cards ? scene.card ?? undefined : undefined,
-      cta: i === o.scenes.length - 1 ? o.settings.video.cta : undefined }));
+      cta: i === o.scenes.length - 1 ? (o.name.startsWith("short") ? o.settings.video.shortCta : o.settings.video.cta) : undefined }));
     const part = join(dir, `s${n}.mp4`);
     await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir, motion: i, fit: Boolean(o.book) });
     parts.push(part);
@@ -300,7 +301,8 @@ async function main(): Promise<number> {
     const firstPhoto = longClips.find((c) => c?.kind === "image") ?? longClips.find(Boolean) ?? null;
     await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg"), fontsDir: join(workDir, "fonts") });
     manifest.thumbnail = "youtube-thumbnail.jpg";
-    writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${script.title}\n\nDESCRIPTION:\n${manifest.description}\n\nTAGS:\n${script.tags.join(", ")}\n`);
+    writeFileSync(join(outDir, "youtube.txt"),
+      `TITLE:\n${script.title}\n\nDESCRIPTION:\n${withLinks(manifest.description, "youtube", settings.publish.links)}\n\nTAGS:\n${script.tags.join(", ")}\n`);
   }
   for (const { key, short } of shorts) {
     const caption =
@@ -308,7 +310,10 @@ async function main(): Promise<number> {
       `Made with the help of AI (script, voice and visuals).` +
       `${script.sources.length ? `\n\nSources:\n${script.sources.map((s) => `- ${s}`).join("\n")}` : ""}${creditText}`;
     manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption };
-    writeFileSync(join(outDir, `short-${key}.txt`), `TITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n${caption}\n`);
+    // Ready to copy when uploading by hand: the YouTube Short, and the Instagram/Facebook Reel (links differ).
+    writeFileSync(join(outDir, `short-${key}.txt`), `===== YOUTUBE SHORT =====\nTITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n`
+      + `${withLinks(caption, "youtube", settings.publish.links)}\n\n===== INSTAGRAM / FACEBOOK REEL CAPTION =====\n`
+      + `${withLinks(caption, "instagram", settings.publish.links)}\n`);
   }
   // Read by the publisher (npm run publish).
   writeFileSync(join(outDir, "publish.json"), JSON.stringify(manifest, null, 2));

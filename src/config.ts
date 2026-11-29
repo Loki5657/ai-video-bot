@@ -44,6 +44,8 @@ const SettingsSchema = z.object({
       cards: z.boolean().default(true),
       // Small sign in the corner at the end of every video; "" turns it off.
       cta: z.string().default("LIKE  ·  SHARE  ·  SUBSCRIBE"),
+      // The same sign at the end of Shorts/Reels: send viewers to the full video.
+      shortCta: z.string().default("FULL VIDEO ON YOUTUBE"),
       voices: z
         .record(
           z.string(),
@@ -80,6 +82,9 @@ const SettingsSchema = z.object({
       // false: videos wait for you to review them and run the "Publish videos" workflow.
       // true: the daily run posts them right after rendering.
       autoPublish: z.boolean().default(false),
+      // Where the daily automatic run posts (e.g. only Facebook and Instagram while YouTube uploads stay private
+      // until the YouTube API audit; those you upload by hand).
+      autoPublishTo: z.array(z.enum(["youtube", "facebook", "instagram"])).default(["youtube", "facebook", "instagram"]),
       // The channel's own pages; each post links to the OTHER platforms so viewers can find them.
       links: z.object({ youtube: z.string(), facebook: z.string(), instagram: z.string() }).partial().default({}),
       youtube: z
