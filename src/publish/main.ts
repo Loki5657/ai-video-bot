@@ -9,7 +9,9 @@ import { uploadToYoutube, youtubeConfigured } from "./youtube";
 //   npm run publish                 -> newest folder in out/
 //   npm run publish -- --dir=PATH   -> a folder with publish.json (or one that contains date folders)
 //   --auto                          -> only does something when settings.publish.autoPublish is true
+//   --only=facebook,instagram       -> post only to these platforms (e.g. YouTube is uploaded by hand)
 const args = process.argv.slice(2);
+const only = args.find((a) => a.startsWith("--only="))?.split("=")[1]?.split(",").map((p) => p.trim()).filter(Boolean) ?? [];
 const auto = args.includes("--auto");
 const dirArg = args.find((a) => a.startsWith("--dir="))?.split("=")[1] ?? "out";
 
@@ -70,6 +72,7 @@ async function main(): Promise<number> {
   const failures: string[] = [];
   const job = async (platform: string, kind: string, language: string, configured: boolean, fn: () => Promise<string>) => {
     const label = `${platform} ${kind} (${language})`;
+    if (only.length && !only.includes(platform)) return console.log(`  - ${label}: skipped (not chosen this time)`);
     if (!configured) return console.log(`  - ${label}: skipped, keys not set (see docs/SETUP.md)`);
     if (done.some((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === platform && p.kind === kind && p.language === language)) {
       return console.log(`  - ${label}: already posted`);
