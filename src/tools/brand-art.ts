@@ -15,6 +15,8 @@ const name = arg("name", "కథల తోట");
 const tagline = arg("tagline", "Telugu Kids Stories · Rhymes · Songs");
 const art = arg("art", "four cute friends: a fluffy yellow duckling with a tiny blue sun hat, a round bright green frog, "
   + "a soft white bunny with a pink flower on one ear, and a chubby orange tiger cub with a green scarf");
+// Letter spacing must stay 0 in the styles below: libass shapes each letter on its own when it is not, which breaks Telugu.
+const only = "exactly these four characters, each drawn only once, no other animals";
 const style = "bright 3D animated cartoon, Pixar-like, big shiny eyes, soft lighting, vivid cheerful colours, high detail, no text, no letters, no watermark";
 const out = "out/brand";
 const work = join(out, "work");
@@ -37,8 +39,8 @@ PlayResY: ${h}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Name,${font.font},${o.size},&H00FFFFFF,&H00FFFFFF,&H000C59E8,&H64000000,1,0,0,0,100,100,2,0,3,${Math.round(o.size / 5)},4,5,0,0,0,1
-Style: Tag,${font.font},${o.tagSize ?? 10},&H00FFFFFF,&H00FFFFFF,&H00702A12,&H64000000,1,0,0,0,100,100,1,0,3,${Math.round((o.tagSize ?? 10) / 4)},3,5,0,0,0,1
+Style: Name,${font.font},${o.size},&H00FFFFFF,&H00FFFFFF,&H000C59E8,&H64000000,1,0,0,0,100,100,0,0,3,${Math.round(o.size / 5)},4,5,0,0,0,1
+Style: Tag,${font.font},${o.tagSize ?? 10},&H00FFFFFF,&H00FFFFFF,&H00702A12,&H64000000,1,0,0,0,100,100,0,0,3,${Math.round((o.tagSize ?? 10) / 4)},3,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -51,14 +53,14 @@ ${tag}`);
 }
 
 const logoPrompts = [
-  `${style}. ${art}, happily peeking over a big open glowing storybook, close together in the centre, plain sunny garden background, square composition`,
-  `${style}. ${art}, hugging and smiling at the viewer inside a round frame of colourful flowers and leaves, centred, square composition`,
-  `${style}. ${art}, sitting together on a giant green leaf in a magical flower garden, golden sunlight, centred, square composition`,
+  `${style}. ${art}, (${only}) happily peeking over a big open glowing storybook, close together in the centre, plain sunny garden background, square composition`,
+  `${style}. ${art}, (${only}) hugging and smiling at the viewer inside a round frame of colourful flowers and leaves, centred, square composition`,
+  `${style}. ${art}, (${only}) sitting together on a giant green leaf in a magical flower garden, golden sunlight, centred, square composition`,
 ];
 const bannerPrompts = [
-  `${style}. Wide panoramic magical story garden with a rainbow and soft clouds; ${art} play on the far left and far right edges; `
+  `${style}. Wide panoramic magical story garden with a rainbow and soft clouds; ${art} (${only}) play on the far left and far right edges; `
     + `the centre is open bright sky with nothing in it`,
-  `${style}. Wide panoramic sunny meadow with flowers, a small river and a storybook house; ${art} wave from the left and right sides; `
+  `${style}. Wide panoramic sunny meadow with flowers, a small river and a storybook house; ${art} (${only}) wave from the left and right sides; `
     + `the middle is empty soft blue sky`,
 ];
 
