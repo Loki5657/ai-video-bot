@@ -40,6 +40,8 @@ const SettingsSchema = z.object({
       // Burn the narration into the picture as subtitles. Off by default so the platforms can
       // translate/dub the video (their own captions follow the new language; burned text would not).
       burnCaptions: z.boolean().default(false),
+      // Big text boxes for a scene's key fact (e.g. "Let's count!"); false = no boxes.
+      cards: z.boolean().default(true),
       // Small sign in the corner at the end of every video; "" turns it off.
       cta: z.string().default("LIKE  ·  SHARE  ·  SUBSCRIBE"),
       voices: z

@@ -40,7 +40,7 @@
       }
     },
     "footageRegion": "",
-    "burnCaptions": true,
+    "burnCaptions": false,
     "characterVoices": {
       "English": [
         {
@@ -100,7 +100,8 @@
       ]
     },
     "maxAnimatedClips": 15,
-    "animationResolution": "480p"
+    "animationResolution": "480p",
+    "cards": false
   },
   "publish": {
     "autoPublish": false,

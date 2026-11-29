@@ -151,7 +151,7 @@ async function renderVideo(o: {
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
-    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: scene.card ?? undefined,
+    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: o.settings.video.cards ? scene.card ?? undefined : undefined,
       cta: i === o.scenes.length - 1 ? o.settings.video.cta : undefined }));
     const part = join(dir, `s${n}.mp4`);
     await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir, motion: i, fit: Boolean(o.book) });
