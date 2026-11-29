@@ -80,8 +80,12 @@ export async function uploadToYoutube(v: YoutubeUpload): Promise<string> {
     body: readFileSync(v.file),
     signal: AbortSignal.timeout(30 * 60_000),
   });
-  const video = (await put.json()) as { id?: string; error?: { message?: string } };
+  const video = (await put.json()) as { id?: string; status?: { privacyStatus?: string; uploadStatus?: string }; error?: { message?: string } };
   if (!put.ok || !video.id) throw new Error(`YouTube upload failed: ${put.status} ${video.error?.message ?? ""}`);
+  // What YouTube actually did: an app YouTube has not approved gets its uploads forced to private.
+  const got = video.status?.privacyStatus;
+  if (got && got !== v.privacy) console.warn(`    ! YouTube set this video to "${got}" (asked for "${v.privacy}"): https://studio.youtube.com/video/${video.id}/edit`);
+  else console.log(`    YouTube: ${got ?? "?"} - https://youtu.be/${video.id}`);
 
   if (v.thumbnail) {
     const thumb = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${video.id}`, {
