@@ -24,6 +24,8 @@ const StorySchema = z.object({
   tags: z.array(z.string()).max(15),
   theme: ThemeSchema,
   art_style: z.string(),
+  // The YouTube thumbnail: what it shows (English, for the picture AI) and its 2-4 big words.
+  thumbnail: z.object({ picture: z.string(), text: z.string().max(40) }).nullish(),
   characters: z.array(z.object({ name: z.string(), name_en: z.string().nullish(), look: z.string() })).min(1).max(5),
   scenes: z.array(KidsScene).min(5),
 });
@@ -41,7 +43,7 @@ const ShortsSchema = z.object({
 });
 
 const system = (s: Settings) => `You write ORIGINAL videos for "${s.channelName}", a YouTube channel for children aged 3 to 7.
-LANGUAGE: everything viewers hear or read is in ${s.language}${s.language === "English" ? "" : ` (in ${s.language} script, simple spoken ${s.language} that small children use at home, no English words)`}:
+LANGUAGE: everything viewers hear or read is in ${s.language}${s.language === "English" ? "" : ` (in ${s.language} script, simple spoken ${s.language} that small children use at home; English words only where the channel style asks for them, e.g. the English learning words, and the English search words at the start of the title)`}:
 title, summary, description, tags, narration text, character names and speaker names, card, hook, caption and hashtags.
 Only the drawing notes stay in English for the picture AI: art_style, each character's look and name_en, picture and motion.
 Rules:
@@ -88,9 +90,15 @@ fixed look in English (species or kid, colours, clothes, size, special features)
 In picture descriptions, call characters by name_en.
 chapters: ${long ? "6 to 8" : "3 or 4"} chapters in order, each with what happens in it.
 theme: on-screen text look for this video: a playful font from ${fontChoices(settings.language)}; bright, cheerful colours with strong contrast.
+title: at most 70 characters, made to be found: start with the English words parents search for (e.g. "Counting 1 to 10 for Kids",
+"ABC Song", "Floating and Sinking for Kids"), then " | " and a short, catchy ${settings.language} part.
+thumbnail: an eye-catching YouTube thumbnail like top kids channels: "picture" (English, for the drawing AI): the 1-3 main characters
+in a big close-up doing the most exciting thing of the video (e.g. holding up fruits and counting on fingers), big joyful faces looking
+at the viewer; "text": 2-4 BIG words that make a child want to click, in ${settings.language} (digits or one English learning word allowed,
+e.g. "1 to 10 లెక్కలు!"), never the full title.
 Return JSON: {"title":"...","summary":"one line: who, where, what happens","kind":"story|rhyme|poem|song|counting|alphabet","moral":"... or null",
 "description":"2-3 friendly sentences for parents","tags":["up to 12"],"theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"large"},
-"art_style":"...","characters":[{"name":"...","name_en":"...","look":"..."}],"chapters":[{"title":"...","happens":"..."}]}`,
+"art_style":"...","thumbnail":{"picture":"...","text":"..."},"characters":[{"name":"...","name_en":"...","look":"..."}],"chapters":[{"title":"...","happens":"..."}]}`,
     PlanSchema, { system: system(settings), temperature: 0.9 });
   console.log(`    "${plan.title}" (${plan.kind}, ${plan.chapters.length} chapters)`);
 
@@ -160,6 +168,7 @@ Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperatur
     theme: story.theme,
     artStyle: story.art_style,
     characters: story.characters,
+    thumbnail: story.thumbnail ?? null,
     chapters: story.chapters,
     sources: [] as string[],
     long: { wordCount: countWords(story.scenes), scenes: story.scenes },

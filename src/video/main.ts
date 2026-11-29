@@ -8,6 +8,7 @@ import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
 import { addMusic, concat, renderScene, thumbnail, type Visual } from "./render";
+import { kidsPoster } from "./poster";
 import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
@@ -41,6 +42,7 @@ interface Script {
   kind?: string; // "kids": storybook video with AI pictures
   artStyle?: string;
   characters?: { name: string; name_en?: string | null; look: string }[];
+  thumbnail?: { picture?: string | null; text?: string | null } | null; // kids: what the thumbnail shows + its 2-4 big words
 }
 
 /** Kids videos: every scene gets an AI picture drawn from its description, in one art style. */
@@ -299,7 +301,13 @@ async function main(): Promise<number> {
     writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, ...themeStyle(mainTheme),
       fontSize: 64, alignment: 5, marginV: 0, wordsPerLine: 99 }, true));
     const firstPhoto = longClips.find((c) => c?.kind === "image") ?? longClips.find(Boolean) ?? null;
-    await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: join(outDir, "youtube-thumbnail.jpg"), fontsDir: join(workDir, "fonts") });
+    const thumbOut = join(outDir, "youtube-thumbnail.jpg");
+    // Kids: an eye-catching poster (own picture, big faces, 2-4 huge words); others: the title on the first photo.
+    const poster = book && !mock && await kidsPoster({ ai: book.ai, artStyle: book.artStyle, characters: book.characters,
+      picture: script.thumbnail?.picture, text: script.thumbnail?.text || script.title.split(/\s+/).slice(0, 4).join(" "),
+      font: mainTheme.font, fontsDir: join(workDir, "fonts"), workDir, out: thumbOut, seed: book.seed,
+      fallback: firstPhoto?.kind === "image" ? firstPhoto.file : null }).catch((e: Error) => (console.warn(`    poster failed: ${e.message}`), false));
+    if (!poster) await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: thumbOut, fontsDir: join(workDir, "fonts") });
     manifest.thumbnail = "youtube-thumbnail.jpg";
     writeFileSync(join(outDir, "youtube.txt"),
       `TITLE:\n${script.title}\n\nDESCRIPTION:\n${withLinks(manifest.description, "youtube", settings.publish.links)}\n\nTAGS:\n${script.tags.join(", ")}\n`);
