@@ -7,7 +7,7 @@ import { sceneText, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
-import { addMusic, concat, renderScene, thumbnail, type Visual } from "./render";
+import { addMusic, concat, prependIntro, renderScene, thumbnail, type Visual } from "./render";
 import { kidsPoster, textPoster } from "./poster";
 import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
@@ -166,14 +166,27 @@ async function renderVideo(o: {
   // Kids: stop only when no scene got an AI picture or an animated clip (a fully animated video is fine).
   if (o.book && !clips.some(Boolean)) throw new Error("No AI pictures could be made, so the kids video was stopped (see the picture errors above).");
   const music = o.book ? pickMusic(o.out) : null;
-  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : o.out);
+  // Long videos start with the channel's intro clip when there is one (assets/intro/<channel>.mp4).
+  const intro = o.name === "long" ? introFor(o.settings.channel) : null;
+  const body = intro ? join(dir, "body.mp4") : o.out;
+  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : body);
   if (music) {
-    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), o.out);
+    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), body);
     console.log(`    music: ${basename(music)}`);
+  }
+  if (intro) {
+    await prependIntro({ intro, video: body, width: style.width, height: style.height, workDir: dir, out: o.out });
+    console.log(`    intro: ${intro} (${(await duration(intro)).toFixed(1)}s) added at the start`);
   }
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
+}
+
+/** The channel's intro clip for long videos, if one was added (assets/intro/<channel>.mp4). */
+function introFor(channel: string): string | null {
+  const file = join("assets", "intro", `${channel}.mp4`);
+  return existsSync(file) ? file : null;
 }
 
 /** Kids videos: a background tune from assets/music/kids/ (free music you add; none = voice only). */

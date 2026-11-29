@@ -126,6 +126,11 @@
   #sync { position:fixed; top:16px; right:22px; z-index:9; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); border-radius:99px; padding:6px 13px; font-size:13px; color:var(--muted); display:none; align-items:center; gap:7px; }
   #sync i { width:12px; height:12px; border:2px solid #c7cbd6; border-top-color:var(--accent); border-radius:99px; animation:spin .8s linear infinite; display:block; }
   @keyframes spin { to { transform:rotate(360deg); } }
+  /* when fresh data is late: the old content fades and a loader sits on top until the new data arrives */
+  .waiting { position:relative; min-height:90px; }
+  .waiting > * { opacity:.35; transition:opacity .2s; pointer-events:none; }
+  .waiting::before { content:""; position:absolute; z-index:3; top:50%; left:50%; width:30px; height:30px; margin:-30px 0 0 -15px; border:3px solid #c7cbd6; border-top-color:var(--accent); border-radius:99px; animation:spin .8s linear infinite; }
+  .waiting::after { content:attr(data-wait); position:absolute; z-index:3; top:50%; left:0; right:0; margin-top:10px; text-align:center; font-size:13.5px; font-weight:500; color:var(--ink2); }
   .chgrid .card { display:flex; flex-direction:column; } .chgrid .card .actions { margin-top:auto; padding-top:14px; }
   .today { display:flex; align-items:center; gap:8px; font-size:13.5px; padding:9px 12px; border-radius:10px; margin:0 0 14px; background:#f6f7fb; color:var(--ink2); }
   .today.ok { background:var(--ok-soft); color:#065f46; } .today.warn { background:var(--warn-soft); color:#7c4a03; }
@@ -148,7 +153,7 @@
   <button class="navbtn" id="navStats" onclick="view('stats')">📊 Stats</button>
   <div class="side-h">Channels</div>
   <div id="channels"><div class="muted" style="padding:8px 10px">Loading…</div></div>
-  <div class="side-foot"><button onclick="api('/api/open-folder',{})">📁 Open “Bot videos” folder</button></div>
+  <div class="side-foot"><button onclick="api('/api/open-folder',{})" title="Copies of videos you watched here. Each is deleted automatically after 3 days.">📁 Open downloaded videos</button></div>
 </aside>
 
 <main>
@@ -308,12 +313,20 @@ const cache = {
 };
 let syncs = 0;
 const syncing = (d) => { syncs = Math.max(0, syncs + d); $("sync").style.display = syncs ? "flex" : "none"; };
-async function load(key, path, render) {
+/** Puts a loader over these boxes (ids) until waiting(ids, false). */
+function waiting(ids, on, text = "Loading the latest…") {
+  for (const id of ids) { const el = $(id); if (!el) continue; el.classList.toggle("waiting", on); if (on) el.dataset.wait = text; }
+}
+// boxes: the ids of the parts of the page this data fills. If the new data is late (over 0.4 s),
+// those parts show a loader on top of last visit's copy, so old numbers never look current.
+async function load(key, path, render, boxes = []) {
   const old = cache.get(key);
   if (old) render(old, true);
   syncing(1);
-  try { const fresh = await api(path); cache.set(key, fresh); render(fresh, false); return fresh; }
-  catch (e) { if (!old) throw e; toast("Could not update right now: " + e.message, 6000); return old; }
+  const late = setTimeout(() => waiting(boxes, true), 400);
+  const done = () => { clearTimeout(late); waiting(boxes, false); };
+  try { const fresh = await api(path); done(); cache.set(key, fresh); render(fresh, false); return fresh; }
+  catch (e) { done(); if (!old) throw e; toast("Could not update right now: " + e.message, 6000); return old; }
   finally { syncing(-1); }
 }
 
@@ -344,7 +357,7 @@ function view(v) {
 // ---------- channels (sidebar) ----------
 async function loadChannels() {
   let first = true;
-  try { await load("channels", "/api/channels", (list) => { CHANNELS = list; renderChannels(first); first = false; }); }
+  try { await load("channels", "/api/channels", (list) => { CHANNELS = list; renderChannels(first); first = false; }, ["channels"]); }
   catch (e) { $("channels").textContent = e.message; }
 }
 
@@ -414,7 +427,7 @@ function postLink(c, p) {
 }
 
 async function loadHome() {
-  try { await load("overview", "/api/overview", renderHome); }
+  try { await load("overview", "/api/overview", renderHome, ["summary", "homeCards"]); }
   catch (e) { $("homeCards").innerHTML = `<div class="card">${esc(e.message)}</div>`; }
 }
 
@@ -670,7 +683,7 @@ async function watch(i) {
     toast("Downloading the videos…", 90000);
     try { files = await api("/api/download", { runId: String(r.databaseId), channel: DRAFT.script.channel || "news" }); }
     catch (e) { return toast(e.message, 8000); }
-    toast("Downloaded to Desktop › Bot videos"); r.downloaded = files;
+    toast("Ready to watch (this copy is deleted automatically after 3 days)"); r.downloaded = files;
   }
   const vids = files.filter((f) => f.name.endsWith(".mp4"));
   if (!vids.length) return toast("This run has no video files.", 8000);
@@ -718,7 +731,9 @@ async function loadStats(id, fresh) {
       clearTimeout(loadStats._h);
       if (busy) loadStats._h = setTimeout(() => loadStats(statsChannel, true), 20000);
       platform(plat);
-    });
+      // While GitHub is still collecting new numbers, keep the loader on.
+      waiting(["platformBody"], !!busy, "Getting the newest numbers (about 1 minute)…");
+    }, ["platformBody"]);
   } catch (e) { $("platformBody").textContent = e.message; }
 }
 

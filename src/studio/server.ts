@@ -1,6 +1,6 @@
 import { execFile, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { homedir } from "node:os";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -17,7 +17,10 @@ import { searchNews } from "../news/fetch";
 const PORT = Number(process.env.STUDIO_PORT) || 4321;
 const TOKEN = randomBytes(16).toString("hex"); // every request must carry it, so other websites cannot use the Studio
 const ROOT = process.cwd();
-const VIDEOS = join(homedir(), "Desktop", "Bot videos");
+// Videos are made and posted on GitHub; this Mac only keeps a copy of the ones you open to watch, in a hidden
+// cache folder (not the Desktop), and deletes each copy KEEP_DAYS after it was downloaded (GitHub keeps them 3 days too).
+const VIDEOS = join(homedir(), "Library", "Caches", "ai-video-bot", "videos");
+const KEEP_DAYS = 3;
 const WORKFLOW = join(ROOT, ".github", "workflows", "script.yml");
 const run = promisify(execFile);
 
@@ -141,8 +144,28 @@ async function download(runId: string, channel: string) {
   const folder = join(VIDEOS, channel, runId);
   mkdirSync(folder, { recursive: true });
   await gh("run", "download", runId, "-n", "videos", "-D", folder);
+  const now = new Date();
+  utimesSync(folder, now, now); // the 3 days count from this download
   return videosIn(folder, channel, runId);
 }
+
+/** Deletes downloaded copies older than KEEP_DAYS (checked when the Studio starts and every hour). */
+function cleanVideos() {
+  if (!existsSync(VIDEOS)) return;
+  const cutoff = Date.now() - KEEP_DAYS * 24 * 3600 * 1000;
+  let removed = 0;
+  for (const channel of readdirSync(VIDEOS)) {
+    const dir = join(VIDEOS, channel);
+    if (!statSync(dir).isDirectory()) continue;
+    for (const id of readdirSync(dir)) {
+      const folder = join(dir, id);
+      if (statSync(folder).mtimeMs < cutoff) { rmSync(folder, { recursive: true, force: true }); removed++; }
+    }
+  }
+  if (removed) console.log(`Deleted ${removed} downloaded video folder(s) older than ${KEEP_DAYS} days.`);
+}
+cleanVideos();
+setInterval(cleanVideos, 3600 * 1000).unref();
 
 // --- drafts: every script is saved in drafts/<id>/ (id = the run that wrote it) -----------------
 const DRAFTS = join(ROOT, "drafts");
