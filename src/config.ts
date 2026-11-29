@@ -84,6 +84,8 @@ const SettingsSchema = z.object({
       autoPublish: z.boolean().default(false),
       // Where the daily automatic run posts (e.g. only Facebook and Instagram while YouTube uploads stay private
       // until the YouTube API audit; those you upload by hand).
+      // false: post only the first Short of each video (one Reel a day); true: every Short ("English-2", ...).
+      allShorts: z.boolean().default(false),
       autoPublishTo: z.array(z.enum(["youtube", "facebook", "instagram"])).default(["youtube", "facebook", "instagram"]),
       // The channel's own pages; each post links to the OTHER platforms so viewers can find them.
       links: z.object({ youtube: z.string(), facebook: z.string(), instagram: z.string() }).partial().default({}),

@@ -101,7 +101,8 @@ async function main(): Promise<number> {
         thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined }));
   }
   // Every short of a language: "English", plus extra shorts "English-2", "English-3" (e.g. kids teaser / best moment / lesson).
-  const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k]) => k === lang || k.startsWith(`${lang}-`));
+  // One Short/Reel per video by default (the extra ones stay in the folder for posting by hand).
+  const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k]) => k === lang || (cfg.allShorts && k.startsWith(`${lang}-`)));
   // The video's own language is always posted (a Telugu channel's shorts are Telugu), plus any listed ones.
   const withOwn = (list: string[]) => [...new Set([m.language, ...list])];
   for (const lang of withOwn(cfg.youtube.shortLanguages)) {
