@@ -1,0 +1,30 @@
+{
+  "stories": [
+    {
+      "id": "32aaeaa3f89f2673",
+      "url": "https://en.wikipedia.org/wiki/Incubator_(egg)",
+      "title": "Incubator (egg)",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "9b756ea53b35d665",
+      "url": "https://en.wikipedia.org/wiki/Incubator_(culture)",
+      "title": "Incubator (culture)",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "a50f7968bcb208a9",
+      "url": "https://en.wikipedia.org/wiki/Egg_incubation",
+      "title": "Egg incubation",
+      "date": "2026-11-29"
+    }
+  ],
+  "videos": [
+    {
+      "date": "2026-11-29",
+      "topic": "egg incubator hatching chicks",
+      "title": "ఎగ్ ఇంక్యుబేటర్: గుడ్లను పొదిగి కోడిపిల్లలు పొందడం ఎలా",
+      "angle": "A simple, practical guide for viewers: egg incubator hatching chicks"
+    }
+  ]
+}

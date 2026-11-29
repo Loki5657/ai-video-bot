@@ -1,0 +1,461 @@
+{
+  "channel": "farm",
+  "date": "2026-11-29",
+  "topic": "egg incubator hatching chicks",
+  "language": "Telugu",
+  "title": "ఎగ్ ఇంక్యుబేటర్: గుడ్లను పొదిగి కోడిపిల్లలు పొందడం ఎలా",
+  "description": "కోడి లేకుండానే గుడ్లను పొదిగి కోడిపిల్లలను పొందే ఎగ్ ఇంక్యుబేటర్ గురించి ఈ వీడియోలో సరళంగా వివరిస్తాం. ఇది ఎలా పనిచేస్తుంది, ఉష్ణోగ్రత, తేమ, గుడ్లు తిప్పడం ఎంత ముఖ్యమో, ఎలాంటి జాగ్రత్తలు తీసుకోవాలో తెలుసుకోండి.\n\nSources:\n- https://en.wikipedia.org/wiki/Incubator_(egg)\n- https://en.wikipedia.org/wiki/Incubator_(culture)\n- https://en.wikipedia.org/wiki/Egg_incubation\n\nThis video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
+  "tags": [
+    "egg incubator",
+    "hatching chicks",
+    "poultry farming",
+    "ఇంక్యుబేటర్",
+    "కోడిపిల్లలు",
+    "గుడ్లు",
+    "farming technology",
+    "poultry",
+    "incubation",
+    "hatchery",
+    "FarmTechi",
+    "egg hatching"
+  ],
+  "theme": {
+    "font": "Mandali",
+    "text_color": "#FFFFFF",
+    "box_color": "#C2410C",
+    "size": "medium"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Incubator_(egg)",
+    "https://en.wikipedia.org/wiki/Incubator_(culture)",
+    "https://en.wikipedia.org/wiki/Egg_incubation"
+  ],
+  "facts": [
+    {
+      "claim": "An egg incubator is a device that keeps eggs warm at the right temperature and humidity, with a mechanism to turn them, so they hatch.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "The incubator plays the role of the hen, letting the embryo grow without the mother needing to be present to provide warmth.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "The incubator regulates temperature, humidity and turning of the eggs for successful hatching of fertile eggs placed inside.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "Using incubators allowed chicks to hatch without a hen sitting on the eggs, freeing hens to lay more eggs in a shorter period.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(culture)"
+      ]
+    },
+    {
+      "claim": "The most critical factor when using an incubator is its ability to maintain a steady, consistent temperature throughout the whole incubation period.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "Humidity is critical because if the air is too dry the egg loses too much water, which can make hatching difficult or impossible.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Egg_incubation"
+      ]
+    },
+    {
+      "claim": "Before use, the incubator should be checked thoroughly, carefully prepared and operated according to the manufacturer's instructions.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "Chicken eggs are recorded to hatch after about 21 days of incubation.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)",
+        "https://en.wikipedia.org/wiki/Egg_incubation"
+      ]
+    },
+    {
+      "claim": "Other species of birds can take a longer or shorter time than chickens to hatch.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "Freshly laid eggs of domestic fowl can be stored for about two weeks when kept under 5 degrees Celsius before incubation.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Egg_incubation"
+      ]
+    },
+    {
+      "claim": "The incubator also protects the eggs by eliminating external threats that could harm them.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "Modern incubators are electrically heated and controlled by a thermostat, and some are powered by solar energy where electricity supply is erratic.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "Incubators come in a range of sizes, from small models holding only a few eggs to large industrial ones holding up to 124,416 eggs.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "In single-stage incubation the incubator holds only eggs of the same embryonic age, allowing climate conditions to be adjusted to their needs; multi-stage holds eggs of different ages, requiring a compromise.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    },
+    {
+      "claim": "The hatchery manager's goal is to produce large numbers of uniform, robust, day-old chicks, with robustness being a health criterion.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Incubator_(egg)"
+      ]
+    }
+  ],
+  "long": {
+    "wordCount": 634,
+    "scenes": [
+      {
+        "text": "కోడి లేకుండానే గుడ్ల నుంచి పిల్లలు రావడం సాధ్యమా? అవును. ఒక యంత్రం తల్లి కోడి పాత్రను పోషిస్తూ గుడ్లను పొదిగి, మీకు కోడిపిల్లలను ఇవ్వగలదు. దాని పేరే ఎగ్ ఇంక్యుబేటర్. ఈ రోజు ఈ పరికరం గురించి పూర్తిగా తెలుసుకుందాం.",
+        "visual_keywords": [
+          "egg incubator",
+          "hatching chicks",
+          "baby chicks"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఎగ్ ఇంక్యుబేటర్ అంటే గుడ్లను సరైన ఉష్ణోగ్రతతో, తేమతో వెచ్చగా ఉంచి, వాటిని అప్పుడప్పుడు తిప్పుతూ పొదిగే పరికరం. ఈ మూడు పనులు కలిసి గుడ్లు పిల్లలుగా మారడానికి దోహదపడతాయి. ఈ వీడియోలో అది ఎలా పనిచేస్తుందో సరళంగా వివరిస్తాం.",
+        "visual_keywords": [
+          "incubator machine",
+          "eggs in tray"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "సహజంగా తల్లి కోడి గుడ్లపై కూర్చుని వెచ్చదనం ఇస్తుంది. అదే పనిని ఇంక్యుబేటర్ చేస్తుంది. తల్లి కోడి లోపల ఉంచిన పిండం పెరగడానికి కావలసిన వెచ్చదనాన్ని తల్లి కోడి పక్కన ఉండకుండానే ఈ యంత్రం అందిస్తుంది. అందుకే ఇది తల్లి కోడి పాత్ర పోషిస్తుందని అంటారు.",
+        "visual_keywords": [
+          "hen sitting eggs",
+          "warm incubator"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ పరికరం మూడు విషయాలను జాగ్రత్తగా నియంత్రిస్తుంది. ఉష్ణోగ్రత, తేమ, గుడ్లు తిప్పడం. లోపల ఉంచినవి సారవంతమైన గుడ్లు అంటే ఫలదీకరణ జరిగిన గుడ్లు అయితేనే పొదగడం జరుగుతుంది. ఈ మూడు అంశాలు సరిగ్గా ఉంటేనే గుడ్లు విజయవంతంగా పొదగడానికి అవకాశం ఉంటుంది.",
+        "visual_keywords": [
+          "temperature control",
+          "humidity gauge"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "అంతేకాదు, బయటి నుంచి గుడ్లకు హాని కలిగించే ప్రమాదాలను కూడా ఇంక్యుబేటర్ నివారిస్తుంది. లోపల గుడ్లు సురక్షితంగా, ఒకే వాతావరణంలో పెరుగుతాయి. దీనివల్ల గుడ్లు బయటి ముప్పుల నుంచి రక్షణ పొందుతాయి. ఇప్పుడు అత్యంత ముఖ్యమైన రెండు అంశాల గురించి చూద్దాం.",
+        "visual_keywords": [
+          "eggs close up",
+          "protective cover"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మొదటిది ఉష్ణోగ్రత. మొత్తం పొదిగే కాలమంతా స్థిరమైన, ఒకేలాంటి ఉష్ణోగ్రతను నిలపడం అత్యంత కీలకం. ఇదే ఇంక్యుబేటర్‌లో అన్నింటికంటే ముఖ్యమైన అంశం. ఉష్ణోగ్రత అటూ ఇటూ మారితే పిండం సరిగా పెరగదు. అందుకే మొదటి నుంచి చివరి వరకు వేడి ఒకేలా ఉండాలి.",
+        "visual_keywords": [
+          "thermostat dial",
+          "temperature reading"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "రెండవది తేమ. ఇది కూడా చాలా కీలకం. గాలి మరీ పొడిగా ఉంటే గుడ్డు ఎక్కువ నీటిని కోల్పోతుంది. దీనివల్ల పొదగడం కష్టం, లేదా అసాధ్యం కావచ్చు. అందుకే గుడ్డులోని నీరు సరైన స్థాయిలో ఉండేలా తేమను సరిగ్గా ఉంచడం చాలా ముఖ్యం.",
+        "visual_keywords": [
+          "water droplets",
+          "humidity meter"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇక ఎన్ని రోజులు పడుతుంది? కోడి గుడ్లు సుమారు 21 రోజుల పొదిగే కాలం తర్వాత పిల్లలుగా మారతాయని నమోదైంది. ఈ 21 రోజులూ వెచ్చదనం, తేమ స్థిరంగా ఉండాలి. ఏ ఒక్క రోజు హెచ్చుతగ్గులు వచ్చినా ఫలితంపై ప్రభావం పడుతుంది.",
+        "visual_keywords": [
+          "calendar days",
+          "chick hatching"
+        ],
+        "photo": null,
+        "card": "సుమారు 21 రోజుల్లో పిల్లలు"
+      },
+      {
+        "text": "అయితే ఇది అన్ని పక్షులకూ ఒకేలా ఉండదు. ఇతర పక్షి జాతులకు కోడి కంటే పొదగడానికి ఎక్కువ లేదా తక్కువ సమయం పట్టవచ్చు. కాబట్టి మీరు ఏ పక్షి గుడ్లను పెడుతున్నారో, వాటికి ఎంత కాలం అవసరమో ముందుగా తెలుసుకోవడం మంచిది.",
+        "visual_keywords": [
+          "different bird eggs",
+          "poultry farm"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "గుడ్లను వెంటనే పెట్టకపోయినా ఫర్వాలేదు. కొత్తగా పెట్టిన గుడ్లను 5 డిగ్రీల సెల్సియస్ కంటే తక్కువ ఉష్ణోగ్రతలో సుమారు రెండు వారాల వరకు నిల్వ చేసి, ఆ తర్వాత పొదగవచ్చు. ఇలా చల్లగా నిల్వ ఉంచడం గుడ్లను కాపాడటానికి సహాయపడుతుంది.",
+        "visual_keywords": [
+          "eggs storage",
+          "cool room eggs"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు ఇంక్యుబేటర్లలో ఉండే రకాలు, పరిమాణాల గురించి తెలుసుకుందాం. ఈ రోజుల్లో వాడే ఆధునిక ఇంక్యుబేటర్లు విద్యుత్తుతో వేడెక్కుతాయి. లోపలి ఉష్ణోగ్రతను థర్మోస్టాట్ అనే పరికరం నియంత్రిస్తుంది. థర్మోస్టాట్ అంటే వేడిని అదుపులో ఉంచే సాధనం. దాంతో లోపల వేడి ఎక్కువా తక్కువా కాకుండా ఒకేలా ఉంటుంది.",
+        "visual_keywords": [
+          "egg incubator",
+          "thermostat dial",
+          "electric heating"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మన గ్రామాల్లో చాలాచోట్ల విద్యుత్ సరఫరా అస్థిరంగా ఉంటుంది. కరెంటు తరచూ పోతూ ఉంటుంది. అలాంటి చోట్ల కొన్ని ఇంక్యుబేటర్లు సౌరశక్తితో కూడా నడుస్తాయి. కరెంటు పోయినప్పుడు కూడా లోపల వేడి ఆగకుండా, పొదిగే పని నిలిచిపోకుండా ఉండటానికి ఇది ఉపయోగపడుతుంది.",
+        "visual_keywords": [
+          "solar panel",
+          "solar power",
+          "rural electricity"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "పరిమాణాల విషయంలో ఎంపిక చాలా ఉంది. మీ అవసరాన్ని బట్టి ఎంచుకోవచ్చు. కేవలం కొన్ని గుడ్లు మాత్రమే పట్టే చిన్న మోడళ్ల నుంచి, ఒకేసారి లక్షా ఇరవై నాలుగు వేల నాలుగు వందల పదహారు గుడ్లు పట్టే పెద్ద పారిశ్రామిక మోడళ్ల వరకు అందుబాటులో ఉన్నాయి.",
+        "visual_keywords": [
+          "industrial hatchery",
+          "egg trays",
+          "incubator machine"
+        ],
+        "photo": null,
+        "card": "124,416 గుడ్ల వరకు పెద్ద మోడళ్లు"
+      },
+      {
+        "text": "వీటిలో పనిచేసే రెండు పద్ధతులు ఉన్నాయి. సింగిల్ స్టేజ్‌లో ఒకే వయసు గుడ్లు ఉంటాయి, కాబట్టి లోపలి పరిస్థితులను వాటికి సరిగ్గా సరిపోయేలా సర్దవచ్చు. మల్టీ స్టేజ్‌లో వేరు వేరు వయసు గుడ్లు కలిసి ఉంటాయి, అందుకే అన్నిటికీ సరిపోయే ఒక రాజీతో పనిచేయాల్సి వస్తుంది.",
+        "visual_keywords": [
+          "egg trays",
+          "hatchery rows",
+          "sorting eggs"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇంతకీ ఈ యంత్రం వల్ల లాభం ఏమిటి అని అడగవచ్చు. మామూలుగా పిల్లలు రావాలంటే తల్లి కోడి గుడ్ల మీద కూర్చుని వేడి ఇవ్వాలి. ఇంక్యుబేటర్ ఉంటే ఆ అవసరం లేకుండానే పిల్లలు పొదగడం సాధ్యమవుతుంది. అంటే తల్లి కోడి పని ఇప్పుడు యంత్రం చేస్తుంది.",
+        "visual_keywords": [
+          "baby chicks",
+          "hatching egg",
+          "poultry farm"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "దీని వల్ల ఇంకో మేలు జరుగుతుంది. గుడ్ల మీద కూర్చుని రోజుల తరబడి వేచి చూడాల్సిన అవసరం లేనందున, కోళ్లు తక్కువ సమయంలో ఎక్కువ గుడ్లు పెట్టగలవు. ఇలా పొదగడం, గుడ్లు పెట్టడం అనే రెండు పనులూ వేరు వేరుగా జరుగుతాయి.",
+        "visual_keywords": [
+          "hen laying eggs",
+          "poultry hen",
+          "fresh eggs"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "పెద్ద ఎత్తున పనిచేసే హ్యాచరీల లక్ష్యం ఏమిటంటే, పెద్ద సంఖ్యలో ఒకేలాంటి, దృఢమైన ఒక రోజు వయసు పిల్లలను ఉత్పత్తి చేయడం. ఇక్కడ దృఢత్వం అంటే ఆ పిల్లల ఆరోగ్యానికి ఒక సూచిక. ఆరోగ్యంగా ఉన్న పిల్లలే మంచి ఫలితం అనే మాట.",
+        "visual_keywords": [
+          "day old chicks",
+          "healthy chicks",
+          "chick brooder"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు కొన్ని ముఖ్యమైన జాగ్రత్తల గురించి చూద్దాం. వాడటం మొదలుపెట్టే ముందు ఇంక్యుబేటర్‌ను పూర్తిగా తనిఖీ చేయాలి. ప్రతి భాగం సరిగ్గా పనిచేస్తుందో లేదో చూసి, లోపం ఏదైనా ఉంటే సరిదిద్దుకుని, జాగ్రత్తగా సిద్ధం చేసుకోవాలి. ఇది మొదటి అడుగు.",
+        "visual_keywords": [
+          "checking machine",
+          "cleaning equipment",
+          "maintenance check"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ప్రతి ఇంక్యుబేటర్ కొంచెం భిన్నంగా ఉంటుంది. కాబట్టి తయారీదారు ఇచ్చిన సూచనల ప్రకారమే దానిని నడపాలి. అన్నిటికంటే ముఖ్యంగా, మొత్తం పొదిగే కాలమంతా ఉష్ణోగ్రత, తేమ స్థిరంగా ఉండేలా చూసుకోవడమే విజయానికి కీలకం. తేమ తక్కువైతే గుడ్డు నీటిని కోల్పోయి పొదగడం కష్టమవుతుంది.",
+        "visual_keywords": [
+          "instruction manual",
+          "humidity gauge",
+          "temperature control"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "చివరగా ఒక్కమాటలో చెప్పాలంటే, ఇంక్యుబేటర్ కోడి పాత్రను పోషిస్తూ గుడ్లను పొదిగే సాంకేతిక పరికరం. ఉష్ణోగ్రత, తేమ, గుడ్లు తిప్పడం సరిగ్గా ఉంటేనే మంచి ఫలితం వస్తుంది. మీ అవసరానికి తగిన పరిమాణాన్ని ఎంచుకుని, సూచనల ప్రకారం జాగ్రత్తగా వాడండి. ఈ వీడియో నచ్చితే లైక్ చేయండి, మీ స్నేహితులతో షేర్ చేయండి, FarmTechi ని సబ్‌స్క్రైబ్ చేయండి. మా ఆధారాలు డిస్క్రిప్షన్‌లో ఉన్నాయి.",
+        "visual_keywords": [
+          "baby chicks",
+          "incubator eggs",
+          "poultry farming"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 121,
+    "hook": "కోడి లేకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందవచ్చు తెలుసా?",
+    "title": "Egg Incubator: కోడి లేకుండా గుడ్లు పొదగడం ఎలా",
+    "scenes": [
+      {
+        "text": "కోడి లేకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందవచ్చు తెలుసా?",
+        "visual_keywords": [
+          "hatching chick",
+          "egg incubator",
+          "baby chicks"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఎగ్ ఇంక్యుబేటర్ ఒక పరికరం. ఇది గుడ్లను సరైన ఉష్ణోగ్రత, తేమతో వెచ్చగా ఉంచుతూ వాటిని తిప్పుతుంది.",
+        "visual_keywords": [
+          "egg incubator",
+          "eggs in incubator",
+          "temperature control"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇది కోడి పాత్రను పోషిస్తుంది. తల్లి పక్కన లేకపోయినా పిండం లోపల పెరుగుతుంది.",
+        "visual_keywords": [
+          "hen nesting",
+          "fertile eggs",
+          "chicken farm"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇక కోడి గుడ్లపై కూర్చోవాల్సిన అవసరం ఉండదు. దాంతో కోడి తక్కువ సమయంలో ఎక్కువ గుడ్లు పెట్టగలదు.",
+        "visual_keywords": [
+          "hen laying eggs",
+          "egg tray",
+          "poultry farm"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇందులో ముఖ్యమైనది స్థిరమైన ఉష్ణోగ్రత. పొదిగే కాలమంతా అది ఒకేలా ఉండాలి.",
+        "visual_keywords": [
+          "thermostat dial",
+          "temperature gauge",
+          "warm eggs"
+        ],
+        "photo": null,
+        "card": "స్థిరమైన ఉష్ణోగ్రత కీలకం"
+      },
+      {
+        "text": "తేమ కూడా కీలకం. గాలి చాలా పొడిగా ఉంటే గుడ్డు నీటిని కోల్పోయి పొదగడం కష్టమవుతుంది.",
+        "visual_keywords": [
+          "humidity meter",
+          "water droplets",
+          "egg close up"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "కోడి గుడ్లు దాదాపు 21 రోజుల్లో పొదుగుతాయి. ఇతర పక్షులకు ఎక్కువ లేదా తక్కువ సమయం పట్టొచ్చు.",
+        "visual_keywords": [
+          "cracking egg",
+          "hatching chick",
+          "calendar days"
+        ],
+        "photo": null,
+        "card": "21 రోజుల్లో పొదుగుతాయి"
+      },
+      {
+        "text": "కొత్తగా పెట్టిన గుడ్లను 5 డిగ్రీల లోపు దాదాపు రెండు వారాలు నిల్వ చేయవచ్చు.",
+        "visual_keywords": [
+          "eggs storage",
+          "cold storage",
+          "fresh eggs"
+        ],
+        "photo": null,
+        "card": "5 డిగ్రీల లోపు రెండు వారాలు"
+      },
+      {
+        "text": "ఆధునిక ఇంక్యుబేటర్లు విద్యుత్‌తో వేడెక్కుతాయి. కరెంటు సక్రమంగా లేని చోట కొన్ని సౌరశక్తితో నడుస్తాయి.",
+        "visual_keywords": [
+          "solar panel",
+          "electric heater",
+          "incubator machine"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "వాడే ముందు తయారీదారు సూచనల ప్రకారం పరికరాన్ని జాగ్రత్తగా తనిఖీ చేసి సిద్ధం చేయండి.",
+        "visual_keywords": [
+          "instruction manual",
+          "checking device",
+          "control panel"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ వీడియో నచ్చితే లైక్ చేసి, షేర్ చేసి, FarmTechi ను సబ్‌స్క్రైబ్ చేయండి.",
+        "visual_keywords": [
+          "baby chicks",
+          "poultry farm",
+          "hatched chicks"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ],
+    "caption": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎలా పని చేస్తుంది, ఉష్ణోగ్రత, తేమ, 21 రోజుల పొదుగుదల గురించి ఈ వీడియోలో తెలుసుకోండి. మీరు ఇంక్యుబేటర్ వాడాలని అనుకుంటున్నారా?",
+    "hashtags": [
+      "FarmTechi",
+      "EggIncubator",
+      "PoultryFarming",
+      "కోడిపెంపకం",
+      "వ్యవసాయం",
+      "Telugu",
+      "AndhraFarmers",
+      "TeluguFarming",
+      "Hatchery",
+      "ChickHatching",
+      "ModernFarming",
+      "RuralIndia"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 8
+}
