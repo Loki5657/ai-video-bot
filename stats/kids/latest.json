@@ -1,7 +1,7 @@
 {
   "channel": "kids",
   "name": "Little Minds Telugu English",
-  "updatedAt": "2026-11-29T10:35:17.487Z",
+  "updatedAt": "2026-11-29T10:36:20.205Z",
   "period": {
     "from": "2026-11-01",
     "to": "2026-11-29",
@@ -12,6 +12,7 @@
     "notes": [
       "analytics: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
       "per-video shares: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
+      "per-video subscribers: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
       "daily: YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog",
       "revenue (only for monetized channels): YouTube Analytics API has not been used in project 213221588613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.goog"
     ],
@@ -24,7 +25,7 @@
     },
     "totals": {
       "videos": 2,
-      "views": 8,
+      "views": 9,
       "likes": 1,
       "comments": 0,
       "shares": null,
@@ -41,10 +42,12 @@
         "url": "https://youtu.be/lTmrekHpV5k",
         "published": "2026-11-29T07:17:17Z",
         "privacy": "public",
-        "views": 6,
+        "views": 7,
         "likes": 1,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "42S8uFnHR3o",
@@ -55,7 +58,9 @@
         "views": 2,
         "likes": 0,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "ZDV1G1cb7GI",
@@ -66,7 +71,9 @@
         "views": 558,
         "likes": 5,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "ys0aHbtjsho",
@@ -77,7 +84,9 @@
         "views": 229,
         "likes": 3,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "fOUTxDMeDU4",
@@ -88,7 +97,9 @@
         "views": 124,
         "likes": 2,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "5PcCgqwHF9A",
@@ -99,7 +110,9 @@
         "views": 199,
         "likes": 4,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "lWryTq6fKDw",
@@ -110,7 +123,9 @@
         "views": 362,
         "likes": 4,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       },
       {
         "id": "9pf9PMTeX0M",
@@ -118,10 +133,12 @@
         "url": "https://youtu.be/9pf9PMTeX0M",
         "published": "2025-09-14T18:30:13Z",
         "privacy": "public",
-        "views": 4211619,
+        "views": 4211621,
         "likes": 22114,
         "comments": 0,
-        "shares": null
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
       }
     ]
   },
