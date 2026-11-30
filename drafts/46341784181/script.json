@@ -1,0 +1,573 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "date": "2026-11-30",
+  "topic": "story",
+  "language": "Telugu",
+  "title": "Math for Kids: Add & Take Away | మను రవి లెక్కల ఆట",
+  "description": "మను, రవి, వాళ్ల పిల్లి మిఠాయితో కలిసి తోటలో కప్‌కేకులు చేస్తూ, చిన్నారులు కలపడం (adding), తీసివేయడం (taking away), పెద్దది-చిన్నది (bigger-smaller) నేర్చుకుంటారు. ప్రతి లెక్కా తెలుగులోనూ ఇంగ్లీష్‌లోనూ చెప్తాం. సరదా కథతో లెక్కలు సులభంగా నేర్చుకోండి!\n\nMoral: కలిసి పంచుకుంటే, లెక్కలు కూడా సరదాగా ఉంటాయి.\n\nThis video was written and illustrated with the help of AI.",
+  "tags": [
+    "math for kids",
+    "adding for kids",
+    "taking away",
+    "bigger and smaller",
+    "telugu kids",
+    "little minds telugu",
+    "counting",
+    "preschool math",
+    "kids learning",
+    "cupcakes story",
+    "telugu english",
+    "early learning"
+  ],
+  "theme": {
+    "font": "Timmana",
+    "text_color": "#FFFFFF",
+    "box_color": "#FF6F3C",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like CGI, big shiny eyes, soft rounded shapes, vivid saturated colours, sunny daylight, colourful garden and kitchen settings",
+  "characters": [
+    {
+      "name": "మను",
+      "name_en": "Manu",
+      "look": "a cheerful 5-year-old girl with light brown skin, two short puffy pigtails tied with yellow bows, big shiny dark eyes, wearing a bright pink dress with a white apron, small and round, always smiling"
+    },
+    {
+      "name": "రవి",
+      "name_en": "Ravi",
+      "look": "a friendly 6-year-old boy with warm brown skin, short tidy black hair, big shiny eyes, wearing a sky-blue t-shirt and orange shorts, a little taller than Manu, rosy cheeks"
+    },
+    {
+      "name": "మిఠాయి",
+      "name_en": "Mithai",
+      "look": "a tiny fluffy orange kitten with white paws, big round green eyes, a small blue collar with a little bell, very cute and playful"
+    }
+  ],
+  "thumbnail": {
+    "picture": "Close-up of Manu and Ravi with huge joyful smiles holding up a tray of colourful cupcakes, kitten Mithai peeking beside them, both kids looking at the viewer, sunny garden background",
+    "text": "2 + 2 లెక్కలు!"
+  },
+  "chapters": [
+    {
+      "title": "తోటలో కప్‌కేక్ ప్లాన్",
+      "happens": "Manu and Ravi decide to bake cupcakes for a garden party. Their kitten Mithai watches. They say they will need to count everything, introducing numbers in Telugu and English."
+    },
+    {
+      "title": "కలపడం - Adding",
+      "happens": "Manu puts two (రెండు - Two) cupcakes on a plate, Ravi adds two more (రెండు - Two). Together they count 2 + 2 = four (నాలుగు - Four). They repeat the adding and clap happily."
+    },
+    {
+      "title": "పెద్దది, చిన్నది - Bigger & Smaller",
+      "happens": "They bake one big (పెద్దది - Bigger) cupcake and one small (చిన్నది - Smaller) cupcake. They compare the two and learn bigger and smaller, laughing at the giant one."
+    },
+    {
+      "title": "మిఠాయి అల్లరి - A Funny Twist",
+      "happens": "Naughty kitten Mithai sneaks one cupcake away and gets frosting on her nose. Everyone giggles. Now there are fewer cupcakes - time to learn taking away."
+    },
+    {
+      "title": "తీసివేయడం - Taking Away",
+      "happens": "They had five (అయిదు - Five) cupcakes, Mithai took one (ఒకటి - One) away, so 5 - 1 = four (నాలుగు - Four) are left. They count the remaining cupcakes together."
+    },
+    {
+      "title": "ధైర్యంగా మళ్ళీ - The Brave Fix",
+      "happens": "Oops, they need more for all their friends. Bravely, Manu and Ravi bake a fresh batch, add them up again, and reach plenty of cupcakes, feeling proud."
+    },
+    {
+      "title": "పంచుకున్న పార్టీ - Sharing Party",
+      "happens": "At the sunny garden party they share cupcakes with friends, giving the big one and small ones fairly to everyone, including Mithai."
+    },
+    {
+      "title": "మనం నేర్చుకున్నది - Quick Recap",
+      "happens": "A happy recap: adding (కలపడం - Adding), taking away (తీసివేయడం - Taking Away), bigger (పెద్దది - Bigger) and smaller (చిన్నది - Smaller), with the three friends waving goodbye."
+    }
+  ],
+  "sources": [],
+  "long": {
+    "wordCount": 630,
+    "scenes": [
+      {
+        "text": "మను, రవి ఈరోజు ఏం చేస్తారో తెలుసా? రుచికరమైన కప్‌కేక్‌లు చేస్తారు! రండి, లెక్కల ఆట ఆడుదాం! అందరూ కలిసి లెక్కపెడదాం, సరేనా?",
+        "visual_keywords": [
+          "kitchen cupcakes",
+          "children baking"
+        ],
+        "picture": "A sunny bright kitchen with Manu in her pink dress and white apron standing beside Ravi in his sky-blue t-shirt, both smiling excitedly at a bowl of batter on the table, warm morning light",
+        "speaker": "narrator",
+        "motion": "Manu and Ravi bounce happily holding a mixing bowl, batter wobbles",
+        "card": "లెక్కల ఆట!"
+      },
+      {
+        "text": "రవీ, మన తోట పార్టీకి కప్‌కేక్‌లు చేద్దాం! చాలామంది స్నేహితులు వస్తారు కదా! అందుకే చాలా చాలా కప్‌కేక్‌లు కావాలి. ఎంత సరదాగా ఉంటుంది!",
+        "visual_keywords": [
+          "happy girl kitchen",
+          "garden window"
+        ],
+        "picture": "Manu in the bright kitchen, pointing happily toward a window showing a colourful sunny garden outside, her pigtails bouncing, big shiny eyes full of joy",
+        "speaker": "మను",
+        "motion": "Manu points at the window, her yellow bows bounce as she smiles",
+        "card": null
+      },
+      {
+        "text": "మంచి ఆలోచన మను! కానీ ప్రతిదీ లెక్కపెట్టాలి. ఒకటి, రెండు, మూడు, నాలుగు! చూడండి, లెక్కలు చాలా తేలిక. మనం కలిసి నేర్చుకుందాం!",
+        "visual_keywords": [
+          "boy counting fingers",
+          "cupcake cups"
+        ],
+        "picture": "Ravi in his sky-blue t-shirt and orange shorts standing by the kitchen table, counting on his fingers with a big friendly smile, colourful cupcake cups laid out",
+        "speaker": "రవి",
+        "motion": "Ravi lifts his fingers one by one as he counts, cheeks rosy",
+        "card": null
+      },
+      {
+        "text": "అంతలో చిన్న పిల్లి మిఠాయి వచ్చింది. తన చిన్న గంట గణగణ మోగింది. అది కూడా కప్‌కేక్‌లు చూడాలని మెల్లగా లోపలికి వచ్చింది!",
+        "visual_keywords": [
+          "orange kitten",
+          "curious cat"
+        ],
+        "picture": "Mithai the tiny fluffy orange kitten with white paws and blue bell collar peeking around the kitchen door, big round green eyes curious, Manu and Ravi smiling at her",
+        "speaker": "narrator",
+        "motion": "Mithai pads in softly, her little bell jingles as she looks up",
+        "card": null
+      },
+      {
+        "text": "మియావ్! నేను కూడా ఆడతాను! కప్‌కేక్‌లు ఎంత చక్కగా ఉన్నాయి! రండి, అందరం కలిసి లెక్కపెడదాం. నాకు లెక్కలంటే చాలా ఇష్టం!",
+        "visual_keywords": [
+          "orange kitten",
+          "happy kitchen"
+        ],
+        "picture": "Mithai the orange kitten sitting on the sunny kitchen floor looking up with big round green eyes, tail curled, Manu and Ravi giggling beside the table",
+        "speaker": "మిఠాయి",
+        "motion": "Mithai tilts her head and swishes her tail, the little bell rings",
+        "card": null
+      },
+      {
+        "text": "రవీ, చూడు! ఒక ప్లేట్‌లో రెండు కప్‌కేక్‌లు పెడతాను. రెండు - Two! ఒకటి, రెండు. మీరు కూడా నాతో చెప్పండి, రెండు!",
+        "visual_keywords": [
+          "two cupcakes plate",
+          "child baking"
+        ],
+        "picture": "Close view of Manu carefully placing two pink cupcakes onto a white plate on the sunny kitchen table, happy and focused, Ravi watching beside her",
+        "speaker": "మను",
+        "motion": "Manu sets down two cupcakes gently, Ravi leans in watching",
+        "card": "రెండు - Two"
+      },
+      {
+        "text": "నేను ఇంకో రెండు కలుపుతాను! రెండు - Two! ఇప్పుడు ప్లేట్‌లో ఎన్ని కప్‌కేక్‌లు ఉన్నాయి? మనం కలిసి లెక్కపెడదామా, స్నేహితులారా?",
+        "visual_keywords": [
+          "four cupcakes",
+          "children adding"
+        ],
+        "picture": "Ravi adding two more yellow cupcakes to the same white plate beside Manu's two pink ones, four cupcakes together, both children grinning with delight",
+        "speaker": "రవి",
+        "motion": "Ravi places two more cupcakes, the plate now holds four, both smile",
+        "card": null
+      },
+      {
+        "text": "ఇద్దరూ కలిసి లెక్కపెట్టారు. ఒకటి, రెండు, మూడు, నాలుగు! రెండు కలుపు రెండు సమానం నాలుగు - Four! మీరు లెక్కపెట్టారా?",
+        "visual_keywords": [
+          "counting cupcakes",
+          "happy kids"
+        ],
+        "picture": "Manu and Ravi together pointing at the plate of four cupcakes, counting with bright happy faces, Mithai sitting nearby wagging her tail, sunny kitchen",
+        "speaker": "narrator",
+        "motion": "The two children point and count the four cupcakes, clapping at the end",
+        "card": "2 + 2 = 4"
+      },
+      {
+        "text": "చూశావా! కలపడం అంటే పెరగడం! ఒకటి కలిపితే ఎక్కువ అవుతాయి. ఇంకో రెండు కలిపి మళ్ళీ లెక్కపెడదాం! చప్పట్లు కొడదాం!",
+        "visual_keywords": [
+          "clapping children",
+          "cupcakes table"
+        ],
+        "picture": "Manu clapping joyfully beside the plate of cupcakes, Ravi clapping too, both laughing, colourful cupcakes shining on the sunny table",
+        "speaker": "మను",
+        "motion": "Both children clap their hands happily, cupcakes glisten",
+        "card": "కలపడం - Adding"
+      },
+      {
+        "text": "ఇప్పుడు వాళ్ళు రెండు కొత్త కప్‌కేక్‌లు కాల్చారు. ఒకటి చాలా పెద్దది, ఒకటి చిన్నది. అబ్బో, రెండింటికీ ఎంత తేడా ఉంది!",
+        "visual_keywords": [
+          "big small cupcake",
+          "surprised children"
+        ],
+        "picture": "On the kitchen table, one giant oversized cupcake sits next to one tiny little cupcake, Manu and Ravi looking at them with wide surprised happy eyes",
+        "speaker": "narrator",
+        "motion": "Steam rises from the big and small cupcakes as the children stare amazed",
+        "card": null
+      },
+      {
+        "text": "ఈ కప్‌కేక్ పెద్దది - Bigger! ఇది చిన్నది - Smaller! ఏది పెద్దది చెప్పగలరా? ఎంత తమాషాగా ఉంది, హహహ!",
+        "visual_keywords": [
+          "comparing cupcakes",
+          "laughing children"
+        ],
+        "picture": "Ravi holding the huge cupcake in both hands while Manu holds the tiny one, comparing them side by side, both giggling, sunny kitchen",
+        "speaker": "రవి",
+        "motion": "Ravi lifts the giant cupcake high, Manu holds up the tiny one, both laugh",
+        "card": "పెద్దది / చిన్నది"
+      },
+      {
+        "text": "మియావ్! పెద్ద కప్‌కేక్ నా అంత పెద్దది! చిన్నది నా ముక్కు అంత చిన్నది! రెండూ చాలా బాగున్నాయి, మియావ్!",
+        "visual_keywords": [
+          "kitten big cupcake",
+          "curious cat"
+        ],
+        "picture": "Mithai the kitten standing beside the giant cupcake which is as big as her, sniffing with big curious green eyes, tiny cupcake nearby, Manu laughing",
+        "speaker": "మిఠాయి",
+        "motion": "Mithai stands next to the giant cupcake and sniffs it, her bell jingles",
+        "card": null
+      },
+      {
+        "text": "హహహ! పెద్ద కప్‌కేక్ మిఠాయి అంత పెద్దది! చిన్నది తన ముక్కంత చిన్నది!",
+        "visual_keywords": [
+          "kitten cupcake",
+          "giggling girl"
+        ],
+        "picture": "Manu laughing holding the tiny cupcake near Mithai's nose, the giant cupcake on the table beside them, Mithai's green eyes wide and curious",
+        "speaker": "మను",
+        "motion": "Mithai sniffs the tiny cupcake, Manu giggles, big cupcake sits behind",
+        "card": null
+      },
+      {
+        "text": "అంతలో మిఠాయి మెల్లగా నడిచింది. ప్లేట్ దగ్గరికి మెల్లగా మెల్లగా వెళ్ళింది. ఒక కప్‌కేక్‌ను తన తెల్లని పావుతో లాగేసింది. అయ్యో, ముక్కు మీద తెల్లని క్రీమ్ అంటింది! ఎంత అల్లరి పిల్ల!",
+        "visual_keywords": [
+          "kitten cupcake",
+          "frosting nose"
+        ],
+        "picture": "Mithai the orange kitten tiptoeing to a plate of colourful cupcakes on a kitchen table, pulling one cupcake with her white paw, white frosting on her nose, big green eyes, sunny kitchen",
+        "speaker": "narrator",
+        "motion": "Mithai sneakily pulls a cupcake and frosting smears on her nose",
+        "card": null
+      },
+      {
+        "text": "మియావ్! ఈ కప్‌కేక్ చాలా రుచిగా ఉంది! తియ్యగా, మెత్తగా ఉంది! అయ్యో, నా ముక్కు మీద క్రీమ్ అంటింది! మియావ్, మియావ్! ఎంత మజా!",
+        "visual_keywords": [
+          "kitten frosting",
+          "cute kitten"
+        ],
+        "picture": "Close-up of Mithai the kitten with a big smear of white frosting on her nose, holding a half-nibbled cupcake, looking cute and playful, bright kitchen",
+        "speaker": "మిఠాయి",
+        "motion": "Mithai licks her lips and wiggles her frosting-covered nose happily",
+        "card": null
+      },
+      {
+        "text": "మను, రవి ఇది చూసి పకపకా నవ్వారు. మిఠాయి ముక్కు మీద తెల్లని క్రీమ్‌తో చాలా ముద్దుగా ఉంది. పొట్ట పట్టుకుని నవ్వారు. మీరు కూడా నవ్వుతున్నారా?",
+        "visual_keywords": [
+          "children laughing",
+          "kitten funny"
+        ],
+        "picture": "Manu in pink dress and Ravi in blue t-shirt laughing with hands on their tummies, looking at Mithai with frosting on her nose, sunny kitchen",
+        "speaker": "narrator",
+        "motion": "Manu and Ravi giggle while Mithai looks up cutely",
+        "card": null
+      },
+      {
+        "text": "హహహ! మిఠాయి, నువ్వు చాలా అల్లరివి! ఒక కప్‌కేక్ తీసుకెళ్ళావు కదా! ఇప్పుడు ప్లేట్‌లో కొంచెం తక్కువైంది. మనం లెక్క పెట్టాలి, రవి!",
+        "visual_keywords": [
+          "girl pointing",
+          "kitten play"
+        ],
+        "picture": "Manu pointing playfully at Mithai, smiling warmly, cupcakes on plate in background, Ravi beside her, bright kitchen",
+        "speaker": "మను",
+        "motion": "Manu points at Mithai and both children smile",
+        "card": null
+      },
+      {
+        "text": "ఓహో! నిజమే మను. ఒక కప్‌కేక్ తక్కువైంది. ఒకటి తీసేస్తే ఎన్ని మిగులుతాయో లెక్క పెడదాం. దీన్ని తీసివేయడం అంటారు. రండి నేర్చుకుందాం!",
+        "visual_keywords": [
+          "boy counting",
+          "cupcakes plate"
+        ],
+        "picture": "Ravi holding up one finger, pointing to the plate of cupcakes, Manu looking curious beside him, sunny kitchen table",
+        "speaker": "రవి",
+        "motion": "Ravi raises one finger and both lean towards the plate",
+        "card": "తీసివేయడం - Taking Away"
+      },
+      {
+        "text": "మొదట ప్లేట్‌లో అయిదు కప్‌కేక్‌లు ఉన్నాయి. అయిదు - Five! మనతో కలిసి చెప్పండి - అయిదు! తర్వాత మిఠాయి ఒకటి తీసుకెళ్ళింది. ఒకటి - One!",
+        "visual_keywords": [
+          "five cupcakes",
+          "counting"
+        ],
+        "picture": "Five colourful cupcakes on a plate on the kitchen table, Mithai walking away with one cupcake, Manu and Ravi watching, sunny daylight",
+        "speaker": "narrator",
+        "motion": "Mithai carries one cupcake away as the others watch",
+        "card": "అయిదు - Five"
+      },
+      {
+        "text": "ఇప్పుడు నాతో లెక్క పెట్టండి! ఒకటి, రెండు, మూడు, నాలుగు! అయిదులో ఒకటి తీసేస్తే నాలుగు మిగిలాయి! నాలుగు - Four! మీరు కూడా చెప్పారా?",
+        "visual_keywords": [
+          "four cupcakes",
+          "child counting"
+        ],
+        "picture": "Manu counting four cupcakes on the plate with her finger, big happy eyes, Ravi smiling beside her, bright kitchen",
+        "speaker": "మను",
+        "motion": "Manu touches each cupcake one by one as she counts",
+        "card": "5 - 1 = 4"
+      },
+      {
+        "text": "భలే! అయిదు మైనస్ ఒకటి సమానం నాలుగు! తీసివేయడం చాలా సులభం కదా! మీరు బాగా నేర్చుకున్నారు. అందరం చప్పట్లు కొడదాం!",
+        "visual_keywords": [
+          "children clapping",
+          "happy kids"
+        ],
+        "picture": "Manu and Ravi clapping their hands joyfully near the plate of four cupcakes, big smiles, Mithai sitting happily, sunny kitchen",
+        "speaker": "రవి",
+        "motion": "Manu and Ravi clap hands as Mithai wags her tail",
+        "card": null
+      },
+      {
+        "text": "కానీ అయ్యో! స్నేహితులందరూ ఆడుకోవడానికి వస్తున్నారు. నాలుగు కప్‌కేక్‌లు మాత్రమే సరిపోవు. ఇంకా చాలా కావాలి. మను, రవి ఆలోచించారు. ఏం చేద్దాం?",
+        "visual_keywords": [
+          "children thinking",
+          "cupcakes few"
+        ],
+        "picture": "Manu and Ravi looking a little worried, counting on fingers, four cupcakes on plate, sunny kitchen with window showing garden",
+        "speaker": "narrator",
+        "motion": "Manu and Ravi scratch their heads thinking about more cupcakes",
+        "card": null
+      },
+      {
+        "text": "భయపడొద్దు రవి! మనం ధైర్యంగా ఇంకో బ్యాచ్ కొత్త కప్‌కేక్‌లు చేద్దాం! చేతులు కలుపుదాం, కష్టపడదాం! కలిసి చేస్తే అన్నీ తేలికే కదా!",
+        "visual_keywords": [
+          "baking kids",
+          "mixing bowl"
+        ],
+        "picture": "Manu bravely rolling up her sleeves with a determined happy smile, Ravi nodding beside her, mixing bowl and ingredients on kitchen table",
+        "speaker": "మను",
+        "motion": "Manu rolls up sleeves and Ravi grabs a mixing bowl",
+        "card": "ధైర్యంగా - Be Brave"
+      },
+      {
+        "text": "ఇద్దరూ కలిసి పిండిలో పాలు పోశారు, చక్కగా కలిపారు. అచ్చులలో పోశారు, ఓవెన్‌లో పెట్టారు. కొంచెం సేపటికి వేడి వేడి, మంచి వాసనతో కొత్త కప్‌కేక్‌లు తయారయ్యాయి!",
+        "visual_keywords": [
+          "baking cupcakes",
+          "oven tray"
+        ],
+        "picture": "Manu and Ravi together pouring batter into cupcake moulds, a tray of fresh warm cupcakes nearby, steam rising, cheerful sunny kitchen",
+        "speaker": "narrator",
+        "motion": "The two friends pour batter and a tray of fresh cupcakes comes out warm",
+        "card": null
+      },
+      {
+        "text": "చూడు మను! ఇప్పుడు నాలుగు, అయిదు, ఆరు... చాలా కప్‌కేక్‌లు ఉన్నాయి! అన్నీ కలిపితే స్నేహితులందరికీ సరిపోతాయి! కలపడాన్ని కలుపుట అంటారు!",
+        "visual_keywords": [
+          "adding cupcakes",
+          "counting kids"
+        ],
+        "picture": "Manu counting many cupcakes on a big tray, pointing with her finger, Ravi smiling beside her, colourful cupcakes, sunny kitchen",
+        "speaker": "రవి",
+        "motion": "Ravi and Manu count the many cupcakes together pointing with fingers",
+        "card": "కలుపుట - Adding"
+      },
+      {
+        "text": "చూడు మను! ఇప్పుడు చాలా కప్‌కేక్‌లు ఉన్నాయి! అన్నీ కలిపితే అందరికీ సరిపోతాయి! మనం ధైర్యంగా చేశాం!",
+        "visual_keywords": [
+          "many cupcakes",
+          "proud kids"
+        ],
+        "picture": "Manu and Ravi proudly standing beside a big tray full of many colourful cupcakes, arms raised in joy, Mithai looking up happily, sunny kitchen",
+        "speaker": "రవి",
+        "motion": "Manu and Ravi cheer proudly beside the big tray of cupcakes",
+        "card": "We did it!"
+      },
+      {
+        "text": "ఎండ తోటలో రంగురంగుల పార్టీ మొదలైంది. గాలికి బెలూన్లు ఊగుతున్నాయి. మను, రవి, మిఠాయి స్నేహితులందరినీ ఆహ్వానించారు. అందరూ నవ్వుతూ, గెంతుతూ కప్‌కేక్‌ల చుట్టూ చేరారు. ఎంత సరదాగా ఉందో కదా!",
+        "visual_keywords": [
+          "garden party",
+          "cupcakes"
+        ],
+        "picture": "A sunny colourful garden party with balloons and a table full of cupcakes. Manu in her pink dress and Ravi in his blue shirt welcome smiling friends, Mithai the kitten beside them.",
+        "speaker": "narrator",
+        "motion": "Balloons sway, the children wave happily and gather around the cupcake table.",
+        "card": null
+      },
+      {
+        "text": "రండి స్నేహితులారా! అందరికీ కప్‌కేక్‌లు పంచుదాం! ఒక్కొక్కరికీ ఒక్కొక్కటి ఇద్దాం, ఎవరూ మిగలకూడదు! చూడండి, ఒకటి, రెండు, మూడు కప్‌కేక్‌లు! మీరూ నాతో కలిసి లెక్కపెట్టగలరా?",
+        "visual_keywords": [
+          "sharing cupcakes",
+          "happy children"
+        ],
+        "picture": "Manu happily handing a cupcake to a smiling little friend at the garden table, more cupcakes on a plate, bright daylight.",
+        "speaker": "మను",
+        "motion": "Manu passes a cupcake, her friend beams and takes it gently.",
+        "card": "అందరికీ పంచుదాం"
+      },
+      {
+        "text": "ఈ పెద్ద కప్‌కేక్‌ను ముక్కలుగా చేసి అందరికీ ఇద్దాం! చూడండి, పెద్దది ఇదే, చిన్నది అదే! పెద్దది అందరితో పంచుకుంటే ఇంకా సరదాగా ఉంటుంది! కలపడం అంటే ఎక్కువ అవడం!",
+        "visual_keywords": [
+          "big cupcake",
+          "sharing"
+        ],
+        "picture": "Ravi cutting the giant big cupcake into fair pieces, sharing with two cheerful friends around the sunny table.",
+        "speaker": "రవి",
+        "motion": "Ravi divides the big cupcake, friends clap and reach for their pieces.",
+        "card": null
+      },
+      {
+        "text": "మిఠాయికి కూడా ఒక చిన్న కప్‌కేక్ దొరికింది. అది సంతోషంగా దాని చుట్టూ గెంతింది. అరె! ముక్కుపై మళ్ళీ తెల్లని ఫ్రాస్టింగ్! మను, రవి పకపకా నవ్వారు.",
+        "visual_keywords": [
+          "kitten cupcake",
+          "giggling"
+        ],
+        "picture": "Mithai the kitten happily nibbling a small cupcake, a little frosting on her nose, Manu and Ravi giggling beside her.",
+        "speaker": "narrator",
+        "motion": "Mithai licks the small cupcake, children laugh warmly.",
+        "card": null
+      },
+      {
+        "text": "మియావ్! నాకూ ఒక చిన్న కప్‌కేక్ దొరికింది! చాలా తియ్యగా ఉంది! అందరూ కలిసి పంచుకుంటే ఎంతో ఆనందం! ఎవరైనా నా ముక్కుపై ఫ్రాస్టింగ్ తుడవగలరా, మియావ్?",
+        "visual_keywords": [
+          "happy kitten",
+          "garden"
+        ],
+        "picture": "Close-up of cute Mithai with frosting nose, sitting happily among cupcake crumbs in the sunny garden.",
+        "speaker": "మిఠాయి",
+        "motion": "Mithai's bell jingles as she wags her tail happily.",
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు మను, రవి మనతో మళ్ళీ గుర్తుచేస్తారు. కలపడం అంటే ఎక్కువ అవడం! రెండు కప్‌కేక్‌లు, ఇంకో రెండు కలిపితే నాలుగు! మీరూ నాతో లెక్కపెట్టండి: ఒకటి, రెండు, మూడు, నాలుగు!",
+        "visual_keywords": [
+          "adding cupcakes",
+          "counting"
+        ],
+        "picture": "Manu and Ravi standing together holding a plate, showing two plus two cupcakes, cheerful bright kitchen-garden background.",
+        "speaker": "narrator",
+        "motion": "The two friends point at the cupcakes and count together brightly.",
+        "card": "కలపడం - Adding"
+      },
+      {
+        "text": "తీసివేయడం అంటే తగ్గడం! అయిదు కప్‌కేక్‌లలో ఒకటి తినేస్తే నాలుగు మిగులుతాయి! చూడండి, ఇది పెద్దది, ఇది చిన్నది! పెద్దది, చిన్నది కూడా నేర్చుకున్నాం! ఎంత తెలివైన వాళ్ళం కదా!",
+        "visual_keywords": [
+          "bigger smaller",
+          "cupcakes"
+        ],
+        "picture": "Manu happily pointing to a big cupcake and a small cupcake side by side, Ravi smiling and clapping next to her.",
+        "speaker": "మను",
+        "motion": "Manu points to the big and small cupcakes, Ravi claps along.",
+        "card": "తీసివేయడం - Taking Away"
+      },
+      {
+        "text": "మియావ్! నాకూ ఇప్పుడు లెక్కలు వచ్చేశాయి! పంచుకోవడం ఎంత బాగుంటుందో! పెద్దది, చిన్నది, కలపడం, తీసివేయడం — అన్నీ చాలా సరదాగా ఉన్నాయి! మీకూ నచ్చిందా, స్నేహితులారా?",
+        "visual_keywords": [
+          "kitten jumping",
+          "cupcakes"
+        ],
+        "picture": "Mithai the playful kitten jumping happily beside two cupcakes of different sizes on the sunny garden table, tail up.",
+        "speaker": "మిఠాయి",
+        "motion": "Mithai hops between the big and small cupcakes, her bell ringing.",
+        "card": null
+      },
+      {
+        "text": "కలిసి పంచుకుంటే, లెక్కలు కూడా చాలా సరదాగా ఉంటాయి! ఈరోజు మనం ఎంతో నేర్చుకున్నాం! మళ్ళీ కలుద్దాం, ఇంకో కొత్త కథ చూద్దాం! బై బై స్నేహితులారా!",
+        "visual_keywords": [
+          "waving goodbye",
+          "sunny garden"
+        ],
+        "picture": "Manu, Ravi and Mithai waving goodbye together in the sunny garden full of balloons and cupcakes, all smiling warmly.",
+        "speaker": "రవి",
+        "motion": "The three friends wave goodbye, balloons float up into the bright sky.",
+        "card": "కలిసి పంచుకుందాం!"
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 70,
+    "hook": "కప్‌కేక్‌లతో లెక్కల ఆట ఆడుదామా?",
+    "scenes": [
+      {
+        "text": "మను, రవి ఈరోజు రుచికరమైన కప్‌కేక్‌లు చేస్తారు! రండి, అందరం కలిసి లెక్కపెడదాం!",
+        "card": null,
+        "picture": "A sunny bright kitchen with Manu in her pink dress and white apron standing beside Ravi in his sky-blue t-shirt, both smiling excitedly at a bowl of batter on the table, warm morning light",
+        "motion": "Manu and Ravi bounce happily holding a mixing bowl, batter wobbles",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "kitchen cupcakes",
+          "children baking"
+        ],
+        "photo": null
+      },
+      {
+        "text": "రవీ, మన తోట పార్టీకి చాలా చాలా కప్‌కేక్‌లు కావాలి! ఎంత సరదాగా ఉంటుంది!",
+        "card": null,
+        "picture": "Manu in the bright kitchen, pointing happily toward a window showing a colourful sunny garden outside, her pigtails bouncing, big shiny eyes full of joy",
+        "motion": "Manu points at the window, her yellow bows bounce as she smiles",
+        "speaker": "Manu",
+        "visual_keywords": [
+          "happy girl kitchen",
+          "garden window"
+        ],
+        "photo": null
+      },
+      {
+        "text": "మంచి ఆలోచన మను! కానీ ప్రతిదీ లెక్కపెట్టాలి. ఒకటి, రెండు, మూడు, నాలుగు!",
+        "card": "Count Together!",
+        "picture": "Ravi in his sky-blue t-shirt and orange shorts standing by the kitchen table, counting on his fingers with a big friendly smile, colourful cupcake cups laid out",
+        "motion": "Ravi lifts his fingers one by one as he counts, cheeks rosy",
+        "speaker": "Ravi",
+        "visual_keywords": [
+          "boy counting fingers",
+          "cupcake cups"
+        ],
+        "photo": null
+      },
+      {
+        "text": "అంతలో చిన్న పిల్లి మిఠాయి మెల్లగా లోపలికి వచ్చింది. తన చిన్న గంట గణగణ మోగింది!",
+        "card": null,
+        "picture": "Mithai the tiny fluffy orange kitten with white paws and blue bell collar peeking around the kitchen door, big round green eyes curious, Manu and Ravi smiling at her",
+        "motion": "Mithai pads in softly, her little bell jingles as she looks up",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "orange kitten",
+          "curious cat"
+        ],
+        "photo": null
+      },
+      {
+        "text": "మియావ్! నేను కూడా ఆడతాను! నాకు లెక్కలంటే చాలా ఇష్టం!",
+        "card": null,
+        "picture": "Mithai the orange kitten sitting on the sunny kitchen floor looking up with big round green eyes, tail curled, Manu and Ravi giggling beside the table",
+        "motion": "Mithai tilts her head and swishes her tail, the little bell rings",
+        "speaker": "Mithai",
+        "visual_keywords": [
+          "orange kitten",
+          "happy kitchen"
+        ],
+        "photo": null
+      },
+      {
+        "text": "అయ్యో! మిఠాయి ఒక కప్‌కేక్‌ను తన పావుతో లాగేసింది, ముక్కు మీద క్రీమ్ అంటింది! ఇప్పుడు ఏం జరుగుతుంది? మొత్తం కథ మా ఛానెల్‌లో చూడండి!",
+        "card": null,
+        "picture": "Mithai the orange kitten tiptoeing to a plate of colourful cupcakes on a kitchen table, pulling one cupcake with her white paw, white frosting on her nose, big green eyes, sunny kitchen",
+        "motion": "Mithai sneakily pulls a cupcake and frosting smears on her nose",
+        "speaker": "narrator",
+        "visual_keywords": [
+          "kitten cupcake",
+          "frosting nose"
+        ],
+        "photo": null
+      }
+    ],
+    "caption": "మను, రవి, మిఠాయితో కలిసి కప్‌కేక్‌లు చేస్తూ లెక్కలు నేర్చుకోండి. పిల్లలకు కలపడం, తీసివేయడం సరదాగా నేర్పే కథ.",
+    "hashtags": [
+      "littlemindstelugu",
+      "telugukids",
+      "countingfun",
+      "cupcakes",
+      "kidslearning",
+      "telugustories",
+      "mathforkids",
+      "kindnessmatters"
+    ]
+  },
+  "moreShorts": [],
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 9
+}
