@@ -29,9 +29,9 @@ on:
         options: [default, English, Telugu]
         default: default
       format:
-        description: "Kids channel: song or story for this run (default = the channel's setting)"
+        description: "Kids channel: song, rhyme or story for this run (default = the channel's setting)"
         type: choice
-        options: [default, song, story]
+        options: [default, song, rhyme, story]
         default: default
       auto:
         description: "Post it automatically, like the daily run (counts as today's daily video, so a late daily run skips)"
