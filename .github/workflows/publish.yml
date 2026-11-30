@@ -1,7 +1,10 @@
 name: Publish videos
 
-# Posts the videos from a "Generate script" run to YouTube, Facebook and Instagram.
-# Watch the "videos" download from that run first, then click "Run workflow" here.
+# Posts a finished run's videos. Two ways:
+# - "Run workflow" now (choose the run and where to post).
+# - The post queue: a file in publish-queue/ says which run to post, when (India time) and optionally better
+#   titles/descriptions/keywords. A check every 30 minutes posts it once its time has come (late GitHub timers
+#   just post it at the next check), then removes the file. Nothing is ever posted twice.
 on:
   workflow_dispatch:
     inputs:
@@ -14,9 +17,11 @@ on:
         type: choice
         options: [all, facebook and instagram, youtube]
         default: all
+  schedule:
+    - cron: "17,47 * * * *"   # post-queue check
 
 permissions:
-  contents: write      # saves state/published.json so nothing is posted twice
+  contents: write      # saves state/published.json so nothing is posted twice, and empties the queue
   actions: read        # downloads the videos from the other run
 
 concurrency:
@@ -29,38 +34,86 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      - name: Choose what to post
+        id: q
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN_INPUT: ${{ inputs.run_id }}
+          PLATFORMS: ${{ inputs.platforms }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            RUN="$RUN_INPUT"
+            [ -z "$RUN" ] && RUN=$(gh run list --workflow script.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+            echo "run=$RUN" >> "$GITHUB_OUTPUT"
+            echo "platforms=$PLATFORMS" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Queue: the earliest item whose time has come.
+          node -e '
+            const fs = require("fs");
+            const dir = "publish-queue";
+            const items = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => ({ f: dir + "/" + f, ...JSON.parse(fs.readFileSync(dir + "/" + f, "utf8")) })) : [];
+            const due = items.filter((x) => Date.parse(x.at) <= Date.now()).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+            const out = process.env.GITHUB_OUTPUT;
+            if (!due) { console.log(`Nothing due (${items.length} waiting).`); fs.appendFileSync(out, "skip=true\n"); process.exit(0); }
+            console.log(`Posting ${due.f} (due ${due.at})`);
+            fs.appendFileSync(out, `run=${due.run_id}\nplatforms=${due.platforms || "all"}\nfile=${due.f}\n`);
+          '
+
       - uses: actions/setup-node@v4
+        if: steps.q.outputs.skip != 'true'
         with:
           node-version: 20
       - run: npm install
+        if: steps.q.outputs.skip != 'true'
       - name: Install ffmpeg (makes the Instagram-format copy)
+        if: steps.q.outputs.skip != 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Download the videos
+        if: steps.q.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN: ${{ steps.q.outputs.run }}
         run: |
-          RUN="${{ inputs.run_id }}"
-          if [ -z "$RUN" ]; then
-            RUN=$(gh run list --workflow script.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
-          fi
           echo "Using run $RUN"
           gh run download "$RUN" -n videos -D downloaded
 
+      - name: Better titles, descriptions and keywords from the queue file
+        if: steps.q.outputs.file != ''
+        env:
+          QUEUE_FILE: ${{ steps.q.outputs.file }}
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const o = JSON.parse(fs.readFileSync(process.env.QUEUE_FILE, "utf8")).override || {};
+            const find = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? find(path.join(d, e.name)) : e.name === "publish.json" ? [path.join(d, e.name)] : []);
+            for (const f of find("downloaded")) {
+              const m = JSON.parse(fs.readFileSync(f, "utf8"));
+              for (const k of ["title", "description", "tags"]) if (o[k]) m[k] = o[k];
+              for (const [key, s] of Object.entries(o.shorts || {})) if (m.shorts[key]) Object.assign(m.shorts[key], s);
+              fs.writeFileSync(f, JSON.stringify(m, null, 2));
+              console.log(`Updated ${f}: ${m.title}`);
+            }
+          '
+
       - name: Pick channel (from the videos)
         id: ch
+        if: steps.q.outputs.skip != 'true'
         run: npx tsx src/channels.ts pick
         env:
           MANIFEST_DIR: downloaded
 
       - name: Publish
         id: pub
+        if: steps.q.outputs.skip != 'true'
         continue-on-error: true
         run: npm run publish -- --dir=downloaded ${ONLY:+"--only=$ONLY"}
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
-          ONLY: ${{ inputs.platforms == 'facebook and instagram' && 'facebook,instagram' || inputs.platforms == 'youtube' && 'youtube' || '' }}
-          # This channel's own accounts (secrets named <prefix>YT_REFRESH_TOKEN etc.). Only the OAuth client may be shared.
+          ONLY: ${{ steps.q.outputs.platforms == 'facebook and instagram' && 'facebook,instagram' || steps.q.outputs.platforms == 'youtube' && 'youtube' || '' }}
           YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets[format('{0}YT_REFRESH_TOKEN', steps.ch.outputs.prefix)] }}
@@ -68,11 +121,26 @@ jobs:
           FB_PAGE_ID: ${{ secrets[format('{0}FB_PAGE_ID', steps.ch.outputs.prefix)] }}
           IG_USER_ID: ${{ secrets[format('{0}IG_USER_ID', steps.ch.outputs.prefix)] }}
 
-      - name: Save state
-        if: always()
+      - name: Save state (and take a posted item off the queue)
+        if: always() && steps.q.outputs.skip != 'true'
+        env:
+          QUEUE_FILE: ${{ steps.q.outputs.file }}
+          POSTED: ${{ steps.pub.outcome }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A queue item is removed once posting ran without failures. Failed parts are retried at the next checks,
+          # at most 3 tries in all (e.g. one platform that keeps refusing), then the item is removed anyway.
+          if [ -n "$QUEUE_FILE" ]; then
+            if [ "$POSTED" = "success" ]; then git rm -q "$QUEUE_FILE"
+            else node -e '
+              const fs = require("fs"), f = process.env.QUEUE_FILE, x = JSON.parse(fs.readFileSync(f, "utf8"));
+              x.tries = (x.tries || 0) + 1;
+              if (x.tries >= 3) { fs.unlinkSync(f); console.log("3 tries done, removed from the queue"); }
+              else fs.writeFileSync(f, JSON.stringify(x, null, 2) + "\n");'
+              git add -A publish-queue
+            fi
+          fi
           git add -A state
           git diff --cached --quiet || (git commit -m "Record published videos" && git pull --rebase -X theirs -q && git push)
 
