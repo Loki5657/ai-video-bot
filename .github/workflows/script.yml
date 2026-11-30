@@ -1,6 +1,6 @@
 name: Generate script
 # Shown in the run list (and in the Studio app): which channel and subject.
-run-name: "${{ inputs.channel || github.event.schedule }} | ${{ inputs.query || 'daily topic' }}${{ inputs.make == 'script only' && ' | script only' || '' }}${{ inputs.auto && ' | auto' || '' }}"
+run-name: "${{ inputs.channel || github.event.schedule }} | ${{ inputs.query || 'daily topic' }}${{ inputs.make == 'script only' && ' | script only' || '' }}${{ (inputs.format && inputs.format != 'default') && format(' | {0}', inputs.format) || '' }}${{ inputs.auto && ' | auto' || '' }}"
 
 on:
   workflow_dispatch:             # the "Run workflow" button
@@ -42,7 +42,9 @@ on:
   # BEGIN schedules
   schedule:
     - cron: "13 1 * * *"   # farm
-    - cron: "43 3 * * *"   # kids
+    - cron: "43 2 * * *"   # kids song
+    - cron: "43 6 * * *"   # kids rhyme
+    - cron: "43 11 * * *"   # kids story
   # END schedules
 
 permissions:
@@ -69,13 +71,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          CH=$(node -e 'const fs=require("fs");const s=process.env.SCHEDULE.trim();for(const f of fs.readdirSync("config/channels")){const c=JSON.parse(fs.readFileSync("config/channels/"+f,"utf8"));if((c.schedule||"").trim()===s){console.log(f.slice(0,-5));break}}')
+          # Which channel (and kind of video) this time belongs to, and the kind's first day if it has one.
+          read -r CH FORMAT FROM <<< "$(node -e 'const fs=require("fs");const s=process.env.SCHEDULE.trim();for(const f of fs.readdirSync("config/channels")){const c=JSON.parse(fs.readFileSync("config/channels/"+f,"utf8"));const x=(c.schedules||[]).find((y)=>y.cron.trim()===s);if(x||(c.schedule||"").trim()===s){console.log(f.slice(0,-5),x?x.format:"-",x&&x.from?x.from:"-");break}}')"
           if [ -z "$CH" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "No channel uses this time any more (it was changed), so this run stops."; exit 0; fi
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          if [ "$FROM" != "-" ] && [[ "$TODAY" < "$FROM" ]]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "$CH $FORMAT starts on $FROM, so this run stops."; exit 0; fi
+          [ "$FORMAT" = "-" ] && FORMAT=""
           SINCE=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
           N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow script.yml --created ">=$SINCE" --limit 60 \
             --json databaseId,displayTitle,conclusion \
             -q "[.[] | select(.databaseId != ${{ github.run_id }})
-                     | select((.displayTitle | startswith(\"$SCHEDULE |\")) or ((\"$CH\" != \"\") and (.displayTitle | startswith(\"$CH |\")) and (.displayTitle | endswith(\"| auto\"))))
+                     | select((.displayTitle | startswith(\"$SCHEDULE |\")) or ((\"$CH\" != \"\") and (.displayTitle | startswith(\"$CH |\")) and (.displayTitle | endswith(\"| auto\")) and ((\"$FORMAT\" == \"\") or (.displayTitle | endswith(\"| $FORMAT | auto\")))))
                      | select(.conclusion != \"failure\" and .conclusion != \"cancelled\")] | length")
           echo "Channel: ${CH:-?} | daily runs already today (India date): $N"
           if [ "$N" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Today's video for this channel was already made, so this late run stops here."; fi
@@ -114,7 +120,7 @@ jobs:
           QUERY: ${{ inputs.query }}
           MINUTES: ${{ inputs.minutes }}
           LANGUAGE: ${{ inputs.language }}
-          FORMAT: ${{ inputs.format != 'default' && inputs.format || '' }}
+          FORMAT: ${{ (inputs.format && inputs.format != 'default') && inputs.format || steps.ch.outputs.format }}
           # "claude" = your Claude subscription via CLAUDE_CODE_OAUTH_TOKEN; "gemini" = Gemini API
           LLM_PROVIDER: claude
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

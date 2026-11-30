@@ -99,4 +99,5 @@ export interface PublishManifest {
   thumbnail?: string;
   shorts: Record<string, { file: string; hook: string; title?: string; caption: string }>;
   products?: string[]; // Amazon search terms for affiliate links (see src/publish/affiliate.ts)
+  format?: string; // kids: "song", "rhyme" or "story" (decides which get a YouTube Short: publish.youtube.shortsFor)
 }

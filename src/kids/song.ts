@@ -40,8 +40,8 @@ export type SongPlan = z.infer<typeof SongPlanSchema>;
 /** One part of the song as sent to the music AI: its name, length and lyric lines (none = instrumental). */
 export interface SongSection { name: string; kind: string; duration_ms: number; lines: string[] }
 
-const system = (s: Settings) => `You write ORIGINAL sing-along learning songs for "${s.channelName}", a YouTube channel for children aged 2 to 6.
-Lyrics, title, description, tags, hook and caption are in ${s.songs.language}; picture, motion, art_style and character looks are in English.
+const system = (s: Settings, language: string) => `You write ORIGINAL sing-along learning songs and nursery rhymes for "${s.channelName}", a YouTube channel for children aged 2 to 6.
+Lyrics, description, hook and caption are in ${language}${language === "English" ? "" : ` (${language} script, simple words small children use at home; an English learning word may follow its ${language} word, e.g. "ఏనుగు - Elephant")`}; picture, motion, art_style and character looks are in English.
 Rules:
 - 100% original words. Never reuse or adapt lyrics of existing songs or nursery rhymes, never name real singers, bands, songs,
   albums, films, cartoon or brand characters, and no real or famous people.
@@ -56,26 +56,40 @@ Rules:
 - motion: what moves if the picture is animated, in one short, simple sentence (small movements: wave, nod, hop, sway).
 ${VARIETY_RULES}`;
 
-export async function makeKidsSong(settings: Settings, o: { date: string; dryRun: boolean; query?: string }): Promise<number> {
-  const s = settings.songs;
+export async function makeKidsSong(settings: Settings, o: { date: string; dryRun: boolean; query?: string; format?: "song" | "rhyme" }): Promise<number> {
+  const rhyme = o.format === "rhyme";
+  // A song: English learning song, ~2 min, YouTube video + chorus Short. A rhyme: short sung nursery rhyme in the
+  // channel's language, ~1 min, a vertical Short only.
+  const s = rhyme
+    ? { ...settings.songs, language: settings.songs.rhymeLanguage, seconds: settings.songs.rhymeSeconds, topics: settings.songs.rhymeTopics, sound: settings.songs.rhymeSound }
+    : settings.songs;
+  const sys = system(settings, s.language);
   const day = Math.floor(Date.now() / 86_400_000);
-  const topic = o.query?.trim() || (s.topics.length ? s.topics[day % s.topics.length] : "a fun learning song");
+  const topic = o.query?.trim() || (s.topics.length ? s.topics[day % s.topics.length] : rhyme ? "a happy nursery rhyme" : "a fun learning song");
   const before = recentlyCovered(3650).slice(-60);
-  console.log(`\n== ${o.date} | channel: ${settings.channel} (kids song) | topic: ${topic}${o.dryRun ? " | DRY RUN" : ""}`);
+  console.log(`\n== ${o.date} | channel: ${settings.channel} (kids ${rhyme ? "rhyme" : "song"}) | topic: ${topic}${o.dryRun ? " | DRY RUN" : ""}`);
 
-  console.log("1/3 Writing the song...");
-  let plan = await geminiJson(`Write a sing-along learning song about: ${topic}.
+  console.log(`1/3 Writing the ${rhyme ? "rhyme" : "song"}...`);
+  const structure = rhyme
+    ? `Structure (about ${s.seconds} seconds when sung, a SHORT nursery rhyme): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines),
+Chorus (same 4 lines). Lines of 3-6 words with a strong bouncy beat that small children can clap to and repeat.`
+    : `Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
+Verse 3 or Bridge (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).`;
+  const titleRule = rhyme
+    ? `title: max 70 characters: start with "Telugu Rhymes for Kids" (or the rhyme's English search words), then " | " and the rhyme's
+catchy first line in ${s.language}. No emojis.`
+    : `title: max 70 characters, made to be found: start with what parents search ("Colors Song for Kids", "Numbers 1 to 10 Song",
+"Brush Your Teeth Song"), then " | " and a catchy part, e.g. "Learn & Sing Along". No emojis.`;
+  let plan = await geminiJson(`Write ${rhyme ? `an original sung nursery rhyme in ${s.language}` : "a sing-along learning song"} about: ${topic}.
 It must be different from these earlier videos (new angle, NEW characters, new words, and other things shown than they did):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
-Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
-Verse 3 or Bridge (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).
+${structure}
 Every chorus repeats exactly the same 4 lines and the same pictures.
-title: max 70 characters, made to be found: start with what parents search ("Colors Song for Kids", "Numbers 1 to 10 Song",
-"Brush Your Teeth Song"), then " | " and a catchy part, e.g. "Learn & Sing Along". No emojis.
+${titleRule}
 description: 2-3 friendly sentences for parents (what the child learns), then one line listing the learning words.
 tags: up to 12 search phrases parents use. characters: 1-3 of our own cute recurring-style characters (kids or animals),
 each with name, name_en and a detailed fixed look so every picture draws them the same.
-art_style: exactly this (today's look, every video has its own): "${styleFor("song")}".
+art_style: exactly this (today's look, every video has its own): "${styleFor(rhyme ? "rhyme" : "song")}".
 theme: on-screen lyric look: a playful bold font from ${fontChoices(s.language)}; bright colours with strong contrast.
 thumbnail: picture = the characters in a big joyful close-up doing the song's main thing; text = 2-4 BIG words (e.g. "Colors Song!").
 intro_picture: the opening picture (characters waving hello in the song's setting).
@@ -85,7 +99,7 @@ Return JSON: {"title":"...","summary":"one line: what the song teaches and how",
 "characters":[{"name":"...","name_en":"...","look":"..."}],"thumbnail":{"picture":"...","text":"..."},"intro_picture":"...",
 "objects":["the main things shown, e.g. fire truck, whale, balloon"],
 "sections":[{"name":"Verse 1","kind":"verse","lines":[{"text":"...","picture":"...","motion":"..."}]}],
-"short":{"hook":"...","caption":"...","hashtags":["..."]}}`, SongPlanSchema, { system: system(settings), temperature: 0.9 });
+"short":{"hook":"...","caption":"...","hashtags":["..."]}}`, SongPlanSchema, { system: sys, temperature: 0.9 });
   console.log(`    "${plan.title}" | ${plan.sections.length} parts, ${plan.sections.reduce((n, x) => n + x.lines.length, 0)} lines`);
 
   console.log("2/3 Safety review for children...");
@@ -104,7 +118,7 @@ Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperatur
 A reviewer found these problems:\n${review.issues.map((i) => `- ${i}`).join("\n")}
 Fix ALL of them, changing as little else as possible (same structure, title, characters and pictures unless a problem is in them).
 Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole song in the same JSON format.`,
-      SongPlanSchema, { system: system(settings), temperature: 0.6 }).catch(() => null);
+      SongPlanSchema, { system: sys, temperature: 0.6 }).catch(() => null);
     if (fixed) {
       plan = fixed;
       review = await reviewOf(plan);
@@ -114,7 +128,7 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
 
 
   // Lengths: a short instrumental intro, then every sung line gets the same time; parts stay within the music AI's limits.
-  const introMs = 5000;
+  const introMs = rhyme ? 3000 : 5000;
   const sung = plan.sections.reduce((n, x) => n + x.lines.length, 0);
   const perLine = Math.min(5000, Math.max(2800, Math.round((s.seconds * 1000 - introMs) / sung)));
   const sections: SongSection[] = [
@@ -136,7 +150,7 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
   const result = {
     channel: settings.channel,
     kind: "kids",
-    format: "song",
+    format: rhyme ? "rhyme" : "song",
     date: o.date,
     topic,
     language: s.language,
@@ -148,7 +162,8 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
     characters: plan.characters,
     thumbnail: plan.thumbnail,
     sources: [] as string[],
-    song: { sound: s.sound, sections, shortSection: chorus, maker: s.maker },
+    // A rhyme is all Short (-1 = the whole song); a song's Short is its first chorus.
+    song: { sound: s.sound, sections, shortSection: rhyme ? -1 : chorus, maker: s.maker },
     long: { wordCount: 0, scenes },
     short: { wordCount: 0, hook: plan.short.hook, title: plan.short.hook, scenes: shortScenes, caption: plan.short.caption, hashtags: plan.short.hashtags },
     shortTranslations: {},

@@ -108,7 +108,10 @@ async function main(): Promise<number> {
   const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k]) => k === lang || (cfg.allShorts && k.startsWith(`${lang}-`)));
   // The video's own language is always posted (a Telugu channel's shorts are Telugu), plus any listed ones.
   const withOwn = (list: string[]) => [...new Set([m.language, ...list])];
-  for (const lang of withOwn(cfg.youtube.shortLanguages)) {
+  // Kids: only some kinds of video get a YouTube Short (YouTube allows ~6 uploads a day for all channels together).
+  const ytShorts = !m.format || cfg.youtube.shortsFor.includes(m.format);
+  if (!ytShorts) console.log(`  - youtube short: skipped (a ${m.format}'s Short goes to Facebook and Instagram only)`);
+  for (const lang of ytShorts ? withOwn(cfg.youtube.shortLanguages) : []) {
     for (const [key, s] of shortsOf(lang)) {
       const name = s.title?.trim() || s.hook;
       const title = `${name.length > 88 ? `${name.slice(0, 85)}...` : name} #Shorts`;

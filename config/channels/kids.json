@@ -2,7 +2,7 @@
   "channelName": "Little Minds Telugu English",
   "kind": "kids",
   "language": "Telugu",
-  "schedule": "43 3 * * *",
+  "schedule": "",
   "secretPrefix": "KIDS_",
   "longWords": {
     "min": 850,
@@ -114,7 +114,13 @@
       "youtube",
       "facebook",
       "instagram"
-    ]
+    ],
+    "youtube": {
+      "shortsFor": [
+        "song",
+        "rhyme"
+      ]
+    }
   },
   "styleGuide": "Channel: Little Minds Telugu English, a bilingual learning channel: kids learn alphabets, numbers, math, science and simple physics through stories, songs and little adventures. Language: narrate in simple Telugu, and say each key learning word ALSO in English right after it (e.g. ఆపిల్ - Apple, మూడు - Three, అయస్కాంతం - Magnet), so children learn both. Repeat the key words 2-3 times; end with a quick recap of what we learned. Heroes: a small group of friendly cartoon kids (and sometimes a pet), curious and kind, who discover things together. Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, colourful classroom, home, garden, village or park settings. Fun sounds (splash, zoom, ding-dong), counting and repetition. Every character, story and line is our own.",
   "cast": [],
@@ -153,6 +159,43 @@
       "dinosaurs song",
       "birds song"
     ],
-    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along"
-  }
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "rhymeTopics": [
+      "elephant (ఏనుగు) rhyme",
+      "parrot (చిలుక) rhyme",
+      "moon and stars lullaby rhyme (చందమామ)",
+      "rain (వాన) rhyme",
+      "cow and calf (ఆవు దూడ) rhyme",
+      "train (రైలు) rhyme",
+      "peacock (నెమలి) dance rhyme",
+      "monkey (కోతి) rhyme",
+      "butterfly (సీతాకోకచిలుక) rhyme",
+      "fish in the pond (చేప) rhyme",
+      "rooster wake-up morning rhyme (కోడి)",
+      "kite festival (గాలిపటం) rhyme",
+      "mango tree (మామిడి చెట్టు) rhyme",
+      "little ant (చీమ) rhyme",
+      "rabbit (కుందేలు) rhyme",
+      "bath time (స్నానం) rhyme",
+      "going to school (బడి) rhyme",
+      "colours (రంగులు) rhyme",
+      "counting one to five (ఒకటి రెండు) rhyme",
+      "grandma and grandpa (అమ్మమ్మ తాతయ్య) rhyme"
+    ]
+  },
+  "schedules": [
+    {
+      "cron": "43 2 * * *",
+      "format": "song"
+    },
+    {
+      "cron": "43 6 * * *",
+      "format": "rhyme",
+      "from": "2026-12-02"
+    },
+    {
+      "cron": "43 11 * * *",
+      "format": "story"
+    }
+  ]
 }

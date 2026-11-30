@@ -21,6 +21,11 @@ const SettingsSchema = z.object({
     language: z.string().default("English"),
     seconds: z.number().min(30).max(300).default(120), // full song length; the Short is cut from its chorus
     maker: z.enum(["ace-step", "elevenlabs"]).default("ace-step"), // ACE-Step on Replicate (~$0.13/song) or ElevenLabs (paid plan)
+    // Rhymes: short sung nursery rhymes (a vertical Short only), in the channel's own language.
+    rhymeLanguage: z.string().default("Telugu"),
+    rhymeSeconds: z.number().min(20).max(90).default(55),
+    rhymeTopics: z.array(z.string()).default([]),
+    rhymeSound: z.string().default("cheerful Indian children's nursery rhyme, sweet clear female vocal, light tabla, flute and bells, bouncy simple melody, 100 BPM, sing-along"),
     topics: z.array(z.string()).default([]),           // rotated one per day
     sound: z.string().default("happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along"),
   }).default({}),
@@ -28,6 +33,8 @@ const SettingsSchema = z.object({
   shortsPerVideo: z.number().int().min(1).max(3).default(1),
   // Daily run time as a GitHub cron in UTC (e.g. "30 0 * * *" = 06:00 IST); "" = only when you start it.
   schedule: z.string().default(""),
+  // Kids: several daily videos of different kinds, each at its own time (UTC cron); "from" = first day (India date).
+  schedules: z.array(z.object({ cron: z.string(), format: z.enum(["song", "rhyme", "story"]), from: z.string().optional() })).default([]),
   // Its accounts' GitHub secrets start with this, e.g. "KIDS_" -> KIDS_YT_REFRESH_TOKEN, KIDS_FB_PAGE_ID.
   // The news channel uses "" (the original YT_REFRESH_TOKEN, FB_PAGE_ID ...).
   secretPrefix: z.string().regex(/^([A-Z0-9]+_)?$/).default(""),
@@ -104,6 +111,8 @@ const SettingsSchema = z.object({
         .object({
           uploadLong: z.boolean().default(true),
           shortLanguages: z.array(z.string()).default([]),
+          // Kids: which kinds of video also get a YouTube Short (the others' Shorts go to Facebook/Instagram only).
+          shortsFor: z.array(z.string()).default(["song", "rhyme", "story"]),
           privacy: z.enum(["public", "unlisted", "private"]).default("public"),
         })
         .default({}),

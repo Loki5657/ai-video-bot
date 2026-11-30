@@ -57,7 +57,7 @@ async function channels() {
     const s = loadSettings(id);
     const has = (n: string) => secrets.has(`${s.secretPrefix}${n}`);
     return {
-      id, name: s.channelName, kind: s.kind, language: s.language, time: fromCron(s.schedule), schedule: s.schedule,
+      id, name: s.channelName, kind: s.kind, language: s.language, time: fromCron(s.schedule || s.schedules[0]?.cron || ""), schedule: s.schedule,
       autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links,
       accounts: { youtube: has("YT_REFRESH_TOKEN"), facebook: has("FB_PAGE_ID"), instagram: has("IG_USER_ID") },
       setup: id === "news" ? "" : ` -- --channel=${id}`,
@@ -75,12 +75,16 @@ async function saveChannel(b: { id: string; name?: string; time?: string; autoPu
   if (typeof b.autoPublish === "boolean") cfg.publish = { ...(cfg.publish ?? {}), autoPublish: b.autoPublish };
 
   // Two channels cannot share a time: a scheduled run finds its channel by the time it fired.
-  const others = listChannels().filter((c) => c !== b.id).map((c) => loadSettings(c).schedule).filter(Boolean);
+  const timesOf = (c: string) => { const st = loadSettings(c); return [st.schedule, ...st.schedules.map((x) => x.cron)].filter(Boolean); };
+  const others = [...listChannels().filter((c) => c !== b.id).flatMap(timesOf), ...loadSettings(b.id).schedules.map((x) => x.cron)];
   if (cfg.schedule && others.includes(cfg.schedule as string)) throw new Error("Another channel already runs at that time; pick a different minute.");
   writeFileSync(file, JSON.stringify(cfg, null, 2) + "\n");
 
-  const lines = listChannels().map((c) => [c, loadSettings(c).schedule] as const).filter(([, s]) => s)
-    .map(([c, s]) => `    - cron: "${s}"   # ${c}`);
+  // Every channel's daily time, plus each kind of video with its own time (kids: song, rhyme, story).
+  const lines = listChannels().flatMap((c) => {
+    const st = loadSettings(c);
+    return [...(st.schedule ? [`    - cron: "${st.schedule}"   # ${c}`] : []), ...st.schedules.map((x) => `    - cron: "${x.cron}"   # ${c} ${x.format}`)];
+  });
   const yml = readFileSync(WORKFLOW, "utf8");
   const block = lines.length ? `  schedule:\n${lines.join("\n")}\n` : "  # (no channel has a daily time)\n";
   const next = yml.replace(/(  # BEGIN schedules[^\n]*\n)[\s\S]*?(  # END schedules)/, `$1${block}$2`);

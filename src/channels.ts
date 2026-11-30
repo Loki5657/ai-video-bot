@@ -19,14 +19,20 @@ if (cmd === "pick") {
   const schedule = process.env.SCHEDULE?.trim();
   const fromScript = process.env.SCRIPT_FILE && existsSync(process.env.SCRIPT_FILE)
     ? (JSON.parse(readFileSync(process.env.SCRIPT_FILE, "utf8")) as { channel?: string }).channel ?? "news" : undefined;
+  // A daily time belongs to a channel (its "schedule") or to one kind of video of it ("schedules": song/rhyme/story).
+  const bySchedule = schedule ? listChannels().find((c) => {
+    const st = loadSettings(c);
+    return st.schedule.trim() === schedule || st.schedules.some((x) => x.cron.trim() === schedule);
+  }) : undefined;
   const id = process.env.CHANNEL_INPUT?.trim() || fromScript
     || (process.env.MANIFEST_DIR ? fromManifest(process.env.MANIFEST_DIR) : undefined)
-    || (schedule ? listChannels().find((c) => loadSettings(c).schedule.trim() === schedule) : undefined)
+    || bySchedule
     || "news";
   const s = loadSettings(id);
-  const lines = `id=${id}\nprefix=${s.secretPrefix}\nkind=${s.kind}\n`;
+  const format = schedule ? s.schedules.find((x) => x.cron.trim() === schedule)?.format ?? "" : "";
+  const lines = `id=${id}\nprefix=${s.secretPrefix}\nkind=${s.kind}\nformat=${format}\n`;
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, lines);
-  console.log(`Channel: ${id} (${s.channelName}, ${s.kind})`);
+  console.log(`Channel: ${id} (${s.channelName}, ${s.kind})${format ? ` | ${format}` : ""}`);
 } else if (cmd === "list") {
   console.log(JSON.stringify(listChannels().map((id) => {
     const s = loadSettings(id);

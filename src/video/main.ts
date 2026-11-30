@@ -354,6 +354,7 @@ async function main(): Promise<number> {
     channel: settings.channel,
     date, title: script.title, description: script.description, tags: script.tags, language: script.language, shorts: {},
     products: script.products ?? [],
+    format: script.format ?? (script.kind === "kids" ? "story" : undefined),
   };
   const photoDir = join(workDir, "photos");
   const places = storyPlaces([...script.long.scenes, ...script.short.scenes]);
@@ -406,11 +407,12 @@ async function main(): Promise<number> {
     const ws = Math.max(0, (firstLine(c) ?? 0) - 0.4);
     let we = nextStart(c);
     if (we - ws < 25) we = nextStart(script.song.sections.findIndex((_, j) => j > c && firstLine(j) !== undefined));
-    song = { file, times, short: [ws, Math.min(we, ws + 58, end)] };
+    // A rhyme is a Short from start to end.
+    song = { file, times, short: script.song.shortSection < 0 ? [0, end] : [ws, Math.min(we, ws + 58, end)] };
   }
 
   // 1. YouTube long video + thumbnail
-  if (shortsOnly) console.log("1/3 YouTube video: skipped (--shorts-only)");
+  if (shortsOnly || script.format === "rhyme") console.log(`1/3 YouTube video: skipped (${script.format === "rhyme" ? "a rhyme is a Short only" : "--shorts-only"})`);
   else {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
