@@ -15,6 +15,7 @@ import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
 import { speak, type Voice } from "./tts";
 import { lineTimes, makeSong, type SongMaker, type SongSection } from "./song";
+import { findBroken, qcAvailable } from "./qc";
 
 // Phase 2: turns out/DATE/script.json into a YouTube video, a thumbnail and one short per language.
 // --mock: no API calls (tone instead of voice, plain background instead of footage) to test rendering.
@@ -59,6 +60,51 @@ interface Storybook {
   artStyle: string;
   characters: { name: string; name_en?: string | null; look: string }[];
   seed: number;
+  /** Picture description -> its checked visual (made before rendering by prepareKidsVisuals); null = none usable. */
+  prepared?: Map<string, Visual | null>;
+}
+
+/**
+ * Kids: draws every picture first and has each one LOOKED AT (src/video/qc.ts); broken ones are drawn again (up to
+ * 2 more tries). Then the chosen scenes are animated (opening scenes first, preferring pictures with one character,
+ * which animate cleanly) and each clip is checked too; a broken clip falls back to its picture.
+ */
+async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: string): Promise<void> {
+  const prompts = [...new Set(scenes.map((s) => s.picture?.trim()).filter(Boolean) as string[])];
+  const motionOf = new Map(scenes.filter((s) => s.picture).map((s) => [s.picture!.trim(), s.motion || s.picture!]));
+  const files = new Map<string, string | null>();
+  const draw = (p: string, round: number) => book.ai.draw(picturePrompt(p, book.artStyle, book.characters), book.seed + round * 7919, 1280, 720);
+  for (const p of prompts) files.set(p, await draw(p, 0));
+  console.log(`    pictures: ${[...files.values()].filter(Boolean).length}/${prompts.length} drawn${qcAvailable() ? ", checking each one..." : " (picture check off: no Claude token)"}`);
+  let toCheck = prompts.filter((p) => files.get(p));
+  for (let round = 1; round <= 3 && toCheck.length; round++) {
+    const bad = await findBroken(toCheck.map((p) => ({ file: files.get(p)!, expect: p })), workDir);
+    if (!bad.size) break;
+    const again = [...bad.keys()].map((i) => toCheck[i]);
+    console.log(`    check ${round}: ${bad.size} picture(s) redrawn: ${[...bad.values()].map((w) => w.slice(0, 60)).join(" | ")}`);
+    if (round === 3) { again.forEach((p) => files.set(p, null)); break; }
+    for (const p of again) files.set(p, await draw(p, round));
+    toCheck = again.filter((p) => files.get(p));
+  }
+  // Animation: opening scenes first, single-character pictures before group pictures.
+  const names = book.characters.map((c) => (c.name_en || c.name).toLowerCase().split(" ")[0]);
+  const count = (p: string) => names.filter((n) => p.toLowerCase().includes(n)).length;
+  const order = prompts.map((p, i) => ({ p, i })).filter(({ p }) => files.get(p))
+    .sort((a, b) => Number(count(a.p) > 1) - Number(count(b.p) > 1) || a.i - b.i);
+  const clips = new Map<string, string>();
+  for (const { p } of order) {
+    if (!book.animator.enabled) break;
+    const clip = await book.animator.animate(files.get(p)!, motionOf.get(p) ?? p);
+    if (clip) clips.set(p, clip);
+  }
+  const animated = [...clips.keys()];
+  const badClips = await findBroken(animated.map((p) => ({ file: clips.get(p)!, expect: p, clip: true })), workDir);
+  for (const [i, why] of badClips) { clips.delete(animated[i]); console.log(`    clip dropped (picture used instead): ${why.slice(0, 80)}`); }
+  book.prepared = new Map(prompts.map((p) => {
+    const clip = clips.get(p), img = files.get(p);
+    return [p, clip ? { kind: "video", file: clip } : img ? { kind: "image", file: img } : null] as [string, Visual | null];
+  }));
+  console.log(`    visuals ready: ${clips.size} animated, ${[...book.prepared.values()].filter((v) => v?.kind === "image").length} pictures, ${[...book.prepared.values()].filter((v) => !v).length} missing`);
 }
 
 type Layout = Omit<CaptionStyle, "font">;
@@ -81,6 +127,11 @@ function voiceFor(settings: Settings, language: string): Voice {
  */
 async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number,
   before: (Visual | null)[], book?: Storybook, size?: { width: number; height: number }): Promise<Visual | null> {
+  if (book?.prepared && scene.picture && book.prepared.has(scene.picture.trim())) {
+    const v = book.prepared.get(scene.picture.trim());
+    if (v) return v;
+    return [...before].reverse().find((x) => x?.kind === "image") ?? null; // its picture failed every check
+  }
   if (book && scene.picture) {
     // Always landscape: Shorts reuse the long video's pictures (same prompt = cached file), shown over a blurred copy.
     const img = await book.ai.draw(picturePrompt(scene.picture, book.artStyle, book.characters), book.seed, 1280, 720);
@@ -321,13 +372,19 @@ async function main(): Promise<number> {
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
+  if (book && !mock) {
+    console.log("    Preparing and checking the pictures...");
+    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir);
+  }
+
   // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].
   let song: { file: string; times: number[]; short: [number, number] } | undefined;
   if (script.song && book) {
     console.log("    Making the song...");
     const maker = script.song.maker ?? "ace-step";
     const file = await makeSong({ sections: script.song.sections, sound: script.song.sound, out: join(workDir, "song.mp3"), mock, maker });
-    const lines = await lineTimes({ song: file, sections: script.song.sections, mock, fixed: maker === "elevenlabs" });
+    const lang = ({ English: "en", Telugu: "te", Hindi: "hi", Tamil: "ta" } as Record<string, string>)[script.language] ?? "en";
+    const lines = await lineTimes({ song: file, sections: script.song.sections, mock, fixed: maker === "elevenlabs", language: lang });
     const scenes = script.long.scenes as (Scene & { section?: number; line?: number })[];
     const times = scenes.map((sc) => sc.line === undefined || sc.line < 0 ? 0
       : lines.find((l) => l.section === sc.section && l.line === sc.line)?.start ?? 0);

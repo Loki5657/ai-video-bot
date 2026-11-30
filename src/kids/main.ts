@@ -7,6 +7,7 @@ import { markSeen, recentlyCovered } from "../state";
 import { SafetySchema, SceneSchema } from "../types";
 import { countWords } from "../script/write";
 import { fontChoices, ThemeSchema } from "../video/themes";
+import { styleFor, VARIETY_RULES } from "./style";
 
 // Kids channel: an original story, rhyme or poem for children aged 3-7, told as a storybook video
 // (an AI picture per scene, with movement). Each one must be different from everything made before.
@@ -59,7 +60,10 @@ Rules:
 - Tell it like a cartoon episode: mix narrator scenes with dialogue scenes. speaker = "narrator", or a character's name when that
   character says the line in first person (1-2 short, lively sentences, no "he said"). Every character speaks at least twice.
 - motion (every scene): what moves if the picture is animated, in one short sentence (e.g. "the four friends dig in the sand and laugh, waves roll in").
-- card (optional, max 5 words): big friendly on-screen text, e.g. the moral, a number being counted, or the rhyme's chorus line. Use in about 1 scene in 3.`;
+- card (optional, max 5 words): big friendly on-screen text, e.g. the moral, a number being counted, or the rhyme's chorus line. Use in about 1 scene in 3.
+- Think like a 4-year-old watching: fun sound words (boing! splash! yay!), questions to the viewer ("Can you count with me?"),
+  repeat the learning word 2-3 times, a small surprise or silly moment in every chapter.
+${VARIETY_RULES}`;
 
 export async function makeKidsScript(settings: Settings, o: { date: string; dryRun: boolean; query?: string; minutes?: number }): Promise<number> {
   const day = Math.floor(Date.now() / 86_400_000);
@@ -86,7 +90,7 @@ ${idea
     ? `Follow this idea exactly: keep its characters, its place and what happens in it. Do not change the plot. Earlier videos, only so you can word it freshly (still follow the idea even if it matches one of them):`
     : `It must be completely different from these earlier videos (new characters, setting and plot; never a retelling):`}
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
-art_style: one line describing a consistent illustration style for every picture${settings.styleGuide ? ", following the channel style" : ""} (e.g. "bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid colours, sunny").
+art_style: exactly this (today's look; every video has its own, this overrides any look in the channel style): "${styleFor("story")}".
 characters: each main character with name (as said in the story), name_en (the same name in English letters, used in pictures) and a detailed,
 fixed look in English (species or kid, colours, clothes, size, special features) so every picture draws them the same way.
 In picture descriptions, call characters by name_en.
@@ -209,7 +213,7 @@ Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperatur
     return 2;
   }
   writeFileSync(join(outDir, "script.json"), JSON.stringify(result, null, 2));
-  markSeen([], o.date, { topic: story.kind, title: story.title, angle: story.summary });
+  markSeen([], o.date, { topic: story.kind, title: story.title, angle: `${story.summary}. Characters: ${story.characters.map((c) => c.name_en || c.name).join(", ")}` });
   console.log(`    Saved out/${o.date}/script.json | Model calls used: ${callsUsed()}`);
   return 0;
 }

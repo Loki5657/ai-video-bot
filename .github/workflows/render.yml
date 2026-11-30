@@ -52,7 +52,7 @@ jobs:
           SCRIPT_FILE: drafts/${{ inputs.draft }}/script.json
 
       - name: Install Claude Code CLI
-        if: inputs.feedback != ''
+        if: inputs.feedback != '' || steps.ch.outputs.kind == 'kids'
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Apply feedback
@@ -82,6 +82,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           pipx install edge-tts==7.3.1 > /dev/null
+          # Kids songs: Whisper (free) finds when each lyric line is sung
+          if [ "${{ steps.ch.outputs.kind }}" = "kids" ]; then
+            python3 -m venv "$RUNNER_TEMP/whisper" && "$RUNNER_TEMP/whisper/bin/pip" install -q faster-whisper \
+              && echo "WHISPER_PYTHON=$RUNNER_TEMP/whisper/bin/python" >> "$GITHUB_ENV" || echo "Whisper not installed (lyrics spread evenly)"
+          fi
 
       - name: Make videos
         id: vid
@@ -101,6 +106,8 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           # Kids songs: music and singing
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          # Kids: Claude looks at every picture and clip and rejects broken ones
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
       - name: Keep the long video for compilations (kids)
         if: steps.vid.outcome == 'success' && steps.ch.outputs.kind == 'kids'

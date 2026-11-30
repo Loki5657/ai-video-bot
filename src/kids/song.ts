@@ -6,6 +6,7 @@ import { callsUsed, geminiJson } from "../gemini";
 import { markSeen, recentlyCovered } from "../state";
 import { SafetySchema } from "../types";
 import { fontChoices, ThemeSchema } from "../video/themes";
+import { styleFor, VARIETY_RULES } from "./style";
 
 // Kids channel, song format: an ORIGINAL sing-along learning song (lyrics by the writer, music and singing by
 // ElevenLabs Music at render time), shown with a picture per lyric line and big sing-along words.
@@ -26,6 +27,7 @@ const SongPlanSchema = z.object({
   characters: z.array(z.object({ name: z.string(), name_en: z.string().nullish(), look: z.string() })).min(1).max(3),
   thumbnail: z.object({ picture: z.string(), text: z.string().max(40) }),
   intro_picture: z.string(),
+  objects: z.array(z.string()).max(20).default([]), // the main things shown, remembered so later videos show other things
   sections: z.array(z.object({
     name: z.string().max(40), // "Verse 1", "Chorus", "Bridge", "Outro"
     kind: z.enum(["verse", "chorus", "bridge", "outro"]),
@@ -51,7 +53,8 @@ Rules:
 - The CHORUS is the catchiest part: 4 short lines, the main learning words, the same words every time it comes back.
 - picture (every line): a detailed description of the illustration for that line: setting, which characters (AT MOST 2 or 3),
   what they do, expressions. Bright and cheerful. Never any text, letters or numbers written in the picture.
-- motion: what moves if the picture is animated, in one short sentence.`;
+- motion: what moves if the picture is animated, in one short, simple sentence (small movements: wave, nod, hop, sway).
+${VARIETY_RULES}`;
 
 export async function makeKidsSong(settings: Settings, o: { date: string; dryRun: boolean; query?: string }): Promise<number> {
   const s = settings.songs;
@@ -62,7 +65,7 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
 
   console.log("1/3 Writing the song...");
   let plan = await geminiJson(`Write a sing-along learning song about: ${topic}.
-It must be different from these earlier videos (new angle, new characters, new words):
+It must be different from these earlier videos (new angle, NEW characters, new words, and other things shown than they did):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
 Verse 3 or Bridge (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).
@@ -72,7 +75,7 @@ title: max 70 characters, made to be found: start with what parents search ("Col
 description: 2-3 friendly sentences for parents (what the child learns), then one line listing the learning words.
 tags: up to 12 search phrases parents use. characters: 1-3 of our own cute recurring-style characters (kids or animals),
 each with name, name_en and a detailed fixed look so every picture draws them the same.
-art_style: one line, bright 3D animated cartoon still (Pixar-like), big shiny eyes, vivid colours, soft light.
+art_style: exactly this (today's look, every video has its own): "${styleFor("song")}".
 theme: on-screen lyric look: a playful bold font from ${fontChoices(s.language)}; bright colours with strong contrast.
 thumbnail: picture = the characters in a big joyful close-up doing the song's main thing; text = 2-4 BIG words (e.g. "Colors Song!").
 intro_picture: the opening picture (characters waving hello in the song's setting).
@@ -80,6 +83,7 @@ short: hook (max 8 words) for the Short made from the chorus, caption (max 2 sen
 Return JSON: {"title":"...","summary":"one line: what the song teaches and how","description":"...","tags":["..."],
 "theme":{"font":"...","text_color":"#RRGGBB","box_color":"#RRGGBB","size":"large"},"art_style":"...",
 "characters":[{"name":"...","name_en":"...","look":"..."}],"thumbnail":{"picture":"...","text":"..."},"intro_picture":"...",
+"objects":["the main things shown, e.g. fire truck, whale, balloon"],
 "sections":[{"name":"Verse 1","kind":"verse","lines":[{"text":"...","picture":"...","motion":"..."}]}],
 "short":{"hook":"...","caption":"...","hashtags":["..."]}}`, SongPlanSchema, { system: system(settings), temperature: 0.9 });
   console.log(`    "${plan.title}" | ${plan.sections.length} parts, ${plan.sections.reduce((n, x) => n + x.lines.length, 0)} lines`);
@@ -166,7 +170,8 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
     return 2;
   }
   writeFileSync(join(outDir, "script.json"), JSON.stringify(result, null, 2));
-  markSeen([], o.date, { topic, title: plan.title, angle: plan.summary });
+  markSeen([], o.date, { topic, title: plan.title,
+    angle: `${plan.summary}. Characters: ${plan.characters.map((c) => c.name).join(", ")}. Shown: ${plan.objects.join(", ")}` });
   console.log(`    Saved out/${o.date}/script.json | Model calls used: ${callsUsed()}`);
   return 0;
 }

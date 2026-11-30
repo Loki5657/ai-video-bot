@@ -36,7 +36,7 @@ export class Animator {
     if (existsSync(out) && statSync(out).size > 10_000) return out;
     if (this.made >= this.max) return null;
 
-    const prompt = `${motion}. Smooth, lively 3D cartoon animation, characters move naturally and expressively, gentle camera, no text.`;
+    const prompt = `${motion}. Smooth, gentle cartoon animation. Every character keeps exactly the same face, body and colours as in the picture; characters stay separate and never merge, morph or turn into anything else; no new creatures; simple small movements; gentle camera; no text.`;
     const dataUri = `data:image/jpeg;base64,${readFileSync(image).toString("base64")}`;
     try {
       const url = animationProvider() === "Replicate" ? await this.replicate(dataUri, prompt) : await this.fal(dataUri, prompt);

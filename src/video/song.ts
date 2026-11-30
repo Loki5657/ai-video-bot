@@ -113,7 +113,7 @@ const words = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}'\s]/gu, " ").
  * When each lyric line starts. Each part's place in the song is known exactly (its length was fixed); inside a part,
  * forced alignment gives the line starts. Lines it cannot place sensibly are spread evenly over their part.
  */
-export async function lineTimes(o: { song: string; sections: SongSection[]; mock?: boolean; fixed?: boolean }): Promise<LineTime[]> {
+export async function lineTimes(o: { song: string; sections: SongSection[]; mock?: boolean; fixed?: boolean; language?: string }): Promise<LineTime[]> {
   const real = await duration(o.song);
   const asked = o.sections.reduce((n, s) => n + s.duration_ms, 0) / 1000;
   const k = asked > 0 ? real / asked : 1; // the parts' times, stretched if the song came out a little longer or shorter
@@ -125,36 +125,74 @@ export async function lineTimes(o: { song: string; sections: SongSection[]; mock
   const even: LineTime[] = o.sections.flatMap((s, si) => s.lines.map((_, li) => ({
     section: si, line: li, start: starts[si] + ((ends[si] - starts[si]) * li) / s.lines.length + (li === 0 ? 0.15 : 0),
   })));
-  if (o.mock || !key()) return even;
+  if (o.mock) return even;
 
-  try {
-    const form = new FormData();
-    form.append("file", new Blob([readFileSync(o.song)], { type: "audio/mpeg" }), "song.mp3");
-    form.append("text", o.sections.flatMap((s) => s.lines).join("\n"));
-    const res = await fetch(`${API}/forced-alignment`, { method: "POST", headers: { "xi-api-key": key() }, body: form, signal: AbortSignal.timeout(5 * 60_000) });
-    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
-    const found = ((await res.json()) as { words?: { text: string; start: number; end: number }[] }).words ?? [];
-    const sung = found.filter((w) => words(w.text).length);
-    const expected = o.sections.flatMap((s) => s.lines).reduce((n, l) => n + words(l).length, 0);
-    if (Math.abs(sung.length - expected) > expected * 0.15) throw new Error(`${sung.length} words found, ${expected} expected`);
-    let i = 0;
-    let placed = 0;
-    const out = even.map((e) => {
-      const w = sung[Math.min(i, sung.length - 1)];
-      i += words(o.sections[e.section].lines[e.line]).length;
-      // Trust it only inside the line's own part (a small margin for singers who start a little early).
-      const inside = o.fixed ? w && w.start >= starts[e.section] - 0.6 && w.start < ends[e.section] : Boolean(w);
-      if (w && inside) { placed++; return { ...e, start: Math.max(0, w.start - 0.1) }; }
-      return e;
-    });
-    // Keep the order strictly increasing.
-    for (let j = 1; j < out.length; j++) if (out[j].start <= out[j - 1].start + 0.4) out[j] = { ...out[j], start: out[j - 1].start + 0.4 };
-    console.log(`    lyrics timing: ${placed}/${out.length} lines placed by alignment`);
-    return out;
-  } catch (e) {
-    console.warn(`    lyrics timing: alignment unavailable (${(e as Error).message.slice(0, 120)}), lines spread evenly`);
+  // What was heard, with times: ElevenLabs alignment when the key allows it, else Whisper (free, on the runner).
+  const lyricsText = o.sections.flatMap((s) => s.lines).join("\n");
+  let heard: { text: string; start: number }[] = [];
+  let source = "";
+  if (key()) {
+    try {
+      const form = new FormData();
+      form.append("file", new Blob([readFileSync(o.song)], { type: "audio/mpeg" }), "song.mp3");
+      form.append("text", lyricsText);
+      const res = await fetch(`${API}/forced-alignment`, { method: "POST", headers: { "xi-api-key": key() }, body: form, signal: AbortSignal.timeout(5 * 60_000) });
+      if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 120)}`);
+      heard = ((await res.json()) as { words?: { text: string; start: number }[] }).words ?? [];
+      source = "ElevenLabs alignment";
+    } catch (e) { console.warn(`    lyrics timing: ElevenLabs alignment unavailable (${(e as Error).message.slice(0, 100)})`); }
+  }
+  if (!heard.length) {
+    try {
+      const lyricsFile = `${o.song}.lyrics.txt`;
+      writeFileSync(lyricsFile, lyricsText);
+      const out = await run(process.env.WHISPER_PYTHON || "python3", ["src/video/align.py", o.song, lyricsFile, (o.language ?? "en").slice(0, 2)]);
+      heard = JSON.parse(out.trim().split("\n").pop() || "[]");
+      source = "Whisper";
+    } catch (e) { console.warn(`    lyrics timing: Whisper unavailable (${(e as Error).message.slice(0, 160)})`); }
+  }
+  heard = heard.filter((w) => words(w.text).length);
+  if (!heard.length) { console.warn("    lyrics timing: no alignment, lines spread evenly"); return even; }
+
+  // Match lyric words to heard words in order (longest common subsequence, tolerant of small mishearings).
+  const lyric: { w: string; line: number }[] = even.flatMap((e, li) => words(o.sections[e.section].lines[e.line]).map((w) => ({ w, line: li })));
+  const got = heard.flatMap((h) => words(h.text).map((w) => ({ w, start: h.start })));
+  const same = (x: string, y: string) => x === y || (x.length >= 4 && y.length >= 4 && (x.startsWith(y.slice(0, 4)) || y.startsWith(x.slice(0, 4))));
+  const n = lyric.length, m = got.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = same(lyric[i].w, got[j].w) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const lineStart: (number | undefined)[] = even.map(() => undefined);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (same(lyric[i].w, got[j].w) && dp[i][j] === dp[i + 1][j + 1] + 1) { lineStart[lyric[i].line] ??= got[j].start; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  // A line's start is trusted only if it comes after the previous trusted one.
+  let last = -1;
+  for (let li = 0; li < lineStart.length; li++) {
+    const t = lineStart[li];
+    if (t === undefined) continue;
+    if (t <= last + 0.3) lineStart[li] = undefined; else last = t;
+  }
+  const placed = lineStart.filter((t) => t !== undefined).length;
+  if (placed < even.length * 0.4) {
+    console.warn(`    lyrics timing: ${source} placed only ${placed}/${even.length} lines, lines spread evenly`);
     return even;
   }
+  // Lines it could not place sit evenly between their placed neighbours.
+  const out = even.map((e, li) => ({ ...e, start: lineStart[li] ?? NaN }));
+  for (let li = 0; li < out.length; li++) {
+    if (!Number.isNaN(out[li].start)) continue;
+    let a = li - 1; while (a >= 0 && Number.isNaN(out[a].start)) a--;
+    let b = li + 1; while (b < out.length && Number.isNaN(out[b].start)) b++;
+    const ta = a >= 0 ? out[a].start : Math.max(0, (b < out.length ? out[b].start : real) - (b - a) * 2.5);
+    const tb = b < out.length ? out[b].start : Math.min(real - 0.5, ta + (b - a) * 3);
+    out[li] = { ...out[li], start: ta + ((tb - ta) * (li - a)) / (b - a) };
+  }
+  for (let j = 0; j < out.length; j++) out[j] = { ...out[j], start: Math.max(0, out[j].start - 0.15) };
+  for (let j = 1; j < out.length; j++) if (out[j].start <= out[j - 1].start + 0.4) out[j] = { ...out[j], start: out[j - 1].start + 0.4 };
+  console.log(`    lyrics timing: ${placed}/${out.length} lines placed by ${source}, the rest between them`);
+  return out;
 }
 
 /** Where each part starts and ends in the finished song (seconds). */
