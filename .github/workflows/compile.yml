@@ -75,6 +75,19 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Small preview (a frame every 20 seconds, thumbnail, texts) for checking without downloading the video
+        if: steps.join.outputs.made == 'true'
+        run: |
+          mkdir -p preview
+          ffmpeg -v error -i out/*/youtube-long.mp4 -vf "fps=1/20,scale=256:-1,tile=8x10" -q:v 4 preview/sheet-%02d.jpg
+          cp out/*/youtube-thumbnail.jpg out/*/youtube.txt preview/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: steps.join.outputs.made == 'true'
+        with:
+          name: preview
+          retention-days: 7
+          path: preview/
+
       - uses: actions/upload-artifact@v4
         if: steps.join.outputs.made == 'true'
         with:
