@@ -86,11 +86,13 @@ async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: str
     for (const p of again) files.set(p, await draw(p, round));
     toCheck = again.filter((p) => files.get(p));
   }
-  // Animation: opening scenes first, single-character pictures before group pictures.
+  // Animation (a few clips): the opening scenes, where a child decides to keep watching. Among the first scenes,
+  // single-character pictures go first (they animate cleanly); later scenes only if the opening has too few.
   const names = book.characters.map((c) => (c.name_en || c.name).toLowerCase().split(" ")[0]);
   const count = (p: string) => names.filter((n) => p.toLowerCase().includes(n)).length;
+  const opening = Math.max(4, book.animator.max * 2);
   const order = prompts.map((p, i) => ({ p, i })).filter(({ p }) => files.get(p))
-    .sort((a, b) => Number(count(a.p) > 1) - Number(count(b.p) > 1) || a.i - b.i);
+    .sort((a, b) => Number(a.i >= opening) - Number(b.i >= opening) || Number(count(a.p) > 1) - Number(count(b.p) > 1) || a.i - b.i);
   const clips = new Map<string, string>();
   for (const { p } of order) {
     if (!book.animator.enabled) break;

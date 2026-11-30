@@ -20,7 +20,7 @@ export const pricePerClip = (resolution: string) =>
 
 export class Animator {
   made = 0;
-  constructor(private dir: string, private max: number, private resolution = "480p") {
+  constructor(private dir: string, readonly max: number, private resolution = "480p") {
     mkdirSync(dir, { recursive: true });
   }
 
