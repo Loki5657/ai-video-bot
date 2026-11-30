@@ -8,7 +8,7 @@ import { sceneText, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
-import { addMusic, concat, prependIntro, renderScene, thumbnail, type Visual } from "./render";
+import { addMusic, concat, prepareIntro, renderScene, thumbnail, type Visual } from "./render";
 import { kidsPoster, textPoster } from "./poster";
 import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
@@ -168,17 +168,21 @@ async function renderVideo(o: {
   // Kids: stop only when no scene got an AI picture or an animated clip (a fully animated video is fine).
   if (o.book && !clips.some(Boolean)) throw new Error("No AI pictures could be made, so the kids video was stopped (see the picture errors above).");
   const music = o.book ? pickMusic(o.out) : null;
-  // Long videos start with the channel's intro clip when there is one (assets/intro/<channel>.mp4).
+  // Long videos get the channel's intro clip (assets/intro/<channel>.mp4) right after the opening scene (the hook),
+  // so viewers first see what the video is about. Joined between the scene files: nothing is cut or re-encoded.
   const intro = o.name === "long" ? introFor(o.settings.channel) : null;
-  const body = intro ? join(dir, "body.mp4") : o.out;
-  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : body);
-  if (music) {
-    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), body);
-    console.log(`    music: ${basename(music)}`);
-  }
+  let quiet: [number, number] | undefined;
   if (intro) {
-    await prependIntro({ intro, video: body, width: style.width, height: style.height, workDir: dir, out: o.out });
-    console.log(`    intro: ${intro} (${(await duration(intro)).toFixed(1)}s) added at the start`);
+    const clip = await prepareIntro({ intro, width: style.width, height: style.height, out: join(dir, "intro.mp4") });
+    const at = parts.length > 1 ? await duration(parts[0]) : 0;
+    quiet = [at, at + await duration(clip)];
+    parts.splice(at ? 1 : 0, 0, clip);
+    console.log(`    intro: ${intro} (${(quiet[1] - at).toFixed(1)}s) ${at ? `after the opening scene (${at.toFixed(1)}s)` : "at the start"}`);
+  }
+  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : o.out);
+  if (music) {
+    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), o.out, quiet);
+    console.log(`    music: ${basename(music)}`);
   }
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);

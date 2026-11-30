@@ -85,11 +85,12 @@ function zoom(motion: number, frames: number, w: number, h: number): string {
   return `zoompan=z='${z}':x='${x}':y='ih/2-(ih/zoom/2)':d=1:s=${w}x${h}:fps=30,`;
 }
 
-/** Mixes quiet background music (looped, faded out at the end) under the voice. */
-export async function addMusic(video: string, music: string, seconds: number, out: string): Promise<void> {
+/** Mixes quiet background music (looped, faded out at the end) under the voice; silent during `quiet` (the intro). */
+export async function addMusic(video: string, music: string, seconds: number, out: string, quiet?: [number, number]): Promise<void> {
   const fadeAt = Math.max(0, seconds - 3).toFixed(2);
+  const vol = quiet ? `volume='0.10*(1-between(t,${quiet[0].toFixed(3)},${quiet[1].toFixed(3)}))':eval=frame` : "volume=0.10";
   await run("ffmpeg", ["-y", "-v", "error", "-i", video, "-stream_loop", "-1", "-i", music, "-filter_complex",
-    `[1:a]volume=0.10,afade=t=in:d=2,afade=t=out:st=${fadeAt}:d=3[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]`,
+    `[1:a]${vol},afade=t=in:d=2,afade=t=out:st=${fadeAt}:d=3[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]`,
     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-t", seconds.toFixed(3), "-movflags", "+faststart", out]);
 }
 
@@ -101,19 +102,18 @@ export async function concat(parts: string[], listFile: string, out: string): Pr
 }
 
 /**
- * Puts the channel's intro clip (assets/intro/<channel>.mp4) in front of a finished long video. The intro is
- * first turned into exactly the same format as the scenes (size, 30 fps, 44.1 kHz stereo; silent sound when
- * the clip has none, black bars when its shape differs), so both join without re-encoding the whole video.
+ * The channel's intro clip (assets/intro/<channel>.mp4) turned into exactly the same format as the scene files
+ * (size, 30 fps, 44.1 kHz stereo; silent sound when the clip has none, black bars when its shape differs), so it
+ * can be joined between scenes without re-encoding anything else.
  */
-export async function prependIntro(o: { intro: string; video: string; width: number; height: number; workDir: string; out: string }) {
+export async function prepareIntro(o: { intro: string; width: number; height: number; out: string }): Promise<string> {
   const { width: w, height: h } = o;
   const hasSound = (await run("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", o.intro])).trim() !== "";
-  const clip = `${o.workDir}/intro.mp4`;
   await run("ffmpeg", ["-y", "-v", "error", "-i", o.intro, ...(hasSound ? [] : ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]),
     "-filter_complex", `[0:v]scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=30,format=yuv420p[v];` +
       `[${hasSound ? "0:a" : "1:a"}]aresample=44100,aformat=channel_layouts=stereo[a]`,
-    "-map", "[v]", "-map", "[a]", "-shortest", ...encode, "-movflags", "+faststart", clip]);
-  await concat([clip, o.video], `${o.workDir}/intro-list.txt`, o.out);
+    "-map", "[v]", "-map", "[a]", "-shortest", ...encode, "-movflags", "+faststart", o.out]);
+  return o.out;
 }
 
 /** A still frame from the first visual, darkened, with the title written over it. */

@@ -96,7 +96,7 @@ export async function writeShort(
 ): Promise<ShortScript> {
   const prompt = `Facts you may use:\n${factsBlock(facts)}\n
 Long video title: ${outline.title}
-Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords.max} words of narration in total (about 45-55 seconds). It must be at least ${settings.shortWords.min} words.
+Write a vertical short video of ${settings.shortWords.min}-${settings.shortWords.max} words of narration in total (${settings.shortWords.max <= 80 ? "about 35-50 seconds: tight, every sentence earns its place, so people watch to the end" : "about 45-55 seconds"}). It must be at least ${settings.shortWords.min} words.
 Structure: a hook of at most 12 words that makes people keep watching, then the key facts, then a one-line ending${settings.kind === "kids" ? "" : `
 that tells viewers, in one short friendly sentence, to watch the full video on the ${settings.channelName} YouTube channel and subscribe`}.
 The first scene's text must be exactly the hook. Scenes are 1-2 sentences each.

@@ -42,5 +42,9 @@
     "affiliate": {
       "amazonTag": "farmtechi-21"
     }
+  },
+  "shortWords": {
+    "min": 55,
+    "max": 75
   }
 }

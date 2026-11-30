@@ -5,8 +5,8 @@
   "schedule": "0 4 * * *",
   "secretPrefix": "KIDS_",
   "longWords": {
-    "min": 1300,
-    "max": 1600
+    "min": 850,
+    "max": 1000
   },
   "shortWords": {
     "min": 80,

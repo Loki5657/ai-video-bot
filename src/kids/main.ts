@@ -65,7 +65,9 @@ export async function makeKidsScript(settings: Settings, o: { date: string; dryR
   const day = Math.floor(Date.now() / 86_400_000);
   const kind = settings.topics.length ? settings.topics[day % settings.topics.length] : "story";
   const idea = o.query?.trim();
-  const words = o.minutes ? { min: Math.round(o.minutes * 120), max: Math.round(o.minutes * 140) } : settings.longWords; // kids voice is slower
+  // Words per spoken minute in the kids voice: Telugu words are long, so far fewer fit in a minute than English.
+  const perMinute = settings.language === "Telugu" ? { min: 75, max: 88 } : { min: 120, max: 140 };
+  const words = o.minutes ? { min: Math.round(o.minutes * perMinute.min), max: Math.round(o.minutes * perMinute.max) } : settings.longWords;
   const before = recentlyCovered(3650).slice(-80);
   const style = settings.styleGuide ? `\nChannel style (follow it): ${settings.styleGuide}` : "";
   const cast = settings.cast.length
@@ -119,6 +121,20 @@ ${prev ? `Continue smoothly from: "${prev}"` : "Start with a hook that makes kid
 ${i + per >= plan.chapters.length ? `End happily${plan.moral ? ` and say the lesson simply: ${plan.moral}` : ""}, then invite kids to watch the next story.` : "Do not end the story yet."}
 Return JSON: {"scenes":[{"speaker":"narrator or a character's name","text":"...","picture":"...","motion":"...","visual_keywords":["..."],"card":"... or null"}]}`,
       ScenesOnly, { system: system(settings), temperature: 0.8 });
+    // The writer often gives half the length asked for: one pass to make the chapters longer (more happens, not padding).
+    const got = countWords(part.scenes);
+    if (got < target * 0.8) {
+      console.log(`    chapters ${i + 1}-${i + chunk.length} are short (${got}/${target} words), making them longer...`);
+      const longer = await geminiJson(`Story: "${plan.title}". Characters: ${JSON.stringify(plan.characters)}. Art style: ${plan.art_style}
+These scenes tell chapters ${JSON.stringify(chunk)} of the story:
+${JSON.stringify(part)}
+They are ${got} words but must be about ${target} words. Rewrite them as about ${Math.round(target / 27)} scenes of 20-35 words, same order,
+same opening and ending. Add length with MORE STORY, not padding: what the characters see, say and feel, a small surprise or funny moment,
+the children repeating and practising the key learning words, and questions to the viewer ("Can you count with me?").
+Return JSON: {"scenes":[{"speaker":"narrator or a character's name","text":"...","picture":"...","motion":"...","visual_keywords":["..."],"card":"... or null"}]}`,
+        ScenesOnly, { system: system(settings), temperature: 0.8 }).catch(() => null);
+      if (longer && countWords(longer.scenes) > got) part.scenes = longer.scenes;
+    }
     scenes.push(...part.scenes);
     console.log(`    chapters ${i + 1}-${i + chunk.length}: ${countWords(part.scenes)} words, ${part.scenes.length} scenes`);
   }
