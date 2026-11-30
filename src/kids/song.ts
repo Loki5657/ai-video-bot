@@ -44,7 +44,9 @@ Rules:
 - 100% original words. Never reuse or adapt lyrics of existing songs or nursery rhymes, never name real singers, bands, songs,
   albums, films, cartoon or brand characters, and no real or famous people.
 - Gentle, happy and safe: nothing scary, no danger a child could copy, no mean jokes or stereotypes.
-- Very simple words, short lines (3 to 8 words), a steady bouncy rhythm, real rhymes, lots of repetition.
+- Very simple words, short lines (3 to 8 words), a steady bouncy rhythm, lots of repetition.
+- RHYME IN PAIRS (AABB) in every verse, chorus and bridge: line 1 rhymes with line 2, line 3 rhymes with line 4, on the LAST word
+  of each line (e.g. red/bed, blue/shoe, sky/high, tree/see). Check every pair before answering; rewrite any line that does not rhyme.
 - The learning content must be correct (letters, numbers, colours, facts) and taught clearly: say it, repeat it, sing it again.
 - The CHORUS is the catchiest part: 4 short lines, the main learning words, the same words every time it comes back.
 - picture (every line): a detailed description of the illustration for that line: setting, which characters (AT MOST 2 or 3),
@@ -59,7 +61,7 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
   console.log(`\n== ${o.date} | channel: ${settings.channel} (kids song) | topic: ${topic}${o.dryRun ? " | DRY RUN" : ""}`);
 
   console.log("1/3 Writing the song...");
-  const plan = await geminiJson(`Write a sing-along learning song about: ${topic}.
+  let plan = await geminiJson(`Write a sing-along learning song about: ${topic}.
 It must be different from these earlier videos (new angle, new characters, new words):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
@@ -82,6 +84,31 @@ Return JSON: {"title":"...","summary":"one line: what the song teaches and how",
 "short":{"hook":"...","caption":"...","hashtags":["..."]}}`, SongPlanSchema, { system: system(settings), temperature: 0.9 });
   console.log(`    "${plan.title}" | ${plan.sections.length} parts, ${plan.sections.reduce((n, x) => n + x.lines.length, 0)} lines`);
 
+  console.log("2/3 Safety review for children...");
+  const reviewOf = (p: SongPlan) => geminiJson(`Review this song video for children aged 2-6 strictly. Fail it for: anything scary or violent, unsafe behaviour
+a child could copy, lyrics copied from an existing song or nursery rhyme, real singers/songs/brands/characters or famous people,
+wrong facts, letters or numbers, lyrics too hard for small children, pairs of lines (1-2, 3-4) whose last words do not rhyme,
+or a [picture: ...] that asks for written words in the drawing.
+Title: ${p.title}\nCharacters: ${JSON.stringify(p.characters)}
+${p.sections.map((x) => `[${x.name}]\n${x.lines.map((l) => `${l.text} [picture: ${l.picture}]`).join("\n")}`).join("\n")}
+Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperature: 0 });
+  let review = await reviewOf(plan);
+  if (!review.passed) {
+    // One round: the writer fixes exactly what the reviewer found, then a fresh review.
+    console.log(`    review found: ${review.issues.join(" | ").slice(0, 300)}\n    fixing and reviewing again...`);
+    const fixed = await geminiJson(`Here is a kids song as JSON:\n${JSON.stringify(plan)}\n
+A reviewer found these problems:\n${review.issues.map((i) => `- ${i}`).join("\n")}
+Fix ALL of them, changing as little else as possible (same structure, title, characters and pictures unless a problem is in them).
+Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole song in the same JSON format.`,
+      SongPlanSchema, { system: system(settings), temperature: 0.6 }).catch(() => null);
+    if (fixed) {
+      plan = fixed;
+      review = await reviewOf(plan);
+      console.log(`    second review: ${review.passed ? "PASSED" : "FAILED"}`);
+    }
+  }
+
+
   // Lengths: a short instrumental intro, then every sung line gets the same time; parts stay within the music AI's limits.
   const introMs = 5000;
   const sung = plan.sections.reduce((n, x) => n + x.lines.length, 0);
@@ -101,14 +128,6 @@ Return JSON: {"title":"...","summary":"one line: what the song teaches and how",
   ];
   const chorus = sections.findIndex((x) => x.kind === "chorus");
   const shortScenes = scenes.filter((x) => x.section === chorus);
-
-  console.log("2/3 Safety review for children...");
-  const all = plan.sections.map((x) => `[${x.name}]\n${x.lines.map((l) => `${l.text} [picture: ${l.picture}]`).join("\n")}`).join("\n");
-  const review = await geminiJson(`Review this song video for children aged 2-6 strictly. Fail it for: anything scary or violent, unsafe behaviour
-a child could copy, lyrics copied from an existing song or nursery rhyme, real singers/songs/brands/characters or famous people,
-wrong facts, letters or numbers, lyrics that do not rhyme or are too hard, or a [picture: ...] that asks for written words in the drawing.
-Title: ${plan.title}\nCharacters: ${JSON.stringify(plan.characters)}\n${all}
-Return JSON: {"passed":true|false,"issues":["..."]}`, SafetySchema, { temperature: 0 });
 
   const result = {
     channel: settings.channel,
