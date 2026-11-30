@@ -118,5 +118,41 @@
   },
   "styleGuide": "Channel: Little Minds Telugu English, a bilingual learning channel: kids learn alphabets, numbers, math, science and simple physics through stories, songs and little adventures. Language: narrate in simple Telugu, and say each key learning word ALSO in English right after it (e.g. ఆపిల్ - Apple, మూడు - Three, అయస్కాంతం - Magnet), so children learn both. Repeat the key words 2-3 times; end with a quick recap of what we learned. Heroes: a small group of friendly cartoon kids (and sometimes a pet), curious and kind, who discover things together. Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, colourful classroom, home, garden, village or park settings. Fun sounds (splash, zoom, ding-dong), counting and repetition. Every character, story and line is our own.",
   "cast": [],
-  "shortsPerVideo": 1
+  "shortsPerVideo": 1,
+  "songs": {
+    "enabled": false,
+    "language": "English",
+    "seconds": 120,
+    "topics": [
+      "ABC phonics song: each letter with its sound and a word",
+      "numbers 1 to 10 counting song",
+      "colors song: red, blue, yellow, green, orange, purple",
+      "shapes song: circle, square, triangle, rectangle, star, heart",
+      "fruits song",
+      "animal sounds song on the farm",
+      "body parts song: head, shoulders, knees, toes, eyes, ears, nose, mouth",
+      "days of the week song",
+      "brush your teeth song (good habits)",
+      "vegetables song",
+      "wild animals song (jungle)",
+      "wash your hands song (good habits)",
+      "numbers 11 to 20 counting song",
+      "opposites song: big and small, up and down, hot and cold",
+      "vehicles song: car, bus, train, plane, boat, bike",
+      "months of the year song",
+      "weather song: sunny, rainy, windy, snowy, cloudy",
+      "family song: mommy, daddy, brother, sister, grandma, grandpa",
+      "feelings song: happy, sad, angry, scared, excited",
+      "bath time song (good habits)",
+      "bedtime lullaby with counting stars",
+      "sea animals song",
+      "planets song for kids",
+      "seasons song: summer, rainy season, winter, spring",
+      "insects and bugs song",
+      "good manners song: please, thank you, sorry",
+      "dinosaurs song",
+      "birds song"
+    ],
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along"
+  }
 }
