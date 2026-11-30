@@ -1,0 +1,422 @@
+{
+  "channel": "farm",
+  "date": "2026-11-30",
+  "topic": "dairy farming technology India",
+  "language": "Telugu",
+  "title": "భారత్ పాల ఉత్పత్తి రికార్డు: 247.87 మిలియన్ టన్నులు ఎలా సాధ్యమైంది?",
+  "description": "2024-25లో భారతదేశం 247.87 మిలియన్ టన్నుల పాల ఉత్పత్తితో ప్రపంచంలోనే అగ్రగామిగా నిలిచింది. ఈ వీడియోలో పదేళ్లలో జరిగిన వృద్ధి, సహకార సంఘాల పాత్ర, శ్వేత విప్లవం 2.0, మహిళల భాగస్వామ్యం గురించి నివేదికల ఆధారంగా వివరిస్తాం.\n\nSources:\n- https://dairynews.today/news/india_s_milk_output_rises_to_247_87_million_tonnes_in_2024_25_1248784.html\n- https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership\n- https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/\n\nThis video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
+  "tags": [
+    "dairy farming",
+    "milk production",
+    "white revolution",
+    "India dairy",
+    "dairy cooperatives",
+    "NDDB",
+    "milk productivity",
+    "rural livelihoods",
+    "dairy technology",
+    "Telugu farming",
+    "FarmTechi",
+    "National Milk Day"
+  ],
+  "theme": {
+    "font": "Mandali",
+    "text_color": "#FFFFFF",
+    "box_color": "#1565C0",
+    "size": "medium"
+  },
+  "thumbnail": {
+    "text": "247 మిలియన్ టన్నులు!"
+  },
+  "products": [],
+  "sources": [
+    "https://dairynews.today/news/india_s_milk_output_rises_to_247_87_million_tonnes_in_2024_25_1248784.html",
+    "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+    "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+  ],
+  "facts": [
+    {
+      "claim": "India produced 247.87 million tonnes of milk in 2024-25, up from 146.31 million tonnes in 2014-15",
+      "sourceUrls": [
+        "https://dairynews.today/news/india_s_milk_output_rises_to_247_87_million_tonnes_in_2024_25_1248784.html",
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "This is a growth of 69.41% over the past decade, with a compound annual growth rate of 5.41%",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "India remains the world's largest milk producer, contributing nearly one-fourth of global milk production",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "Per capita milk availability rose 52.03%, from 319 grams per person per day in 2014-15 to 485 grams in 2024-25",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "Average bovine milk productivity improved from 1,640 kg to 2,800 kg per animal annually over the decade",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "Uttar Pradesh is India's largest milk-producing state with a 15.66% share, followed by Rajasthan, Madhya Pradesh, Gujarat and Maharashtra; these five states account for 54.09% of total output",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "The dairy sector provides livelihoods to about 8.5 crore rural households, with women making up nearly 70% of the dairy farming workforce",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "India's dairy cooperative network covers nearly 2.45 lakh villages and about 1.65 crore dairy farmers, enabling direct bank payments for milk",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "As of 31 October 2026, dairy cooperatives recorded daily milk procurement of 690.90 lakh kg and liquid milk sales of 462.95 lakh litres",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "NDDB Dairy Services has established 25 Milk Producer Organisations, of which 18 have entirely women members, covering more than 13 lakh milk producers across 175 districts in 12 states",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "White Revolution 2.0, launched on 25 December 2024, aims to raise cooperative milk procurement by 50% over five years and set up 75,000 new Dairy Cooperative Societies by 2028-29; 24,097 new societies were formed by 31 October 2026",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "The National Programme for Dairy Development supports chilling, testing and processing; by 31 October 2026 it created 168 lakh litres per day of milk chilling capacity and distributed 94,000 milk quality testing devices",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    },
+    {
+      "claim": "National Milk Day is celebrated on 26 November, marking the birth anniversary of Dr Verghese Kurien, father of India's White Revolution",
+      "sourceUrls": [
+        "https://www.freepressjournal.in/business/indias-dairy-success-story-gets-bigger-record-milk-output-of-24787-million-tonnes-cements-global-leadership",
+        "https://contentmediasolution.com/business/national-milk-day-2026-india-becomes-worlds-largest-milk-producer-as-dairy-sector-drives-farmer-prosperity/"
+      ]
+    }
+  ],
+  "long": {
+    "wordCount": 592,
+    "scenes": [
+      {
+        "text": "ఒక్క ఏడాదిలో భారతదేశం ఎన్ని పాలు ఉత్పత్తి చేసిందో తెలిస్తే ఆశ్చర్యపోతారు. 2024-25లో మన దేశం 247.87 మిలియన్ టన్నుల పాలు ఉత్పత్తి చేసింది. ఇది ఒక రికార్డు స్థాయి. ఈ గణాంకం వెనుక ఒకటి రెండు పశువులతో పనిచేసే కోట్ల మంది చిన్న రైతుల శ్రమ ఉంది.",
+        "visual_keywords": [
+          "milk churn",
+          "dairy farm",
+          "milk pouring"
+        ],
+        "photo": null,
+        "card": "247.87 మిలియన్ టన్నుల పాలు"
+      },
+      {
+        "text": "ప్రపంచం మొత్తం ఉత్పత్తి అయ్యే పాలలో దాదాపు నాలుగో వంతు మన దేశం నుండే వస్తోంది. అంటే ప్రపంచంలోని ప్రతి నాలుగు గ్లాసుల పాలలో ఒకటి భారత్‌దే. ఇంత పెద్ద రంగంలో మన ఈ స్థాయి మనందరికీ గర్వకారణం.",
+        "visual_keywords": [
+          "milk glass",
+          "world map",
+          "milk bottles"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇంతేకాదు, భారత్ ప్రపంచంలోనే అతిపెద్ద పాల ఉత్పత్తిదారుగా కొనసాగుతోంది. పెద్ద ఫ్యాక్టరీలు కాదు, గ్రామాల్లో ఇంటింటా ఉన్న ఒకటి రెండు పశువులు కలిసి ఈ భారీ మొత్తాన్ని తయారు చేస్తున్నాయి. చిన్న రైతుల కలయికే ఇదే మన బలం.",
+        "visual_keywords": [
+          "cattle shed",
+          "village dairy",
+          "buffalo"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ స్థాయికి రావడానికి పదేళ్లు పట్టింది. 2014-15లో భారత్ 146.31 మిలియన్ టన్నులు మాత్రమే ఉత్పత్తి చేసింది. పదేళ్లలో అది 247.87 మిలియన్ టన్నులకు చేరింది. దాదాపు రెట్టింపు దగ్గరకు వెళ్లడం అంటే ఇది చాలా పెద్ద మార్పు.",
+        "visual_keywords": [
+          "milk cans",
+          "dairy production",
+          "farm cattle"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ పదేళ్లలో పాల ఉత్పత్తి 69.41% పెరిగింది. వార్షిక సగటు వృద్ధి రేటు 5.41%. అంటే ప్రతి ఏడాది స్థిరంగా, ఒకేలా పెరుగుతూ వచ్చింది. హఠాత్తుగా కాదు, నెమ్మదిగా అయినా బలంగా ఎదుగుతున్న రంగం ఇది.",
+        "visual_keywords": [
+          "growth chart",
+          "milk factory",
+          "dairy processing"
+        ],
+        "photo": null,
+        "card": "పదేళ్లలో 69.41% వృద్ధి"
+      },
+      {
+        "text": "ఇది రైతులకే కాదు, సామాన్యుడికి కూడా ఉపయోగపడింది. ఒక్కో వ్యక్తికి రోజుకు లభించే పాలు 319 గ్రాముల నుండి 485 గ్రాములకు పెరిగాయి. అంటే 52.03% ఎక్కువ. ఇంట్లో పిల్లలకు, పెద్దలకు మరింత పోషణ దొరుకుతోంది.",
+        "visual_keywords": [
+          "milk glass",
+          "family breakfast",
+          "milk pouring"
+        ],
+        "photo": null,
+        "card": "తలసరి 485 గ్రాములు రోజుకు"
+      },
+      {
+        "text": "ఈ పెరుగుదలకు ప్రధాన కారణం ఉత్పాదకత మెరుగుపడటం. ఒక్కో పశువు సగటు వార్షిక ఉత్పాదకత 1,640 కిలోల నుండి 2,800 కిలోలకు పెరిగింది. మంచి మేత, సరైన ఆరోగ్య సంరక్షణతో అదే పశువులు ఇప్పుడు ఎక్కువ పాలు ఇస్తున్నాయి.",
+        "visual_keywords": [
+          "cow feeding",
+          "cattle health",
+          "milking"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "రాష్ట్రాల వాటా చూస్తే, 15.66% వాటాతో ఉత్తరప్రదేశ్ అగ్రస్థానంలో ఉంది. తరువాత రాజస్థాన్, మధ్యప్రదేశ్, గుజరాత్, మహారాష్ట్ర ఉన్నాయి. ఈ ఐదు రాష్ట్రాలే మొత్తం ఉత్పత్తిలో సగానికి పైగా, అంటే 54.09% కలిగి ఉన్నాయి.",
+        "visual_keywords": [
+          "india map",
+          "dairy state",
+          "cattle grazing"
+        ],
+        "photo": null,
+        "card": "ఐదు రాష్ట్రాలు 54.09%"
+      },
+      {
+        "text": "ఇంత పెద్ద ఉత్పత్తిని ఒక్కటిగా కలిపేది సహకార సంఘాలు. ఈ నెట్‌వర్క్ దాదాపు 2.45 లక్షల గ్రామాలు, 1.65 కోట్ల రైతులను కవర్ చేస్తోంది. ఒక్కో రైతు కొద్దిగా ఇచ్చినా, కలిపి చిన్న రైతుల పాలను కూడా ఇది మార్కెట్‌కు చేరుస్తోంది.",
+        "visual_keywords": [
+          "milk collection center",
+          "village cooperative",
+          "milk cans"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు పాల బిల్లులు నేరుగా రైతుల బ్యాంకు ఖాతాలకే చెల్లింపు అవుతున్నాయి. దళారులు లేకుండా పారదర్శకత వచ్చింది. 2026 అక్టోబర్ 31 నాటికి రోజుకు 690.90 లక్షల కిలోల సేకరణ, 462.95 లక్షల లీటర్ల ద్రవ పాల విక్రయం జరిగింది.",
+        "visual_keywords": [
+          "bank passbook",
+          "digital payment",
+          "milk tanker"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ డెయిరీ రంగం కేవలం పాల వ్యాపారం కాదు. ఇది దాదాపు 8.5 కోట్ల గ్రామీణ కుటుంబాలకు జీవనోపాధి ఇస్తోంది. అంటే పల్లెల్లో ఎన్నో ఇళ్లకు ఇది ప్రధాన ఆదాయ వనరు. పంట పక్కన పాడి ఉంటే కుటుంబానికి స్థిరమైన రోజువారీ ఆదాయం దొరుకుతుంది.",
+        "visual_keywords": [
+          "rural village",
+          "milk can",
+          "cattle shed"
+        ],
+        "photo": null,
+        "card": "8.5 కోట్ల కుటుంబాలు"
+      },
+      {
+        "text": "ఇంకో ముఖ్యమైన విషయం ఏమిటంటే, పాడి పని చేసే వారిలో దాదాపు 70% మహిళలే. పశువుల సంరక్షణ, పాలు పితకడం, మేత ఇవ్వడం ఇలా రోజువారీ పనిలో మహిళల పాత్ర చాలా పెద్దది. కాబట్టి ఈ రంగం మహిళల ఆర్థిక స్వావలంబనకు దోహదపడుతోంది.",
+        "visual_keywords": [
+          "woman farmer",
+          "feeding cattle",
+          "dairy work"
+        ],
+        "photo": null,
+        "card": "దాదాపు 70% మహిళలు"
+      },
+      {
+        "text": "ఈ భాగస్వామ్యాన్ని మరింత బలపరచడానికి NDDB డెయిరీ సర్వీసెస్ 25 పాల ఉత్పత్తిదారుల సంస్థలను ఏర్పాటు చేసింది. వీటిలో 18 సంస్థల్లో పూర్తిగా మహిళలే సభ్యులు. ఉత్పత్తిదారుల సంస్థ అంటే రైతులే కలిసి నడిపే వ్యవస్థ. ఇవి మహిళలకు సొంత నిర్ణయాధికారం ఇస్తాయి.",
+        "visual_keywords": [
+          "women cooperative",
+          "milk collection",
+          "group meeting"
+        ],
+        "photo": null,
+        "card": "18 పూర్తిగా మహిళలే"
+      },
+      {
+        "text": "ఈ సంస్థలు 12 రాష్ట్రాల్లోని 175 జిల్లాల్లో 13 లక్షల మందికి పైగా ఉత్పత్తిదారులను కవర్ చేస్తున్నాయి. ఇంత విస్తృతంగా పనిచేయడం వల్ల చిన్న రైతులకూ మంచి మార్కెట్ అందుబాటులోకి వస్తోంది. కలిసి అమ్మినప్పుడు బేరసారాల శక్తి కూడా పెరుగుతుంది.",
+        "visual_keywords": [
+          "india map",
+          "milk truck",
+          "dairy farmers"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ ప్రయాణాన్ని ముందుకు తీసుకెళ్లేది శ్వేత విప్లవం 2.0. 2024 డిసెంబర్ 25న ప్రారంభమైన ఈ కార్యక్రమం, ఐదేళ్లలో సహకార సేకరణను 50% పెంచాలని లక్ష్యంగా పెట్టుకుంది. సేకరణ అంటే రైతుల నుంచి పాలు కొనే పరిమాణం. అంటే మరింత మంది రైతులు నెట్‌వర్క్‌లోకి రావాలి.",
+        "visual_keywords": [
+          "milk collection center",
+          "dairy expansion",
+          "measuring milk"
+        ],
+        "photo": null,
+        "card": "సేకరణలో 50% పెంపు లక్ష్యం"
+      },
+      {
+        "text": "ఇందుకోసం 2028-29 నాటికి 75,000 కొత్త డెయిరీ సహకార సంఘాలు ఏర్పాటు చేయాలని ప్రణాళిక. 2026 అక్టోబర్ 31 నాటికే 24,097 సంఘాలు ఏర్పడ్డాయి. ప్రతి కొత్త సంఘం ఒక గ్రామాన్ని ఈ వ్యవస్థతో కలుపుతుంది. ఇలా కొత్త గ్రామాలు క్రమంగా చేరుతున్నాయి.",
+        "visual_keywords": [
+          "cooperative society",
+          "village gathering",
+          "milk register"
+        ],
+        "photo": null,
+        "card": "24,097 కొత్త సంఘాలు"
+      },
+      {
+        "text": "సాంకేతికత కూడా ఇందులో కీలకం. జాతీయ డెయిరీ అభివృద్ధి కార్యక్రమం ద్వారా రోజుకు 168 లక్షల లీటర్ల చిల్లింగ్ సామర్థ్యం సిద్ధమైంది, 94,000 పాల నాణ్యత పరీక్ష పరికరాలు పంపిణీ అయ్యాయి. చిల్లింగ్ అంటే పాలను చల్లబరిచి తాజాగా ఉంచడం.",
+        "visual_keywords": [
+          "milk chilling tank",
+          "testing device",
+          "laboratory equipment"
+        ],
+        "photo": null,
+        "card": "రోజుకు 168 లక్షల లీటర్లు"
+      },
+      {
+        "text": "ఇది రైతులకు ఎందుకు ముఖ్యం? చిల్లింగ్, పరీక్ష, ప్రాసెసింగ్ సదుపాయాలు పాలు పాడవకుండా కాపాడతాయి. నాణ్యత తెలిస్తే సరైన ధర వస్తుంది. పరీక్ష పరికరాలు కొవ్వు, నాణ్యత చూపిస్తాయి. ఉత్పాదకత పెంచడానికి పశు ఆరోగ్యం, మేత, నాణ్యత పరీక్షలు కీలకం.",
+        "visual_keywords": [
+          "milk quality test",
+          "healthy cattle",
+          "cattle feed"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఒక్క జాగ్రత్త గుర్తుంచుకోండి. ఇవి నివేదికల్లోని సగటు లెక్కలు మాత్రమే. ఫలితాలు మీ ప్రాంతం, మీ పశువులు, స్థానిక మార్కెట్‌ను బట్టి మారతాయి. సగటు అంటే అందరికీ ఒకే ఫలితం కాదు. కాబట్టి స్థానిక పరిస్థితులను చూసి నిర్ణయం తీసుకోండి.",
+        "visual_keywords": [
+          "farmer thinking",
+          "market price board",
+          "account notebook"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "చివరగా, నవంబర్ 26న జాతీయ పాల దినోత్సవం, శ్వేత విప్లవ పితామహుడు డాక్టర్ వర్గీస్ కురియన్ జయంతి. సహకారం, సాంకేతికత, మహిళల భాగస్వామ్యంతో భారత డెయిరీ రంగం ముందుకు సాగుతోంది. ఈ వీడియో నచ్చితే లైక్, షేర్ చేయండి, FarmTechi ని సబ్‌స్క్రైబ్ చేయండి. మూలాలు వివరణలో ఉన్నాయి.",
+        "visual_keywords": [
+          "milk glass",
+          "oil lamp flame",
+          "subscribe button"
+        ],
+        "photo": null,
+        "card": "జాతీయ పాల దినోత్సవం నవంబర్ 26"
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 61,
+    "hook": "భారత్ పాల ఉత్పత్తిలో ప్రపంచంలోనే నంబర్ వన్ ఎలా అయింది?",
+    "title": "Dairy Farming: భారత్ పాల ఉత్పత్తి 247 మిలియన్ టన్నులు",
+    "scenes": [
+      {
+        "text": "భారత్ పాల ఉత్పత్తిలో ప్రపంచంలోనే నంబర్ వన్ ఎలా అయింది?",
+        "visual_keywords": [
+          "milk churns",
+          "dairy farm",
+          "fresh milk"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "2024-25లో భారత్ 247.87 మిలియన్ టన్నుల పాలు ఉత్పత్తి చేసింది. పదేళ్లలో 69 శాతం పెరుగుదల.",
+        "visual_keywords": [
+          "milk pouring",
+          "milk bottles",
+          "dairy processing"
+        ],
+        "photo": null,
+        "card": "247.87 మిలియన్ టన్నులు"
+      },
+      {
+        "text": "ఒక్కో పశువు సగటు ఉత్పత్తి 1,640 కిలోల నుంచి 2,800 కిలోలకు చేరింది.",
+        "visual_keywords": [
+          "cow close up",
+          "milking machine",
+          "cattle shed"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఉత్తరప్రదేశ్ అతిపెద్ద పాల రాష్ట్రం. డెయిరీ రంగంలో పనిచేసేవారిలో దాదాపు 70 శాతం మహిళలే.",
+        "visual_keywords": [
+          "woman milking",
+          "village dairy",
+          "hands milk pail"
+        ],
+        "photo": null,
+        "card": "70% మహిళలు"
+      },
+      {
+        "text": "వైట్ రివల్యూషన్ 2.0 కింద 2028-29 నాటికి 75,000 కొత్త సహకార సంఘాలు లక్ష్యం.",
+        "visual_keywords": [
+          "milk collection center",
+          "cooperative society",
+          "milk testing device"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "పూర్తి వివరాల కోసం FarmTechi యూట్యూబ్ ఛానెల్ చూడండి, సబ్‌స్క్రైబ్ చేయండి.",
+        "visual_keywords": [
+          "subscribe button",
+          "smartphone video",
+          "dairy farmer"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ],
+    "caption": "భారత్ ఒక దశాబ్దంలో పాల ఉత్పత్తిని ఎలా రెండింతలు చేసింది? పశువుల ఉత్పత్తి, సహకార సంఘాలు, మహిళల పాత్ర గురించి తెలుసుకోండి. మీ ప్రాంతంలో పాల ఉత్పత్తి పెరిగిందా?",
+    "hashtags": [
+      "dairyfarming",
+      "milkproduction",
+      "indianfarmers",
+      "whiterevolution",
+      "farmtech",
+      "agriculture",
+      "telugufarmers",
+      "dairyindia",
+      "ruralindia",
+      "teluguvideos",
+      "farming",
+      "milk"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 9
+}
