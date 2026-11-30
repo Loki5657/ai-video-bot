@@ -2,7 +2,7 @@
   "channelName": "Little Minds Telugu English",
   "kind": "kids",
   "language": "Telugu",
-  "schedule": "0 4 * * *",
+  "schedule": "43 3 * * *",
   "secretPrefix": "KIDS_",
   "longWords": {
     "min": 850,

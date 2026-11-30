@@ -2,7 +2,7 @@
   "channelName": "FarmTechi",
   "kind": "awareness",
   "language": "Telugu",
-  "schedule": "30 1 * * *",
+  "schedule": "13 1 * * *",
   "secretPrefix": "FARM_",
   "maxStoryAgeHours": 720,
   "longWords": {

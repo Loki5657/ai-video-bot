@@ -89,13 +89,19 @@ async function instagramSafe(file: string): Promise<string> {
 
 export async function postInstagramReel(file: string, caption: string, publish = true, backupUrl?: () => Promise<string | null>): Promise<string> {
   file = await instagramSafe(file);
-  // Instagram's upload server sometimes answers "ProcessingFailedError" (for some accounts every time). Then let
-  // Instagram fetch the same video from its Facebook copy instead (backupUrl), else start over a few times.
+  // Instagram's upload server sometimes answers "ProcessingFailedError", e.g. right after the same video was
+  // posted as a Facebook Reel (a few minutes later it is accepted). So wait and try again twice (2, then 4 minutes);
+  // then let Instagram fetch the video from its Facebook copy instead (backupUrl), else start over a few times.
   for (let attempt = 1; ; attempt++) {
     try {
       return await instagramOnce(file, caption, publish);
     } catch (e) {
       const msg = (e as Error).message;
+      if (/ProcessingFailed/.test(msg) && publish && attempt <= 2) {
+        console.warn(`    Instagram is not ready for this video yet (try ${attempt}); waiting ${attempt * 2} minutes...`);
+        await sleep(attempt * 120_000);
+        continue;
+      }
       if (/ProcessingFailed/.test(msg) && backupUrl) {
         const url = await backupUrl().catch(() => null);
         if (url) {

@@ -36,9 +36,8 @@ on:
   # config/channels/<id>.json. The Studio app rewrites the lines between BEGIN and END.
   # BEGIN schedules
   schedule:
-    - cron: "30 0 * * *"   # news
-    - cron: "30 1 * * *"   # farm
-    - cron: "0 4 * * *"   # kids
+    - cron: "13 1 * * *"   # farm
+    - cron: "43 3 * * *"   # kids
   # END schedules
 
 permissions:
@@ -66,6 +65,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           CH=$(node -e 'const fs=require("fs");const s=process.env.SCHEDULE.trim();for(const f of fs.readdirSync("config/channels")){const c=JSON.parse(fs.readFileSync("config/channels/"+f,"utf8"));if((c.schedule||"").trim()===s){console.log(f.slice(0,-5));break}}')
+          if [ -z "$CH" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "No channel uses this time any more (it was changed), so this run stops."; exit 0; fi
           SINCE=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
           N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow script.yml --created ">=$SINCE" --limit 60 \
             --json databaseId,displayTitle,conclusion \
