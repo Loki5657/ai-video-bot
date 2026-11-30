@@ -1,0 +1,506 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-11-30",
+  "topic": "colors song: red, blue, yellow, green, orange, purple",
+  "language": "English",
+  "title": "Colors Song for Kids | Rainbow Sing Along with Milo & Coco",
+  "description": "Join Milo the puppy and Coco the kitten as they skip through town, sea, meadow and sky spotting bright colors everywhere! Little ones hear each color said, repeated and sung so the words really stick. A happy way to learn and point along.\nLearning words: red, blue, yellow, green, orange, purple.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "colors song for kids",
+    "learn colors",
+    "rainbow song",
+    "colours for toddlers",
+    "red blue yellow green",
+    "preschool colors song",
+    "sing along colors",
+    "nursery color song",
+    "learning colors for kids",
+    "toddler learning video",
+    "kids color song",
+    "educational songs for kids"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#E8406B",
+    "size": "large"
+  },
+  "artStyle": "soft watercolor children's picture-book illustration, gentle pastel colours, white paper texture, delicate outlines",
+  "characters": [
+    {
+      "name": "Milo",
+      "name_en": "Milo",
+      "look": "a small round puppy with soft cream fur, floppy caramel-brown ears, a tiny black nose, big friendly dark eyes, and a little sky-blue bandana around his neck; always cheerful and looking at the viewer"
+    },
+    {
+      "name": "Coco",
+      "name_en": "Coco",
+      "look": "a fluffy little kitten with pale grey fur, white chest and paws, bright green eyes, pink triangle ears, long whiskers, and a tiny yellow flower tucked behind one ear; always smiling warmly"
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Milo the cream puppy and Coco the grey kitten pressed cheek to cheek, each holding up a dripping paintbrush, with a huge rainbow arc and colorful paint splashes bursting behind them, both beaming at the viewer",
+    "text": "Colors Song!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "A shiny fire truck rolling red,",
+          "Red like a rose in the flower bed.",
+          "A great blue whale deep in the sea,",
+          "Blue as the sky for you and me."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue and yellow bright,",
+          "Green and orange, what a sight!",
+          "Purple too, let's sing along,",
+          "Colors, colors in our song!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "A yellow sun so warm and round,",
+          "Yellow ducklings on the ground.",
+          "A little green frog hops by the log,",
+          "Green leaves wave in the morning fog."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue and yellow bright,",
+          "Green and orange, what a sight!",
+          "Purple too, let's sing along,",
+          "Colors, colors in our song!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "An orange butterfly floats up high,",
+          "An orange kite waves in the sky.",
+          "A purple flower soft and small,",
+          "A purple balloon floats by the wall."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue and yellow bright,",
+          "Green and orange, what a sight!",
+          "Purple too, let's sing along,",
+          "Colors, colors in our song!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "We sang our colors, one two three,",
+          "Come back and sing again with me!"
+        ],
+        "duration_ms": 9246
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "Colors Song for Kids",
+        "picture": "Milo the puppy and Coco the kitten standing in a bright flowery meadow under a soft rainbow, waving both paws hello at the viewer with big happy smiles, fluffy white clouds above",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "A shiny fire truck rolling red,",
+        "picture": "A bright red fire truck driving down a sunny town street, Milo the puppy sitting happily in the cab waving, Coco the kitten pointing at the truck with a big grin",
+        "motion": "The fire truck rolls slowly as Milo waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Red like a rose in the flower bed.",
+        "picture": "A tidy garden flower bed with one big red rose in bloom, Coco the kitten gently sniffing it, Milo smiling beside her",
+        "motion": "The rose sways and Coco's nose wiggles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A great blue whale deep in the sea,",
+        "picture": "A friendly big blue whale swimming in a calm blue ocean, Milo and Coco peeking from a little yellow boat above, pointing down",
+        "motion": "The whale glides and gently spouts water.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Blue as the sky for you and me.",
+        "picture": "A wide soft-blue sky with fluffy white clouds, Milo and Coco lying on a grassy hill looking up and smiling at the viewer",
+        "motion": "The clouds drift slowly across the sky.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue and yellow bright,",
+        "picture": "Milo and Coco standing together under a huge colorful rainbow in a flowery meadow, both pointing up at the red, blue and yellow bands, beaming at the viewer",
+        "motion": "Both point upward and bounce gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, what a sight!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco now pointing at the green and orange bands of the rainbow, mouths open in delight",
+        "motion": "They sway side to side pointing at the rainbow.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Purple too, let's sing along,",
+        "picture": "Same meadow and rainbow scene, Milo and Coco pointing at the purple band, both singing with wide happy mouths",
+        "motion": "Their mouths move as they sing.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Colors, colors in our song!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco twirling with arms raised high under the full rainbow, joyful faces",
+        "motion": "They twirl once with arms up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A yellow sun so warm and round,",
+        "picture": "A big cheerful yellow sun with a gentle smiling face in a pale sky, Milo the puppy stretching happily below on a grassy field",
+        "motion": "The sun glows and Milo stretches his paws up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Yellow ducklings on the ground.",
+        "picture": "Three tiny fluffy yellow ducklings waddling on green grass by a pond, Coco the kitten crouched low watching them with a soft smile",
+        "motion": "The ducklings waddle in a line.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A little green frog hops by the log,",
+        "picture": "A small bright green frog hopping over a mossy log in a sunny pond, Milo and Coco giggling as they watch from the bank",
+        "motion": "The frog gives a little hop.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Green leaves wave in the morning fog.",
+        "picture": "A leafy green tree with big green leaves on a soft misty morning, Coco sitting on a low branch waving a leaf, Milo looking up",
+        "motion": "The green leaves flutter in the breeze.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue and yellow bright,",
+        "picture": "Milo and Coco standing together under a huge colorful rainbow in a flowery meadow, both pointing up at the red, blue and yellow bands, beaming at the viewer",
+        "motion": "Both point upward and bounce gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, what a sight!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco now pointing at the green and orange bands of the rainbow, mouths open in delight",
+        "motion": "They sway side to side pointing at the rainbow.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Purple too, let's sing along,",
+        "picture": "Same meadow and rainbow scene, Milo and Coco pointing at the purple band, both singing with wide happy mouths",
+        "motion": "Their mouths move as they sing.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Colors, colors in our song!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco twirling with arms raised high under the full rainbow, joyful faces",
+        "motion": "They twirl once with arms up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "An orange butterfly floats up high,",
+        "picture": "A pretty orange butterfly fluttering over a sunny garden, Coco the kitten reaching a gentle paw toward it, Milo watching with wide eyes",
+        "motion": "The butterfly flaps and floats upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "An orange kite waves in the sky.",
+        "picture": "A bright orange diamond kite flying in a clear sky, Milo the puppy holding the string and running on a grassy hilltop, smiling",
+        "motion": "The kite bobs and its tail ripples.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A purple flower soft and small,",
+        "picture": "A single soft purple flower blooming in a quiet garden corner, Coco the kitten bending close to admire it with a gentle smile",
+        "motion": "The flower nods gently in the breeze.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "A purple balloon floats by the wall.",
+        "picture": "A round shiny purple balloon drifting beside a pastel garden wall, Milo and Coco reaching up on tiptoe with happy faces",
+        "motion": "The balloon drifts slowly upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue and yellow bright,",
+        "picture": "Milo and Coco standing together under a huge colorful rainbow in a flowery meadow, both pointing up at the red, blue and yellow bands, beaming at the viewer",
+        "motion": "Both point upward and bounce gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, what a sight!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco now pointing at the green and orange bands of the rainbow, mouths open in delight",
+        "motion": "They sway side to side pointing at the rainbow.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Purple too, let's sing along,",
+        "picture": "Same meadow and rainbow scene, Milo and Coco pointing at the purple band, both singing with wide happy mouths",
+        "motion": "Their mouths move as they sing.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Colors, colors in our song!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco twirling with arms raised high under the full rainbow, joyful faces",
+        "motion": "They twirl once with arms up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "We sang our colors, one two three,",
+        "picture": "Milo and Coco hugging happily in the flowery meadow with the rainbow fading softly behind them, both waving at the viewer",
+        "motion": "They wave goodbye and the rainbow shimmers.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come back and sing again with me!",
+        "picture": "Close-up of Milo and Coco blowing a cheerful kiss and waving both paws, colorful petals floating around them",
+        "motion": "Petals float as they blow a kiss.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Red and blue and yellow bright!",
+    "title": "Red and blue and yellow bright!",
+    "scenes": [
+      {
+        "text": "Red and blue and yellow bright,",
+        "picture": "Milo and Coco standing together under a huge colorful rainbow in a flowery meadow, both pointing up at the red, blue and yellow bands, beaming at the viewer",
+        "motion": "Both point upward and bounce gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, what a sight!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco now pointing at the green and orange bands of the rainbow, mouths open in delight",
+        "motion": "They sway side to side pointing at the rainbow.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Purple too, let's sing along,",
+        "picture": "Same meadow and rainbow scene, Milo and Coco pointing at the purple band, both singing with wide happy mouths",
+        "motion": "Their mouths move as they sing.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Colors, colors in our song!",
+        "picture": "Same meadow and rainbow scene, Milo and Coco twirling with arms raised high under the full rainbow, joyful faces",
+        "motion": "They twirl once with arms up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "Sing along with Milo and Coco to learn six colors - red, blue, yellow, green, orange and purple! A bright, gentle color song for toddlers and preschoolers.",
+    "hashtags": [
+      "colorsong",
+      "learncolors",
+      "toddlerlearning",
+      "preschool",
+      "rainbowsong",
+      "kidssongs",
+      "singalong",
+      "nurseryrhymes"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
