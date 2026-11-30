@@ -1,12 +1,14 @@
 name: Make a compilation
-run-name: "compilation | ${{ inputs.channel || 'kids' }} | ${{ inputs.count || '6' }} videos"
+run-name: "compilation | ${{ inputs.channel || 'kids' }} | ${{ inputs.format || (github.event.schedule == '30 5 * * 0' && 'song' || 'story') }}"
 
-# Joins the newest long videos from the channel's library (kept by scripts/keep-in-library.sh) into one long
-# video with chapters. The result appears like any other video: download it in the Studio, or run "Publish videos".
+# Joins the newest posted long videos from the channel's library (kept by scripts/keep-in-library.sh) into one
+# long video with chapters, and posts it on YouTube (long videos are what count for the 4,000 watch hours).
+# Songs and stories are separate compilations. Only videos that were really posted are used, never tests, and
+# nothing is made when fewer than 2 new videos came since the last compilation of that kind.
 on:
-  # Every Sunday 11:00 India time: the newest 6 kids videos in one.
   schedule:
-    - cron: "30 5 * * 0"
+    - cron: "30 5 * * 0"   # Sunday 11:00 India time: songs
+    - cron: "30 5 * * 3"   # Wednesday 11:00 India time: stories
   workflow_dispatch:
     inputs:
       channel:
@@ -14,18 +16,32 @@ on:
         type: choice
         options: [kids, news, awareness, farm]
         default: kids
-      count:
-        description: "How many of the newest videos to join"
+      format:
+        description: "Which videos to join"
+        type: choice
+        options: [song, story]
+        default: song
+      minutes:
+        description: "About how long (minutes)"
         type: string
-        default: "6"
+        default: "40"
+      post:
+        description: "Post it on YouTube (off = only make it, download it from the run)"
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write      # saves what was posted
+  actions: read
 
 jobs:
   compile:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
+    env:
+      CHANNEL: ${{ inputs.channel || 'kids' }}
+      FORMAT: ${{ inputs.format || (github.event.schedule == '30 5 * * 0' && 'song' || 'story') }}
+      MINUTES: ${{ inputs.minutes || '40' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,29 +54,29 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           npm install -g @anthropic-ai/claude-code
 
-      - name: Download the newest videos from the library
+      - name: Download the posted videos from the library
         env:
           GH_TOKEN: ${{ github.token }}
-          CH: ${{ inputs.channel || 'kids' }}
-          COUNT: ${{ inputs.count || '6' }}
         run: |
           mkdir -p library
-          gh release download "library-$CH" -D library --pattern "*.json" --pattern "*.jpg"
-          for j in $(ls library/*.json | sort -r | head -n "$COUNT"); do
-            gh release download "library-$CH" -D library --pattern "$(basename "$j" .json).mp4"
+          gh release download "library-$CHANNEL" -D library --pattern "*.json" --pattern "*.jpg"
+          for b in $(npx tsx src/tools/compile.ts --dir=library "--format=$FORMAT" --pick); do
+            gh release download "library-$CHANNEL" -D library --pattern "$b.mp4"
           done
           ls -la library
 
       - name: Join them
-        run: npx tsx src/tools/compile.ts --dir=library "--count=$COUNT"
+        id: join
+        run: |
+          npx tsx src/tools/compile.ts --dir=library "--format=$FORMAT" "--minutes=$MINUTES"
+          ls out/*/publish.json >/dev/null 2>&1 && echo "made=true" >> "$GITHUB_OUTPUT" || true
         env:
-          CHANNEL: ${{ inputs.channel || 'kids' }}
-          COUNT: ${{ inputs.count || '6' }}
           LLM_PROVIDER: claude
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - uses: actions/upload-artifact@v4
+        if: steps.join.outputs.made == 'true'
         with:
           name: videos
           retention-days: 3
@@ -69,3 +85,28 @@ jobs:
             out/*/*.jpg
             out/*/*.txt
             out/*/publish.json
+
+      - name: Pick channel (from the video)
+        id: ch
+        if: steps.join.outputs.made == 'true'
+        run: npx tsx src/channels.ts pick
+        env:
+          MANIFEST_DIR: out
+
+      - name: Post on YouTube
+        id: pub
+        if: steps.join.outputs.made == 'true' && (github.event_name == 'schedule' || inputs.post)
+        run: npm run publish -- --dir=out --only=youtube
+        env:
+          CHANNEL: ${{ steps.ch.outputs.id }}
+          YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets[format('{0}YT_REFRESH_TOKEN', steps.ch.outputs.prefix)] }}
+
+      - name: Save what was posted
+        if: steps.pub.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet || (git commit -m "Record compilation" && git pull --rebase -X theirs -q && git push)

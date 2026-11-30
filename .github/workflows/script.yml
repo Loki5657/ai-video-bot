@@ -203,6 +203,7 @@ jobs:
         run: npm run publish -- --auto
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
+          SOURCE_RUN: ${{ github.run_id }}
           # This channel's own accounts (secrets named <prefix>YT_REFRESH_TOKEN etc.). Only the OAuth client may be shared.
           YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}

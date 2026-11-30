@@ -27,6 +27,7 @@ interface Post {
   language: string;
   id: string;
   at: string;
+  run?: string; // the GitHub run that made the video (compilations use only videos that were really posted)
 }
 
 function loadPosts(): Post[] {
@@ -87,7 +88,7 @@ async function main(): Promise<number> {
     try {
       console.log(`  - ${label}: uploading...`);
       const id = await fn();
-      savePost({ date: m.date, title: m.title, platform, kind, language, id, at: new Date().toISOString() });
+      savePost({ date: m.date, title: m.title, platform, kind, language, id, at: new Date().toISOString(), ...(process.env.SOURCE_RUN ? { run: process.env.SOURCE_RUN } : {}) });
       console.log(`    posted: ${id}`);
     } catch (e) {
       failures.push(`${label}: ${(e as Error).message}`);

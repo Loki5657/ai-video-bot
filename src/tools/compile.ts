@@ -10,52 +10,87 @@ import type { PublishManifest } from "../types";
 /**
  * A compilation: several finished long videos from the channel's library joined into one long video (kids
  * channels get most of their watch time this way), with YouTube chapters, a 2x2 thumbnail and a title.
- *   npx tsx src/tools/compile.ts --dir=library --count=6
+ *   npx tsx src/tools/compile.ts --dir=library --format=song [--minutes=40]
+ *   npx tsx src/tools/compile.ts --dir=library --format=song --pick   -> prints which library videos it needs
  * The library folder holds <date>-<run>.mp4 + .json (+ .jpg) files, as kept by scripts/keep-in-library.sh.
+ * Only videos that were really posted on YouTube are used (state/<channel>/published.json), never test renders,
+ * and songs and stories are never mixed. Nothing is made when fewer than 2 new videos came since the last one.
  */
 const arg = (k: string, d: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3) ?? d;
 const lib = arg("dir", "library");
-const count = Math.max(2, Number(arg("count", "6")) || 6);
+const format = arg("format", "story");
+const minutes = Number(arg("minutes", format === "song" ? "40" : "45")) || 40;
 const settings = loadSettings();
 const date = new Date().toISOString().slice(0, 10);
 const outDir = join("out", date);
 const work = join("out", "compile-work");
+const stateDir = join("state", settings.channel);
+
+interface Item { base: string; title: string; tags: string[]; language: string; mp4: string; jpg: string | null; seconds: number }
+const Meta = z.object({ title: z.string(), tags: z.array(z.string()).default([]), language: z.string().default(settings.language),
+  format: z.string().nullish() }).passthrough();
+type MetaT = z.infer<typeof Meta>;
+// Library entries kept before formats were recorded: English songs say "Song" in the title, the rest are stories.
+const formatOf = (m: MetaT) => m.format ?? (m.language === "English" && /song|rhyme/i.test(m.title) ? "song" : "story");
+
+// Runs whose long video is on YouTube.
+const posts = existsSync(join(stateDir, "published.json"))
+  ? (JSON.parse(readFileSync(join(stateDir, "published.json"), "utf8")).posts as { platform: string; kind: string; run?: string }[]) : [];
+const posted = new Set(posts.filter((p) => p.platform === "youtube" && p.kind === "long" && p.run).map((p) => p.run));
+// What went into the last compilation of this format.
+const compFile = join(stateDir, "compilations.json");
+const comps = existsSync(compFile) ? JSON.parse(readFileSync(compFile, "utf8")) as Record<string, { date: string; videos: string[] }> : {};
+const before = new Set(comps[format]?.videos ?? []);
+
+// Newest first (names start with the date).
+const candidates = readdirSync(lib).filter((f) => f.endsWith(".json")).sort().reverse().map((f) => f.replace(/\.json$/, ""))
+  .map((base) => ({ base, meta: Meta.parse(JSON.parse(readFileSync(join(lib, `${base}.json`), "utf8"))) }))
+  .filter((c) => posted.has(c.base.split("-").pop()) && formatOf(c.meta) === format)
+  .slice(0, 25);
+if (process.argv.includes("--pick")) {
+  candidates.forEach((c) => console.log(c.base));
+  process.exit(0);
+}
+const fresh = candidates.filter((c) => !before.has(c.base)).length;
+if (candidates.length < 2 || fresh < 2) {
+  console.log(`No ${format} compilation this time: ${candidates.length} posted ${format} video(s), ${fresh} new since the last compilation (need 2+).`);
+  process.exit(0);
+}
 mkdirSync(outDir, { recursive: true });
 mkdirSync(work, { recursive: true });
 
-interface Item { base: string; title: string; tags: string[]; language: string; mp4: string; jpg: string | null; seconds: number }
-const Meta = z.object({ title: z.string(), tags: z.array(z.string()).default([]), language: z.string().default(settings.language) }).passthrough();
-
-// Newest first by name (names start with the date), keep `count`, then play them oldest first.
-const picked = readdirSync(lib).filter((f) => f.endsWith(".json")).sort().reverse()
-  .map((f) => f.replace(/\.json$/, ""))
-  .filter((b) => existsSync(join(lib, `${b}.mp4`)))
-  .slice(0, count).reverse();
-if (picked.length < 2) throw new Error(`Need at least 2 videos in the library, found ${picked.length}.`);
-
+// Newest videos until the compilation is about `minutes` long; played newest first.
 const items: Item[] = [];
-for (const base of picked) {
-  const meta = Meta.parse(JSON.parse(readFileSync(join(lib, `${base}.json`), "utf8")));
+for (const { base, meta } of candidates) {
   const mp4 = join(lib, `${base}.mp4`);
+  if (!existsSync(mp4)) continue;
   items.push({ base, title: meta.title, tags: meta.tags, language: meta.language, mp4,
     jpg: existsSync(join(lib, `${base}.jpg`)) ? join(lib, `${base}.jpg`) : null, seconds: await duration(mp4) });
+  if (items.length >= 2 && items.reduce((n, i) => n + i.seconds, 0) >= minutes * 60) break;
 }
+if (items.length < 2) { console.log(`No ${format} compilation: fewer than 2 videos could be downloaded.`); process.exit(0); }
 const total = items.reduce((n, i) => n + i.seconds, 0);
-const minutes = Math.round(total / 60);
-console.log(`Joining ${items.length} videos (${minutes} minutes):`);
-items.forEach((i) => console.log(`  - ${i.title} (${Math.round(i.seconds / 60)} min)`));
+const length = Math.round(total / 60);
+const language = items[0].language;
+console.log(`Joining ${items.length} ${format} videos (${length} minutes):`);
+items.forEach((i) => console.log(`  - ${i.title} (${(i.seconds / 60).toFixed(1)} min)`));
 
-// 1. Join. Every video was made with the same settings, so they can be joined without re-encoding (fast).
-const list = join(work, "list.txt");
-writeFileSync(list, items.map((i) => `file '${resolve(i.mp4).replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+// 1. Join. Each video is first converted to exactly the same format on its own (older videos differ in colour
+// range and sound, even between scenes of one video, which breaks a single-pass join), then the copies are joined.
 const out = join(outDir, "youtube-long.mp4");
-try {
-  await run("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", out]);
-} catch {
-  console.log("  (videos differ, re-encoding them...)");
-  await run("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", out]);
+const parts: string[] = [];
+for (const [k, i] of items.entries()) {
+  const part = join(work, `part${k}.mp4`);
+  await run("ffmpeg", ["-y", "-v", "error", "-i", i.mp4,
+    "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease:out_range=tv,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=30,format=yuv420p",
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-color_range", "tv", "-g", "60",
+    "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", part]);
+  parts.push(part);
+  console.log(`  converted ${k + 1}/${items.length}`);
 }
+const list = join(work, "list.txt");
+writeFileSync(list, parts.map((f) => `file '${resolve(f).replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+await run("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", out]);
 
 // 2. Chapters: YouTube turns "0:00 Title" lines in the description into chapters.
 const clock = (s: number) => {
@@ -66,13 +101,14 @@ let t = 0;
 const chapters = items.map((i) => { const line = `${clock(t)} ${i.title}`; t += i.seconds; return line; });
 
 // 3. Title, description and tags.
-const fallback = { title: `${settings.channelName} | ${items.length} Videos in 1 | ${minutes} Minutes`,
-  description: `${items.length} of our videos in one, ${minutes} minutes of learning and fun.`, tags: [...new Set(items.flatMap((i) => i.tags))].slice(0, 15) };
-const meta = await geminiJson(`Write YouTube metadata for a COMPILATION video on the kids channel "${settings.channelName}".
-${settings.styleGuide ? `Channel: ${settings.styleGuide.slice(0, 400)}\n` : ""}It joins these ${items.length} videos, ${minutes} minutes in total:
+const kind = format === "song" ? "Songs" : "Stories";
+const fallback = { title: `${settings.channelName} | ${items.length} ${kind} in 1 | ${length} Minutes`,
+  description: `${items.length} of our ${kind.toLowerCase()} in one, ${length} minutes of learning and fun.`, tags: [...new Set(items.flatMap((i) => i.tags))].slice(0, 15) };
+const meta = await geminiJson(`Write YouTube metadata for a COMPILATION video on the kids channel "${settings.channelName}". Every video in it is a ${format === "song" ? "sing-along learning song" : "story"}.
+${settings.styleGuide ? `Channel: ${settings.styleGuide.slice(0, 400)}\n` : ""}It joins these ${items.length} videos, ${length} minutes in total:
 ${items.map((i) => `- ${i.title}`).join("\n")}
-Language: ${settings.language} (you may mix in English search words parents use, like "Kids Learning", "Rhymes", "Stories").
-title: at most 90 characters, says it is a compilation and its length (e.g. "| ${minutes} Minutes"), honest, no clickbait.
+Language: ${language} (you may mix in English search words parents use, like ${format === "song" ? '"Kids Songs", "Nursery Rhymes", "Sing Along"' : '"Kids Stories", "Moral Stories", "Kids Learning"'}).
+title: at most 90 characters, says it is a compilation and its length (e.g. "| ${length} Minutes"), honest, no clickbait.
 description: 2-4 friendly sentences for parents about what children will learn and enjoy (no chapter list, it is added automatically).
 tags: up to 15.
 Return JSON: {"title":"...","description":"...","tags":["..."]}`,
@@ -88,7 +124,7 @@ if (thumbs.length) {
   const font = await ensureFont(resolveTheme({ font: "Ramabhadra", text_color: "#FFFFFF", box_color: "#E8590C", size: "large" }, "Telugu", "Noto Sans Telugu"),
     join(work, "fonts"), "Noto Sans Telugu");
   const ass = join(work, "thumb.ass");
-  const sub = settings.language === "Telugu" ? `${minutes} నిమిషాలు` : `${minutes} Minutes`;
+  const sub = language === "Telugu" ? `${length} నిమిషాలు` : `${length} Minutes`;
   // Letter spacing stays 0: libass breaks Telugu letters apart otherwise.
   writeFileSync(ass, `[Script Info]
 ScriptType: v4.00+
@@ -115,7 +151,9 @@ Dialogue: 0,0:00:00.00,0:00:05.00,Sub,,0,0,0,,{\\pos(640,440)}${sub}
 
 // 5. Files for the Studio and the publisher (same format as a normal video).
 const manifest: PublishManifest = { channel: settings.channel, date, title: meta.title, description, tags: meta.tags,
-  language: items[0].language, long: "youtube-long.mp4", thumbnail, shorts: {} };
+  language, long: "youtube-long.mp4", thumbnail, shorts: {} };
 writeFileSync(join(outDir, "publish.json"), JSON.stringify(manifest, null, 2));
 writeFileSync(join(outDir, "youtube.txt"), `TITLE:\n${meta.title}\n\nDESCRIPTION:\n${description}\n\nTAGS:\n${meta.tags.join(", ")}\n`);
+// Remembered once the workflow has posted it (the state folder is saved only after a successful upload).
+writeFileSync(compFile, JSON.stringify({ ...comps, [format]: { date, videos: items.map((i) => i.base) } }, null, 2) + "\n");
 console.log(`-> ${out} (${clock(total)})\n   Title: ${meta.title}`);

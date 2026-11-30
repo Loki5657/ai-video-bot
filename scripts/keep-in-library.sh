@@ -11,7 +11,7 @@ for d in "$OUT"/*/; do
   [ -f "$d/youtube-long.mp4" ] && [ -f "$d/publish.json" ] || continue
   base="$(basename "$d")-$RUN"
   cp "$d/youtube-long.mp4" "$TMP/$base.mp4"
-  jq '{title, description, tags, language, date, channel}' "$d/publish.json" > "$TMP/$base.json"
+  jq '{title, description, tags, language, date, channel, format}' "$d/publish.json" > "$TMP/$base.json"
   [ -f "$d/youtube-thumbnail.jpg" ] && cp "$d/youtube-thumbnail.jpg" "$TMP/$base.jpg"
   gh release upload "$TAG" "$TMP/$base".* --clobber
   echo "Kept in the library: $base"
