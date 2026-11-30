@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Run ID of the Generate script run (leave empty for the latest successful one)"
+        description: "Run ID of the Generate script run (empty = latest successful one; \"queue\" = post what is due in publish-queue now)"
         required: false
         default: ""
       platforms:
@@ -43,7 +43,7 @@ jobs:
           RUN_INPUT: ${{ inputs.run_id }}
           PLATFORMS: ${{ inputs.platforms }}
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$RUN_INPUT" != "queue" ]; then
             RUN="$RUN_INPUT"
             [ -z "$RUN" ] && RUN=$(gh run list --workflow script.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
             echo "run=$RUN" >> "$GITHUB_OUTPUT"
