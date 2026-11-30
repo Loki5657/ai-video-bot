@@ -1,0 +1,505 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-11-30",
+  "topic": "colors song: red, blue, yellow, green, orange, purple, each colour shown with fruits and toys",
+  "language": "English",
+  "title": "Colors Song for Kids | Red Blue Yellow Sing Along",
+  "description": "Join Tilly and Benny as they discover six bright colors with yummy fruits and fun toys! Little ones learn to name red, blue, yellow, green, orange and purple while singing a bouncy, easy chorus. Perfect for toddlers and preschoolers learning their first colors.\nLearning words: red, blue, yellow, green, orange, purple.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "colors song for kids",
+    "colours song",
+    "learn colors",
+    "color song for toddlers",
+    "preschool colors",
+    "red blue yellow green",
+    "color song fruits",
+    "toddler learning song",
+    "sing along colors",
+    "kids color rhyme",
+    "learn colours for children",
+    "nursery colors song"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#FF5AA7",
+    "size": "large"
+  },
+  "artStyle": "Bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid saturated colours, soft warm light.",
+  "characters": [
+    {
+      "name": "Tilly",
+      "name_en": "Tilly the Toucan",
+      "look": "A small round toucan with glossy black feathers, a plump yellow and orange beak, big sparkly turquoise eyes, rosy cheeks, tiny orange feet, always cheerful."
+    },
+    {
+      "name": "Benny",
+      "name_en": "Benny the Bunny",
+      "look": "A fluffy cream-white baby bunny with long floppy ears, a pink nose, big shiny brown eyes, a round white tail, wearing a tiny green scarf."
+    }
+  ],
+  "thumbnail": {
+    "picture": "Tilly the toucan and Benny the bunny grinning in a close-up, holding a rainbow bundle of colorful fruits and toys, confetti colors bursting behind them.",
+    "text": "Colors Song!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "A red apple, round and sweet,",
+          "Red is a color we love to eat.",
+          "A blue ball bounces up so high,",
+          "Blue is the color of the sky."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue and yellow too,",
+          "Green and orange, purple too,",
+          "Colors, colors everywhere,",
+          "Sing the colors, clap and share!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "A yellow banana, soft and bright,",
+          "Yellow is sunny, warm and light.",
+          "A green toy frog hops on the floor,",
+          "Green is grass by the garden door."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue and yellow too,",
+          "Green and orange, purple too,",
+          "Colors, colors everywhere,",
+          "Sing the colors, clap and share!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Bridge",
+        "kind": "bridge",
+        "lines": [
+          "An orange orange, juicy and round,",
+          "Orange is the best color found.",
+          "A purple teddy, cuddly and small,",
+          "Purple grapes we love them all."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue and yellow too,",
+          "Green and orange, purple too,",
+          "Colors, colors everywhere,",
+          "Sing the colors, clap and share!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "Goodbye friends, our song is done,",
+          "Sing again, let's have more fun!"
+        ],
+        "duration_ms": 9246
+      }
+    ],
+    "shortSection": 2
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "Colors Song for Kids",
+        "picture": "Tilly the toucan and Benny the bunny waving hello in a sunny meadow filled with baskets of bright fruits and a pile of cheerful toys.",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "A red apple, round and sweet,",
+        "picture": "Benny the bunny holding a shiny red apple with both paws in a sunny meadow, smiling.",
+        "motion": "Benny lifts the red apple and his ears wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Red is a color we love to eat.",
+        "picture": "Tilly the toucan peeking at the big red apple, licking her beak happily beside Benny.",
+        "motion": "Tilly leans in and taps the apple with her beak.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A blue ball bounces up so high,",
+        "picture": "A bright blue ball bouncing high in the air while Benny watches with wide eyes.",
+        "motion": "The blue ball bounces up and down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Blue is the color of the sky.",
+        "picture": "Tilly flying up near fluffy clouds against a clear blue sky, pointing a wing upward.",
+        "motion": "Tilly flaps gently as clouds drift by.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue and yellow too,",
+        "picture": "Tilly and Benny holding up a red apple, a blue ball and a yellow banana together, beaming.",
+        "motion": "Both characters sway side to side holding the items.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, purple too,",
+        "picture": "Tilly and Benny showing a green frog toy, an orange fruit and a purple teddy in a happy row.",
+        "motion": "They raise each colorful item one by one.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Colors, colors everywhere,",
+        "picture": "A joyful swirl of rainbow colors around Tilly and Benny as they spin in the meadow.",
+        "motion": "Colorful sparkles swirl around the two friends.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, clap and share!",
+        "picture": "Tilly and Benny clapping and giggling, surrounded by floating colorful fruits and toys.",
+        "motion": "Both clap their hands and paws in rhythm.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A yellow banana, soft and bright,",
+        "picture": "Benny the bunny holding a curved yellow banana, grinning in the sunny meadow.",
+        "motion": "Benny waves the yellow banana gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Yellow is sunny, warm and light.",
+        "picture": "Tilly the toucan sitting under a big smiling yellow sun with golden light around her.",
+        "motion": "The yellow sun glows and shimmers softly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A green toy frog hops on the floor,",
+        "picture": "A green wind-up frog toy hopping across the grass while Benny watches delightedly.",
+        "motion": "The green frog toy hops forward in little jumps.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Green is grass by the garden door.",
+        "picture": "Tilly and Benny standing on fresh green grass beside a cheerful little garden gate.",
+        "motion": "The green grass sways in a soft breeze.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue and yellow too,",
+        "picture": "Tilly and Benny holding up a red apple, a blue ball and a yellow banana together, beaming.",
+        "motion": "Both characters sway side to side holding the items.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, purple too,",
+        "picture": "Tilly and Benny showing a green frog toy, an orange fruit and a purple teddy in a happy row.",
+        "motion": "They raise each colorful item one by one.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Colors, colors everywhere,",
+        "picture": "A joyful swirl of rainbow colors around Tilly and Benny as they spin in the meadow.",
+        "motion": "Colorful sparkles swirl around the two friends.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, clap and share!",
+        "picture": "Tilly and Benny clapping and giggling, surrounded by floating colorful fruits and toys.",
+        "motion": "Both clap their hands and paws in rhythm.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "An orange orange, juicy and round,",
+        "picture": "Benny holding a bright orange fruit in both paws, juice sparkles around it.",
+        "motion": "Benny turns the orange fruit and it shines.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Orange is the best color found.",
+        "picture": "Tilly tossing a round orange fruit into a basket of orange treats, laughing.",
+        "motion": "The orange fruit arcs into the basket.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A purple teddy, cuddly and small,",
+        "picture": "Benny hugging a soft purple teddy bear toy, cheeks rosy with joy.",
+        "motion": "Benny squeezes the purple teddy close.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Purple grapes we love them all.",
+        "picture": "Tilly holding a bunch of plump purple grapes, sharing them with Benny.",
+        "motion": "The purple grapes bob gently as Tilly offers them.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue and yellow too,",
+        "picture": "Tilly and Benny holding up a red apple, a blue ball and a yellow banana together, beaming.",
+        "motion": "Both characters sway side to side holding the items.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, purple too,",
+        "picture": "Tilly and Benny showing a green frog toy, an orange fruit and a purple teddy in a happy row.",
+        "motion": "They raise each colorful item one by one.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Colors, colors everywhere,",
+        "picture": "A joyful swirl of rainbow colors around Tilly and Benny as they spin in the meadow.",
+        "motion": "Colorful sparkles swirl around the two friends.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, clap and share!",
+        "picture": "Tilly and Benny clapping and giggling, surrounded by floating colorful fruits and toys.",
+        "motion": "Both clap their hands and paws in rhythm.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Goodbye friends, our song is done,",
+        "picture": "Tilly and Benny waving goodbye in the colorful meadow as the sun sets softly.",
+        "motion": "Both wave their wings and paws warmly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Sing again, let's have more fun!",
+        "picture": "Tilly and Benny blowing happy kisses surrounded by all six colorful fruits and toys.",
+        "motion": "Colorful hearts and sparkles float upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Red, blue, yellow, green, orange, purple!",
+    "title": "Red, blue, yellow, green, orange, purple!",
+    "scenes": [
+      {
+        "text": "Red and blue and yellow too,",
+        "picture": "Tilly and Benny holding up a red apple, a blue ball and a yellow banana together, beaming.",
+        "motion": "Both characters sway side to side holding the items.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Green and orange, purple too,",
+        "picture": "Tilly and Benny showing a green frog toy, an orange fruit and a purple teddy in a happy row.",
+        "motion": "They raise each colorful item one by one.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Colors, colors everywhere,",
+        "picture": "A joyful swirl of rainbow colors around Tilly and Benny as they spin in the meadow.",
+        "motion": "Colorful sparkles swirl around the two friends.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, clap and share!",
+        "picture": "Tilly and Benny clapping and giggling, surrounded by floating colorful fruits and toys.",
+        "motion": "Both clap their hands and paws in rhythm.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "A bouncy colors song where Tilly and Benny teach six colors with fruits and toys. Perfect for toddlers learning their first colors!",
+    "hashtags": [
+      "colorssong",
+      "learncolors",
+      "toddlerlearning",
+      "preschool",
+      "kidssongs",
+      "singalong",
+      "nurseryrhymes",
+      "colours"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
