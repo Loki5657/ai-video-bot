@@ -38,6 +38,11 @@ async function main(): Promise<number> {
     // The voice speaks about 150 words a minute.
     settings.longWords = { min: Math.round(minutesArg * 140), max: Math.round(minutesArg * 160) };
   }
+  // Kids: a sing-along song when the channel makes songs (or --format=song / --format=story for one run), else a story.
+  const format = args.find((a) => a.startsWith("--format="))?.split("=")[1];
+  if (settings.kind === "kids" && (format === "song" || (settings.songs.enabled && format !== "story"))) {
+    return (await import("./kids/song")).makeKidsSong(settings, { date, dryRun, query: queryArg });
+  }
   if (settings.kind === "kids") return (await import("./kids/main")).makeKidsScript(settings, { date, dryRun, query: queryArg, minutes: minutesArg });
   // News: a topic per weekday. Awareness: the next subject from the channel's list, one per day.
   const dayNumber = Math.floor(today.getTime() / 86_400_000);

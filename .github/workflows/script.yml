@@ -28,6 +28,11 @@ on:
         type: choice
         options: [default, English, Telugu]
         default: default
+      format:
+        description: "Kids channel: song or story for this run (default = the channel's setting)"
+        type: choice
+        options: [default, song, story]
+        default: default
       auto:
         description: "Post it automatically, like the daily run (counts as today's daily video, so a late daily run skips)"
         type: boolean
@@ -103,12 +108,13 @@ jobs:
       - name: Generate script
         id: gen
         continue-on-error: true
-        run: npm run script -- ${QUERY:+"--query=$QUERY"} ${MINUTES:+"--minutes=$MINUTES"} ${LANGUAGE:+"--language=$LANGUAGE"}
+        run: npm run script -- ${QUERY:+"--query=$QUERY"} ${MINUTES:+"--minutes=$MINUTES"} ${LANGUAGE:+"--language=$LANGUAGE"} ${FORMAT:+"--format=$FORMAT"}
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           QUERY: ${{ inputs.query }}
           MINUTES: ${{ inputs.minutes }}
           LANGUAGE: ${{ inputs.language }}
+          FORMAT: ${{ inputs.format != 'default' && inputs.format || '' }}
           # "claude" = your Claude subscription via CLAUDE_CODE_OAUTH_TOKEN; "gemini" = Gemini API
           LLM_PROVIDER: claude
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -153,6 +159,8 @@ jobs:
           # Kids animation (optional, paid): Replicate first, else fal.ai
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+          # Kids songs: music and singing
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
 
       - name: Keep the long video for compilations (kids)

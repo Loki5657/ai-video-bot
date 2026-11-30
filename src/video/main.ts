@@ -14,6 +14,7 @@ import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
 import { speak, type Voice } from "./tts";
+import { lineTimes, makeSong, sectionTimes, type SongSection } from "./song";
 
 // Phase 2: turns out/DATE/script.json into a YouTube video, a thumbnail and one short per language.
 // --mock: no API calls (tone instead of voice, plain background instead of footage) to test rendering.
@@ -45,6 +46,8 @@ interface Script {
   characters?: { name: string; name_en?: string | null; look: string }[];
   thumbnail?: { picture?: string | null; text?: string | null } | null; // kids: what the thumbnail shows + its 2-4 big words
   products?: string[]; // Amazon search terms for affiliate links
+  format?: string; // kids: "song" = a sing-along song (see song below)
+  song?: { sound: string; sections: SongSection[]; shortSection: number };
 }
 
 /** Kids videos: every scene gets an AI picture drawn from its description, in one art style. */
@@ -114,6 +117,56 @@ async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places
 
 /** The named places/institutions of a story, from all its scenes. */
 const storyPlaces = (scenes: Scene[]) => [...new Set(scenes.map((s) => s.photo?.trim()).filter(Boolean) as string[])];
+
+/**
+ * A song video: the song is the soundtrack; each sung line shows its picture with the line in big sing-along words,
+ * changing when that line is sung. `window` cuts a part of the song (the Short: the first chorus).
+ */
+async function renderSong(o: {
+  name: string; scenes: (Scene & { section?: number; line?: number })[]; times: number[]; song: string; window: [number, number];
+  layout: Layout; settings: Settings; workDir: string; out: string; theme: Theme; book: Storybook; fade?: boolean;
+}): Promise<(Visual | null)[]> {
+  const dir = join(o.workDir, o.name);
+  mkdirSync(dir, { recursive: true });
+  const fontsDir = join(o.workDir, "fonts");
+  const style: CaptionStyle = { ...o.layout, ...themeStyle(o.theme),
+    capText: assColour(o.theme.boxColor), capOutline: assColour(o.theme.textColor), alignment: 2, marginV: Math.round(o.layout.height * 0.06),
+    fontSize: Math.round(o.layout.fontSize * 1.35), wordsPerLine: 9 };
+  const silence = join(o.workDir, "silence.wav");
+  if (!existsSync(silence)) await run("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "0.2", silence]);
+  const [ws, we] = o.window;
+  const songEnd = await duration(o.song);
+  const clips: (Visual | null)[] = [];
+  const parts: string[] = [];
+  for (let i = 0; i < o.scenes.length; i++) {
+    const s = Math.max(o.times[i], ws), e = Math.min(i + 1 < o.scenes.length ? o.times[i + 1] : songEnd, we);
+    // Whole frames from the start of the cut, so many short scenes never drift away from the music.
+    const frames = Math.round((e - ws) * 30) - Math.round((s - ws) * 30);
+    if (frames < 1) continue;
+    const seconds = frames / 30;
+    const scene = o.scenes[i];
+    const clip = await pickVisual(scene, null as unknown as Photos, null as unknown as Footage, [], i, clips, o.book);
+    clips.push(clip);
+    const n = String(i).padStart(3, "0");
+    const ass = join(dir, `c${n}.ass`);
+    writeFileSync(ass, sceneText({ text: scene.text, seconds, style, captions: true }));
+    const part = join(dir, `s${n}.mp4`);
+    await renderScene({ visual: clip, audio: silence, seconds, width: style.width, height: style.height, ass, out: part, fontsDir, motion: i, fit: true });
+    parts.push(part);
+    console.log(`    ${o.name}: line ${parts.length} (${clip ? clip.kind === "video" ? "animated clip" : "AI picture" : "plain"}, ${seconds.toFixed(1)}s)`);
+  }
+  if (!clips.some(Boolean)) throw new Error("No AI pictures could be made, so the song video was stopped (see the picture errors above).");
+  const silent = join(dir, "video.mp4");
+  await concat(parts, join(dir, "list.txt"), silent);
+  const len = we - ws;
+  await run("ffmpeg", ["-y", "-v", "error", "-i", silent, "-ss", ws.toFixed(3), "-t", len.toFixed(3), "-i", o.song,
+    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+    ...(o.fade ? ["-af", `afade=t=in:d=0.3,afade=t=out:st=${Math.max(0, len - 1.2).toFixed(2)}:d=1.2`] : []),
+    "-shortest", "-movflags", "+faststart", o.out]);
+  const total = await duration(o.out);
+  console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
+  return clips;
+}
 
 async function renderVideo(o: {
   name: string;
@@ -268,13 +321,34 @@ async function main(): Promise<number> {
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
+  // Songs: the music first (ElevenLabs), then when each line is sung; scene i starts at songTimes[i].
+  let song: { file: string; times: number[]; short: [number, number] } | undefined;
+  if (script.song && book) {
+    console.log("    Making the song...");
+    const file = await makeSong({ sections: script.song.sections, sound: script.song.sound, out: join(workDir, "song.mp3"), mock });
+    const lines = await lineTimes({ song: file, sections: script.song.sections, mock });
+    const scenes = script.long.scenes as (Scene & { section?: number; line?: number })[];
+    const times = scenes.map((sc) => sc.line === undefined || sc.line < 0 ? 0
+      : lines.find((l) => l.section === sc.section && l.line === sc.line)?.start ?? 0);
+    for (let i = 1; i < times.length; i++) times[i] = Math.max(times[i], times[i - 1] + 0.5);
+    const secs = await sectionTimes(file, script.song.sections);
+    const c = Math.max(0, script.song.shortSection);
+    const ws = Math.max(0, secs[c].start - 0.4);
+    let we = secs[c].end;
+    if (we - ws < 25 && secs[c + 1]) we = secs[c + 1].end;
+    song = { file, times, short: [ws, Math.min(we, ws + 58)] };
+  }
+
   // 1. YouTube long video + thumbnail
   if (shortsOnly) console.log("1/3 YouTube video: skipped (--shorts-only)");
   else {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
-    longClips = await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
-      layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme, book });
+    longClips = song && book
+      ? await renderSong({ name: "long", scenes: script.long.scenes, times: song.times, song: song.file, window: [0, await duration(song.file)],
+        layout: LONG, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme, book })
+      : await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
+        layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme, book });
     manifest.long = "youtube-long.mp4";
   }
 
@@ -290,7 +364,10 @@ async function main(): Promise<number> {
   let shortClips: (Visual | null)[] | undefined;
   const allShortClips: (Visual | null)[] = [];
   for (const { key, lang, short, reuse } of shorts) {
-    const clips = await renderVideo({ name: `short-${key}`, scenes: short.scenes, language: lang, layout: SHORT,
+    const clips = song && book && key === script.language
+      ? await renderSong({ name: `short-${key}`, scenes: script.long.scenes, times: song.times, song: song.file, window: song.short,
+        layout: SHORT, settings, workDir, out: join(outDir, `short-${key}.mp4`), theme: mainTheme, book, fade: true })
+      : await renderVideo({ name: `short-${key}`, scenes: short.scenes, language: lang, layout: SHORT,
       footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${key}.mp4`),
       reuseClips: reuse ? shortClips : undefined,
       theme: lang === script.language ? mainTheme : await themeFor(script, lang, settings, workDir), book });

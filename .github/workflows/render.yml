@@ -99,6 +99,8 @@ jobs:
           # Kids animation (optional, paid): Replicate first, else fal.ai
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
+          # Kids songs: music and singing
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
 
       - name: Keep the long video for compilations (kids)
         if: steps.vid.outcome == 'success' && steps.ch.outputs.kind == 'kids'

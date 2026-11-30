@@ -1,0 +1,263 @@
+{
+ "channel": "kids",
+ "kind": "kids",
+ "format": "song",
+ "date": "2099-01-01",
+ "topic": "colors",
+ "language": "English",
+ "title": "Colors Song for Kids | Learn & Sing Along",
+ "description": "A colors song.",
+ "tags": [
+  "colors song"
+ ],
+ "theme": {
+  "font": "Chewy",
+  "text_color": "#FFFFFF",
+  "box_color": "#E8590C",
+  "size": "large"
+ },
+ "artStyle": "bright 3D cartoon",
+ "characters": [
+  {
+   "name": "Mia",
+   "name_en": "Mia",
+   "look": "girl with pigtails"
+  }
+ ],
+ "thumbnail": {
+  "picture": "Mia smiling",
+  "text": "Colors Song!"
+ },
+ "sources": [],
+ "song": {
+  "sound": "happy upbeat children's pop song, ukulele",
+  "sections": [
+   {
+    "name": "Intro",
+    "kind": "intro",
+    "duration_ms": 5000,
+    "lines": []
+   },
+   {
+    "name": "Verse 1",
+    "kind": "verse",
+    "duration_ms": 13200,
+    "lines": [
+     "Red is the apple, round and bright",
+     "Blue is the sky with clouds so white",
+     "Yellow is the sun that says hello",
+     "Green is the grass where flowers grow"
+    ]
+   },
+   {
+    "name": "Chorus",
+    "kind": "chorus",
+    "duration_ms": 13200,
+    "lines": [
+     "Colors, colors, all around",
+     "Red and blue and green and brown",
+     "Point and sing and say it loud",
+     "Colors, colors, we are proud"
+    ]
+   },
+   {
+    "name": "Outro",
+    "kind": "outro",
+    "duration_ms": 6800,
+    "lines": [
+     "Bye bye colors, see you soon",
+     "Sing again another afternoon"
+    ]
+   }
+  ],
+  "shortSection": 2
+ },
+ "long": {
+  "wordCount": 0,
+  "scenes": [
+   {
+    "text": "Colors Song for Kids",
+    "picture": "two cute kids waving in a sunny park",
+    "motion": "wave",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 0,
+    "line": -1
+   },
+   {
+    "text": "Red is the apple, round and bright",
+    "picture": "kids in a park, Red is the apple, round and bright",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 1,
+    "line": 0,
+    "card": null
+   },
+   {
+    "text": "Blue is the sky with clouds so white",
+    "picture": "kids in a park, Blue is the sky with clouds so white",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 1,
+    "line": 1,
+    "card": null
+   },
+   {
+    "text": "Yellow is the sun that says hello",
+    "picture": "kids in a park, Yellow is the sun that says hello",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 1,
+    "line": 2,
+    "card": null
+   },
+   {
+    "text": "Green is the grass where flowers grow",
+    "picture": "kids in a park, Green is the grass where flowers grow",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 1,
+    "line": 3,
+    "card": null
+   },
+   {
+    "text": "Colors, colors, all around",
+    "picture": "kids in a park, Colors, colors, all around",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 0,
+    "card": null
+   },
+   {
+    "text": "Red and blue and green and brown",
+    "picture": "kids in a park, Red and blue and green and brown",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 1,
+    "card": null
+   },
+   {
+    "text": "Point and sing and say it loud",
+    "picture": "kids in a park, Point and sing and say it loud",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 2,
+    "card": null
+   },
+   {
+    "text": "Colors, colors, we are proud",
+    "picture": "kids in a park, Colors, colors, we are proud",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 3,
+    "card": null
+   },
+   {
+    "text": "Bye bye colors, see you soon",
+    "picture": "kids in a park, Bye bye colors, see you soon",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 3,
+    "line": 0,
+    "card": null
+   },
+   {
+    "text": "Sing again another afternoon",
+    "picture": "kids in a park, Sing again another afternoon",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 3,
+    "line": 1,
+    "card": null
+   }
+  ]
+ },
+ "short": {
+  "wordCount": 0,
+  "hook": "Sing the colors!",
+  "title": "Sing the colors!",
+  "scenes": [
+   {
+    "text": "Colors, colors, all around",
+    "picture": "kids in a park, Colors, colors, all around",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 0,
+    "card": null
+   },
+   {
+    "text": "Red and blue and green and brown",
+    "picture": "kids in a park, Red and blue and green and brown",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 1,
+    "card": null
+   },
+   {
+    "text": "Point and sing and say it loud",
+    "picture": "kids in a park, Point and sing and say it loud",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 2,
+    "card": null
+   },
+   {
+    "text": "Colors, colors, we are proud",
+    "picture": "kids in a park, Colors, colors, we are proud",
+    "motion": "bounce",
+    "visual_keywords": [
+     "kids"
+    ],
+    "section": 2,
+    "line": 3,
+    "card": null
+   }
+  ],
+  "caption": "Learn colors.",
+  "hashtags": [
+   "kids",
+   "colors",
+   "song"
+  ]
+ },
+ "shortTranslations": {},
+ "safety": {
+  "passed": true,
+  "issues": [],
+  "warnings": []
+ }
+}

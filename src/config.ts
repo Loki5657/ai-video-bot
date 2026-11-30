@@ -15,6 +15,14 @@ const SettingsSchema = z.object({
   styleGuide: z.string().default(""),
   // kids: recurring main characters (our own), used in every story so kids recognise them. Empty = new characters each time.
   cast: z.array(z.object({ name: z.string(), look: z.string() })).default([]),
+  // kids: original sing-along learning songs instead of stories (music and singing by ElevenLabs Music, key ELEVENLABS_API_KEY).
+  songs: z.object({
+    enabled: z.boolean().default(false),
+    language: z.string().default("English"),
+    seconds: z.number().min(30).max(300).default(120), // full song length; the Short is cut from its chorus
+    topics: z.array(z.string()).default([]),           // rotated one per day
+    sound: z.string().default("happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along"),
+  }).default({}),
   // Shorts/Reels made from each video (kids: a teaser, the best moment, the lesson).
   shortsPerVideo: z.number().int().min(1).max(3).default(1),
   // Daily run time as a GitHub cron in UTC (e.g. "30 0 * * *" = 06:00 IST); "" = only when you start it.
