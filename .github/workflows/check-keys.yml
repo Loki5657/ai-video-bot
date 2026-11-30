@@ -13,11 +13,19 @@ on:
         description: "Also upload a 5-second test clip to Facebook/Instagram WITHOUT publishing it"
         type: boolean
         default: false
+      test_video_run:
+        description: "Optional: run ID of a video run; its Short is test-uploaded instead of the test clip (WITHOUT publishing)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read                  # to download a run's videos for the upload test
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,13 +38,23 @@ jobs:
         run: npx tsx src/channels.ts pick
         env:
           CHANNEL_INPUT: ${{ inputs.channel }}
-      - name: Make a 5-second test clip
-        if: inputs.upload_test
+      - name: Make a 5-second test clip (or take the Short of the chosen run)
+        if: inputs.upload_test || inputs.test_video_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.test_video_run }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          ffmpeg -v error -f lavfi -i testsrc2=size=1080x1920:rate=30 -f lavfi -i sine=frequency=440 -t 5 \
-            -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 44100 -shortest -movflags +faststart test-clip.mp4
-      - run: npm run check -- ${{ inputs.upload_test && '--upload-test=test-clip.mp4' || '' }}
+          if [ -n "$RUN" ]; then
+            gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n videos -D vids
+            f=$(find vids -name 'short-*.mp4' ! -name '*.instagram.mp4' | sort | head -1)
+            echo "Testing with $f"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,avg_frame_rate,sample_rate -of compact "$f"
+            cp "$f" test-clip.mp4
+          else
+            ffmpeg -v error -f lavfi -i testsrc2=size=1080x1920:rate=30 -f lavfi -i sine=frequency=440 -t 5 \
+              -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 44100 -shortest -movflags +faststart test-clip.mp4
+          fi
+      - run: npm run check -- ${{ (inputs.upload_test || inputs.test_video_run != '') && '--upload-test=test-clip.mp4' || '' }}
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
