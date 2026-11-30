@@ -1,0 +1,40 @@
+name: Replicate model info
+
+# Prints a Replicate model's latest version and its input/output fields (to wire up a new model). Reads only.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Space-separated owner/name list"
+        type: string
+        default: "fishaudio/ace-step-1.5 lucataco/ace-step"
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Show models
+        env:
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          MODELS: ${{ inputs.models }}
+        run: |
+          for m in $MODELS; do
+            echo "=================== $m"
+            curl -s -H "Authorization: Bearer $REPLICATE_API_TOKEN" "https://api.replicate.com/v1/models/$m" | python3 -c '
+          import json,sys
+          d=json.load(sys.stdin); v=d.get("latest_version") or {}
+          print("official:", d.get("is_official"), "| runs:", d.get("run_count"), "| version:", v.get("id"), "| created:", v.get("created_at"))
+          print("license:", d.get("license_url"))
+          s=(v.get("openapi_schema") or {}).get("components",{}).get("schemas",{})
+          for name,p in (s.get("Input",{}).get("properties",{}) or {}).items():
+              print(" in:", name, "|", p.get("type") or p.get("allOf"), "| default:", p.get("default"), "| min/max:", p.get("minimum"), p.get("maximum"), "|", (p.get("description") or "")[:160])
+          for k,e in s.items():
+              if k not in ("Input","Output","PredictionRequest","PredictionResponse","Status","WebhookEvent","ValidationError","HTTPValidationError"):
+                  print(" enum", k, e.get("enum"))
+          print(" out:", json.dumps(s.get("Output"))[:300])
+          '
+          done
