@@ -4,7 +4,7 @@ import { run } from "./exec";
 
 const BG = "0x0f172a"; // dark navy background when no clip was found
 
-const encode = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+const encode = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p", "-color_range", "tv",
   "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2"];
 
 // Paths inside a filtergraph need ':' and '\' escaped, and are quoted.
@@ -66,7 +66,7 @@ export async function renderScene(o: {
     fill = "";
   }
   const graph =
-    `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,format=yuv420p,${assFilter(o.ass, o.fontsDir)}[v];` +
+    `[0:v]${fill}setsar=1,fps=30,eq=brightness=-0.06,scale=out_range=tv,format=yuv420p,${assFilter(o.ass, o.fontsDir)}[v];` +
     `[1:a]aresample=44100,apad[a]`;
 
   await run("ffmpeg", ["-y", "-v", "error", ...input, "-i", o.audio, "-filter_complex", graph,
@@ -110,7 +110,7 @@ export async function prepareIntro(o: { intro: string; width: number; height: nu
   const { width: w, height: h } = o;
   const hasSound = (await run("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", o.intro])).trim() !== "";
   await run("ffmpeg", ["-y", "-v", "error", "-i", o.intro, ...(hasSound ? [] : ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]),
-    "-filter_complex", `[0:v]scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=30,format=yuv420p[v];` +
+    "-filter_complex", `[0:v]scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=30,scale=out_range=tv,format=yuv420p[v];` +
       `[${hasSound ? "0:a" : "1:a"}]aresample=44100,aformat=channel_layouts=stereo[a]`,
     "-map", "[v]", "-map", "[a]", "-shortest", ...encode, "-movflags", "+faststart", o.out]);
   return o.out;
