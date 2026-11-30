@@ -1,0 +1,507 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-11-30",
+  "topic": "colors song: red, blue, yellow, green, orange, purple, each colour shown with fruits and toys",
+  "language": "English",
+  "title": "Colors Song for Kids | Red Blue Yellow Green Sing Along",
+  "description": "Join Momo and Rosie as they sort bright fruits and toys and learn six happy colors one by one. Little ones will say each color, see it twice, and sing it in the catchy chorus. A gentle, cheerful way to build color words and matching skills.\nLearning words: red, blue, yellow, green, orange, purple.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "colors song for kids",
+    "learn colors",
+    "color song for toddlers",
+    "red blue yellow green",
+    "colours song",
+    "preschool colors",
+    "toddler learning song",
+    "nursery colors song",
+    "fruits and colors",
+    "sing along colors",
+    "kids color learning",
+    "rainbow colors song"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#FF5AA7",
+    "size": "large"
+  },
+  "artStyle": "Bright 3D animated cartoon still, Pixar-like, big shiny eyes, vivid colours, soft warm light.",
+  "characters": [
+    {
+      "name": "Momo",
+      "name_en": "Momo",
+      "look": "A small round monkey with soft caramel-brown fur, a cream tummy, big shiny dark eyes, round cheeks, little pink ears, wearing a sunny-yellow t-shirt."
+    },
+    {
+      "name": "Rosie",
+      "name_en": "Rosie",
+      "look": "A fluffy white baby rabbit with long floppy ears tipped in pink, big sparkly blue eyes, rosy cheeks, a tiny pink nose, wearing a lavender bow."
+    }
+  ],
+  "thumbnail": {
+    "picture": "Close-up of Momo the monkey and Rosie the rabbit grinning side by side, holding up a shiny red apple and a blue ball, with a colorful basket of fruits and toys bursting with color behind them.",
+    "text": "Colors Song!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "Here is red, a shiny apple!",
+          "Red, red, a bouncy red car!",
+          "Here is blue, a juicy berry!",
+          "Blue, blue, a round blue ball!"
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue, yellow and green!",
+          "Orange and purple, bright and clean!",
+          "Fruits and toys in a happy show,",
+          "Sing the colors, here we go!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "Here is yellow, a sweet banana!",
+          "Yellow, yellow, a soft duck toy!",
+          "Here is green, a crunchy pear!",
+          "Green, green, a little green train!"
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue, yellow and green!",
+          "Orange and purple, bright and clean!",
+          "Fruits and toys in a happy show,",
+          "Sing the colors, here we go!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "Here is orange, a round orange!",
+          "Orange, orange, a spinning top!",
+          "Here is purple, sweet little plums!",
+          "Purple, purple, a soft purple bear!"
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Red and blue, yellow and green!",
+          "Orange and purple, bright and clean!",
+          "Fruits and toys in a happy show,",
+          "Sing the colors, here we go!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "Bye-bye colors, what a day!",
+          "Come sing colors again, hooray!"
+        ],
+        "duration_ms": 9246
+      }
+    ],
+    "shortSection": 2
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "Colors Song for Kids",
+        "picture": "Momo the monkey and Rosie the rabbit stand in a sunny playroom-garden full of fruit bowls and toy baskets, waving both hands and smiling at the viewer.",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "Here is red, a shiny apple!",
+        "picture": "Momo holds up a glossy red apple with both paws, eyes wide with delight, a red toy car near his feet.",
+        "motion": "Momo lifts the red apple up high and it sparkles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Red, red, a bouncy red car!",
+        "picture": "Rosie points at a bright red toy car rolling on the floor beside a red apple, smiling big.",
+        "motion": "The red toy car rolls a little and Rosie claps.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Here is blue, a juicy berry!",
+        "picture": "Rosie cups a plump blue berry in her paws, holding it close to her cheek with a soft smile.",
+        "motion": "Rosie turns the blue berry gently to show its shine.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Blue, blue, a round blue ball!",
+        "picture": "Momo hugs a big round blue ball, grinning, with a blue berry in a bowl beside him.",
+        "motion": "Momo pats the blue ball and it wobbles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue, yellow and green!",
+        "picture": "Momo and Rosie stand together behind a rainbow row of fruits and toys in red, blue, yellow and green.",
+        "motion": "The two friends bounce side to side and point along the row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Orange and purple, bright and clean!",
+        "picture": "Momo and Rosie hold up an orange and a purple toy, grinning with rosy cheeks.",
+        "motion": "They raise the orange and purple objects together.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Fruits and toys in a happy show,",
+        "picture": "A tidy rainbow line of colorful fruits and toys on a sunny table, Momo and Rosie beaming beside it.",
+        "motion": "The friends sweep their arms across the colorful row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, here we go!",
+        "picture": "Momo and Rosie hold hands and jump, mouths open singing, confetti of colors floating around.",
+        "motion": "Both characters jump up with happy faces.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Here is yellow, a sweet banana!",
+        "picture": "Momo holds a curved yellow banana like a smile in front of his face, giggling.",
+        "motion": "Momo waves the yellow banana gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Yellow, yellow, a soft duck toy!",
+        "picture": "Rosie squeezes a cute yellow rubber duck toy, with a yellow banana in a bowl nearby.",
+        "motion": "Rosie squeezes the yellow duck and it squeaks.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Here is green, a crunchy pear!",
+        "picture": "Rosie bites softly near a shiny green pear she holds up, eyes sparkling.",
+        "motion": "Rosie turns the green pear and it gleams.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Green, green, a little green train!",
+        "picture": "Momo pushes a small green toy train along a track, next to a green pear.",
+        "motion": "The green toy train rolls forward as Momo pushes it.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue, yellow and green!",
+        "picture": "Momo and Rosie stand together behind a rainbow row of fruits and toys in red, blue, yellow and green.",
+        "motion": "The two friends bounce side to side and point along the row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Orange and purple, bright and clean!",
+        "picture": "Momo and Rosie hold up an orange and a purple toy, grinning with rosy cheeks.",
+        "motion": "They raise the orange and purple objects together.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Fruits and toys in a happy show,",
+        "picture": "A tidy rainbow line of colorful fruits and toys on a sunny table, Momo and Rosie beaming beside it.",
+        "motion": "The friends sweep their arms across the colorful row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, here we go!",
+        "picture": "Momo and Rosie hold hands and jump, mouths open singing, confetti of colors floating around.",
+        "motion": "Both characters jump up with happy faces.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Here is orange, a round orange!",
+        "picture": "Momo holds a bright round orange fruit in both paws, cheeks puffed in a happy smile.",
+        "motion": "Momo rolls the orange between his paws.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Orange, orange, a spinning top!",
+        "picture": "Rosie taps a glossy orange spinning top on the floor, watching it twirl with wide eyes.",
+        "motion": "The orange top spins in a cheerful blur.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Here is purple, sweet little plums!",
+        "picture": "Rosie holds two shiny purple plums up near her face, smiling softly.",
+        "motion": "Rosie gently bobs the purple plums.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Purple, purple, a soft purple bear!",
+        "picture": "Momo hugs a cuddly purple teddy bear, with purple plums in a bowl beside him.",
+        "motion": "Momo squeezes the purple teddy bear close.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Red and blue, yellow and green!",
+        "picture": "Momo and Rosie stand together behind a rainbow row of fruits and toys in red, blue, yellow and green.",
+        "motion": "The two friends bounce side to side and point along the row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Orange and purple, bright and clean!",
+        "picture": "Momo and Rosie hold up an orange and a purple toy, grinning with rosy cheeks.",
+        "motion": "They raise the orange and purple objects together.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Fruits and toys in a happy show,",
+        "picture": "A tidy rainbow line of colorful fruits and toys on a sunny table, Momo and Rosie beaming beside it.",
+        "motion": "The friends sweep their arms across the colorful row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, here we go!",
+        "picture": "Momo and Rosie hold hands and jump, mouths open singing, confetti of colors floating around.",
+        "motion": "Both characters jump up with happy faces.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Bye-bye colors, what a day!",
+        "picture": "Momo and Rosie wave goodbye beside their colorful rainbow row of fruits and toys, smiling warmly.",
+        "motion": "Both friends wave slowly at the viewer.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come sing colors again, hooray!",
+        "picture": "Momo and Rosie blow a kiss and give a thumbs up, with soft colorful sparkles around them.",
+        "motion": "The friends blow a kiss as sparkles float up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Red and blue, yellow and green!",
+    "title": "Red and blue, yellow and green!",
+    "scenes": [
+      {
+        "text": "Red and blue, yellow and green!",
+        "picture": "Momo and Rosie stand together behind a rainbow row of fruits and toys in red, blue, yellow and green.",
+        "motion": "The two friends bounce side to side and point along the row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Orange and purple, bright and clean!",
+        "picture": "Momo and Rosie hold up an orange and a purple toy, grinning with rosy cheeks.",
+        "motion": "They raise the orange and purple objects together.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Fruits and toys in a happy show,",
+        "picture": "A tidy rainbow line of colorful fruits and toys on a sunny table, Momo and Rosie beaming beside it.",
+        "motion": "The friends sweep their arms across the colorful row.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Sing the colors, here we go!",
+        "picture": "Momo and Rosie hold hands and jump, mouths open singing, confetti of colors floating around.",
+        "motion": "Both characters jump up with happy faces.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "Sing along with Momo and Rosie to learn six bright colors with fruits and toys. Perfect for toddlers learning red, blue, yellow, green, orange and purple.",
+    "hashtags": [
+      "colorsong",
+      "learncolors",
+      "toddlerlearning",
+      "preschool",
+      "kidssongs",
+      "singalong",
+      "nurseryrhymes",
+      "colours"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": false,
+    "issues": [
+      "Verse lines do not rhyme: 'apple'/'car', 'berry'/'ball', 'banana'/'duck toy', 'pear'/'train', 'orange'/'spinning top', 'plums'/'purple bear' — the verses lack a rhyme scheme."
+    ],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
