@@ -14,7 +14,7 @@ import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
 import { speak, type Voice } from "./tts";
-import { lineTimes, makeSong, sectionTimes, type SongSection } from "./song";
+import { lineTimes, makeSong, type SongMaker, type SongSection } from "./song";
 
 // Phase 2: turns out/DATE/script.json into a YouTube video, a thumbnail and one short per language.
 // --mock: no API calls (tone instead of voice, plain background instead of footage) to test rendering.
@@ -47,7 +47,7 @@ interface Script {
   thumbnail?: { picture?: string | null; text?: string | null } | null; // kids: what the thumbnail shows + its 2-4 big words
   products?: string[]; // Amazon search terms for affiliate links
   format?: string; // kids: "song" = a sing-along song (see song below)
-  song?: { sound: string; sections: SongSection[]; shortSection: number };
+  song?: { sound: string; sections: SongSection[]; shortSection: number; maker?: SongMaker };
 }
 
 /** Kids videos: every scene gets an AI picture drawn from its description, in one art style. */
@@ -321,22 +321,26 @@ async function main(): Promise<number> {
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
-  // Songs: the music first (ElevenLabs), then when each line is sung; scene i starts at songTimes[i].
+  // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].
   let song: { file: string; times: number[]; short: [number, number] } | undefined;
   if (script.song && book) {
     console.log("    Making the song...");
-    const file = await makeSong({ sections: script.song.sections, sound: script.song.sound, out: join(workDir, "song.mp3"), mock });
-    const lines = await lineTimes({ song: file, sections: script.song.sections, mock });
+    const maker = script.song.maker ?? "ace-step";
+    const file = await makeSong({ sections: script.song.sections, sound: script.song.sound, out: join(workDir, "song.mp3"), mock, maker });
+    const lines = await lineTimes({ song: file, sections: script.song.sections, mock, fixed: maker === "elevenlabs" });
     const scenes = script.long.scenes as (Scene & { section?: number; line?: number })[];
     const times = scenes.map((sc) => sc.line === undefined || sc.line < 0 ? 0
       : lines.find((l) => l.section === sc.section && l.line === sc.line)?.start ?? 0);
     for (let i = 1; i < times.length; i++) times[i] = Math.max(times[i], times[i - 1] + 0.5);
-    const secs = await sectionTimes(file, script.song.sections);
+    // The Short: from where the first chorus is sung to where the part after it starts (two parts if under 25 s).
+    const end = await duration(file);
+    const firstLine = (si: number) => lines.find((l) => l.section === si)?.start;
+    const nextStart = (si: number) => { for (let j = si + 1; j < script.song!.sections.length; j++) { const t = firstLine(j); if (t !== undefined) return t; } return end; };
     const c = Math.max(0, script.song.shortSection);
-    const ws = Math.max(0, secs[c].start - 0.4);
-    let we = secs[c].end;
-    if (we - ws < 25 && secs[c + 1]) we = secs[c + 1].end;
-    song = { file, times, short: [ws, Math.min(we, ws + 58)] };
+    const ws = Math.max(0, (firstLine(c) ?? 0) - 0.4);
+    let we = nextStart(c);
+    if (we - ws < 25) we = nextStart(script.song.sections.findIndex((_, j) => j > c && firstLine(j) !== undefined));
+    song = { file, times, short: [ws, Math.min(we, ws + 58, end)] };
   }
 
   // 1. YouTube long video + thumbnail

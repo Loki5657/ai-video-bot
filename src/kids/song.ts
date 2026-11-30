@@ -144,7 +144,7 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
     characters: plan.characters,
     thumbnail: plan.thumbnail,
     sources: [] as string[],
-    song: { sound: s.sound, sections, shortSection: chorus },
+    song: { sound: s.sound, sections, shortSection: chorus, maker: s.maker },
     long: { wordCount: 0, scenes },
     short: { wordCount: 0, hook: plan.short.hook, title: plan.short.hook, scenes: shortScenes, caption: plan.short.caption, hashtags: plan.short.hashtags },
     shortTranslations: {},

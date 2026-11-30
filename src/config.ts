@@ -20,6 +20,7 @@ const SettingsSchema = z.object({
     enabled: z.boolean().default(false),
     language: z.string().default("English"),
     seconds: z.number().min(30).max(300).default(120), // full song length; the Short is cut from its chorus
+    maker: z.enum(["ace-step", "elevenlabs"]).default("ace-step"), // ACE-Step on Replicate (~$0.13/song) or ElevenLabs (paid plan)
     topics: z.array(z.string()).default([]),           // rotated one per day
     sound: z.string().default("happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along"),
   }).default({}),
