@@ -155,7 +155,7 @@ async function renderSong(o: {
     parts.push(part);
     console.log(`    ${o.name}: line ${parts.length} (${clip ? clip.kind === "video" ? "animated clip" : "AI picture" : "plain"}, ${seconds.toFixed(1)}s)`);
   }
-  if (!clips.some(Boolean)) throw new Error("No AI pictures could be made, so the song video was stopped (see the picture errors above).");
+  if (!mock && !clips.some(Boolean)) throw new Error("No AI pictures could be made, so the song video was stopped (see the picture errors above).");
   const silent = join(dir, "video.mp4");
   await concat(parts, join(dir, "list.txt"), silent);
   const len = we - ws;
