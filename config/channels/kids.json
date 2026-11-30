@@ -186,7 +186,8 @@
   "schedules": [
     {
       "cron": "43 2 * * *",
-      "format": "song"
+      "format": "song",
+      "from": "2026-12-01"
     },
     {
       "cron": "43 6 * * *",
@@ -195,7 +196,8 @@
     },
     {
       "cron": "43 11 * * *",
-      "format": "story"
+      "format": "story",
+      "from": "2026-12-01"
     }
   ]
 }
