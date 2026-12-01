@@ -486,11 +486,14 @@ const FORMAT_ICON = { song: "🎵", rhyme: "🎶", story: "📖", video: "🎬" 
 const PLAT = [["youtube", "▶", "YouTube"], ["instagram", "◎", "Instagram"], ["facebook", "f", "Facebook"]];
 // Platform circles: coloured = posted, grey = not yet, red ring = should have been posted but was not.
 // YouTube counts as posted when the long video and the Short are both up (a rhyme has only the Short).
-function platIcons(done, finished, format) {
+function platIcons(done, finished, format, shortsFor) {
   const d = done || {};
-  const ytParts = format === "rhyme" ? [d.short] : [d.youtube, d.short];
+  // Which YouTube uploads this kind of video gets: a rhyme is a Short only; a story's Short goes to Facebook and
+  // Instagram only (shortsFor in the channel's publish settings), so its YouTube part is just the long video.
+  const wantShort = !shortsFor || !format || format === "video" || shortsFor.includes(format);
+  const ytParts = format === "rhyme" ? [d.short] : wantShort ? [d.youtube, d.short] : [d.youtube];
   const state = { youtube: ytParts.every(Boolean), instagram: !!d.instagram, facebook: !!d.facebook };
-  const ytNote = format === "rhyme" ? "" : ` (video ${d.youtube ? "✓" : "✕"}, Short ${d.short ? "✓" : "✕"})`;
+  const ytNote = format === "rhyme" || !wantShort ? "" : ` (video ${d.youtube ? "✓" : "✕"}, Short ${d.short ? "✓" : "✕"})`;
   return `<div class="pi">${PLAT.map(([k, ch, name]) => {
     const ok = state[k], cls = ok ? k : finished ? "bad" : "off";
     return `<span class="${cls}" title="${name}: ${ok ? "posted" : finished ? "not posted" : "waiting"}${k === "youtube" ? ytNote : ""}">${ch}</span>`; }).join("")}</div>`;
@@ -519,7 +522,7 @@ function todayLine(c) {
     return `<div class="tile ${x.state}">
       <div class="top"><div><div class="tm">${time12(x.time)}</div><div class="fm">${FORMAT_ICON[x.format] || "🎬"} ${esc(x.format)}</div></div><span class="bd">${badge}</span></div>
       <div class="what ${dim ? "dim" : ""}" title="${esc(x.title || "")}">${what}</div>
-      ${bar}${x.state === "later" || x.state === "upcoming" ? "" : platIcons(x.done, finished, x.format)}
+      ${bar}${x.state === "later" || x.state === "upcoming" ? "" : platIcons(x.done, finished, x.format, c.shortsFor)}
     </div>`;
   };
   return `<div class="sec"><span>Today</span><b>${ok} of ${due} posted</b></div><div class="tiles">${slots.map(tile).join("")}</div>`;
