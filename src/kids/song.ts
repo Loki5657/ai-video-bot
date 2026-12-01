@@ -85,11 +85,18 @@ Outro (2 lines: a happy goodbye, "sing again with us" style).
 Each verse brings NEW things (never repeat a verse); the verses together cover the whole topic (e.g. all 26 letters, all the numbers).${rhyme
     ? "\nLines of 3-6 words with a strong bouncy beat that small children can clap to and repeat." : ""}`;
   const titleRule = rhyme
-    ? `title: max 70 characters: start with "Telugu Rhymes for Kids" (or the rhyme's English search words), then " | " and the rhyme's
-catchy first line in ${s.language}. No emojis.`
+    ? `title: max 80 characters: "Telugu Rhymes for Kids | " + the rhyme's English name (e.g. "Elephant Song") + " (" + its ${s.language}
+name, e.g. "ఏనుగు పాట") + ")". Example: "Telugu Rhymes for Kids | Elephant Song (ఏనుగు పాట)". No emojis.`
     : `title: max 70 characters, made to be found: start with what parents search ("Colors Song for Kids", "Numbers 1 to 10 Song",
 "Brush Your Teeth Song"), then " | " and a catchy part, e.g. "Learn & Sing Along". No emojis.`;
-  let plan = await geminiJson(`Write ${rhyme ? `an original sung nursery rhyme in ${s.language}` : "a sing-along learning song"} about: ${topic}.
+  // Rhymes are bilingual (user's channel: Little Minds Telugu English): sung in Telugu, every thing named also in English.
+  const bilingual = rhyme && s.language !== "English" ? `
+BILINGUAL (required): the rhyme is sung in ${s.language}, and every learning word (animal, thing, colour, number, action) is sung
+in ${s.language} and right after it in English, e.g. "ఏనుగు - Elephant", "చిలుక - Parrot", "ఎరుపు - Red". Every verse names at least
+2 things this way and the chorus at least 2. Keep the English words simple ones a 3-year-old learns first. The rest of each line is
+${s.language}. The description: 2 sentences in English for parents, then the same in ${s.language}, then the learning words as
+"${s.language} - English" pairs.` : "";
+  let plan = await geminiJson(`Write ${rhyme ? `an original sung nursery rhyme in ${s.language}` : "a sing-along learning song"} about: ${topic}.${bilingual}
 It must be different from these earlier videos (new angle, NEW characters, new words, and other things shown than they did):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 ${structure}
@@ -114,7 +121,7 @@ Return JSON: {"title":"...","summary":"one line: what the song teaches and how",
   console.log("2/3 Safety review for children...");
   const reviewOf = (p: SongPlan) => geminiJson(`Review this song video for children aged 2-6 strictly. Fail it for: anything scary or violent, unsafe behaviour
 a child could copy, lyrics copied from an existing song or nursery rhyme (singing the alphabet letters or numbers in order is fine), real singers/songs/brands/characters or famous people,
-wrong facts, letters or numbers, lyrics too hard for small children, pairs of lines (1-2, 3-4) whose last words do not rhyme,
+wrong facts, letters or numbers, wrong English translations of the learning words, lyrics too hard for small children, pairs of lines (1-2, 3-4) whose last words do not rhyme,
 or a [picture: ...] that asks for written words in the drawing.
 Title: ${p.title}\nCharacters: ${JSON.stringify(p.characters)}
 ${p.sections.map((x) => `[${x.name}]\n${x.lines.map((l) => `${l.text} [picture: ${l.picture}]`).join("\n")}`).join("\n")}
