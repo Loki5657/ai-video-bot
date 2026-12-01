@@ -56,7 +56,7 @@ Rules:
   sung, so each letter or number pops up exactly when the child hears it.
 - ALPHABET songs: the chorus sings all the letters A to Z in order (e.g. "A B C D E F G" / "H I J K L M N O P" / "Q R S T U V" /
   then "W X Y Z" with your own happy ending words); letter-run lines may be longer than 8 words. The verses then give letters
-  with a word each. Only the letters may follow the usual order; every other word is your own.
+  with a word each, two letters per line where needed, so that the verses together cover all 26 letters A to Z. Only the letters may follow the usual order; every other word is your own.
 - picture (every line): a detailed description of the illustration for that line: setting, which characters (AT MOST 2 or 3),
   what they do, expressions. Bright and cheerful. Never any text, letters or numbers written in the picture.
 - motion: what moves if the picture is animated, in one short, simple sentence (small movements: wave, nod, hop, sway).
@@ -80,6 +80,10 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
   const structure = rhyme
     ? `Structure (about ${s.seconds} seconds when sung, a SHORT nursery rhyme): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines),
 Chorus (same 4 lines). Lines of 3-6 words with a strong bouncy beat that small children can clap to and repeat.`
+    : s.seconds >= 170
+    ? `Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
+Verse 3 (4 lines), Chorus (same 4 lines), Verse 4 (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).
+Each verse teaches NEW items (never repeat a verse); the verses together cover the whole topic (e.g. all 26 letters, all the numbers).`
     : `Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
 Verse 3 or Bridge (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).`;
   const titleRule = rhyme
