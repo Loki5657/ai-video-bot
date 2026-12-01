@@ -45,6 +45,8 @@ export const OutlineSchema = z.object({
   theme: ThemeSchema,
   // 2-4 big words for the YouTube thumbnail (never the full title).
   thumbnail_text: z.string().max(40).nullish(),
+  // English: the eye-catching photo the thumbnail shows (drawn by AI), e.g. a smiling farmer holding the key object.
+  thumbnail_picture: z.string().max(400).nullish(),
   // Amazon India search terms for products this video is about (affiliate links); [] when none fit.
   products: z.array(z.string()).max(3).default([]),
   sections: z

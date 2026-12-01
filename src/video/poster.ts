@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { type AiImages, picturePrompt } from "./aiimages";
 import { run } from "./exec";
+import { findBroken } from "./qc";
 
 /**
  * Kids thumbnail, the way popular kids channels do it: its own AI picture (the characters close up, big happy
@@ -67,4 +68,61 @@ Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\frz2}${esc(lines[0])}${lines[1]
   await run("ffmpeg", ["-y", "-v", "error", ...(o.seek ? ["-ss", String(o.seek)] : []), "-i", picture, "-frames:v", "1", "-vf",
     "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,eq=saturation=1.25:contrast=1.05,"
     + `ass=filename=${fp(ass)}:fontsdir=${fp(o.fontsDir)}:shaping=complex`, "-q:v", "2", o.out]);
+}
+
+/**
+ * Thumbnail for the other channels (e.g. FarmTechi), the way popular explainer channels do it: its own bright,
+ * real-looking AI photo (a person with a clear expression and the key thing, big, on the right), a dark fade on
+ * the left, 2-3 short lines of huge words there (yellow, then white, thick outline) and a small channel label.
+ * Claude checks the photo for broken faces/hands; returns false (old thumbnail) when no good photo came out.
+ */
+export async function photoPoster(o: {
+  ai: AiImages; picture: string; text: string; font: string; fontsDir: string; workDir: string; out: string; seed: number;
+  channelName: string; accent: string; // accent: ASS colour (&H00BBGGRR) of the channel label
+}): Promise<boolean> {
+  const prompt = `Professional editorial photograph, ${o.picture}. YouTube thumbnail composition: the person and the key object large `
+    + `on the RIGHT half, sharp focus, expressive face looking at the camera, very bright vivid saturated colours, warm sunlight, `
+    + `high contrast; the LEFT third is a simple softly blurred background. Natural realistic hands and faces, Indian setting. `
+    + `No text, no letters, no signs, no logos, no watermark.`;
+  let photo: string | null = null;
+  for (let round = 0; round < 2 && !photo; round++) {
+    const file = await o.ai.draw(prompt, o.seed + 11 + round * 7919, 1280, 720);
+    if (!file) break;
+    const bad = await findBroken([{ file, expect: o.picture }], o.workDir).catch(() => new Map<number, string>());
+    if (bad.size) console.warn(`    thumbnail photo redrawn: ${[...bad.values()][0].slice(0, 80)}`);
+    else photo = file;
+  }
+  if (!photo) return false;
+
+  // Words in up to 3 short lines on the left 60% of the picture.
+  const words = o.text.trim().split(/\s+/);
+  const per = Math.ceil(words.length / Math.min(3, words.length > 2 ? Math.ceil(words.length / 2) : words.length));
+  const lines: string[] = [];
+  for (let i = 0; i < words.length; i += per) lines.push(words.slice(i, i + per).join(" "));
+  const longest = Math.max(...lines.map((l) => [...l].length));
+  const size = Math.round(Math.max(90, Math.min(190, 700 / (0.48 * longest), 560 / lines.length)));
+  const esc = (t: string) => t.replace(/[{}\\]/g, "");
+  const ass = join(o.workDir, "photo-poster.ass");
+  writeFileSync(ass, `[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Big,${o.font},${size},&H0000E6FF,&H00FFFFFF,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,${Math.round(size / 9)},6,4,50,560,0,1
+Style: Tag,${o.font},44,&H00FFFFFF,&H00FFFFFF,${o.accent},&H00000000,1,0,0,0,100,100,0,0,3,14,0,1,50,0,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\frz3}${lines.map((l, i) => (i ? `{\\c&H00FFFFFF&}` : "") + esc(l)).join("\\N")}
+Dialogue: 0,0:00:00.00,0:00:05.00,Tag,,0,0,0,,${esc(o.channelName)}
+`);
+  const fp = (p: string) => `'${resolve(p).replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
+  await run("ffmpeg", ["-y", "-v", "error", "-i", photo, "-f", "lavfi", "-i", "color=black:s=1280x720,format=rgba", "-filter_complex",
+    "[0]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,eq=saturation=1.2:contrast=1.06,unsharp=5:5:0.6[p];"
+    + "[1]geq=r=0:g=0:b=0:a='clip(215*(1-X/820),0,215)'[fade];[p][fade]overlay,"
+    + `ass=filename=${fp(ass)}:fontsdir=${fp(o.fontsDir)}:shaping=complex`, "-frames:v", "1", "-q:v", "2", o.out]);
+  return true;
 }

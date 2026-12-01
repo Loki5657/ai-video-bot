@@ -122,7 +122,7 @@ async function main(): Promise<number> {
     description: `${outline.description}\n\nSources:\n${sourceUrls.map((u) => `- ${u}`).join("\n")}\n\n${settings.aiDisclosure}`,
     tags: outline.tags,
     theme: outline.theme,
-    thumbnail: outline.thumbnail_text ? { text: outline.thumbnail_text } : null,
+    thumbnail: outline.thumbnail_text || outline.thumbnail_picture ? { text: outline.thumbnail_text ?? null, picture: outline.thumbnail_picture ?? null } : null,
     products: outline.products,
     sources: sourceUrls,
     facts: facts.facts,

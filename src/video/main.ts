@@ -9,7 +9,7 @@ import { duration, run } from "./exec";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
 import { addMusic, concat, prepareIntro, renderScene, thumbnail, type Visual } from "./render";
-import { kidsPoster, textPoster } from "./poster";
+import { kidsPoster, photoPoster, textPoster } from "./poster";
 import { AiImages, aiImageSource, picturePrompt, seedFrom } from "./aiimages";
 import { animationProvider, Animator, pricePerClip } from "./animate";
 import { assColour, ensureFont, resolveTheme, type RawTheme, type Theme } from "./themes";
@@ -476,9 +476,16 @@ async function main(): Promise<number> {
       picture: script.thumbnail?.picture, text: script.thumbnail?.text || script.title.split(/\s+/).slice(0, 4).join(" "),
       font: mainTheme.font, fontsDir: join(workDir, "fonts"), workDir, out: thumbOut, seed: book.seed,
       fallback: firstPhoto?.kind === "image" ? firstPhoto.file : null }).catch((e: Error) => (console.warn(`    poster failed: ${e.message}`), false));
-    // Other channels: the same look on the first real clip or photo of the video, with the script's 2-4 thumbnail words.
-    const frame = !book && !mock ? longClips.find((c) => c?.kind === "video") ?? firstPhoto : null;
-    const posted = poster || (frame && await textPoster({ input: frame.file, seek: frame.kind === "video" ? 1 : undefined,
+    // Other channels: their own bright AI photo for the topic (when the script describes one and a picture source is
+    // set), else the same look on the first real clip or photo of the video, with the script's 2-4 thumbnail words.
+    const words = script.thumbnail?.text || script.title.split(/\s+/).slice(0, 4).join(" ");
+    const photo = !book && !mock && script.thumbnail?.picture && process.env.CF_ACCOUNT_ID && await photoPoster({
+      ai: new AiImages(join(workDir, "thumb-pictures")), picture: script.thumbnail.picture, text: words, font: mainTheme.font,
+      fontsDir: join(workDir, "fonts"), workDir, out: thumbOut, seed: seedFrom(script.title), channelName: settings.channelName,
+      accent: assColour(mainTheme.boxColor) }).catch((e: Error) => (console.warn(`    photo thumbnail failed: ${e.message}`), false));
+    if (photo) console.log("    thumbnail: own AI photo");
+    const frame = !book && !mock && !photo ? longClips.find((c) => c?.kind === "video") ?? firstPhoto : null;
+    const posted = poster || photo || (frame && await textPoster({ input: frame.file, seek: frame.kind === "video" ? 1 : undefined,
       text: script.thumbnail?.text || script.title.split(/\s+/).slice(0, 4).join(" "), font: mainTheme.font,
       fontsDir: join(workDir, "fonts"), workDir, out: thumbOut }).then(() => true).catch((e: Error) => (console.warn(`    poster failed: ${e.message}`), false)));
     if (!posted) await thumbnail({ visual: firstPhoto, ass: thumbAss, width: 1280, height: 720, out: thumbOut, fontsDir: join(workDir, "fonts") });

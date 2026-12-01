@@ -52,7 +52,6 @@ jobs:
           SCRIPT_FILE: drafts/${{ inputs.draft }}/script.json
 
       - name: Install Claude Code CLI
-        if: inputs.feedback != '' || steps.ch.outputs.kind == 'kids'
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Apply feedback

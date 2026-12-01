@@ -1,7 +1,7 @@
 name: New thumbnail
 run-name: "thumbnail | draft ${{ inputs.draft }}${{ inputs.video_id && format(' | {0}', inputs.video_id) || '' }}"
 
-# Makes a new eye-catching thumbnail for a kids video from its draft and, if a YouTube video ID is given,
+# Makes a new eye-catching thumbnail for a video from its draft and, if a YouTube video ID is given,
 # sets it on that video.
 on:
   workflow_dispatch:
@@ -37,6 +37,8 @@ jobs:
       - run: npm install
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+      - name: Install Claude Code CLI (checks the picture for broken faces/hands)
+        run: npm install -g @anthropic-ai/claude-code
       - name: Pick channel (from the draft)
         id: ch
         run: npx tsx src/channels.ts pick
@@ -50,6 +52,7 @@ jobs:
           PICTURE: ${{ inputs.picture }}
           VIDEO: ${{ inputs.video_id }}
           CHANNEL: ${{ steps.ch.outputs.id }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
