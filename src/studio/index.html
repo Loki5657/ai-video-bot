@@ -135,6 +135,18 @@
   .chgrid .card { display:flex; flex-direction:column; } .chgrid .card .actions { margin-top:auto; padding-top:14px; }
   .today { display:flex; align-items:center; gap:8px; font-size:13.5px; padding:9px 12px; border-radius:10px; margin:0 0 14px; background:#f6f7fb; color:var(--ink2); }
   .today.ok { background:var(--ok-soft); color:#065f46; } .today.warn { background:var(--warn-soft); color:#7c4a03; }
+  .slots { border:1px solid var(--line, #e8eaf0); border-radius:12px; margin:0 0 14px; overflow:hidden; }
+  .slots .hd { display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:#8a90a2; padding:8px 12px; background:#f6f7fb; }
+  .slot { display:grid; grid-template-columns:22px 74px 1fr; gap:4px 8px; align-items:center; padding:9px 12px; border-top:1px solid var(--line, #eef0f4); font-size:13.5px; }
+  .slot .ic2 { font-size:15px; text-align:center; } .slot .tm { font-weight:700; color:var(--ink, #111827); }
+  .slot .fm { color:#6b7280; font-weight:500; font-size:12.5px; display:block; }
+  .slot .st { color:var(--ink2, #374151); min-width:0; } .slot .st b { font-weight:600; }
+  .slot .ttl { grid-column:3; color:#6b7280; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .slot .pl { display:inline-flex; gap:5px; margin-left:6px; vertical-align:middle; }
+  .slot .pl span { font-size:11.5px; padding:1px 7px; border-radius:99px; background:#eef0f4; color:#6b7280; }
+  .slot .pl span.y { background:var(--ok-soft, #e7f8ef); color:#065f46; } .slot .pl span.n { background:#fdecec; color:#9b1c1c; }
+  .slot.posted { background:#fbfefc; } .slot.failed, .slot.missed { background:#fffafa; } .slot.making { background:#fbfcff; }
+  .slot a { color:inherit; }
   .vrow { padding:9px 0; border-top:1px solid var(--line); } .vrow .t { font-size:13.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; align-items:center; }
   .tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; padding:2px 8px 2px 3px; border-radius:99px; background:#f3f4f8; color:var(--ink2); }
@@ -366,7 +378,7 @@ function renderChannels(first) {
   $("channels").innerHTML = CHANNELS.map((c) => `
     <button class="chan" data-id="${c.id}" onclick="pick('${c.id}', true)">
       <span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
-      <span><b>${esc(c.name)}</b><small>${c.time ? "Daily " + time12(c.time) : "No daily run"}</small>
+      <span><b>${esc(c.name)}</b><small>${(c.times || []).length > 1 ? `${c.times.length} videos a day` : c.time ? "Daily " + time12(c.time) : "No daily run"}</small>
         <span class="dots"><i class="${c.accounts.youtube ? "y" : ""}" title="YouTube"></i><i class="${c.accounts.facebook ? "f" : ""}" title="Facebook"></i><i class="${c.accounts.instagram ? "g" : ""}" title="Instagram"></i></span></span>
     </button>`).join("");
   if (first) {
@@ -436,17 +448,43 @@ async function loadHome() {
 }
 
 const NEEDS_FIX = /imperson|must be granted|rejected|expired|scopes/i;
+function startsOn(d) {
+  if (!d) return "Starts later";
+  const tomorrow = new Date(Date.now() + 86400000 + 330 * 60000).toISOString().slice(0, 10);
+  if (d === tomorrow) return "Starts tomorrow";
+  return "Starts " + new Date(d + "T12:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+}
+const FORMAT_ICON = { song: "🎵", rhyme: "🎶", story: "📖", video: "🎬" };
 function todayLine(c) {
-  const today = new Date().toISOString().slice(0, 10);
-  const done = [...new Set(c.posts.filter((p) => (p.at || "").slice(0, 10) === today).map((p) => PNAME[p.platform]))];
-  const now = new Date().toTimeString().slice(0, 5);
-  if (done.length) return `<div class="today ok">✅ Today's video is posted on ${done.join(", ")}</div>`;
-  if (!c.time) return `<div class="today">⏸ No daily video (paused)</div>`;
-  if (now < c.time) return `<div class="today">⏰ Today's video will be made at ${time12(c.time)}</div>`;
-  const [h, m] = c.time.split(":").map(Number);
-  const late = (Date.now() - new Date().setHours(h, m, 0, 0)) / 60000;
-  return late < 120 ? `<div class="today">⏳ Today's video is being made right now…</div>`
-    : `<div class="today warn">⚠️ No post yet today. Open “Make videos” to check what happened.</div>`;
+  const slots = c.today || [];
+  if (!slots.length) return `<div class="today">⏸ No daily video (paused)</div>`;
+  const ok = slots.filter((x) => x.state === "posted").length, due = slots.filter((x) => x.state !== "later").length;
+  const chips = (x) => {
+    if (!x.done) return "";
+    const want = x.format === "rhyme" ? ["short", "facebook", "instagram"] : ["youtube", "short", "facebook", "instagram"];
+    const name = { youtube: "YouTube", short: "Short", facebook: "Facebook", instagram: "Instagram" };
+    const finished = !["making"].includes(x.state);
+    return `<span class="pl">${want.map((k) => `<span class="${x.done[k] ? "y" : finished ? "n" : ""}">${x.done[k] ? "✓" : finished ? "✕" : "·"} ${name[k]}</span>`).join("")}</span>`;
+  };
+  const link = (x, text) => x.url ? `<a href="${esc(x.url)}" target="_blank" title="Open the run on GitHub">${text}</a>` : text;
+  const row = (x) => {
+    const [icon, text] = {
+      posted: ["✅", "<b>Posted</b>"],
+      partial: ["⚠️", `<b>Partly posted</b> · ${link(x, "see what failed")}`],
+      making: ["🔄", `<b>${esc(x.step || "Working")}…</b>`],
+      draft: ["📝", "<b>Draft ready</b> · not posted (open Make videos)"],
+      failed: ["❌", `<b>Failed</b> · ${link(x, "open the run")}`],
+      starting: ["⏳", "<b>Starting…</b>"],
+      missed: ["⚠️", "<b>Not started</b> · the backup timer on the Mac starts it"],
+      upcoming: ["🕒", `Will be made at ${time12(x.time)}`],
+      later: ["🗓", startsOn(x.from)],
+    }[x.state] || ["•", esc(x.state)];
+    return `<div class="slot ${x.state}"><span class="ic2">${icon}</span>
+      <span class="tm">${time12(x.time)}<span class="fm">${FORMAT_ICON[x.format] || "🎬"} ${esc(x.format)}</span></span>
+      <span class="st">${text}${chips(x)}</span>
+      ${x.title ? `<span class="ttl" title="${esc(x.title)}">${esc(x.title)}</span>` : ""}</div>`;
+  };
+  return `<div class="slots"><div class="hd"><span>TODAY</span><span>${ok} of ${due} posted</span></div>${slots.map(row).join("")}</div>`;
 }
 function groupedPosts(c) {
   const groups = [];
@@ -465,7 +503,11 @@ function groupedPosts(c) {
 }
 function openFix(id, p) { pick(id); plat = p; view("stats"); }
 
+let homeTimer = null;
 function renderHome(list) {
+  // While a video is being made, check again every minute so the Today panel follows it.
+  clearTimeout(homeTimer);
+  if (list.some((c) => (c.today || []).some((x) => ["making", "starting"].includes(x.state)))) homeTimer = setTimeout(loadHome, 60000);
   const live = list.filter((c) => c.time || c.posts.length);
   const shown = (live.length ? live : list).sort((x, y) => Number(y.autoPublish) - Number(x.autoPublish) || Number(!!y.time) - Number(!!x.time));
   const totalSubs = shown.reduce((n, c) => n + (num(c.stats.youtube.allTime?.subscribers) ?? 0), 0);
@@ -474,7 +516,8 @@ function renderHome(list) {
   const today = new Date().toISOString().slice(0, 10);
   const postsToday = shown.reduce((n, c) => n + c.posts.filter((p) => (p.at || "").slice(0, 10) === today).length, 0);
   const now = new Date().toTimeString().slice(0, 5);
-  const timed = shown.filter((c) => c.time && c.autoPublish).sort((a, b) => a.time.localeCompare(b.time));
+  const timed = shown.filter((c) => c.autoPublish).flatMap((c) => ((c.times || []).length ? c.times : c.time ? [{ time: c.time }] : [])
+    .filter((t) => !t.from || t.from <= today).map((t) => ({ name: c.name, time: t.time }))).sort((a, b) => a.time.localeCompare(b.time));
   const next = timed.find((c) => c.time > now) || timed[0];
   $("summary").innerHTML = [
     ["▶ YouTube subscribers", short(totalSubs), "all channels together"],
@@ -497,7 +540,7 @@ function renderHome(list) {
     return `<div class="card">
       <div class="ch-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
         <div class="grow"><h2>${esc(c.name)}</h2><small>${KIND_NAME[c.kind] || c.kind} · ${c.language === "Telugu" ? "Telugu (తెలుగు)" : esc(c.language)}</small></div>
-        <span class="pill ${c.time ? "on" : ""}">${c.time ? "● Daily " + time12(c.time) : "Paused"}</span>
+        <span class="pill ${c.time ? "on" : ""}">${(c.times || []).length > 1 ? `● ${c.times.length} videos a day` : c.time ? "● Daily " + time12(c.time) : "Paused"}</span>
         ${c.autoPublish ? `<span class="pill on">Auto-post</span>` : ""}
       </div>
       ${todayLine(c)}

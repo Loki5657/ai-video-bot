@@ -59,7 +59,8 @@ async function channels() {
     return {
       id, name: s.channelName, kind: s.kind, language: s.language, time: fromCron(s.schedule || s.schedules[0]?.cron || ""), schedule: s.schedule,
       times: [...(s.schedule?.trim() ? [{ cron: s.schedule }] : []), ...s.schedules]
-        .map((x: { cron: string; format?: string }) => ({ time: fromCron(x.cron), format: x.format ?? "" })).filter((x) => x.time),
+        .map((x: { cron: string; format?: string; from?: string }) => ({ time: fromCron(x.cron), cron: x.cron.trim(), format: x.format ?? "", from: x.from ?? "" }))
+        .filter((x) => x.time).sort((a, b) => a.time.localeCompare(b.time)),
       autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links,
       accounts: { youtube: has("YT_REFRESH_TOKEN"), facebook: has("FB_PAGE_ID"), instagram: has("IG_USER_ID") },
       setup: id === "news" ? "" : ` -- --channel=${id}`,
@@ -288,11 +289,55 @@ async function stats(channel: string, fresh = false) {
 }
 
 /** Everything the Home screen shows, for every channel at once: accounts, key numbers, latest posts. */
+// --- today: what happened to each daily slot (posted, being made, draft, failed...) -----------
+type Post = { date: string; title?: string; platform: string; kind: string; language: string; id: string; at: string; run?: string };
+type Slot = { time: string; cron: string; format: string; from: string };
+type GhRun = { databaseId: number; displayTitle: string; status: string; conclusion: string; createdAt: string; url: string };
+const IST_MS = 330 * 60_000;
+const istDate = (ms: number) => new Date(ms + IST_MS).toISOString().slice(0, 10);
+const istHM = (ms: number) => new Date(ms + IST_MS).toISOString().slice(11, 16);
+const STEP: Record<string, string> = { "Generate script": "Writing the script", "Make videos": "Making the video",
+  "Install video tools": "Getting ready", "Publish (only if autoPublish is true in config/settings.json)": "Posting" };
+
+async function stepOf(id: number): Promise<string> {
+  try {
+    const jobs = JSON.parse(await gh("run", "view", String(id), "--json", "jobs")) as { jobs: { steps: { name: string; status: string }[] }[] };
+    const step = jobs.jobs.flatMap((j) => j.steps).find((x) => x.status === "in_progress");
+    return step ? STEP[step.name] ?? "Getting ready" : "Starting";
+  } catch { return "Working"; }
+}
+
+async function todayOf(c: { id: string; times: Slot[] }, runs: GhRun[], posts: Post[]) {
+  const now = Date.now(), today = istDate(now), hm = istHM(now);
+  const single = c.times.length === 1;
+  return Promise.all(c.times.map(async (t) => {
+    const base = { time: t.time, format: t.format || "video" };
+    if (t.from && today < t.from) return { ...base, state: "later", from: t.from };
+    const fmt = t.format ? ` | ${t.format}` : "";
+    const run = runs.find((r) => istDate(Date.parse(r.createdAt)) === today && (r.displayTitle.startsWith(`${t.cron} |`)
+      || (r.displayTitle.startsWith(`${c.id} |`) && r.displayTitle.endsWith(`${fmt} | auto`) && (fmt !== "" || single))));
+    if (!run) {
+      if (hm < t.time) return { ...base, state: "upcoming" };
+      const late = (Date.parse(`${today}T${t.time}:00+05:30`) - now) / -60_000;
+      return { ...base, state: late < 30 ? "starting" : "missed" };
+    }
+    const mine = posts.filter((p) => p.run === String(run.databaseId));
+    const done = { youtube: mine.some((p) => p.platform === "youtube" && p.kind === "long"),
+      short: mine.some((p) => p.platform === "youtube" && p.kind !== "long"),
+      facebook: mine.some((p) => p.platform === "facebook"), instagram: mine.some((p) => p.platform === "instagram") };
+    const info = { ...base, run: run.databaseId, url: run.url, title: mine[0]?.title ?? "", done, at: run.createdAt };
+    if (run.status !== "completed") return { ...info, state: "making", step: await stepOf(run.databaseId) };
+    if (mine.length) return { ...info, state: run.conclusion === "success" ? "posted" : "partial" };
+    return { ...info, state: run.conclusion === "success" ? "draft" : "failed" };
+  }));
+}
+
 async function overview() {
   await pull();
   const list = await channels();
-  type Post = { date: string; title?: string; platform: string; kind: string; language: string; id: string; at: string };
-  return list.map((c) => {
+  const runs = JSON.parse(await gh("run", "list", "--workflow", "script.yml", "--limit", "40", "--json",
+    "databaseId,displayTitle,status,conclusion,createdAt,url").catch(() => "[]")) as GhRun[];
+  return Promise.all(list.map(async (c) => {
     const dir = join(ROOT, "stats", c.id);
     const latest = existsSync(join(dir, "latest.json")) ? JSON.parse(readFileSync(join(dir, "latest.json"), "utf8")) : null;
     const pick = (p: string) => {
@@ -300,10 +345,12 @@ async function overview() {
       return d?.ok ? { ok: true, name: d.name, url: d.url, allTime: d.allTime ?? {}, totals: d.totals ?? {} } : { ok: false, reason: d?.reason ?? null };
     };
     const file = join(ROOT, "state", c.id, "published.json");
-    const posts = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { posts: Post[] }).posts.slice(-8).reverse() : [];
+    const all = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { posts: Post[] }).posts : [];
+    const posts = all.slice(-8).reverse();
     return { ...c, statsAt: latest?.updatedAt ?? null, period: latest?.period ?? null,
-      stats: { youtube: pick("youtube"), instagram: pick("instagram"), facebook: pick("facebook") }, posts };
-  });
+      stats: { youtube: pick("youtube"), instagram: pick("instagram"), facebook: pick("facebook") }, posts,
+      today: await todayOf(c, runs, all.slice(-60)) };
+  }));
 }
 
 // --- http -----------------------------------------------------------------------------------
