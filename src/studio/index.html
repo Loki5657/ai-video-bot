@@ -377,7 +377,7 @@ function renderChannels(first) {
   }
 }
 
-const chanOptions = () => CHANNELS.map((c) => `<option value="${c.id}" ${c.id === current?.id ? "selected" : ""}>${esc(c.name)}${c.time ? " · daily " + time12(c.time) : ""}</option>`).join("");
+const chanOptions = () => CHANNELS.map((c) => `<option value="${c.id}" ${c.id === current?.id ? "selected" : ""}>${esc(c.name)}</option>`).join("");
 
 function pick(id, fromClick) {
   current = CHANNELS.find((c) => c.id === id);
