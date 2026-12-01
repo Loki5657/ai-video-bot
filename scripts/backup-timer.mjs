@@ -10,8 +10,15 @@ import { execFileSync } from "node:child_process";
 const REPO = process.env.REPO || "Loki5657/ai-video-bot";
 const LATEST_HOURS = 10; // a run more than this late is left out (the next day's run comes instead)
 const DRY = Boolean(process.env.DRY_RUN); // DRY_RUN=1: only says what it would start
-const gh = (...a) => DRY && a[0] === "workflow" ? (console.log(`  (dry run) gh ${a.join(" ")}`), "")
-  : execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+// Home internet drops for a moment now and then: each call is tried 3 times before this check gives up
+// (the next check comes 15 minutes later anyway).
+const gh = (...a) => {
+  if (DRY && a[0] === "workflow") return console.log(`  (dry run) gh ${a.join(" ")}`), "";
+  for (let i = 1; ; i++) {
+    try { return execFileSync("gh", a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60e3 }); }
+    catch (e) { if (i >= 3 || a[0] === "workflow") throw e; execFileSync("sleep", [String(10 * i)]); }
+  }
+};
 const json = (...a) => JSON.parse(gh(...a));
 const log = (m) => console.log(`${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}  ${m}`);
 
