@@ -120,7 +120,16 @@ const description = `${meta.description}\n\n${chapters.join("\n")}\n\nMade with 
 const thumbs = items.map((i) => i.jpg).filter(Boolean) as string[];
 let thumbnail: string | undefined;
 if (thumbs.length) {
-  const four = [0, 1, 2, 3].map((k) => thumbs[k % thumbs.length]);
+  // A 2x2 grid of the videos' thumbnails; with fewer than 4 videos the free places show a picture from inside
+  // the videos (never the same thumbnail twice, nothing cropped).
+  const pics = thumbs.slice(0, 4);
+  for (let k = 0; pics.length < 4; k++) {
+    const it = items[k % items.length], shot = join(work, `inside${k}.jpg`);
+    await run("ffmpeg", ["-y", "-v", "error", "-ss", (it.seconds * (0.35 + 0.25 * Math.floor(k / items.length))).toFixed(1), "-i", it.mp4,
+      "-frames:v", "1", "-q:v", "3", "-update", "1", shot]);
+    pics.push(shot);
+  }
+  const tiles = [[0, 0], [640, 0], [0, 360], [640, 360]];
   const font = await ensureFont(resolveTheme({ font: "Ramabhadra", text_color: "#FFFFFF", box_color: "#E8590C", size: "large" }, "Telugu", "Noto Sans Telugu"),
     join(work, "fonts"), "Noto Sans Telugu");
   const ass = join(work, "thumb.ass");
@@ -143,9 +152,10 @@ Dialogue: 0,0:00:00.00,0:00:05.00,Sub,,0,0,0,,{\\pos(640,440)}${sub}
 `);
   const fp = (p: string) => `'${resolve(p).replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
   thumbnail = "youtube-thumbnail.jpg";
-  await run("ffmpeg", ["-y", "-v", "error", ...four.flatMap((f) => ["-i", f]), "-filter_complex",
-    `${four.map((_, k) => `[${k}]scale=640:360:force_original_aspect_ratio=increase,crop=640:360,setsar=1[t${k}]`).join(";")};`
-    + `[t0][t1][t2][t3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0,ass=filename=${fp(ass)}:fontsdir=${fp(join(work, "fonts"))}:shaping=complex`,
+  await run("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "color=black:s=1280x720", ...pics.flatMap((f) => ["-i", f]), "-filter_complex",
+    tiles.map((_, k) => `[${k + 1}]scale=640:360:force_original_aspect_ratio=increase,crop=640:360,setsar=1[t${k}]`).join(";") + ";"
+    + tiles.map(([x, y], k) => `${k ? `[b${k - 1}]` : "[0]"}[t${k}]overlay=${x}:${y}${k < tiles.length - 1 ? `[b${k}]` : ""}`).join(";")
+    + `,ass=filename=${fp(ass)}:fontsdir=${fp(join(work, "fonts"))}:shaping=complex`,
     "-frames:v", "1", "-q:v", "3", join(outDir, thumbnail)]);
 }
 
