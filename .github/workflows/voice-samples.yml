@@ -1,0 +1,42 @@
+name: Voice samples
+run-name: "voice samples | ${{ inputs.voices || 'all' }}"
+
+# The same lines read by many Sarvam AI voices, to choose a narrator. Download "voice-samples" and open index.html.
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Lines to read (optional; default: a Telugu farm Reel opening)"
+        type: string
+        default: ""
+      voices:
+        description: "Voices, comma separated (optional; default: Telugu narrators + male voices)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: npx tsx src/tools/voice-samples.ts ${TEXT:+"--text=$TEXT"} ${VOICES:+"--voices=$VOICES"}
+        env:
+          TEXT: ${{ inputs.text }}
+          VOICES: ${{ inputs.voices }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          retention-days: 7
+          path: |
+            out/voice-samples/*.mp3
+            out/voice-samples/index.html

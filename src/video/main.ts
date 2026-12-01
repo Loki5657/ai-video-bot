@@ -337,7 +337,8 @@ async function main(): Promise<number> {
   const settings = loadSettings();
   if (!mock) {
     const missing = [
-      ...(settings.video.tts === "edge" || process.env.GOOGLE_TTS_API_KEY || mockVoice ? [] : ["GOOGLE_TTS_API_KEY"]),
+      ...(settings.video.tts !== "google" || process.env.GOOGLE_TTS_API_KEY || mockVoice ? [] : ["GOOGLE_TTS_API_KEY"]),
+      ...(settings.video.tts !== "sarvam" || process.env.SARVAM_API_KEY || mockVoice ? [] : ["SARVAM_API_KEY"]),
       ...(footageSource() ? [] : ["PIXABAY_API_KEY"]),
     ];
     if (missing.length) {

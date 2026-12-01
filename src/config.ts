@@ -52,7 +52,8 @@ const SettingsSchema = z.object({
       // Google Cloud TTS voice per language. Leave out `name` to let Google pick its default voice.
       // "edge": free Microsoft Edge read-aloud voices (no key; unofficial service).
       // "google": Google Cloud Text-to-Speech (needs GOOGLE_TTS_API_KEY and billing).
-      tts: z.enum(["edge", "google"]).default("edge"),
+      // "sarvam": Sarvam AI Bulbul, natural Indian-language voices (needs SARVAM_API_KEY; about Rs 15-30 per 10,000 characters).
+      tts: z.enum(["edge", "google", "sarvam"]).default("edge"),
       // Burn the narration into the picture as subtitles. Off by default so the platforms can
       // translate/dub the video (their own captions follow the new language; burned text would not).
       burnCaptions: z.boolean().default(false),
@@ -69,6 +70,8 @@ const SettingsSchema = z.object({
             languageCode: z.string(),
             name: z.string().optional(), // Google voice name
             edgeVoice: z.string().optional(), // Edge voice name, e.g. "te-IN-MohanNeural"
+            sarvamSpeaker: z.string().optional(), // Sarvam voice, e.g. "tarun_te_narration" (bulbul:v4-flash) or "rahul" (bulbul:v3)
+            sarvamTemperature: z.number().min(0.01).max(1).optional(), // higher = more expressive (default 0.6)
             speakingRate: z.number().default(1),
           }),
         )
