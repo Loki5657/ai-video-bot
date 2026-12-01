@@ -61,7 +61,7 @@ async function channels() {
       times: [...(s.schedule?.trim() ? [{ cron: s.schedule }] : []), ...s.schedules]
         .map((x: { cron: string; format?: string; from?: string }) => ({ time: fromCron(x.cron), cron: x.cron.trim(), format: x.format ?? "", from: x.from ?? "" }))
         .filter((x) => x.time).sort((a, b) => a.time.localeCompare(b.time)),
-      autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links, shortsFor: s.publish.youtube.shortsFor,
+      autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links, shortsFor: s.publish.youtube.shortsFor, shortsSkipDays: s.publish.youtube.shortsSkipDays,
       accounts: { youtube: has("YT_REFRESH_TOKEN"), facebook: has("FB_PAGE_ID"), instagram: has("IG_USER_ID") },
       setup: id === "news" ? "" : ` -- --channel=${id}`,
     };

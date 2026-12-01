@@ -117,6 +117,9 @@ const SettingsSchema = z.object({
           shortLanguages: z.array(z.string()).default([]),
           // Kids: which kinds of video also get a YouTube Short (the others' Shorts go to Facebook/Instagram only).
           shortsFor: z.array(z.string()).default(["song", "rhyme", "story"]),
+          // Days (0 = Sunday, India time) a kind of video gets no YouTube Short: all channels in one Google project share
+          // ~6 uploads a day, and compilation days have one upload more. E.g. {"rhyme": [0, 3]}.
+          shortsSkipDays: z.record(z.array(z.number().int().min(0).max(6))).default({}),
           privacy: z.enum(["public", "unlisted", "private"]).default("public"),
         })
         .default({}),
