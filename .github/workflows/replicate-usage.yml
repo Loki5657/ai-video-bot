@@ -1,0 +1,58 @@
+name: Replicate usage
+
+# What the bot ran on Replicate (paid) in the last N days, per model: number of runs and GPU seconds.
+# Replicate's API has no balance endpoint: the balance is at replicate.com/account/billing.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back"
+        type: string
+        default: "14"
+
+permissions:
+  contents: read
+
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Count runs per model and day
+        env:
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, datetime, collections
+          tok = os.environ["REPLICATE_API_TOKEN"]
+          since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=int(os.environ.get("DAYS") or 14))
+          url = "https://api.replicate.com/v1/predictions"
+          per_model = collections.defaultdict(lambda: [0, 0.0, 0])  # runs, gpu seconds, failed
+          per_day = collections.defaultdict(lambda: collections.Counter())
+          pages = 0
+          while url and pages < 60:
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}"})
+              d = json.load(urllib.request.urlopen(req, timeout=60))
+              pages += 1
+              stop = False
+              for p in d.get("results", []):
+                  t = datetime.datetime.fromisoformat(p["created_at"].replace("Z", "+00:00"))
+                  if t < since:
+                      stop = True
+                      break
+                  m = p.get("model") or p.get("version", "")[:12]
+                  r = per_model[m]
+                  r[0] += 1
+                  r[1] += (p.get("metrics") or {}).get("predict_time") or 0
+                  if p.get("status") != "succeeded":
+                      r[2] += 1
+                  per_day[t.date().isoformat()][m] += 1
+              url = None if stop else d.get("next")
+          print(f"Since {since.date()} ({pages} pages)")
+          for m, (n, secs, bad) in sorted(per_model.items(), key=lambda x: -x[1][1]):
+              print(f"  {m}: {n} runs ({bad} not succeeded), {secs:.0f} GPU s")
+          print("Per day:")
+          for day in sorted(per_day):
+              print("  " + day + ": " + ", ".join(f"{m.split('/')[-1]}={c}" for m, c in per_day[day].most_common()))
+          EOF
