@@ -135,18 +135,46 @@
   .chgrid .card { display:flex; flex-direction:column; } .chgrid .card .actions { margin-top:auto; padding-top:14px; }
   .today { display:flex; align-items:center; gap:8px; font-size:13.5px; padding:9px 12px; border-radius:10px; margin:0 0 14px; background:#f6f7fb; color:var(--ink2); }
   .today.ok { background:var(--ok-soft); color:#065f46; } .today.warn { background:var(--warn-soft); color:#7c4a03; }
-  .slots { border:1px solid var(--line, #e8eaf0); border-radius:12px; margin:0 0 14px; overflow:hidden; }
-  .slots .hd { display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:#8a90a2; padding:8px 12px; background:#f6f7fb; }
-  .slot { display:grid; grid-template-columns:22px 74px 1fr; gap:4px 8px; align-items:center; padding:9px 12px; border-top:1px solid var(--line, #eef0f4); font-size:13.5px; }
-  .slot .ic2 { font-size:15px; text-align:center; } .slot .tm { font-weight:700; color:var(--ink, #111827); }
-  .slot .fm { color:#6b7280; font-weight:500; font-size:12.5px; display:block; }
-  .slot .st { color:var(--ink2, #374151); min-width:0; } .slot .st b { font-weight:600; }
-  .slot .ttl { grid-column:3; color:#6b7280; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .slot .pl { display:inline-flex; gap:5px; margin-left:6px; vertical-align:middle; }
-  .slot .pl span { font-size:11.5px; padding:1px 7px; border-radius:99px; background:#eef0f4; color:#6b7280; }
-  .slot .pl span.y { background:var(--ok-soft, #e7f8ef); color:#065f46; } .slot .pl span.n { background:#fdecec; color:#9b1c1c; }
-  .slot.posted { background:#fbfefc; } .slot.failed, .slot.missed { background:#fffafa; } .slot.making { background:#fbfcff; }
-  .slot a { color:inherit; }
+  /* channel card v2 */
+  .hc-head { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .hc-head .av { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:16px; flex:none; }
+  .hc-head .nm { min-width:0; flex:1; } .hc-head h2 { margin:0; font-size:17.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hc-head .sub { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:0 8px; }
+  .hc-head .sub .on { color:var(--ok); font-weight:600; }
+  .hc-head .open { font-size:13px; white-space:nowrap; }
+  .sec { display:flex; justify-content:space-between; align-items:baseline; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
+  .sec b { color:var(--ink2); letter-spacing:0; text-transform:none; font-size:12.5px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:18px; }
+  .tile { border:1px solid var(--line); border-radius:12px; padding:11px 12px 10px; display:flex; flex-direction:column; gap:7px; position:relative; overflow:hidden; background:#fff; min-height:118px; }
+  .tile::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#d7dae3; }
+  .tile.posted::before { background:var(--ok); } .tile.making::before, .tile.starting::before { background:var(--accent); }
+  .tile.failed::before, .tile.missed::before, .tile.partial::before { background:var(--bad); } .tile.draft::before { background:#d97706; }
+  .tile.later, .tile.upcoming { background:#fafbfd; }
+  .tile .top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+  .tile .tm { font-weight:700; font-size:14.5px; } .tile .fm { font-size:12px; color:var(--muted); }
+  .tile .bd { font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:99px; background:#eef0f4; color:var(--muted); white-space:nowrap; }
+  .tile.posted .bd { background:var(--ok-soft); color:var(--ok); } .tile.making .bd, .tile.starting .bd { background:var(--accent-soft); color:var(--accent); }
+  .tile.failed .bd, .tile.missed .bd, .tile.partial .bd { background:var(--bad-soft); color:var(--bad); } .tile.draft .bd { background:#fef3c7; color:#92400e; }
+  .tile .what { font-size:13px; color:var(--ink2); line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; flex:1; }
+  .tile .what.dim { color:var(--muted); }
+  .tile .what a { color:var(--bad); font-weight:600; }
+  .steps { display:flex; gap:4px; } .steps i { flex:1; height:4px; border-radius:2px; background:#e5e7ef; }
+  .steps i.d { background:var(--accent); } .steps i.n { background:var(--accent); animation:pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .pi { display:flex; gap:5px; }
+  .pi span { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:10.5px; font-weight:800; color:#fff; }
+  .pi .youtube, .pi .short { background:#ff0033; } .pi .facebook { background:#1877f2; } .pi .instagram { background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2); }
+  .pi .off { background:#e5e7ef !important; color:#a0a6b5; } .pi .bad { background:#fff !important; color:var(--bad); box-shadow:inset 0 0 0 1.5px var(--bad); }
+  .kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:18px; }
+  .kpi { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .kpi .h { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); font-weight:600; }
+  .kpi .v { font-size:22px; font-weight:800; line-height:1.2; margin-top:3px; } .kpi .s { font-size:12px; color:var(--muted); line-height:1.45; }
+  .kpi.fix { cursor:pointer; border-color:#f3c4c4; background:#fffafa; } .kpi.fix .v, .kpi.off .v { font-size:14px; padding:5px 0 2px; }
+  .kpi .dot { width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:9.5px; font-weight:800; color:#fff; }
+  .recent .r { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:13.5px; }
+  .recent .r .t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .recent .r .pi span { width:19px; height:19px; font-size:9.5px; } .recent .r a { text-decoration:none; }
+  .recent .r .ago { color:var(--faint); font-size:12px; white-space:nowrap; width:52px; text-align:right; }
   .vrow { padding:9px 0; border-top:1px solid var(--line); } .vrow .t { font-size:13.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; align-items:center; }
   .tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; padding:2px 8px 2px 3px; border-radius:99px; background:#f3f4f8; color:var(--ink2); }
@@ -455,38 +483,44 @@ function startsOn(d) {
   return "Starts " + new Date(d + "T12:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 }
 const FORMAT_ICON = { song: "🎵", rhyme: "🎶", story: "📖", video: "🎬" };
+const PLAT = [["youtube", "▶", "YouTube video"], ["short", "S", "YouTube Short"], ["facebook", "f", "Facebook Reel"], ["instagram", "◎", "Instagram Reel"]];
+// Platform circles: coloured = posted, grey = not yet, red ring = should have been posted but was not.
+function platIcons(done, finished, format) {
+  return `<div class="pi">${PLAT.filter(([k]) => !(format === "rhyme" && k === "youtube")).map(([k, ch, name]) => {
+    const ok = done && done[k], cls = ok ? k : finished ? "bad" : "off";
+    return `<span class="${cls}" title="${name}: ${ok ? "posted" : finished ? "not posted" : "waiting"}">${ch}</span>`; }).join("")}</div>`;
+}
+const STEP_NO = { "Getting ready": 1, "Starting": 1, "Working": 1, "Writing the script": 1, "Making the video": 2, "Posting": 3 };
 function todayLine(c) {
   const slots = c.today || [];
-  if (!slots.length) return `<div class="today">⏸ No daily video (paused)</div>`;
+  if (!slots.length) return "";
   const ok = slots.filter((x) => x.state === "posted").length, due = slots.filter((x) => x.state !== "later").length;
-  const chips = (x) => {
-    if (!x.done) return "";
-    const want = x.format === "rhyme" ? ["short", "facebook", "instagram"] : ["youtube", "short", "facebook", "instagram"];
-    const name = { youtube: "YouTube", short: "Short", facebook: "Facebook", instagram: "Instagram" };
-    const finished = !["making"].includes(x.state);
-    return `<span class="pl">${want.map((k) => `<span class="${x.done[k] ? "y" : finished ? "n" : ""}">${x.done[k] ? "✓" : finished ? "✕" : "·"} ${name[k]}</span>`).join("")}</span>`;
+  const link = (x, text) => x.url ? `<a href="${esc(x.url)}" target="_blank">${text}</a>` : text;
+  const tile = (x) => {
+    const [badge, what, dim] = {
+      posted: ["Posted", esc(x.title), false],
+      partial: ["Partly posted", `${esc(x.title)} · ${link(x, "see why")}`, false],
+      making: [`Step ${STEP_NO[x.step] || 1} of 3`, `${esc(x.step || "Working")}…`, true],
+      draft: ["Draft", "Made, not posted yet. Open Make videos to post it.", true],
+      failed: ["Failed", `Something went wrong · ${link(x, "open the run")}`, true],
+      starting: ["Starting", "Starting in a moment…", true],
+      missed: ["Not started", "GitHub missed it. The Mac's backup timer starts it.", true],
+      upcoming: ["Later today", `Made at ${time12(x.time)}`, true],
+      later: [startsOn(x.from).replace("Starts t", "T").replace("Starts ", ""), `First one ${startsOn(x.from).replace("Starts ", "")} at ${time12(x.time)}`, true],
+    }[x.state] || [x.state, "", true];
+    const n = STEP_NO[x.step] || 1;
+    const bar = x.state === "making" ? `<div class="steps">${[1, 2, 3].map((k) => `<i class="${k < n ? "d" : k === n ? "n" : ""}"></i>`).join("")}</div>` : "";
+    const finished = ["posted", "partial", "failed", "draft"].includes(x.state);
+    return `<div class="tile ${x.state}">
+      <div class="top"><div><div class="tm">${time12(x.time)}</div><div class="fm">${FORMAT_ICON[x.format] || "🎬"} ${esc(x.format)}</div></div><span class="bd">${badge}</span></div>
+      <div class="what ${dim ? "dim" : ""}" title="${esc(x.title || "")}">${what}</div>
+      ${bar}${x.state === "later" || x.state === "upcoming" ? "" : platIcons(x.done, finished, x.format)}
+    </div>`;
   };
-  const link = (x, text) => x.url ? `<a href="${esc(x.url)}" target="_blank" title="Open the run on GitHub">${text}</a>` : text;
-  const row = (x) => {
-    const [icon, text] = {
-      posted: ["✅", "<b>Posted</b>"],
-      partial: ["⚠️", `<b>Partly posted</b> · ${link(x, "see what failed")}`],
-      making: ["🔄", `<b>${esc(x.step || "Working")}…</b>`],
-      draft: ["📝", "<b>Draft ready</b> · not posted (open Make videos)"],
-      failed: ["❌", `<b>Failed</b> · ${link(x, "open the run")}`],
-      starting: ["⏳", "<b>Starting…</b>"],
-      missed: ["⚠️", "<b>Not started</b> · the backup timer on the Mac starts it"],
-      upcoming: ["🕒", `Will be made at ${time12(x.time)}`],
-      later: ["🗓", startsOn(x.from)],
-    }[x.state] || ["•", esc(x.state)];
-    return `<div class="slot ${x.state}"><span class="ic2">${icon}</span>
-      <span class="tm">${time12(x.time)}<span class="fm">${FORMAT_ICON[x.format] || "🎬"} ${esc(x.format)}</span></span>
-      <span class="st">${text}${chips(x)}</span>
-      ${x.title ? `<span class="ttl" title="${esc(x.title)}">${esc(x.title)}</span>` : ""}</div>`;
-  };
-  return `<div class="slots"><div class="hd"><span>TODAY</span><span>${ok} of ${due} posted</span></div>${slots.map(row).join("")}</div>`;
+  return `<div class="sec"><span>Today</span><b>${ok} of ${due} posted</b></div><div class="tiles">${slots.map(tile).join("")}</div>`;
 }
 function groupedPosts(c) {
+  const todays = new Set((c.today || []).map((x) => x.title).filter(Boolean));
   const groups = [];
   for (const p of c.posts) {
     const key = `${p.date}|${p.title || ""}`;
@@ -494,12 +528,17 @@ function groupedPosts(c) {
     if (!g) groups.push(g = { key, title: p.title || "Video", at: p.at, items: [] });
     g.items.push(p);
   }
-  const label = (p) => p.platform === "youtube" ? (p.kind === "long" ? "Long video" : "Short") : "Reel";
-  return groups.slice(0, 3).map((g) => `<div class="vrow"><div class="t" title="${esc(g.title)}">${esc(g.title)}</div>
-    <div class="tags">${g.items.map((p) => { const u = postLink(c, p);
-      return `<${u ? `a href="${esc(u)}" target="_blank"` : "span"} class="tag"><span class="ic ${p.platform}">${ICON[p.platform] || "•"}</span>${PNAME[p.platform]} · ${label(p)}</${u ? "a" : "span"}>`; }).join("")}
-      <span class="d muted" style="font-size:12px;margin-left:auto">${g.at ? ago(g.at) : ""}</span></div></div>`).join("")
-    || `<div class="vrow muted" style="font-size:13.5px">Nothing posted yet.</div>`;
+  const shown = groups.filter((g) => !todays.has(g.title)).slice(0, 3);
+  if (!shown.length) return "";
+  const rows = shown.map((g) => {
+    const done = {};
+    for (const p of g.items) done[p.platform === "youtube" ? (p.kind === "long" ? "youtube" : "short") : p.platform] = postLink(c, p) || true;
+    const icons = `<div class="pi">${PLAT.filter(([k]) => done[k]).map(([k, ch, name]) => {
+      const u = typeof done[k] === "string" ? done[k] : "";
+      return u ? `<a href="${esc(u)}" target="_blank" title="${name}"><span class="${k}">${ch}</span></a>` : `<span class="${k}" title="${name}">${ch}</span>`; }).join("")}</div>`;
+    return `<div class="r"><span class="t" title="${esc(g.title)}">${esc(g.title)}</span>${icons}<span class="ago">${g.at ? ago(g.at) : ""}</span></div>`;
+  }).join("");
+  return `<div class="recent"><div class="sec"><span>Earlier</span></div>${rows}</div>`;
 }
 function openFix(id, p) { pick(id); plat = p; view("stats"); }
 
@@ -530,33 +569,35 @@ function renderHome(list) {
 
   $("homeCards").innerHTML = shown.map((c) => {
     const s = c.stats;
-    const pt = (p, big, lab, sm) => {
-      if (s[p].ok) return `<div class="pt"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${big}</div><div class="lab">${lab}</div><div class="sm">${sm}</div></div>`;
+    const DOT = { youtube: ["▶", "#ff0033"], instagram: ["◎", "linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)"], facebook: ["f", "#1877f2"] };
+    const kpi = (p, big, sm) => {
+      const head = `<div class="h"><span class="dot" style="background:${DOT[p][1]}">${DOT[p][0]}</span>${PNAME[p]}</div>`;
+      if (s[p].ok) return `<div class="kpi">${head}<div class="v">${big}</div><div class="s">${sm}</div></div>`;
       if (c.accounts[p] && NEEDS_FIX.test(s[p].reason || ""))
-        return `<div class="pt fix" onclick="openFix('${c.id}','${p}')" title="Click to see how to fix"><div class="h"><span class="ic ${p}">${ICON[p]}</span>${PNAME[p]}</div><div class="big">⚠️ Reconnect needed</div><div class="lab">Click to see the 2-minute fix</div></div>`;
-      return `<div class="pt off"><div class="h"><span class="ic ${p}" style="opacity:.4">${ICON[p]}</span>${PNAME[p]}</div><div class="big">${c.accounts[p] ? "Numbers soon" : "Not connected"}</div><div class="lab">${c.accounts[p] ? "they appear after the next update" : "see Channel settings"}</div></div>`;
+        return `<div class="kpi fix" onclick="openFix('${c.id}','${p}')" title="Click to see how to fix">${head}<div class="v">⚠️ Reconnect</div><div class="s">click for the fix</div></div>`;
+      return `<div class="kpi off">${head}<div class="v">${c.accounts[p] ? "Soon" : "Not connected"}</div><div class="s">${c.accounts[p] ? "after the next update" : "Channel settings"}</div></div>`;
     };
     const yt = s.youtube, ig = s.instagram, fb = s.facebook;
+    const n = (c.times || []).length;
+    const sched = n > 1 ? `${n} videos a day` : c.time ? `Daily ${time12(c.time)}` : "Paused";
     return `<div class="card">
-      <div class="ch-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
-        <div class="grow"><h2>${esc(c.name)}</h2><small>${KIND_NAME[c.kind] || c.kind} · ${c.language === "Telugu" ? "Telugu (తెలుగు)" : esc(c.language)}</small></div>
-        <span class="pill ${c.time ? "on" : ""}">${(c.times || []).length > 1 ? `● ${c.times.length} videos a day` : c.time ? "● Daily " + time12(c.time) : "Paused"}</span>
-        ${c.autoPublish ? `<span class="pill on">Auto-post</span>` : ""}
+      <div class="hc-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
+        <div class="nm"><h2 title="${esc(c.name)}">${esc(c.name)}</h2>
+          <div class="sub"><span>${KIND_NAME[c.kind] || c.kind} · ${c.language === "Telugu" ? "తెలుగు" : esc(c.language)}</span>
+            <span class="${c.time ? "on" : ""}">● ${sched}</span>${c.autoPublish ? `<span class="on">Auto-post</span>` : ""}</div></div>
+        ${c.links?.youtube ? `<a class="open" href="${esc(c.links.youtube)}" target="_blank">Open channel ↗</a>` : ""}
       </div>
       ${todayLine(c)}
-      <div class="plat">
-        ${pt("youtube", short(yt.allTime?.subscribers), "subscribers", `${short(yt.totals?.views)} views in 28 days`)}
-        ${pt("instagram", short(ig.allTime?.followers), "followers", `${short(ig.allTime?.posts)} posts`)}
-        ${pt("facebook", short(fb.allTime?.followers), "followers", `${short(fb.totals?.videos)} videos in 28 days`)}
+      <div class="sec"><span>Audience</span></div>
+      <div class="kpis">
+        ${kpi("youtube", short(yt.allTime?.subscribers), `subscribers<br>${short(yt.totals?.views)} views in 28 days`)}
+        ${kpi("instagram", short(ig.allTime?.followers), `followers<br>${short(ig.allTime?.posts)} posts`)}
+        ${kpi("facebook", short(fb.allTime?.followers), `followers<br>${short(fb.totals?.videos)} videos in 28 days`)}
       </div>
-      <div class="posts">
-        <div style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px">Latest videos</div>
-        ${groupedPosts(c)}
-      </div>
+      ${groupedPosts(c)}
       <div class="actions">
         <button class="primary" onclick="pick('${c.id}');view('studio')">✨ Make a video</button>
         <button onclick="pick('${c.id}');view('stats')">📊 Stats</button>
-        ${c.links?.youtube ? `<a class="grow" style="text-align:right;font-size:13px" href="${esc(c.links.youtube)}" target="_blank">Open channel ↗</a>` : ""}
       </div>
     </div>`;
   }).join("");
