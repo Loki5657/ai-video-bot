@@ -163,7 +163,7 @@
   @keyframes pulse { 50% { opacity:.35; } }
   .pi { display:flex; gap:5px; }
   .pi span { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:10.5px; font-weight:800; color:#fff; }
-  .pi .youtube, .pi .short { background:#ff0033; } .pi .facebook { background:#1877f2; } .pi .instagram { background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2); }
+  .pi .youtube { background:#ff0033; } .pi .facebook { background:#1877f2; } .pi .instagram { background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2); }
   .pi .off { background:#e5e7ef !important; color:#a0a6b5; } .pi .bad { background:#fff !important; color:var(--bad); box-shadow:inset 0 0 0 1.5px var(--bad); }
   .kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:18px; }
   .kpi { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
@@ -483,12 +483,17 @@ function startsOn(d) {
   return "Starts " + new Date(d + "T12:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 }
 const FORMAT_ICON = { song: "🎵", rhyme: "🎶", story: "📖", video: "🎬" };
-const PLAT = [["youtube", "▶", "YouTube video"], ["short", "S", "YouTube Short"], ["facebook", "f", "Facebook Reel"], ["instagram", "◎", "Instagram Reel"]];
+const PLAT = [["youtube", "▶", "YouTube"], ["instagram", "◎", "Instagram"], ["facebook", "f", "Facebook"]];
 // Platform circles: coloured = posted, grey = not yet, red ring = should have been posted but was not.
+// YouTube counts as posted when the long video and the Short are both up (a rhyme has only the Short).
 function platIcons(done, finished, format) {
-  return `<div class="pi">${PLAT.filter(([k]) => !(format === "rhyme" && k === "youtube")).map(([k, ch, name]) => {
-    const ok = done && done[k], cls = ok ? k : finished ? "bad" : "off";
-    return `<span class="${cls}" title="${name}: ${ok ? "posted" : finished ? "not posted" : "waiting"}">${ch}</span>`; }).join("")}</div>`;
+  const d = done || {};
+  const ytParts = format === "rhyme" ? [d.short] : [d.youtube, d.short];
+  const state = { youtube: ytParts.every(Boolean), instagram: !!d.instagram, facebook: !!d.facebook };
+  const ytNote = format === "rhyme" ? "" : ` (video ${d.youtube ? "✓" : "✕"}, Short ${d.short ? "✓" : "✕"})`;
+  return `<div class="pi">${PLAT.map(([k, ch, name]) => {
+    const ok = state[k], cls = ok ? k : finished ? "bad" : "off";
+    return `<span class="${cls}" title="${name}: ${ok ? "posted" : finished ? "not posted" : "waiting"}${k === "youtube" ? ytNote : ""}">${ch}</span>`; }).join("")}</div>`;
 }
 const STEP_NO = { "Getting ready": 1, "Starting": 1, "Working": 1, "Writing the script": 1, "Making the video": 2, "Posting": 3 };
 function todayLine(c) {
@@ -532,7 +537,7 @@ function groupedPosts(c) {
   if (!shown.length) return "";
   const rows = shown.map((g) => {
     const done = {};
-    for (const p of g.items) done[p.platform === "youtube" ? (p.kind === "long" ? "youtube" : "short") : p.platform] = postLink(c, p) || true;
+    for (const p of g.items) if (!(p.platform in done) || (p.platform === "youtube" && p.kind === "long")) done[p.platform] = postLink(c, p) || true;
     const icons = `<div class="pi">${PLAT.filter(([k]) => done[k]).map(([k, ch, name]) => {
       const u = typeof done[k] === "string" ? done[k] : "";
       return u ? `<a href="${esc(u)}" target="_blank" title="${name}"><span class="${k}">${ch}</span></a>` : `<span class="${k}" title="${name}">${ch}</span>`; }).join("")}</div>`;
