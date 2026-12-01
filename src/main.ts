@@ -13,6 +13,7 @@ import { checkScripts } from "./script/safety";
 import { loadSeenIds, markSeen, recentlyCovered } from "./state";
 import { translateShort } from "./script/translate";
 import type { ShortScript } from "./types";
+import Parser from "rss-parser";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -47,7 +48,12 @@ async function main(): Promise<number> {
   // News: a topic per weekday. Awareness: the next subject from the channel's list, one per day.
   const dayNumber = Math.floor(today.getTime() / 86_400_000);
   const rotating = settings.kind === "awareness" && settings.topics.length ? settings.topics[dayNumber % settings.topics.length] : undefined;
-  const topic = queryArg ?? topicArg ?? rotating ?? settings.topicsByWeekday[String(today.getUTCDay())];
+  // Awareness channels with "trending": today's real news first (several searches + Google Trends India), the rotation
+  // only when nothing fresh is found.
+  const trend = !queryArg && !topicArg && settings.kind === "awareness" && settings.trending?.queries.length
+    ? await trendingNews(settings.trending).catch((e: Error) => { console.log(`    trending search failed: ${e.message.slice(0, 120)}`); return null; })
+    : null;
+  const topic = queryArg ?? topicArg ?? (trend ? trend.topic : rotating) ?? settings.topicsByWeekday[String(today.getUTCDay())];
   if (!topic) throw new Error("No topic set for today in the channel settings");
   console.log(`\n== ${date} | channel: ${settings.channel} | topic: ${topic} | language: ${settings.language} | model: ${providerName()}${dryRun ? " | DRY RUN" : ""}`);
 
@@ -57,7 +63,9 @@ async function main(): Promise<number> {
   // A requested subject may be covered again (you asked for it); the daily run skips what it already used.
   const fresh = queryArg
     ? await searchNews(queryArg, settings.kind === "awareness" ? Math.max(7 * 24, settings.maxStoryAgeHours) : 7 * 24)
-    : settings.kind === "awareness"
+    : trend
+      ? trend.items.filter((i) => !seen.has(i.id))
+      : settings.kind === "awareness"
       ? (await searchNews(topic, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id))
       : (await fetchTopicNews(topic, feeds, settings.maxStoryAgeHours)).filter((i) => !seen.has(i.id));
   console.log(`    ${fresh.length} fresh stories`);
@@ -66,10 +74,10 @@ async function main(): Promise<number> {
   console.log("2/6 Picking a story...");
   // Awareness channels (e.g. FarmTechi): a how-to subject that is not in the news is explained from reference pages.
   const fromReference = async (why: string) => {
-    const items = settings.kind === "awareness" ? await referencePages(queryArg ?? topic).catch(() => []) : [];
+    const items = settings.kind === "awareness" ? await referencePages(queryArg ?? (trend ? rotating ?? topic : topic)).catch(() => []) : [];
     if (items.length < settings.minSources) throw new Error(why);
     console.log(`    Not enough news: explaining it from reference pages (${items.map((i) => i.title).join(", ")})`);
-    return { angle: `A simple, practical guide for viewers: ${queryArg ?? topic}`, items };
+    return { angle: `A simple, practical guide for viewers: ${queryArg ?? (trend ? rotating ?? topic : topic)}`, items };
   };
   const story = fresh.length < 2 && settings.kind === "awareness"
     ? await fromReference(`Only ${fresh.length} fresh stories and no reference pages found for "${topic}".`)
@@ -163,3 +171,25 @@ main()
     console.error("\nFAILED:", e.message);
     process.exit(1);
   });
+
+
+/** Today's real, trending news for an awareness channel: its searches + matching Google Trends India items (newest first). */
+async function trendingNews(t: { queries: string[]; trendWords: string; hours: number; focus: string }) {
+  const words = t.trendWords ? new RegExp(t.trendWords, "i") : null;
+  const fromTrends: string[] = [];
+  if (words) {
+    try {
+      const feed = await new Parser({ timeout: 15_000 }).parseURL("https://trends.google.com/trending/rss?geo=IN");
+      for (const it of feed.items) if (it.title && words.test(it.title)) fromTrends.push(it.title);
+    } catch { /* Trends unavailable: the searches are enough */ }
+  }
+  const queries = [...fromTrends.map((q) => `${q} farmers`), ...t.queries];
+  const all = new Map<string, Awaited<ReturnType<typeof searchNews>>[number]>();
+  for (const q of queries) {
+    try { for (const it of await searchNews(q, t.hours)) if (!all.has(it.id)) all.set(it.id, it); } catch { /* one search failing is fine */ }
+  }
+  const items = [...all.values()];
+  console.log(`    trending: ${items.length} stories from ${queries.length} searches${fromTrends.length ? ` (Google Trends: ${fromTrends.join(", ")})` : ""}`);
+  if (items.length < 4) return null;
+  return { topic: t.focus || "today's most important news", items };
+}

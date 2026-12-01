@@ -46,5 +46,26 @@
   "shortWords": {
     "min": 55,
     "max": 75
+  },
+  "trending": {
+    "queries": [
+      "farmers Andhra Pradesh",
+      "farmers Telangana",
+      "Rythu Bharosa",
+      "PM Kisan installment",
+      "paddy procurement MSP",
+      "crop prices farmers India",
+      "new agriculture scheme India farmers",
+      "urea fertilizer farmers",
+      "cotton farmers price",
+      "chilli farmers price",
+      "crop damage rain farmers",
+      "agriculture technology India farmers",
+      "drone farming India",
+      "poultry farmers India"
+    ],
+    "trendWords": "farm|kisan|rythu|crop|paddy|msp|fertili|urea|cotton|chilli|mirchi|tomato|onion|monsoon|cyclone|tractor|agri|dairy|milk|poultry|egg",
+    "hours": 72,
+    "focus": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines"
   }
 }

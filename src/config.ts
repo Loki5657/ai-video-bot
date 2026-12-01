@@ -11,6 +11,14 @@ const SettingsSchema = z.object({
   kind: z.enum(["news", "awareness", "kids"]).default("news"),
   // awareness/kids: subjects to rotate through, one per day.
   topics: z.array(z.string()).default([]),
+  // Awareness channels: find today's REAL, trending subject first. News searches (last `hours`), plus Google Trends India
+  // items whose words match `trendWords`; the story covered by the most sources wins. Nothing fresh -> the topics rotation.
+  trending: z.object({
+    queries: z.array(z.string()).default([]),
+    trendWords: z.string().default(""), // regex, e.g. "farm|kisan|crop"
+    hours: z.number().default(72),
+    focus: z.string().default(""), // what "best" means when picking, e.g. "most useful for Telugu farmers"
+  }).nullish(),
   // kids: the look and format every video follows (learned from reference videos you like).
   styleGuide: z.string().default(""),
   // kids: recurring main characters (our own), used in every story so kids recognise them. Empty = new characters each time.
