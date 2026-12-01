@@ -1,0 +1,506 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-12-01",
+  "topic": "numbers 11 to 20 counting song",
+  "language": "English",
+  "title": "Numbers 11 to 20 Song | Count in Space Sing Along",
+  "description": "Blast off with Nova and Bolt to count from eleven all the way to twenty! Each number is shown with a big, friendly space thing, said clearly, repeated and sung so little ones learn their teen numbers with a happy bounce. A gentle sing-along for toddlers and preschoolers.\nLearning words: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "numbers 11 to 20 song",
+    "counting song for kids",
+    "teen numbers song",
+    "learn to count 11 20",
+    "count in space",
+    "numbers song for toddlers",
+    "preschool counting",
+    "kids sing along",
+    "eleven to twenty",
+    "number song for children",
+    "nursery counting rhyme",
+    "learn numbers"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFE14D",
+    "box_color": "#3A2E8C",
+    "size": "large"
+  },
+  "artStyle": "flat vector cartoon, bold clean outlines, bright flat colours, simple geometric shapes, modern kids app look",
+  "characters": [
+    {
+      "name": "Nova",
+      "name_en": "Nova",
+      "look": "A cheerful round-cheeked child astronaut with light-brown skin and two short dark pigtails, wearing a white puffy space suit with a teal collar and a round glass helmet open at the front, big happy eyes, rosy cheeks, friendly smile."
+    },
+    {
+      "name": "Bolt",
+      "name_en": "Bolt",
+      "look": "A small friendly robot with a rounded silver body, a cube head with two big round blue eyes and a wide smiling screen mouth, orange antenna with a glowing ball, short bendy arms and floating rocket boots."
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Nova the child astronaut and Bolt the robot floating together in starry space, both pointing up at a cluster of glowing stars, huge happy smiles looking at the viewer.",
+    "text": "Numbers 11-20!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "Eleven stars shine way up high,",
+          "Twelve white moons float in the sky.",
+          "Thirteen rockets zoom and race,",
+          "Fourteen comets fly through space."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Eleven, twelve, let's count some more,",
+          "Up to twenty, hear us roar!",
+          "Count along, it's lots of fun,",
+          "Counting numbers, everyone!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "Fifteen planets big and round,",
+          "Sixteen moon rocks on the ground.",
+          "Seventeen satellites glide so slow,",
+          "Eighteen asteroids softly glow."
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Eleven, twelve, let's count some more,",
+          "Up to twenty, hear us roar!",
+          "Count along, it's lots of fun,",
+          "Counting numbers, everyone!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Bridge",
+        "kind": "bridge",
+        "lines": [
+          "Nineteen stardust sparkles bright,",
+          "Twenty suns give golden light!",
+          "Now we've counted every one,",
+          "Eleven to twenty, what fun!"
+        ],
+        "duration_ms": 18092
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Eleven, twelve, let's count some more,",
+          "Up to twenty, hear us roar!",
+          "Count along, it's lots of fun,",
+          "Counting numbers, everyone!"
+        ],
+        "duration_ms": 18492
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "Goodbye friends, we had a blast,",
+          "Sing again, these numbers last!"
+        ],
+        "duration_ms": 9246
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "Numbers 11 to 20 Song",
+        "picture": "Nova and Bolt floating side by side in bright purple-blue space with twinkling stars, waving both hands at the viewer with big cheerful smiles, a small planet with a ring behind them.",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "Eleven stars shine way up high,",
+        "picture": "Nova the astronaut floating in deep-blue space, pointing happily at eleven bright yellow stars twinkling above her, big smile looking at viewer.",
+        "motion": "The stars twinkle while Nova sways gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Twelve white moons float in the sky.",
+        "picture": "Bolt the robot in starry purple space gazing up at twelve round pale-white moons drifting softly, eyes wide with wonder.",
+        "motion": "The moons bob slowly up and down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Thirteen rockets zoom and race,",
+        "picture": "Nova and Bolt side by side watching thirteen little red-and-white rockets streaking across black space, both cheering with raised arms.",
+        "motion": "The rockets slide across with little flame tails flickering.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Fourteen comets fly through space.",
+        "picture": "Bolt floating among fourteen bright blue comets with long sparkling tails, pointing and smiling at the viewer.",
+        "motion": "The comets glide past with shimmering tails.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Eleven, twelve, let's count some more,",
+        "picture": "Nova and Bolt holding hands and floating in bright starry space, big joyful smiles looking straight at the viewer.",
+        "motion": "Both gently bounce in zero gravity.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Up to twenty, hear us roar!",
+        "picture": "Nova and Bolt with mouths open in a happy cheer, arms thrown up, colourful stars bursting around them.",
+        "motion": "Stars pop and twinkle around the pair.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Count along, it's lots of fun,",
+        "picture": "Nova clapping and Bolt waving, floating beside a small ringed planet in purple space, both grinning.",
+        "motion": "Nova claps while Bolt waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Counting numbers, everyone!",
+        "picture": "Nova and Bolt side by side pointing at the viewer with warm smiles, bright stars all around.",
+        "motion": "Both nod and point to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Fifteen planets big and round,",
+        "picture": "Nova floating happily surrounded by fifteen colourful round planets of different sizes, pointing with delight.",
+        "motion": "The planets slowly spin in place.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Sixteen moon rocks on the ground.",
+        "picture": "Bolt standing on a grey moon surface beside sixteen friendly bumpy moon rocks, smiling at the viewer.",
+        "motion": "Bolt taps a rock and it wobbles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Seventeen satellites glide so slow,",
+        "picture": "Nova and Bolt watching seventeen small boxy satellites with solar panels drifting across starry space, waving.",
+        "motion": "The satellites drift slowly, panels glinting.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Eighteen asteroids softly glow.",
+        "picture": "Bolt floating among eighteen round glowing orange asteroids in dark space, eyes sparkling with joy.",
+        "motion": "The asteroids pulse with a soft glow.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Eleven, twelve, let's count some more,",
+        "picture": "Nova and Bolt holding hands and floating in bright starry space, big joyful smiles looking straight at the viewer.",
+        "motion": "Both gently bounce in zero gravity.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Up to twenty, hear us roar!",
+        "picture": "Nova and Bolt with mouths open in a happy cheer, arms thrown up, colourful stars bursting around them.",
+        "motion": "Stars pop and twinkle around the pair.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Count along, it's lots of fun,",
+        "picture": "Nova clapping and Bolt waving, floating beside a small ringed planet in purple space, both grinning.",
+        "motion": "Nova claps while Bolt waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Counting numbers, everyone!",
+        "picture": "Nova and Bolt side by side pointing at the viewer with warm smiles, bright stars all around.",
+        "motion": "Both nod and point to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Nineteen stardust sparkles bright,",
+        "picture": "Nova twirling happily inside a swirl of nineteen glittering pink-and-gold stardust sparkles, laughing.",
+        "motion": "The stardust sparkles shimmer and swirl.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Twenty suns give golden light!",
+        "picture": "Bolt floating before twenty small glowing golden suns spread across space, shielding his eyes and smiling.",
+        "motion": "The suns shine with gentle golden rays.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Now we've counted every one,",
+        "picture": "Nova and Bolt high-fiving in starry space, both beaming with pride at the viewer.",
+        "motion": "They high-five and bounce.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Eleven to twenty, what fun!",
+        "picture": "Nova and Bolt cheering together with arms raised, colourful stars and planets all around them.",
+        "motion": "Both wave their arms happily.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Eleven, twelve, let's count some more,",
+        "picture": "Nova and Bolt holding hands and floating in bright starry space, big joyful smiles looking straight at the viewer.",
+        "motion": "Both gently bounce in zero gravity.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Up to twenty, hear us roar!",
+        "picture": "Nova and Bolt with mouths open in a happy cheer, arms thrown up, colourful stars bursting around them.",
+        "motion": "Stars pop and twinkle around the pair.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Count along, it's lots of fun,",
+        "picture": "Nova clapping and Bolt waving, floating beside a small ringed planet in purple space, both grinning.",
+        "motion": "Nova claps while Bolt waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Counting numbers, everyone!",
+        "picture": "Nova and Bolt side by side pointing at the viewer with warm smiles, bright stars all around.",
+        "motion": "Both nod and point to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Goodbye friends, we had a blast,",
+        "picture": "Nova and Bolt floating together waving goodbye, a small rocket drifting behind them in starry space, warm smiles.",
+        "motion": "Both wave slowly goodbye.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Sing again, these numbers last!",
+        "picture": "Nova and Bolt blowing a friendly kiss and waving to the viewer, bright stars twinkling all around.",
+        "motion": "Stars twinkle as the pair wave.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Count 11 to 20 in space!",
+    "title": "Count 11 to 20 in space!",
+    "scenes": [
+      {
+        "text": "Eleven, twelve, let's count some more,",
+        "picture": "Nova and Bolt holding hands and floating in bright starry space, big joyful smiles looking straight at the viewer.",
+        "motion": "Both gently bounce in zero gravity.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Up to twenty, hear us roar!",
+        "picture": "Nova and Bolt with mouths open in a happy cheer, arms thrown up, colourful stars bursting around them.",
+        "motion": "Stars pop and twinkle around the pair.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Count along, it's lots of fun,",
+        "picture": "Nova clapping and Bolt waving, floating beside a small ringed planet in purple space, both grinning.",
+        "motion": "Nova claps while Bolt waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Counting numbers, everyone!",
+        "picture": "Nova and Bolt side by side pointing at the viewer with warm smiles, bright stars all around.",
+        "motion": "Both nod and point to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "Nova and Bolt count from eleven to twenty with bright space things. A fun sing-along to help little ones learn their teen numbers.",
+    "hashtags": [
+      "countingsong",
+      "numbers11to20",
+      "kidssong",
+      "learntocount",
+      "preschool",
+      "singalong",
+      "teennumbers",
+      "nurseryrhymes"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
