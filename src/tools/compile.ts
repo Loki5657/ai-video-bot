@@ -26,9 +26,9 @@ const outDir = join("out", date);
 const work = join("out", "compile-work");
 const stateDir = join("state", settings.channel);
 
-interface Item { base: string; title: string; tags: string[]; language: string; mp4: string; jpg: string | null; seconds: number }
+interface Item { base: string; title: string; tags: string[]; language: string; mp4: string; jpg: string | null; seconds: number; outro: number }
 const Meta = z.object({ title: z.string(), tags: z.array(z.string()).default([]), language: z.string().default(settings.language),
-  format: z.string().nullish() }).passthrough();
+  format: z.string().nullish(), outroSeconds: z.number().nullish() }).passthrough();
 type MetaT = z.infer<typeof Meta>;
 // Library entries kept before formats were recorded: English songs say "Song" in the title, the rest are stories.
 const formatOf = (m: MetaT) => m.format ?? (m.language === "English" && /song|rhyme/i.test(m.title) ? "song" : "story");
@@ -65,7 +65,8 @@ for (const { base, meta } of candidates) {
   const mp4 = join(lib, `${base}.mp4`);
   if (!existsSync(mp4)) continue;
   items.push({ base, title: meta.title, tags: meta.tags, language: meta.language, mp4,
-    jpg: existsSync(join(lib, `${base}.jpg`)) ? join(lib, `${base}.jpg`) : null, seconds: await duration(mp4) });
+    jpg: existsSync(join(lib, `${base}.jpg`)) ? join(lib, `${base}.jpg`) : null, outro: meta.outroSeconds ?? 0,
+    seconds: (await duration(mp4)) - (meta.outroSeconds ?? 0) });
   if (items.length >= 2 && items.reduce((n, i) => n + i.seconds, 0) >= minutes * 60) break;
 }
 if (items.length < 2) { console.log(`No ${format} compilation: fewer than 2 videos could be downloaded.`); process.exit(0); }
@@ -78,15 +79,19 @@ items.forEach((i) => console.log(`  - ${i.title} (${(i.seconds / 60).toFixed(1)}
 // 1. Join. Each video is first converted to exactly the same format on its own (older videos differ in colour
 // range and sound, even between scenes of one video, which breaks a single-pass join), then the copies are joined.
 const out = join(outDir, "youtube-long.mp4");
+// Each video's own ending clip is cut off; the channel's ending plays once, at the very end.
+const outroClip = join("assets", "outro", `${settings.channel}.mp4`);
+const sources = [...items.map((i) => ({ file: i.mp4, seconds: i.outro ? i.seconds : 0 })),
+  ...(existsSync(outroClip) ? [{ file: outroClip, seconds: 0 }] : [])];
 const parts: string[] = [];
-for (const [k, i] of items.entries()) {
+for (const [k, i] of sources.entries()) {
   const part = join(work, `part${k}.mp4`);
-  await run("ffmpeg", ["-y", "-v", "error", "-i", i.mp4,
+  await run("ffmpeg", ["-y", "-v", "error", "-i", i.file, ...(i.seconds ? ["-t", i.seconds.toFixed(3)] : []),
     "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease:out_range=tv,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black,setsar=1,fps=30,format=yuv420p",
     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-color_range", "tv", "-g", "60",
     "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart", part]);
   parts.push(part);
-  console.log(`  converted ${k + 1}/${items.length}`);
+  console.log(`  converted ${k + 1}/${sources.length}`);
 }
 const list = join(work, "list.txt");
 writeFileSync(list, parts.map((f) => `file '${resolve(f).replace(/'/g, "'\\''")}'`).join("\n") + "\n");

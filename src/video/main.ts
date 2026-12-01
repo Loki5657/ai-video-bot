@@ -222,16 +222,20 @@ async function renderSong(o: {
   // The long song video starts with the channel's intro clip (assets/intro/<channel>.mp4), like every long video;
   // before the song, not inside it, so the music is never cut. Shorts get no intro.
   const intro = o.name === "long" ? introFor(o.settings.channel) : null;
-  const sung = intro ? join(dir, "song.mp4") : o.out;
+  const outro = o.name === "long" ? outroFor(o.settings.channel) : null;
+  const sung = intro || outro ? join(dir, "song.mp4") : o.out;
   await run("ffmpeg", ["-y", "-v", "error", "-i", silent, "-ss", ws.toFixed(3), "-t", len.toFixed(3), "-i", o.song,
     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
     ...(o.fade ? ["-af", `afade=t=in:d=0.3,afade=t=out:st=${Math.max(0, len - 1.2).toFixed(2)}:d=1.2`] : []),
     "-shortest", "-movflags", "+faststart", sung]);
+  let withIntro = sung;
   if (intro) {
     const clip = await prepareIntro({ intro, width: style.width, height: style.height, out: join(dir, "intro.mp4") });
-    await concat([clip, sung], join(dir, "with-intro.txt"), o.out);
+    withIntro = outro ? join(dir, "intro-song.mp4") : o.out;
+    await concat([clip, sung], join(dir, "with-intro.txt"), withIntro);
     console.log(`    intro: ${intro} (${(await duration(clip)).toFixed(1)}s) before the song`);
   }
+  if (outro) await appendOutro(withIntro, outro, style.width, style.height, dir, o.out);
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
@@ -279,7 +283,8 @@ async function renderVideo(o: {
 
     const ass = join(dir, `c${n}.ass`);
     writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: o.settings.video.cards ? scene.card ?? undefined : undefined,
-      cta: i === o.scenes.length - 1 ? (o.name.startsWith("short") ? o.settings.video.shortCta : o.settings.video.cta) : undefined }));
+      cta: i === o.scenes.length - 1 ? (o.name.startsWith("short") ? o.settings.video.shortCta
+        : outroFor(o.settings.channel) ? undefined : o.settings.video.cta) : undefined }));
     const part = join(dir, `s${n}.mp4`);
     await renderScene({ visual: clip, audio, seconds: spoken + PAUSE, width: style.width, height: style.height, ass, out: part, fontsDir, motion: i, fit: Boolean(o.book) });
     parts.push(part);
@@ -301,11 +306,16 @@ async function renderVideo(o: {
     parts.splice(at ? 1 : 0, 0, clip);
     console.log(`    intro: ${intro} (${(quiet[1] - at).toFixed(1)}s) ${at ? `after the opening scene (${at.toFixed(1)}s)` : "at the start"}`);
   }
-  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : o.out);
+  // Long videos end with the channel's ending clip (assets/outro/<channel>.mp4: like/share/subscribe), joined
+  // after the music is mixed in so the music never plays over it.
+  const outro = o.name === "long" ? outroFor(o.settings.channel) : null;
+  const main = outro ? join(dir, "main.mp4") : o.out;
+  await concat(parts, join(dir, "list.txt"), music ? join(dir, "voice.mp4") : main);
   if (music) {
-    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), o.out, quiet);
+    await addMusic(join(dir, "voice.mp4"), music, await duration(join(dir, "voice.mp4")), main, quiet);
     console.log(`    music: ${basename(music)}`);
   }
+  if (outro) await appendOutro(main, outro, style.width, style.height, dir, o.out);
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
@@ -315,6 +325,19 @@ async function renderVideo(o: {
 function introFor(channel: string): string | null {
   const file = join("assets", "intro", `${channel}.mp4`);
   return existsSync(file) ? file : null;
+}
+
+/** The channel's ending clip for long videos (assets/outro/<channel>.mp4: like / share / subscribe), if one was added. */
+function outroFor(channel: string): string | null {
+  const file = join("assets", "outro", `${channel}.mp4`);
+  return existsSync(file) ? file : null;
+}
+
+/** `video` + the ending clip (made the same format as the scenes) -> out. */
+async function appendOutro(video: string, outro: string, width: number, height: number, dir: string, out: string): Promise<void> {
+  const clip = await prepareIntro({ intro: outro, width, height, out: join(dir, "outro.mp4") });
+  await concat([video, clip], join(dir, "with-outro.txt"), out);
+  console.log(`    ending: ${outro} (${(await duration(clip)).toFixed(1)}s)`);
 }
 
 /** Kids videos: a background tune from assets/music/kids/ (free music you add; none = voice only). */
@@ -432,6 +455,7 @@ async function main(): Promise<number> {
       : await renderVideo({ name: "long", scenes: script.long.scenes, language: script.language,
         layout: LONG, footage: wide, photos: widePhotos, places, settings, workDir, out: join(outDir, "youtube-long.mp4"), theme: mainTheme, book });
     manifest.long = "youtube-long.mp4";
+    if (existsSync(join(workDir, "long", "outro.mp4"))) manifest.outroSeconds = Number((await duration(join(workDir, "long", "outro.mp4"))).toFixed(3));
   }
 
   // 2. Shorts: the original language first, then any translations using the same visuals
