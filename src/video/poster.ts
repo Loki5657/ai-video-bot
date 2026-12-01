@@ -99,8 +99,13 @@ export async function photoPoster(o: {
   const per = Math.ceil(words.length / Math.min(3, words.length > 2 ? Math.ceil(words.length / 2) : words.length));
   const lines: string[] = [];
   for (let i = 0; i < words.length; i += per) lines.push(words.slice(i, i + per).join(" "));
-  const longest = Math.max(...lines.map((l) => [...l].length));
-  const size = Math.round(Math.max(90, Math.min(190, 700 / (0.48 * longest), 560 / lines.length)));
+  // Size from the letters as seen on screen (a Telugu letter with its vowel sign is one), so the words fill
+  // about half the width; each line is placed on its own so the lines sit close together.
+  const seen = (l: string) => [...new Intl.Segmenter("te", { granularity: "grapheme" }).segment(l)].length;
+  const perLetter = /[\u0C00-\u0C7F\u0900-\u097F]/.test(o.text) ? 0.34 : 0.52;
+  const longest = Math.max(...lines.map(seen));
+  const size = Math.round(Math.max(100, Math.min(280, 640 / (perLetter * longest), 600 / lines.length / 0.8)));
+  const step = Math.round(size * 0.8), top = 360 - ((lines.length - 1) * step) / 2;
   const esc = (t: string) => t.replace(/[{}\\]/g, "");
   const ass = join(o.workDir, "photo-poster.ass");
   writeFileSync(ass, `[Script Info]
@@ -116,7 +121,7 @@ Style: Tag,${o.font},44,&H00FFFFFF,&H00FFFFFF,${o.accent},&H00000000,1,0,0,0,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\frz3}${lines.map((l, i) => (i ? `{\\c&H00FFFFFF&}` : "") + esc(l)).join("\\N")}
+${lines.map((l, i) => `Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\an4\\pos(48,${Math.round(top + i * step)})\\frz3${i ? "\\c&H00FFFFFF&" : ""}}${esc(l)}`).join("\n")}
 Dialogue: 0,0:00:00.00,0:00:05.00,Tag,,0,0,0,,${esc(o.channelName)}
 `);
   const fp = (p: string) => `'${resolve(p).replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;
