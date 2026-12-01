@@ -27,6 +27,7 @@ const SettingsSchema = z.object({
     rhymeTopics: z.array(z.string()).default([]),
     rhymeSound: z.string().default("cheerful Indian children's nursery rhyme, sweet clear female vocal, light tabla, flute and bells, bouncy simple melody, 100 BPM, sing-along"),
     topics: z.array(z.string()).default([]),           // rotated one per day
+    plan: z.record(z.string()).default({}),            // "YYYY-MM-DD" -> song topic for that day (tests, special days); wins over the rotation
     sound: z.string().default("happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along"),
   }).default({}),
   // Shorts/Reels made from each video (kids: a teaser, the best moment, the lesson).

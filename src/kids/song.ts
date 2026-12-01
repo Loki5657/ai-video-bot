@@ -51,6 +51,12 @@ Rules:
   of each line (e.g. red/bed, blue/shoe, sky/high, tree/see). Check every pair before answering; rewrite any line that does not rhyme.
 - The learning content must be correct (letters, numbers, colours, facts) and taught clearly: say it, repeat it, sing it again.
 - The CHORUS is the catchiest part: 4 short lines, the main learning words, the same words every time it comes back.
+  The Short is cut from the first chorus, so the chorus alone must work as a complete mini song.
+- Sing the learning items themselves (the letters, numbers, colours...): the lyric words are shown big on screen as they are
+  sung, so each letter or number pops up exactly when the child hears it.
+- ALPHABET songs: the chorus sings all the letters A to Z in order (e.g. "A B C D E F G" / "H I J K L M N O P" / "Q R S T U V" /
+  then "W X Y Z" with your own happy ending words); letter-run lines may be longer than 8 words. The verses then give letters
+  with a word each. Only the letters may follow the usual order; every other word is your own.
 - picture (every line): a detailed description of the illustration for that line: setting, which characters (AT MOST 2 or 3),
   what they do, expressions. Bright and cheerful. Never any text, letters or numbers written in the picture.
 - motion: what moves if the picture is animated, in one short, simple sentence (small movements: wave, nod, hop, sway).
@@ -65,7 +71,8 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
     : settings.songs;
   const sys = system(settings, s.language);
   const day = Math.floor(Date.now() / 86_400_000);
-  const topic = o.query?.trim() || (s.topics.length ? s.topics[day % s.topics.length] : rhyme ? "a happy nursery rhyme" : "a fun learning song");
+  const planned = rhyme ? undefined : settings.songs.plan[o.date];
+  const topic = o.query?.trim() || planned || (s.topics.length ? s.topics[day % s.topics.length] : rhyme ? "a happy nursery rhyme" : "a fun learning song");
   const before = recentlyCovered(3650).slice(-60);
   console.log(`\n== ${o.date} | channel: ${settings.channel} (kids ${rhyme ? "rhyme" : "song"}) | topic: ${topic}${o.dryRun ? " | DRY RUN" : ""}`);
 
@@ -104,7 +111,7 @@ Return JSON: {"title":"...","summary":"one line: what the song teaches and how",
 
   console.log("2/3 Safety review for children...");
   const reviewOf = (p: SongPlan) => geminiJson(`Review this song video for children aged 2-6 strictly. Fail it for: anything scary or violent, unsafe behaviour
-a child could copy, lyrics copied from an existing song or nursery rhyme, real singers/songs/brands/characters or famous people,
+a child could copy, lyrics copied from an existing song or nursery rhyme (singing the alphabet letters or numbers in order is fine), real singers/songs/brands/characters or famous people,
 wrong facts, letters or numbers, lyrics too hard for small children, pairs of lines (1-2, 3-4) whose last words do not rhyme,
 or a [picture: ...] that asks for written words in the drawing.
 Title: ${p.title}\nCharacters: ${JSON.stringify(p.characters)}
