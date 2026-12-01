@@ -1,0 +1,419 @@
+{
+  "channel": "farm",
+  "date": "2026-12-01",
+  "topic": "soil health card testing",
+  "language": "Telugu",
+  "title": "సాయిల్ హెల్త్ కార్డ్: మీ నేలకు ఉచిత పరీక్ష - పూర్తి వివరాలు",
+  "description": "సాయిల్ హెల్త్ కార్డ్ పథకం అంటే ఏమిటి, నేల పరీక్ష ఎలా జరుగుతుంది, ఏ ఎరువులు ఎంత వాడాలో కార్డ్ ఎలా చెబుతుంది అనే విషయాలను సులభంగా వివరించే గైడ్. ప్రభుత్వ నివేదికల ఆధారంగా మాత్రమే రూపొందించిన సమాచారం.\n\nSources:\n- https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme\n- https://en.wikipedia.org/wiki/Soil_governance\n\nThis video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
+  "tags": [
+    "soil health card",
+    "soil testing",
+    "Indian farming",
+    "నేల పరీక్ష",
+    "farm scheme",
+    "balanced fertiliser",
+    "crop yield",
+    "agriculture India",
+    "soil management",
+    "farmer scheme",
+    "FarmTechi",
+    "soil nutrients"
+  ],
+  "theme": {
+    "font": "Mandali",
+    "text_color": "#FFFFFF",
+    "box_color": "#2E7D32",
+    "size": "medium"
+  },
+  "thumbnail": {
+    "text": "ఉచిత నేల పరీక్ష!"
+  },
+  "products": [
+    "soil testing kit",
+    "soil pH meter",
+    "npk soil test kit"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme",
+    "https://en.wikipedia.org/wiki/Soil_governance"
+  ],
+  "facts": [
+    {
+      "claim": "The Soil Health Card Scheme was launched by the Government of India on 19 February 2015.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "Under the scheme, the government issues soil cards to farmers that carry crop-wise recommendations of the nutrients and fertilisers needed for their individual farms.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "All soil samples are tested in various soil testing labs across the country.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "After testing, experts analyse the strengths and weaknesses of the soil, including micro-nutrient deficiency, and suggest measures to deal with it.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "The test results and the suggestions are displayed on the card.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "The scheme aims to promote soil-test-based and balanced use of fertilisers so farmers can realise higher yields at lower cost.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "The scheme is meant to help farmers improve productivity through judicious use of inputs.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "The government planned to issue the cards to 14 crore farmers.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "An amount of 568 crore rupees was allocated by the government for the scheme.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "In the 2016 Union Budget, 100 crore rupees was allocated to states for making soil health cards and setting up labs.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "As on 16 May 2017, 725 lakh Soil Health Cards had been distributed to farmers.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_Health_Card_Scheme"
+      ]
+    },
+    {
+      "claim": "Soil management involves practices used to increase and maintain soil fertility, structure and carbon sequestration, including tillage, fertilizer application and crop rotation.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_governance"
+      ]
+    },
+    {
+      "claim": "Soil degradation is a gradual process involving physical loss through erosion and a reduction in soil quality.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_governance"
+      ]
+    },
+    {
+      "claim": "In 2002 the International Union of Soil Sciences proposed 5 December as World Soil Day to celebrate the importance of soil.",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/Soil_governance"
+      ]
+    }
+  ],
+  "long": {
+    "wordCount": 636,
+    "scenes": [
+      {
+        "text": "మీ పొలంలోని నేల ఎలా ఉందో, దానికి ఏం అవసరమో ఒక కాగితం మీద చెబితే ఎలా ఉంటుంది? అదే సాయిల్ హెల్త్ కార్డ్. ఇది మీ నేల ఆరోగ్యాన్ని చెప్పే రిపోర్ట్ కార్డ్ లాంటిది. నేల కంటికి ఒకేలా కనిపించినా, దాని లోపల తేడాలు ఉంటాయి. ఆ తేడాలను ఈ కార్డ్ తెలియజేస్తుంది.",
+        "visual_keywords": [
+          "soil in hand",
+          "farm field",
+          "document close-up"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ కార్డ్ మీ పొలానికి ప్రత్యేకంగా తయారవుతుంది. ఏ పంటకు ఏ పోషకాలు, ఏ ఎరువులు ఎంత అవసరమో పంట వారీగా ఇందులో సూచిస్తారు. అంటే ప్రతి రైతుకు తన నేల ఆధారంగా సలహా దొరుకుతుంది. పక్కవారి పొలం సలహా మీ పొలానికి సరిపోదు, అందుకే ఈ ప్రత్యేకత ముఖ్యం.",
+        "visual_keywords": [
+          "fertilizer bag",
+          "crop rows",
+          "farmer notebook"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "తక్కువ ఖర్చుతో ఎక్కువ దిగుబడి పొందడమే ఈ పథకం లక్ష్యం అని నివేదికలు చెబుతున్నాయి. నేలకు ఎంత కావాలో అంతే ఎరువు వేస్తే, వృథా తగ్గి ఖర్చు కూడా తగ్గే అవకాశం ఉంటుంది. అవసరం లేని ఎరువు వేయడం వల్ల డబ్బు, నేల రెండూ దెబ్బతినే అవకాశం ఉంటుంది.",
+        "visual_keywords": [
+          "green crop field",
+          "soil testing",
+          "agriculture"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ పథకం ఎప్పుడు మొదలైందో చూద్దాం. భారత ప్రభుత్వం 2015 ఫిబ్రవరి 19న సాయిల్ హెల్త్ కార్డ్ పథకాన్ని ప్రారంభించింది. నేల పరీక్ష ఆధారంగా రైతులకు సరైన సలహా ఇవ్వడం దీని వెనుక ఉన్న ఆలోచన. ఊహల మీద కాదు, పరీక్ష ఫలితాల మీద ఆధారపడాలన్నదే ఈ ఆలోచన వెనుక ఉద్దేశం.",
+        "visual_keywords": [
+          "calendar pages",
+          "government office",
+          "soil sample"
+        ],
+        "photo": null,
+        "card": "Launched 19 February 2015"
+      },
+      {
+        "text": "ఇది చిన్న ప్రణాళిక కాదు. దేశంలోని 14 కోట్ల మంది రైతులకు ఈ కార్డులు ఇవ్వాలని ప్రభుత్వం ప్రణాళిక వేసింది. అంటే దేశమంతటా ఉన్న పొలాల నేలను పరీక్షించాలన్న పెద్ద లక్ష్యం ఇది. ఇంత పెద్ద సంఖ్యలో రైతులకు చేరడం అంటే, ప్రతి ప్రాంతం నేలను పరిశీలించాల్సి ఉంటుంది.",
+        "visual_keywords": [
+          "wide farmland",
+          "rural india",
+          "map outline"
+        ],
+        "photo": null,
+        "card": "Planned for 14 crore farmers"
+      },
+      {
+        "text": "ఇంత పెద్ద పని చేయడానికి డబ్బు కూడా కావాలి. ఈ పథకం కోసం ప్రభుత్వం 568 కోట్ల రూపాయలు కేటాయించింది. ఈ నిధులతో నేల పరీక్షలు, కార్డుల తయారీ దేశవ్యాప్తంగా జరిగేలా ప్రణాళిక సిద్ధం చేశారు. 2016 బడ్జెట్‌లో ల్యాబ్‌లు ఏర్పాటు చేయడానికి రాష్ట్రాలకు 100 కోట్ల రూపాయలు కేటాయించారు.",
+        "visual_keywords": [
+          "indian currency",
+          "budget document",
+          "calculator"
+        ],
+        "photo": null,
+        "card": "568 crore rupees allocated"
+      },
+      {
+        "text": "ఇప్పుడు నేల పరీక్ష ఎలా జరుగుతుందో చూద్దాం. రైతుల పొలాల నుంచి తీసిన నేల నమూనాలను దేశవ్యాప్తంగా ఉన్న వివిధ నేల పరీక్ష ల్యాబ్‌లలో పరీక్షిస్తారు. ఇక్కడ నేల లోపల ఏముందో పరిశీలిస్తారు. ఈ నమూనాలను శాస్త్రీయంగా పరిశీలించడం వల్ల నేల నిజమైన పరిస్థితి బయటపడుతుంది.",
+        "visual_keywords": [
+          "laboratory testing",
+          "soil sample",
+          "microscope"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "పరీక్ష అయిన తరువాత నిపుణులు మీ నేల బలాలు, బలహీనతలను విశ్లేషిస్తారు. నేలలో సూక్ష్మ పోషకాల లోపం ఉందా అని చూస్తారు. ఆ లోపాన్ని సరిదిద్దడానికి ఏం చేయాలో మార్గాలు కూడా సూచిస్తారు. సూక్ష్మ పోషకాలు తక్కువైనా పంట దిగుబడిపై ప్రభావం పడే అవకాశం ఉంటుంది.",
+        "visual_keywords": [
+          "scientist analysis",
+          "test tubes",
+          "soil close-up"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మరి ఈ కార్డ్‌లో ఏం ఉంటుంది? పరీక్ష ఫలితాలు, నిపుణుల సూచనలు రెండూ కార్డ్‌పై స్పష్టంగా చూపిస్తారు. దీనివల్ల మీ నేలలో ఏ ఉంది, ఏ తక్కువుంది అన్నది తెలుసుకోవచ్చు. ఈ సమాచారం ఒకేచోట ఉండటం వల్ల రైతులు సులభంగా అర్థం చేసుకోగలరు.",
+        "visual_keywords": [
+          "printed report",
+          "soil card",
+          "reading document"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఏ ఎరువు ఎంత వాడాలో సమతుల్యంగా ఉపయోగించడానికి ఈ సమాచారం సహాయపడుతుంది. విత్తనాలు, ఎరువులు వంటి ఇన్‌పుట్‌లను జాగ్రత్తగా వాడటం ద్వారా ఉత్పాదకత పెంచడమే దీని ముఖ్య ఉద్దేశం అని చెప్పవచ్చు. నేల ఆరోగ్యాన్ని కాపాడుకుంటూ సాగు చేయడమే ఈ పథకం అందించే దిశ.",
+        "visual_keywords": [
+          "fertilizer spreading",
+          "balanced scale",
+          "crop growth"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మరి ఇదంతా ఎందుకు ముఖ్యమో చూద్దాం. నేల నిర్వహణ అంటే నేల సారాన్ని, నిర్మాణాన్ని పెంచి నిలబెట్టుకునే పద్ధతులన్నీ. ఆరోగ్యంగా ఉన్న నేల పంటకు కావలసిన పోషకాలను, నీటిని బాగా అందిస్తుంది. అందుకే నేల ఎలా ఉందో తెలుసుకోవడం ప్రతి రైతుకూ అవసరం.",
+        "visual_keywords": [
+          "healthy soil",
+          "farm field",
+          "hands holding soil"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ నిర్వహణలో దున్నడం, ఎరువులు వేయడం, పంట మార్పిడి వంటివి భాగంగా ఉంటాయి. ఒకే పంట కాకుండా మార్చి మార్చి వేయడం వల్ల నేలలో పోషకాలు సమతుల్యంగా ఉంటాయని పద్ధతులు చెబుతున్నాయి. ఒకే పంట మళ్లీ మళ్లీ వేస్తే కొన్ని పోషకాలు తగ్గిపోయే అవకాశం ఉంటుంది.",
+        "visual_keywords": [
+          "ploughing field",
+          "crop rotation",
+          "fertilizer spreading"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "నేల క్షీణత అనేది ఒకేసారి జరిగేది కాదు, క్రమంగా జరిగే ప్రక్రియ. కోత వల్ల నేల భౌతికంగా నష్టపోవడం, నాణ్యత తగ్గడం ఇందులో భాగాలు. నెమ్మదిగా జరుగుతుంది కాబట్టే తొందరగా గుర్తించడం కష్టం. అందుకే నేలను ముందే జాగ్రత్తగా చూసుకోవడం అవసరం.",
+        "visual_keywords": [
+          "soil erosion",
+          "dry cracked earth",
+          "eroded land"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పటి వరకు ఈ పథకం కింద ఏం జరిగిందో చూద్దాం. 2016 బడ్జెట్‌లో కార్డులు తయారు చేయడానికి, ల్యాబ్‌లు ఏర్పాటు చేయడానికి రాష్ట్రాలకు 100 కోట్ల రూపాయలు కేటాయించారు. ఈ డబ్బు నేల పరీక్ష సదుపాయాలను విస్తరించడానికి ఉపయోగపడుతుంది.",
+        "visual_keywords": [
+          "budget document",
+          "laboratory equipment",
+          "money counting"
+        ],
+        "photo": null,
+        "card": "రాష్ట్రాలకు 100 కోట్ల రూపాయలు"
+      },
+      {
+        "text": "ల్యాబ్‌ల సంఖ్య పెరిగితే ఎక్కువ మంది రైతుల నమూనాలు త్వరగా పరీక్షించడం సాధ్యమవుతుంది. పరీక్ష వేగంగా జరిగితే ఫలితాలు కూడా త్వరగా అందుతాయి. అందుకే ఈ కేటాయింపు పథకం విస్తరణకు ఒక ముఖ్యమైన అడుగుగా చెప్పవచ్చు.",
+        "visual_keywords": [
+          "soil testing lab",
+          "test samples",
+          "microscope"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "2017 మే 16 నాటికి 725 లక్షల కార్డులు రైతులకు పంచారు. ఇది పథకం ఎంత విస్తృతంగా చేరుతోందో చూపిస్తుంది. కార్డ్ పొందాలంటే మీ దగ్గరి వ్యవసాయ శాఖ కార్యాలయంలో సంప్రదించి, నేల నమూనా ఇవ్వడం గురించి వివరాలు తెలుసుకోవచ్చు.",
+        "visual_keywords": [
+          "government office",
+          "agriculture department",
+          "farmer paperwork"
+        ],
+        "photo": null,
+        "card": "725 లక్షల కార్డులు పంపిణీ"
+      },
+      {
+        "text": "ఇప్పుడు ప్రపంచ నేల దినోత్సవం గురించి తెలుసుకుందాం. 2002లో అంతర్జాతీయ నేల శాస్త్రాల సంఘం డిసెంబర్ 5ను ప్రపంచ నేల దినోత్సవంగా ప్రతిపాదించింది. నేల విలువను ప్రపంచమంతటా గుర్తు చేసుకునేందుకు ఈ రోజును ఎంచుకున్నారు.",
+        "visual_keywords": [
+          "world soil day",
+          "calendar date",
+          "soil layers"
+        ],
+        "photo": null,
+        "card": "డిసెంబర్ 5: ప్రపంచ నేల దినోత్సవం"
+      },
+      {
+        "text": "మన జీవితానికి ఆహారం ఇచ్చేది నేలే. దాని ప్రాముఖ్యతను గుర్తు చేసుకోవడానికే ఈ రోజును జరుపుతారు. నేల ఒక్కసారి పాడైతే తిరిగి పూర్వస్థితికి రావడం చాలా కష్టం. నేల ఆరోగ్యంగా ఉంటేనే రాబోయే తరాలకూ సాగు కొనసాగుతుంది.",
+        "visual_keywords": [
+          "fertile soil",
+          "green crops",
+          "seedling growing"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "చివరగా సారాంశం చూద్దాం. సాయిల్ హెల్త్ కార్డ్ మీ నేలకు ఏ పోషకాలు అవసరమో తెలియజేస్తుంది. పరీక్ష ఆధారంగా ఎరువులు వాడితే అవసరమైనంతే వేయవచ్చు. ఇలా సమతుల్యంగా ఎరువులు వాడటం వల్ల ఖర్చు తగ్గే అవకాశం ఉందని పథకం చెబుతోంది.",
+        "visual_keywords": [
+          "soil health card",
+          "balanced fertilizer",
+          "farm field"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "కానీ ఫలితాలు నేల, పంట, వాతావరణాన్ని బట్టి మారతాయి, లాభం ఖచ్చితంగా ఉంటుందని చెప్పలేం. కాబట్టి స్థానిక సలహాలతో కలిపి ఈ కార్డును వాడుకోండి. ఈ వీడియో నచ్చితే లైక్, షేర్ చేసి FarmTechi ను సబ్‌స్క్రైబ్ చేయండి. మూలాలు డిస్క్రిప్షన్‌లో ఉన్నాయి.",
+        "visual_keywords": [
+          "farmer in field",
+          "weather clouds",
+          "subscribe button"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 67,
+    "hook": "మీ పొలంలో ఏ ఎరువు ఎంత వేయాలో తెలుసా?",
+    "title": "Soil Health Card: మీ నేలకు ఉచిత పరీక్ష వివరాలు",
+    "scenes": [
+      {
+        "text": "మీ పొలంలో ఏ ఎరువు ఎంత వేయాలో తెలుసా?",
+        "visual_keywords": [
+          "soil sample",
+          "farmland closeup",
+          "fertilizer bag"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "సాయిల్ హెల్త్ కార్డ్ పథకాన్ని భారత ప్రభుత్వం 2015 ఫిబ్రవరి 19న ప్రారంభించింది. మీ నేల శాంపిల్‌ను ల్యాబ్‌లో పరీక్షిస్తారు.",
+        "visual_keywords": [
+          "soil testing lab",
+          "test tubes",
+          "laboratory microscope"
+        ],
+        "photo": null,
+        "card": "Launched 19 Feb 2015"
+      },
+      {
+        "text": "నిపుణులు నేల బలాలు, బలహీనతలు, సూక్ష్మపోషక లోపాలను గుర్తించి పరిష్కారాలు సూచిస్తారు.",
+        "visual_keywords": [
+          "soil analysis",
+          "lab report",
+          "scientist hands"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఆ ఫలితాలు, పంటల వారీ ఎరువుల సిఫార్సులు కార్డుపై ఉంటాయి. తక్కువ ఖర్చుతో ఎక్కువ దిగుబడి లక్ష్యం.",
+        "visual_keywords": [
+          "printed card",
+          "farmer reading",
+          "green crop field"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "2017 మే 16 నాటికి 725 లక్షల కార్డులు రైతులకు అందాయి. 14 కోట్ల రైతులకు ఇవ్వాలని ప్రణాళిక.",
+        "visual_keywords": [
+          "farmers queue",
+          "paper documents",
+          "wheat field"
+        ],
+        "photo": null,
+        "card": "725 lakh cards distributed"
+      },
+      {
+        "text": "పూర్తి వివరాల కోసం FarmTechi యూట్యూబ్ ఛానెల్ చూడండి, సబ్‌స్క్రైబ్ చేయండి.",
+        "visual_keywords": [
+          "subscribe button",
+          "phone screen",
+          "play icon"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ],
+    "caption": "సాయిల్ హెల్త్ కార్డ్ పథకంతో మీ నేలను పరీక్షించి, ఏ ఎరువు ఎంత వేయాలో తెలుసుకోవచ్చు. తక్కువ ఖర్చుతో మంచి దిగుబడి దిశగా అడుగు. మీరు ఇప్పటికే మీ సాయిల్ కార్డ్ తీసుకున్నారా?",
+    "hashtags": [
+      "SoilHealthCard",
+      "FarmTechi",
+      "Agriculture",
+      "Telugu",
+      "TeluguFarmers",
+      "SoilTesting",
+      "IndianFarmers",
+      "Farming",
+      "AgriTech",
+      "SoilHealth",
+      "Rythu"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 8
+}
