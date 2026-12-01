@@ -58,6 +58,8 @@ async function channels() {
     const has = (n: string) => secrets.has(`${s.secretPrefix}${n}`);
     return {
       id, name: s.channelName, kind: s.kind, language: s.language, time: fromCron(s.schedule || s.schedules[0]?.cron || ""), schedule: s.schedule,
+      times: [...(s.schedule?.trim() ? [{ cron: s.schedule }] : []), ...s.schedules]
+        .map((x: { cron: string; format?: string }) => ({ time: fromCron(x.cron), format: x.format ?? "" })).filter((x) => x.time),
       autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links,
       accounts: { youtube: has("YT_REFRESH_TOKEN"), facebook: has("FB_PAGE_ID"), instagram: has("IG_USER_ID") },
       setup: id === "news" ? "" : ` -- --channel=${id}`,
