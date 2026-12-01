@@ -23,7 +23,7 @@ const SettingsSchema = z.object({
     maker: z.enum(["ace-step", "elevenlabs"]).default("ace-step"), // ACE-Step on Replicate (~$0.13/song) or ElevenLabs (paid plan)
     // Rhymes: short sung nursery rhymes (a vertical Short only), in the channel's own language.
     rhymeLanguage: z.string().default("Telugu"),
-    rhymeSeconds: z.number().min(20).max(90).default(55),
+    rhymeSeconds: z.number().min(20).max(300).default(55),
     rhymeTopics: z.array(z.string()).default([]),
     rhymeSound: z.string().default("cheerful Indian children's nursery rhyme, sweet clear female vocal, light tabla, flute and bells, bouncy simple melody, 100 BPM, sing-along"),
     topics: z.array(z.string()).default([]),           // rotated one per day

@@ -495,9 +495,9 @@ function platIcons(done, finished, format, shortsFor, skipDays) {
   // Which YouTube uploads this kind of video gets: a rhyme is a Short only; a story's Short goes to Facebook and
   // Instagram only (shortsFor in the channel's publish settings), so its YouTube part is just the long video.
   const wantShort = (!shortsFor || !format || format === "video" || shortsFor.includes(format)) && !noShortToday;
-  const ytParts = format === "rhyme" ? (wantShort ? [d.short] : []) : wantShort ? [d.youtube, d.short] : [d.youtube];
+  const ytParts = wantShort ? [d.youtube, d.short] : [d.youtube];
   const state = { youtube: ytParts.length ? ytParts.every(Boolean) : null, instagram: !!d.instagram, facebook: !!d.facebook };
-  const ytNote = format === "rhyme" || !wantShort ? "" : ` (video ${d.youtube ? "✓" : "✕"}, Short ${d.short ? "✓" : "✕"})`;
+  const ytNote = !wantShort ? "" : ` (video ${d.youtube ? "✓" : "✕"}, Short ${d.short ? "✓" : "✕"})`;
   return `<div class="pi">${PLAT.map(([k, ch, name]) => {
     if (state[k] === null) return `<span class="off" title="${name}: not posted today (YouTube's daily upload limit)">${ch}</span>`;
     const ok = state[k], cls = ok ? k : finished ? "bad" : "off";

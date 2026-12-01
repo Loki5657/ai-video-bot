@@ -476,7 +476,8 @@ async function main(): Promise<number> {
   }
 
   // 1. YouTube long video + thumbnail
-  if (shortsOnly || script.format === "rhyme") console.log(`1/3 YouTube video: skipped (${script.format === "rhyme" ? "a rhyme is a Short only" : "--shorts-only"})`);
+  const shortOnlyRhyme = script.format === "rhyme" && (script.song?.shortSection ?? 0) < 0;
+  if (shortsOnly || shortOnlyRhyme) console.log(`1/3 YouTube video: skipped (${shortOnlyRhyme ? "a rhyme is a Short only" : "--shorts-only"})`);
   else {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);

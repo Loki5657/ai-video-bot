@@ -102,10 +102,7 @@
     "maxAnimatedClips": 1,
     "animationResolution": "480p",
     "cards": false,
-    "animateAllFor": [
-      "song",
-      "rhyme"
-    ]
+    "animateAllFor": []
   },
   "publish": {
     "autoPublish": true,
@@ -124,7 +121,11 @@
         "song",
         "rhyme"
       ],
-      "shortsSkipDays": {}
+      "shortsSkipDays": {
+        "rhyme": [
+          0
+        ]
+      }
     }
   },
   "styleGuide": "Channel: Little Minds Telugu English, a bilingual learning channel: kids learn alphabets, numbers, math, science and simple physics through stories, songs and little adventures. Language: narrate in simple Telugu, and say each key learning word ALSO in English right after it (e.g. ఆపిల్ - Apple, మూడు - Three, అయస్కాంతం - Magnet), so children learn both. Repeat the key words 2-3 times; end with a quick recap of what we learned. Heroes: a small group of friendly cartoon kids (and sometimes a pet), curious and kind, who discover things together. Look: bright 3D animated cartoon (Pixar-like CGI still), cute characters with big shiny eyes and soft rounded shapes, vivid saturated colours, sunny daylight, colourful classroom, home, garden, village or park settings. Fun sounds (splash, zoom, ding-dong), counting and repetition. Every character, story and line is our own.",
@@ -133,7 +134,7 @@
   "songs": {
     "enabled": false,
     "language": "English",
-    "seconds": 180,
+    "seconds": 240,
     "topics": [
       "ABC phonics song: each letter with its sound and a word",
       "numbers 1 to 10 counting song",
@@ -195,7 +196,8 @@
       "2026-12-06": "animal sounds song on the farm: each farm animal and the sound it makes",
       "2026-12-07": "ABC animals song: A to Z with an animal for each letter (A alligator, B bear, C cow)",
       "2026-12-08": "shapes song: circle, square, triangle, rectangle, star, heart, each found in things around us"
-    }
+    },
+    "rhymeSeconds": 200
   },
   "schedules": [
     {

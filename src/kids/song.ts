@@ -32,7 +32,7 @@ const SongPlanSchema = z.object({
     name: z.string().max(40), // "Verse 1", "Chorus", "Bridge", "Outro"
     kind: z.enum(["verse", "chorus", "bridge", "outro"]),
     lines: z.array(Line).min(1).max(8),
-  })).min(4).max(10),
+  })).min(4).max(14),
   short: z.object({ hook: z.string(), caption: z.string(), hashtags: z.array(z.string()).min(3).max(10) }),
 });
 export type SongPlan = z.infer<typeof SongPlanSchema>;
@@ -77,15 +77,13 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
   console.log(`\n== ${o.date} | channel: ${settings.channel} (kids ${rhyme ? "rhyme" : "song"}) | topic: ${topic}${o.dryRun ? " | DRY RUN" : ""}`);
 
   console.log(`1/3 Writing the ${rhyme ? "rhyme" : "song"}...`);
-  const structure = rhyme
-    ? `Structure (about ${s.seconds} seconds when sung, a SHORT nursery rhyme): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines),
-Chorus (same 4 lines). Lines of 3-6 words with a strong bouncy beat that small children can clap to and repeat.`
-    : s.seconds >= 170
-    ? `Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
-Verse 3 (4 lines), Chorus (same 4 lines), Verse 4 (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).
-Each verse teaches NEW items (never repeat a verse); the verses together cover the whole topic (e.g. all 26 letters, all the numbers).`
-    : `Structure (about ${s.seconds} seconds when sung): Verse 1 (4 lines), Chorus (4 lines), Verse 2 (4 lines), Chorus (same 4 lines),
-Verse 3 or Bridge (4 lines), Chorus (same 4 lines), Outro (2 lines: a happy goodbye, "sing again with us" style).`;
+  // 3-5 minutes (user rule): N rounds of verse + chorus (~41 s each), then an outro. Songs and rhymes alike.
+  const pairs = Math.max(3, Math.min(6, Math.round((s.seconds - 15) / 41)));
+  const rounds = Array.from({ length: pairs }, (_, i) => `Verse ${i + 1} (4 lines), Chorus (${i ? "same " : ""}4 lines)`).join(", ");
+  const structure = `Structure (about ${s.seconds} seconds when sung${rhyme ? ", a sung nursery rhyme" : ""}): ${rounds},
+Outro (2 lines: a happy goodbye, "sing again with us" style).
+Each verse brings NEW things (never repeat a verse); the verses together cover the whole topic (e.g. all 26 letters, all the numbers).${rhyme
+    ? "\nLines of 3-6 words with a strong bouncy beat that small children can clap to and repeat." : ""}`;
   const titleRule = rhyme
     ? `title: max 70 characters: start with "Telugu Rhymes for Kids" (or the rhyme's English search words), then " | " and the rhyme's
 catchy first line in ${s.language}. No emojis.`
@@ -173,8 +171,8 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
     characters: plan.characters,
     thumbnail: plan.thumbnail,
     sources: [] as string[],
-    // A rhyme is all Short (-1 = the whole song); a song's Short is its first chorus.
-    song: { sound: s.sound, sections, shortSection: rhyme ? -1 : chorus, maker: s.maker },
+    // The Short is the first chorus (songs and rhymes both have a long video too).
+    song: { sound: s.sound, sections, shortSection: chorus, maker: s.maker },
     long: { wordCount: 0, scenes },
     short: { wordCount: 0, hook: plan.short.hook, title: plan.short.hook, scenes: shortScenes, caption: plan.short.caption, hashtags: plan.short.hashtags },
     shortTranslations: {},
