@@ -99,7 +99,7 @@
         }
       ]
     },
-    "maxAnimatedClips": 3,
+    "maxAnimatedClips": 1,
     "animationResolution": "480p",
     "cards": false
   },
