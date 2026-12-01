@@ -219,10 +219,19 @@ async function renderSong(o: {
   const silent = join(dir, "video.mp4");
   await concat(parts, join(dir, "list.txt"), silent);
   const len = we - ws;
+  // The long song video starts with the channel's intro clip (assets/intro/<channel>.mp4), like every long video;
+  // before the song, not inside it, so the music is never cut. Shorts get no intro.
+  const intro = o.name === "long" ? introFor(o.settings.channel) : null;
+  const sung = intro ? join(dir, "song.mp4") : o.out;
   await run("ffmpeg", ["-y", "-v", "error", "-i", silent, "-ss", ws.toFixed(3), "-t", len.toFixed(3), "-i", o.song,
     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
     ...(o.fade ? ["-af", `afade=t=in:d=0.3,afade=t=out:st=${Math.max(0, len - 1.2).toFixed(2)}:d=1.2`] : []),
-    "-shortest", "-movflags", "+faststart", o.out]);
+    "-shortest", "-movflags", "+faststart", sung]);
+  if (intro) {
+    const clip = await prepareIntro({ intro, width: style.width, height: style.height, out: join(dir, "intro.mp4") });
+    await concat([clip, sung], join(dir, "with-intro.txt"), o.out);
+    console.log(`    intro: ${intro} (${(await duration(clip)).toFixed(1)}s) before the song`);
+  }
   const total = await duration(o.out);
   console.log(`    -> ${o.out} (${Math.floor(total / 60)}m ${Math.round(total % 60)}s)`);
   return clips;
