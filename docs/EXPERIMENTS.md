@@ -22,3 +22,11 @@
 - No clear change → remove the plan entries and try the next idea (fixed character cast, new thumbnails).
 
 **To undo:** delete `songs.plan` from `config/channels/kids.json`. The daily topic rotation takes over again. The lyric rules can stay; they apply to every song.
+
+### Change on Dec 1 evening: only fully animated kids videos
+
+The user deleted the Dec 1 story (7m42s of still pictures with camera moves, 1 animated clip) and set a strict rule: **no kids video or Short made of still pictures.**
+- Songs and rhymes are now fully animated: every picture becomes an AI clip (`video.animateAllFor` in `config/channels/kids.json`). That's about 23 clips ($1.15) per 3-minute song and about 12 clips ($0.60) per rhyme.
+- **Stories are paused:** a fully animated 7-minute story needs about 35 clips. The 5:13 PM slot has `from: 2099-01-01`, the GitHub timer is commented out in `script.yml`, and the Wednesday story compilation is off. To bring stories back, they'd need to be short and fully animated.
+- The test now compares the ABC songs against the other songs and the rhyme.
+- Cost is about $1.9 a day, so the ~$30 Replicate balance lasts about 2 weeks. Decide on Dec 9 together with the views.

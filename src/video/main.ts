@@ -72,8 +72,9 @@ interface Storybook {
 // The Short must be all moving pictures (user rule 2026-12-01: never a Short made of still pictures): every picture the
 // Short shows is animated first, on top of the channel's normal clip budget, up to this many.
 const MAX_SHORT_CLIPS = 14;
+const MAX_ALL_CLIPS = 30; // a fully animated video (video.animateAllFor): about $0.05 a clip
 
-async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: string, shortPictures: string[] = []): Promise<void> {
+async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: string, shortPictures: string[] = [], all = false): Promise<void> {
   const prompts = [...new Set(scenes.map((s) => s.picture?.trim()).filter(Boolean) as string[])];
   const motionOf = new Map(scenes.filter((s) => s.picture).map((s) => [s.picture!.trim(), s.motion || s.picture!]));
   const files = new Map<string, string | null>();
@@ -96,10 +97,13 @@ async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: str
   const count = (p: string) => names.filter((n) => p.toLowerCase().includes(n)).length;
   // Each clip is paid once but shown every time its picture comes back (a song's chorus: 3 times plus the Short),
   // so after the very first scene (the hook) the most-repeated pictures are animated first.
-  const must = [...new Set(shortPictures.map((p) => p.trim()))].filter((p) => files.get(p)).slice(0, MAX_SHORT_CLIPS);
+  // Short pictures first (in the order the Short shows them), then for a fully animated video every other picture.
+  const must = [...new Set([...shortPictures.map((p) => p.trim()), ...(all ? prompts : [])])].filter((p) => files.get(p))
+    .slice(0, all ? MAX_ALL_CLIPS : MAX_SHORT_CLIPS);
   if (must.length) {
     book.animator.max += must.length;
-    console.log(`    the Short shows ${must.length} picture(s): all of them are animated`);
+    console.log(all ? `    fully animated video: all ${must.length} pictures are animated (~$${(must.length * 0.05).toFixed(2)})`
+      : `    the Short shows ${must.length} picture(s): all of them are animated`);
   }
   const opening = Math.max(4, book.animator.max * 2);
   const uses = new Map<string, number>();
@@ -443,7 +447,8 @@ async function main(): Promise<number> {
     const shortPictures = (script.song
       ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection)
       : script.short.scenes).map((sc) => sc.picture).filter(Boolean) as string[];
-    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, shortPictures);
+    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, shortPictures,
+      settings.video.animateAllFor.includes(script.format ?? (script.kind === "kids" ? "story" : "")));
   }
 
   // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].

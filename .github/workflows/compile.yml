@@ -8,7 +8,7 @@ run-name: "compilation | ${{ inputs.channel || 'kids' }} | ${{ inputs.format || 
 on:
   schedule:
     - cron: "30 5 * * 0"   # Sunday 11:00 India time: songs
-    - cron: "30 5 * * 3"   # Wednesday 11:00 India time: stories
+    # - cron: "30 5 * * 3"   # Wednesday 11:00 India time: stories (paused 2026-12-01 with the stories)
   workflow_dispatch:
     inputs:
       channel:

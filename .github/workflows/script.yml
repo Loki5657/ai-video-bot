@@ -44,7 +44,7 @@ on:
     - cron: "13 1 * * *"   # farm
     - cron: "43 2 * * *"   # kids song
     - cron: "43 6 * * *"   # kids rhyme
-    - cron: "43 11 * * *"   # kids story
+    # - cron: "43 11 * * *"   # kids story (paused 2026-12-01: still-picture stories not allowed; see docs/EXPERIMENTS.md)
   # END schedules
 
 permissions:

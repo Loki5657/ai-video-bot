@@ -73,7 +73,7 @@ try {
 
 // 3. Weekly compilations (compile.yml: Sunday songs, Wednesday stories).
 const comps = runsToday("compile.yml");
-for (const [cron, format] of [["30 5 * * 0", "song"], ["30 5 * * 3", "story"]]) {
+for (const [cron, format] of [["30 5 * * 0", "song"]]) { // story compilations paused 2026-12-01 (still-picture stories)
   const { t, dow } = timeOf(cron);
   if (dow !== weekday || !due(t)) continue;
   if (comps.some((r) => r.displayTitle.endsWith(`| ${format}`))) continue;

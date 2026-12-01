@@ -344,6 +344,8 @@ const ago = (d) => { const m = Math.round((Date.now() - new Date(d)) / 60000); r
 const COLORS = { farm: "#16a34a", kids: "#f97316", news: "#2563eb", awareness: "#7c3aed" };
 const colorOf = (id) => COLORS[id] || "#64748b";
 const initials = (n) => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+// Daily slots that are on (a start date far in the future means paused).
+const activeTimes = (c) => (c.times || []).filter((t) => !t.from || t.from < "2090");
 const time12 = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 const KIND_NAME = { news: "News", awareness: "Explainers", kids: "Kids" };
 
@@ -406,7 +408,7 @@ function renderChannels(first) {
   $("channels").innerHTML = CHANNELS.map((c) => `
     <button class="chan" data-id="${c.id}" onclick="pick('${c.id}', true)">
       <span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>
-      <span><b>${esc(c.name)}</b><small>${(c.times || []).length > 1 ? `${c.times.length} videos a day` : c.time ? "Daily " + time12(c.time) : "No daily run"}</small>
+      <span><b>${esc(c.name)}</b><small>${activeTimes(c).length > 1 ? `${activeTimes(c).length} videos a day` : c.time ? "Daily " + time12(c.time) : "No daily run"}</small>
         <span class="dots"><i class="${c.accounts.youtube ? "y" : ""}" title="YouTube"></i><i class="${c.accounts.facebook ? "f" : ""}" title="Facebook"></i><i class="${c.accounts.instagram ? "g" : ""}" title="Instagram"></i></span></span>
     </button>`).join("");
   if (first) {
@@ -426,7 +428,7 @@ function pick(id, fromClick) {
   cache.set("current", id);
   document.querySelectorAll(".chan").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
   for (const sel of ["studioPick", "statsPick"]) $(sel).innerHTML = chanOptions();
-  const times = (current.times || []).length ? current.times : current.time ? [{ time: current.time, format: "" }] : [];
+  const times = activeTimes(current).length ? activeTimes(current) : current.time ? [{ time: current.time, format: "" }] : [];
   const when = times.length ? "⏰ Daily " + times.map((t) => time12(t.time) + (t.format ? " " + t.format : "")).join(" · ") : "No daily run";
   for (const el of ["studioTime", "statsTime"]) $(el).textContent = when;
   $("studioTitle").textContent = `Make videos · ${current.name}`;
@@ -517,7 +519,8 @@ function todayLine(c) {
       starting: ["Starting", "Starting in a moment…", true],
       missed: ["Not started", "GitHub missed it. The Mac's backup timer starts it.", true],
       upcoming: ["Later today", `Made at ${time12(x.time)}`, true],
-      later: [startsOn(x.from).replace("Starts t", "T").replace("Starts ", ""), `First one ${startsOn(x.from).replace("Starts ", "")} at ${time12(x.time)}`, true],
+      later: (x.from || "") >= "2090" ? ["Paused", "Paused for now", true]
+        : [startsOn(x.from).replace("Starts t", "T").replace("Starts ", ""), `First one ${startsOn(x.from).replace("Starts ", "")} at ${time12(x.time)}`, true],
     }[x.state] || [x.state, "", true];
     const n = STEP_NO[x.step] || 1;
     const bar = x.state === "making" ? `<div class="steps">${[1, 2, 3].map((k) => `<i class="${k < n ? "d" : k === n ? "n" : ""}"></i>`).join("")}</div>` : "";
@@ -566,7 +569,7 @@ function renderHome(list) {
   const today = new Date().toISOString().slice(0, 10);
   const postsToday = shown.reduce((n, c) => n + c.posts.filter((p) => (p.at || "").slice(0, 10) === today).length, 0);
   const now = new Date().toTimeString().slice(0, 5);
-  const timed = shown.filter((c) => c.autoPublish).flatMap((c) => ((c.times || []).length ? c.times : c.time ? [{ time: c.time }] : [])
+  const timed = shown.filter((c) => c.autoPublish).flatMap((c) => (activeTimes(c).length ? activeTimes(c) : c.time ? [{ time: c.time }] : [])
     .filter((t) => !t.from || t.from <= today).map((t) => ({ name: c.name, time: t.time }))).sort((a, b) => a.time.localeCompare(b.time));
   const next = timed.find((c) => c.time > now) || timed[0];
   $("summary").innerHTML = [
@@ -589,7 +592,7 @@ function renderHome(list) {
       return `<div class="kpi off">${head}<div class="v">${c.accounts[p] ? "Soon" : "Not connected"}</div><div class="s">${c.accounts[p] ? "after the next update" : "Channel settings"}</div></div>`;
     };
     const yt = s.youtube, ig = s.instagram, fb = s.facebook;
-    const n = (c.times || []).length;
+    const n = activeTimes(c).length;
     const sched = n > 1 ? `${n} videos a day` : c.time ? `Daily ${time12(c.time)}` : "Paused";
     return `<div class="card">
       <div class="hc-head"><span class="av" style="background:${colorOf(c.id)}">${esc(initials(c.name))}</span>

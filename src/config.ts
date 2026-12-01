@@ -81,6 +81,8 @@ const SettingsSchema = z.object({
       characterVoices: z.record(z.string(), z.array(z.object({ edgeVoice: z.string(), pitch: z.string().optional(), speakingRate: z.number().default(1) }))).default({}),
       // Kids: turn the AI pictures into real animated clips with a paid video model (needs FAL_KEY); max clips per run (cost control).
       maxAnimatedClips: z.number().int().min(0).default(0),
+      // Kinds of kids video where EVERY picture is animated (no still pictures at all), e.g. ["song", "rhyme"].
+      animateAllFor: z.array(z.string()).default([]),
       // "480p" (cheapest, ~$0.05 a clip on Replicate) or "720p" (~$0.11).
       animationResolution: z.enum(["480p", "720p"]).default("480p"),
       // Caption font per language (must be installed; the workflow installs Noto fonts).
