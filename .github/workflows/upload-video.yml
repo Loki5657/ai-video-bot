@@ -1,0 +1,35 @@
+name: Upload a finished video
+run-name: "upload | ${{ inputs.asset }}"
+
+# Turns a video made outside the bot (e.g. a stickman video made on the Mac) into a normal "videos" bundle, so
+# "Publish videos" can post it with this run's ID like any other. The zip is an asset of the "uploads" release and holds
+# <date>/publish.json plus the files it names (e.g. short-Telugu.mp4).
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: "Zip in the 'uploads' release"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ inputs.asset }}
+        run: |
+          gh release download uploads -R "$GITHUB_REPOSITORY" -p "$ASSET" -D in
+          mkdir -p out && unzip -q "in/$ASSET" -d out
+          find out -type f | head -20
+          test -n "$(find out -name publish.json)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          retention-days: 3
+          path: out/
