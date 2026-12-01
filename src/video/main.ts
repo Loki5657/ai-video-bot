@@ -69,7 +69,11 @@ interface Storybook {
  * 2 more tries). Then the chosen scenes are animated (opening scenes first, preferring pictures with one character,
  * which animate cleanly) and each clip is checked too; a broken clip falls back to its picture.
  */
-async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: string): Promise<void> {
+// The Short must be all moving pictures (user rule 2026-12-01: never a Short made of still pictures): every picture the
+// Short shows is animated first, on top of the channel's normal clip budget, up to this many.
+const MAX_SHORT_CLIPS = 14;
+
+async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: string, shortPictures: string[] = []): Promise<void> {
   const prompts = [...new Set(scenes.map((s) => s.picture?.trim()).filter(Boolean) as string[])];
   const motionOf = new Map(scenes.filter((s) => s.picture).map((s) => [s.picture!.trim(), s.motion || s.picture!]));
   const files = new Map<string, string | null>();
@@ -92,11 +96,17 @@ async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: str
   const count = (p: string) => names.filter((n) => p.toLowerCase().includes(n)).length;
   // Each clip is paid once but shown every time its picture comes back (a song's chorus: 3 times plus the Short),
   // so after the very first scene (the hook) the most-repeated pictures are animated first.
+  const must = [...new Set(shortPictures.map((p) => p.trim()))].filter((p) => files.get(p)).slice(0, MAX_SHORT_CLIPS);
+  if (must.length) {
+    book.animator.max += must.length;
+    console.log(`    the Short shows ${must.length} picture(s): all of them are animated`);
+  }
   const opening = Math.max(4, book.animator.max * 2);
   const uses = new Map<string, number>();
   for (const sc of scenes) if (sc.picture) uses.set(sc.picture.trim(), (uses.get(sc.picture.trim()) ?? 0) + 1);
   const order = prompts.map((p, i) => ({ p, i })).filter(({ p }) => files.get(p))
-    .sort((a, b) => Number(a.i !== 0) - Number(b.i !== 0)
+    .sort((a, b) => Number(!must.includes(a.p)) - Number(!must.includes(b.p))
+      || Number(a.i !== 0) - Number(b.i !== 0)
       || (uses.get(b.p) ?? 1) - (uses.get(a.p) ?? 1)
       || Number(a.i >= opening) - Number(b.i >= opening)
       || Number(count(a.p) > 1) - Number(count(b.p) > 1) || a.i - b.i);
@@ -109,6 +119,17 @@ async function prepareKidsVisuals(book: Storybook, scenes: Scene[], workDir: str
   const animated = [...clips.keys()];
   const badClips = await findBroken(animated.map((p) => ({ file: clips.get(p)!, expect: p, clip: true })), workDir);
   for (const [i, why] of badClips) { clips.delete(animated[i]); console.log(`    clip dropped (picture used instead): ${why.slice(0, 80)}`); }
+  // A Short's picture whose clip was broken gets one more try (a still picture in a Short is not allowed).
+  const retry = [...badClips.keys()].map((i) => animated[i]).filter((p) => must.includes(p));
+  if (retry.length) {
+    book.animator.max += retry.length;
+    const again = new Map<string, string>();
+    for (const p of retry) { const clip = await book.animator.animate(files.get(p)!, motionOf.get(p) ?? p, 1); if (clip) again.set(p, clip); }
+    const keys = [...again.keys()];
+    const bad2 = await findBroken(keys.map((p) => ({ file: again.get(p)!, expect: p, clip: true })), workDir);
+    keys.forEach((p, i) => { if (!bad2.has(i)) clips.set(p, again.get(p)!); });
+    console.log(`    Short clips tried again: ${keys.length - bad2.size}/${retry.length} fixed`);
+  }
   book.prepared = new Map(prompts.map((p) => {
     const clip = clips.get(p), img = files.get(p);
     return [p, clip ? { kind: "video", file: clip } : img ? { kind: "image", file: img } : null] as [string, Visual | null];
@@ -417,7 +438,12 @@ async function main(): Promise<number> {
 
   if (book && !mock) {
     console.log("    Preparing and checking the pictures...");
-    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir);
+    // The Short's pictures: a song's Short is cut from one part of the song (-1 = all of it); others have their own scenes.
+    const longScenes = script.long.scenes as (Scene & { section?: number })[];
+    const shortPictures = (script.song
+      ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection)
+      : script.short.scenes).map((sc) => sc.picture).filter(Boolean) as string[];
+    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, shortPictures);
   }
 
   // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].

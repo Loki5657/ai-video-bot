@@ -20,7 +20,7 @@ export const pricePerClip = (resolution: string) =>
 
 export class Animator {
   made = 0;
-  constructor(private dir: string, readonly max: number, private resolution = "480p") {
+  constructor(private dir: string, public max: number, private resolution = "480p") {
     mkdirSync(dir, { recursive: true });
   }
 
@@ -29,9 +29,9 @@ export class Animator {
   }
 
   /** Returns a short mp4 of `image` coming to life, or null (no key, budget used up, or the service failed). */
-  async animate(image: string, motion: string): Promise<string | null> {
+  async animate(image: string, motion: string, attempt = 0): Promise<string | null> {
     if (!this.enabled) return null;
-    const id = createHash("sha1").update(readFileSync(image)).update(motion).digest("hex").slice(0, 16);
+    const id = createHash("sha1").update(readFileSync(image)).update(motion).update(String(attempt)).digest("hex").slice(0, 16);
     const out = join(this.dir, `${id}.mp4`);
     if (existsSync(out) && statSync(out).size > 10_000) return out;
     if (this.made >= this.max) return null;
