@@ -14,6 +14,16 @@ export interface Voice {
   sarvamTemperature?: number;
 }
 
+/** Names the voices would misread: how each is said, per language (only the audio changes, captions keep the spelling). */
+const SAY: [RegExp, Record<string, string>][] = [
+  [/farm\s*-?\s*techi|ఫార్మ్\s*‌?\s*టె(?:కీ|కి|చి)|ఫామ్\s*‌?\s*టె(?:కీ|కి|చి)/giu, { "te-IN": "ఫార్మ్ టెక్కీ", default: "Farm Tekki" }],
+];
+
+export function sayable(text: string, languageCode: string): string {
+  for (const [re, say] of SAY) text = text.replace(re, say[languageCode] ?? say.default);
+  return text;
+}
+
 /** Default Edge voices when settings name none. */
 const EDGE_DEFAULTS: Record<string, string> = { "en-IN": "en-IN-PrabhatNeural", "te-IN": "te-IN-MohanNeural" };
 
@@ -29,6 +39,7 @@ export async function speak(text: string, voice: Voice, outFile: string, mock = 
     return;
   }
 
+  text = sayable(text, voice.languageCode);
   if (voice.engine === "edge") return speakEdge(text, voice, outFile);
   if (voice.engine === "sarvam") return speakSarvam(text, voice, outFile);
 

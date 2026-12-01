@@ -12,8 +12,10 @@ These channels have both clips today:
 
 | Channel | Intro | Ending |
 |---|---|---|
-| kids (Little Minds) | User's own Little Minds logo clip (7.8 s) | User's own clip: logo plus waving blue mascot (6.2 s; the first 11 frames of the original were cut) |
-| farm (FarmTechi) | Built from the logo: badge, name, tagline (8 s) | Built in the same style: badge, then LIKE / SHARE / SUBSCRIBE buttons, a pointer clicks SUBSCRIBE, then "Thanks for watching!"; Telugu voice (Mohan): "లైక్ చేయండి, షేర్ చేయండి, ఫార్మ్ టెకీ ని సబ్‌స్క్రైబ్ చేయండి! చూసినందుకు ధన్యవాదాలు!" (7 s) |
+| kids (Little Minds) | User's logo clip, cut to 4 s: the logo zooms in, then the brain pops with a confetti burst. White centre with sky-blue and pink edges and floating bubbles. A child's voice (Edge `en-US-AnaNeural`) says "Little Minds!" | User's clip (6.2 s): logo plus waving blue mascot. LIKE, SHARE and SUBSCRIBE pills pop in on the left, and the "Veo" mark is hidden. Ana says "Like, share, and subscribe!", then "Bye bye!" |
+| farm (FarmTechi) | Built from the logo: badge, name, tagline (4.3 s). Mohan says "ఫార్మ్ టెక్కీ!" as the name appears | Built in the same style: badge, then LIKE / SHARE / SUBSCRIBE buttons, a pointer clicks SUBSCRIBE, then "Thanks for watching!". Mohan says "లైక్ చేయండి, షేర్ చేయండి, ఫార్మ్ టెక్కీ ని సబ్‌స్క్రైబ్ చేయండి! చూసినందుకు ధన్యవాదాలు!" (7 s) |
+
+**Say the name right.** FarmTechi is said "Farm Tekki" (ఫార్మ్ టెక్కీ). `SAY` in `src/video/tts.ts` changes how names sound in every voice-over; captions keep the spelling.
 
 Notes:
 
