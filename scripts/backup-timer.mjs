@@ -33,7 +33,11 @@ const timeOf = (cron) => {
   let t = Date.parse(`${today}T${h.padStart(2, "0")}:${m.padStart(2, "0")}:00Z`);
   if (t < midnight) t += 24 * 3600e3; // late-evening UTC times are the next India day
   if (t >= midnight + 24 * 3600e3) t -= 24 * 3600e3;
-  return { t, dow: dow === "*" ? null : Number(dow) };
+  const days = dow === "*" ? null : new Set(dow.split(",").flatMap((p) => {
+    const [a, b] = p.split("-").map(Number);
+    return b === undefined ? [a] : Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  }));
+  return { t, dow: days ? [...days][0] : null, days };
 };
 const GRACE = 10 * 60e3; // GitHub gets the first 10 minutes
 const due = (t) => t + GRACE <= now && now - t < LATEST_HOURS * 3600e3;
@@ -49,7 +53,8 @@ for (const f of json("api", `repos/${REPO}/contents/config/channels`).filter((x)
   const slots = [...(c.schedule?.trim() ? [{ cron: c.schedule }] : []), ...(c.schedules ?? [])];
   for (const s of slots) {
     if (s.from && today < s.from) continue;
-    const { t } = timeOf(s.cron);
+    const { t, days } = timeOf(s.cron);
+    if (days && !days.has(weekday)) continue; // a weekday time: not today
     if (!due(t)) continue;
     const fmt = s.format ? ` | ${s.format}` : "";
     const started = runs.some((r) => r.displayTitle.startsWith(`${s.cron.trim()} |`)

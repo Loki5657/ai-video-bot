@@ -429,7 +429,7 @@ function pick(id, fromClick) {
   document.querySelectorAll(".chan").forEach((t) => t.classList.toggle("on", t.dataset.id === id));
   for (const sel of ["studioPick", "statsPick"]) $(sel).innerHTML = chanOptions();
   const times = activeTimes(current).length ? activeTimes(current) : current.time ? [{ time: current.time, format: "" }] : [];
-  const when = times.length ? "⏰ Daily " + times.map((t) => time12(t.time) + (t.format ? " " + t.format : "")).join(" · ") : "No daily run";
+  const when = times.length ? "⏰ Today " + times.map((t) => time12(t.time) + (t.format ? " " + t.format : "")).join(" · ") : "No daily run";
   for (const el of ["studioTime", "statsTime"]) $(el).textContent = when;
   $("studioTitle").textContent = `Make videos · ${current.name}`;
   $("kindHelp").textContent = KIND[current.kind] || "";

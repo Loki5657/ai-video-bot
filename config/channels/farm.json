@@ -2,7 +2,7 @@
   "channelName": "FarmTechi",
   "kind": "awareness",
   "language": "Telugu",
-  "schedule": "13 1 * * *",
+  "schedule": "",
   "secretPrefix": "FARM_",
   "maxStoryAgeHours": 720,
   "longWords": {
@@ -67,5 +67,13 @@
     "trendWords": "farm|kisan|rythu|crop|paddy|msp|fertili|urea|cotton|chilli|mirchi|tomato|onion|monsoon|cyclone|tractor|agri|dairy|milk|poultry|egg",
     "hours": 72,
     "focus": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines"
-  }
+  },
+  "schedules": [
+    {
+      "cron": "20 0 * * 1-6"
+    },
+    {
+      "cron": "20 1 * * 0"
+    }
+  ]
 }

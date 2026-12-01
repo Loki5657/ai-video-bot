@@ -34,8 +34,14 @@ const toCron = (ist: string) => {
   const total = (((+m[1] * 60 + +m[2] - 330) % 1440) + 1440) % 1440;
   return `${total % 60} ${Math.floor(total / 60)} * * *`;
 };
+/** Weekdays of a cron's last field ("*", "1-5", "0,6"); null = every day. */
+const daysOf = (cron: string) => {
+  const dow = cron.trim().split(/\s+/)[4] ?? "*";
+  if (dow === "*") return null;
+  return new Set(dow.split(",").flatMap((p) => { const [a, b] = p.split("-").map(Number); return b === undefined ? [a] : Array.from({ length: b - a + 1 }, (_, i) => a + i); }));
+};
 const fromCron = (cron: string) => {
-  const m = /^(\d+) (\d+) \* \* \*$/.exec(cron.trim());
+  const m = /^(\d+) (\d+) \* \* (?:\*|[\d,-]+)$/.exec(cron.trim());
   if (!m) return "";
   const total = (+m[2] * 60 + +m[1] + 330) % 1440;
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
@@ -58,7 +64,9 @@ async function channels() {
     const has = (n: string) => secrets.has(`${s.secretPrefix}${n}`);
     return {
       id, name: s.channelName, kind: s.kind, language: s.language, time: fromCron(s.schedule || s.schedules[0]?.cron || ""), schedule: s.schedule,
+      // Today's slots only (a weekly schedule has other times on other days).
       times: [...(s.schedule?.trim() ? [{ cron: s.schedule }] : []), ...s.schedules]
+        .filter((x: { cron: string }) => { const d = daysOf(x.cron); return !d || d.has(new Date(Date.now() + 330 * 60_000).getUTCDay()); })
         .map((x: { cron: string; format?: string; from?: string }) => ({ time: fromCron(x.cron), cron: x.cron.trim(), format: x.format ?? "", from: x.from ?? "" }))
         .filter((x) => x.time).sort((a, b) => a.time.localeCompare(b.time)),
       autoPublish: s.publish.autoPublish, topics: s.topics, links: s.publish.links, shortsFor: s.publish.youtube.shortsFor, shortsSkipDays: s.publish.youtube.shortsSkipDays,
@@ -86,7 +94,8 @@ async function saveChannel(b: { id: string; name?: string; time?: string; autoPu
   // Every channel's daily time, plus each kind of video with its own time (kids: song, rhyme, story).
   const lines = listChannels().flatMap((c) => {
     const st = loadSettings(c);
-    return [...(st.schedule ? [`    - cron: "${st.schedule}"   # ${c}`] : []), ...st.schedules.map((x) => `    - cron: "${x.cron}"   # ${c} ${x.format}`)];
+    return [...(st.schedule ? [`    - cron: "${st.schedule}"   # ${c}`] : []),
+      ...st.schedules.filter((x) => !x.from || x.from < "2090").map((x) => `    - cron: "${x.cron}"   # ${c} ${x.format ?? ""}`.trimEnd())];
   });
   const yml = readFileSync(WORKFLOW, "utf8");
   const block = lines.length ? `  schedule:\n${lines.join("\n")}\n` : "  # (no channel has a daily time)\n";

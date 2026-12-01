@@ -29,8 +29,12 @@ if (cmd === "pick") {
     || bySchedule
     || "news";
   const s = loadSettings(id);
-  const format = schedule ? s.schedules.find((x) => x.cron.trim() === schedule)?.format ?? "" : "";
-  const lines = `id=${id}\nprefix=${s.secretPrefix}\nkind=${s.kind}\nformat=${format}\n`;
+  const slot = schedule ? s.schedules.find((x) => x.cron.trim() === schedule) : undefined;
+  const format = slot?.format ?? "";
+  const todayIst = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+  const skip = Boolean(slot?.from && todayIst < slot.from); // not started yet, or paused
+  if (skip) console.log(`This time (${schedule}) starts on ${slot!.from}: nothing to make today.`);
+  const lines = `id=${id}\nprefix=${s.secretPrefix}\nkind=${s.kind}\nformat=${format}\nskip=${skip ? "yes" : "no"}\n`;
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, lines);
   console.log(`Channel: ${id} (${s.channelName}, ${s.kind})${format ? ` | ${format}` : ""}`);
 } else if (cmd === "list") {

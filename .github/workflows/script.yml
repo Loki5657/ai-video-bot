@@ -41,10 +41,13 @@ on:
   # config/channels/<id>.json. The Studio app rewrites the lines between BEGIN and END.
   # BEGIN schedules
   schedule:
-    - cron: "13 1 * * *"   # farm
-    - cron: "43 2 * * *"   # kids song
-    - cron: "43 6 * * *"   # kids rhyme
-    # - cron: "43 11 * * *"   # kids story (paused 2026-12-01: still-picture stories not allowed; see docs/EXPERIMENTS.md)
+    - cron: "20 0 * * 1-6"   # farm (Mon-Sat, posted ~06:30 IST)
+    - cron: "20 1 * * 0"   # farm (Sun, posted ~07:30 IST)
+    - cron: "50 1 * * 1-5"   # kids song (Mon-Fri, posted ~08:00 IST)
+    - cron: "20 3 * * 0,6"   # kids song (Sat-Sun, posted ~09:30 IST)
+    - cron: "50 12 * * 1-5"   # kids rhyme (Mon-Fri, posted ~19:00 IST)
+    - cron: "50 11 * * 0,6"   # kids rhyme (Sat-Sun, posted ~18:00 IST)
+    # kids story: paused (still-picture stories not allowed; see docs/EXPERIMENTS.md)
   # END schedules
 
 permissions:
@@ -113,6 +116,7 @@ jobs:
 
       - name: Generate script
         id: gen
+        if: steps.ch.outputs.skip != 'yes'
         continue-on-error: true
         run: npm run script -- ${PREVIEW:+--dry-run} ${QUERY:+"--query=$QUERY"} ${MINUTES:+"--minutes=$MINUTES"} ${LANGUAGE:+"--language=$LANGUAGE"} ${FORMAT:+"--format=$FORMAT"}
         env:
