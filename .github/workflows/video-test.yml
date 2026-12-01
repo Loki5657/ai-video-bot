@@ -32,7 +32,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           pipx install edge-tts==7.3.1 > /dev/null
       - name: Render sample
-        run: npx tsx src/video/main.ts "--script=$SCRIPT" ${{ inputs.mode == 'mock' && '--mock' || inputs.mode == 'footage' && '--mock-voice' || '' }}
+        run: CHANNEL=$(node -p "require('./' + process.env.SCRIPT).channel || 'news'") npx tsx src/video/main.ts "--script=$SCRIPT" ${{ inputs.mode == 'mock' && '--mock' || inputs.mode == 'footage' && '--mock-voice' || '' }}
         env:
           SCRIPT: ${{ inputs.script }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
