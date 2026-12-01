@@ -13,7 +13,7 @@ These channels have both clips today:
 | Channel | Intro | Ending |
 |---|---|---|
 | kids (Little Minds) | User's own Little Minds logo clip (7.8 s) | User's own clip: logo plus waving blue mascot (6.2 s; the first 11 frames of the original were cut) |
-| farm (FarmTechi) | Built from the logo: badge, name, tagline (8 s) | Built in the same style: badge, then LIKE / SHARE / SUBSCRIBE buttons, a pointer clicks SUBSCRIBE, then "Thanks for watching!" (7 s) |
+| farm (FarmTechi) | Built from the logo: badge, name, tagline (8 s) | Built in the same style: badge, then LIKE / SHARE / SUBSCRIBE buttons, a pointer clicks SUBSCRIBE, then "Thanks for watching!"; Telugu voice (Mohan): "లైక్ చేయండి, షేర్ చేయండి, ఫార్మ్ టెకీ ని సబ్‌స్క్రైబ్ చేయండి! చూసినందుకు ధన్యవాదాలు!" (7 s) |
 
 Notes:
 
