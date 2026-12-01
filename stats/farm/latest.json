@@ -1,10 +1,10 @@
 {
   "channel": "farm",
   "name": "FarmTechi",
-  "updatedAt": "2026-11-29T23:08:25.539Z",
+  "updatedAt": "2026-12-01T07:46:45.290Z",
   "period": {
-    "from": "2026-11-01",
-    "to": "2026-11-29",
+    "from": "2026-11-03",
+    "to": "2026-12-01",
     "days": 28
   },
   "youtube": {
@@ -19,14 +19,14 @@
     "name": "FarmTechi",
     "url": "https://www.youtube.com/channel/UCze2aH5yfXiu3rraowyMDpg",
     "allTime": {
-      "subscribers": 38,
-      "views": 2949,
-      "videos": 48
+      "subscribers": 41,
+      "views": 3335,
+      "videos": 51
     },
     "totals": {
-      "videos": 4,
-      "views": 204,
-      "likes": 2,
+      "videos": 7,
+      "views": 611,
+      "likes": 16,
       "comments": 0,
       "shares": null,
       "watchMinutes": null,
@@ -37,13 +37,52 @@
     "daily": [],
     "videos": [
       {
-        "id": "4wXTwXieI7w",
-        "title": "Egg Incubator: కోడి లేకుండా గుడ్లు పొదగడం ఎలా #Shorts",
-        "url": "https://youtu.be/4wXTwXieI7w",
-        "published": "2026-11-29T11:07:11Z",
+        "id": "wuvulHHY8Fs",
+        "title": "సాయిల్ హెల్త్ కార్డ్: మీ నేలకు ఉచిత పరీక్ష - పూర్తి వివరాలు",
+        "url": "https://youtu.be/wuvulHHY8Fs",
+        "published": "2026-12-01T02:11:34Z",
         "privacy": "public",
-        "views": 12,
+        "views": 3,
         "likes": 1,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "HahKmjEn6jg",
+        "title": "Soil Health Card: మీ నేలకు ఉచిత పరీక్ష వివరాలు #Shorts",
+        "url": "https://youtu.be/HahKmjEn6jg",
+        "published": "2026-12-01T02:09:49Z",
+        "privacy": "public",
+        "views": 14,
+        "likes": 1,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "e0o-rNuQqxc",
+        "title": "భారత్ పాల ఉత్పత్తి రికార్డు: 247.87 మిలియన్ టన్నులు ఎలా సాధ్యమైంది?",
+        "url": "https://youtu.be/e0o-rNuQqxc",
+        "published": "2026-11-30T02:49:21Z",
+        "privacy": "public",
+        "views": 6,
+        "likes": 4,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "2x3_-_7AlI0",
+        "title": "Dairy Farming: భారత్ పాల ఉత్పత్తి 247 మిలియన్ టన్నులు #Shorts",
+        "url": "https://youtu.be/2x3_-_7AlI0",
+        "published": "2026-11-30T02:48:35Z",
+        "privacy": "public",
+        "views": 45,
+        "likes": 4,
         "comments": 0,
         "shares": null,
         "subscribers": null,
@@ -68,8 +107,8 @@
         "url": "https://youtu.be/CDHq9qWs7yA",
         "published": "2026-11-29T04:22:58Z",
         "privacy": "public",
-        "views": 48,
-        "likes": 0,
+        "views": 399,
+        "likes": 5,
         "comments": 0,
         "shares": null,
         "subscribers": null,
@@ -94,7 +133,7 @@
         "url": "https://youtu.be/cEqFTwPSXts",
         "published": "2026-11-01T04:21:01Z",
         "privacy": "public",
-        "views": 56,
+        "views": 57,
         "likes": 0,
         "comments": 0,
         "shares": null,
@@ -646,32 +685,6 @@
         "shares": null,
         "subscribers": null,
         "watchHours": null
-      },
-      {
-        "id": "nBo7nrzRA5Q",
-        "title": "Bot player",
-        "url": "https://youtu.be/nBo7nrzRA5Q",
-        "published": "2022-10-21T09:01:32Z",
-        "privacy": "public",
-        "views": 11,
-        "likes": 1,
-        "comments": 0,
-        "shares": null,
-        "subscribers": null,
-        "watchHours": null
-      },
-      {
-        "id": "d6jz3qoWcqw",
-        "title": "Paparayudu Game",
-        "url": "https://youtu.be/d6jz3qoWcqw",
-        "published": "2022-10-20T18:30:46Z",
-        "privacy": "public",
-        "views": 11,
-        "likes": 1,
-        "comments": 0,
-        "shares": null,
-        "subscribers": null,
-        "watchHours": null
       }
     ]
   },
@@ -683,12 +696,12 @@
     "allTime": {
       "followers": 1,
       "following": 3,
-      "posts": 3
+      "posts": 4
     },
     "totals": {
-      "videos": 1,
-      "views": 123,
-      "likes": 2,
+      "videos": 2,
+      "views": 134,
+      "likes": 4,
       "comments": 0,
       "shares": 0,
       "newFollowers": null,
@@ -698,12 +711,24 @@
     "revenueNote": "Instagram does not share earnings through its API.",
     "videos": [
       {
+        "id": "18510226216097147",
+        "title": "సాయిల్ హెల్త్ కార్డ్ పథకంతో మీ నేలను పరీక్షించి, ఏ ఎరువు ఎంత వేయాలో తెలుసుకోవచ్చు. తక్కువ ",
+        "url": "https://www.instagram.com/reel/DgY4wEvuLZk/",
+        "published": "2026-12-01T02:17:33+0000",
+        "views": 10,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 9
+      },
+      {
         "id": "18174648442481917",
         "title": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎ",
         "url": "https://www.instagram.com/reel/DgT9R9ygXL-/",
         "published": "2026-11-29T04:21:18+0000",
         "views": 122,
-        "likes": 2,
+        "likes": 3,
         "comments": 0,
         "shares": 0,
         "saves": 1,
@@ -725,9 +750,7 @@
   },
   "facebook": {
     "ok": true,
-    "notes": [
-      "reel insights (needs read_insights): An unexpected error has occurred. Please retry your request later."
-    ],
+    "notes": [],
     "name": "FarmTechi",
     "url": "https://www.facebook.com/1407621772442539",
     "allTime": {
@@ -735,9 +758,9 @@
       "likes": 0
     },
     "totals": {
-      "videos": 1,
-      "views": null,
-      "likes": null,
+      "videos": 3,
+      "views": 0,
+      "likes": 1,
       "comments": null,
       "shares": null,
       "newFollowers": 0,
@@ -746,12 +769,32 @@
     },
     "videos": [
       {
+        "id": "1660297352540544",
+        "title": "సాయిల్ హెల్త్ కార్డ్ పథకంతో మీ నేలను పరీక్షించి, ఏ ఎరువు ఎంత వేయాలో తెలుసుకోవచ్చు. తక్కువ ",
+        "url": "https://www.facebook.com/reel/1660297352540544/",
+        "published": "2026-12-01T02:09:25+0000",
+        "views": 0,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
+      {
+        "id": "2375282033297189",
+        "title": "భారత్ ఒక దశాబ్దంలో పాల ఉత్పత్తిని ఎలా రెండింతలు చేసింది? పశువుల ఉత్పత్తి, సహకార సంఘాలు, మహ",
+        "url": "https://www.facebook.com/reel/2375282033297189/",
+        "published": "2026-11-30T02:48:00+0000",
+        "views": 0,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
+      {
         "id": "2619446525239643",
         "title": "కోడి పక్కన కూర్చోకుండానే గుడ్ల నుంచి కోడిపిల్లలు పొందడం ఇప్పుడు సాధ్యమే. ఎగ్ ఇంక్యుబేటర్ ఎ",
         "url": "https://www.facebook.com/reel/2619446525239643/",
         "published": "2026-11-29T03:41:11+0000",
-        "views": null,
-        "likes": null,
+        "views": 0,
+        "likes": 1,
         "comments": null,
         "shares": null
       }
