@@ -1,0 +1,74 @@
+name: Delete a post
+run-name: "delete | ${{ inputs.channel }} | yt ${{ inputs.youtube }} fb ${{ inputs.facebook }} ig ${{ inputs.instagram }}"
+
+# Deletes a posted video from YouTube / Facebook / Instagram (ids comma separated). Each platform reports what happened:
+# Facebook works with the Page token; YouTube needs the "youtube" permission (the bot only has upload); Instagram's API
+# may not allow deleting, then it says so and it has to be deleted in the app.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [kids, farm]
+      youtube:
+        description: "YouTube video ids"
+        type: string
+        default: ""
+      facebook:
+        description: "Facebook video ids"
+        type: string
+        default: ""
+      instagram:
+        description: "Instagram media ids"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete
+        env:
+          P: ${{ inputs.channel == 'kids' && 'KIDS_' || 'FARM_' }}
+          YT_IDS: ${{ inputs.youtube }}
+          FB_IDS: ${{ inputs.facebook }}
+          IG_IDS: ${{ inputs.instagram }}
+          YT_CLIENT_ID: ${{ inputs.channel == 'kids' && secrets.KIDS_YT_CLIENT_ID || secrets.FARM_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ inputs.channel == 'kids' && secrets.KIDS_YT_CLIENT_SECRET || secrets.FARM_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ inputs.channel == 'kids' && secrets.KIDS_YT_REFRESH_TOKEN || secrets.FARM_YT_REFRESH_TOKEN }}
+          META_ACCESS_TOKEN: ${{ inputs.channel == 'kids' && secrets.KIDS_META_ACCESS_TOKEN || secrets.FARM_META_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          def call(url, method="GET", data=None):
+              req = urllib.request.Request(url, method=method, data=data, headers={"User-Agent": "ai-video-bot/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, r.read().decode() or "{}"
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:300]
+          ids = lambda k: [x.strip() for x in os.environ.get(k, "").split(",") if x.strip()]
+          if ids("YT_IDS"):
+              st, body = call("https://oauth2.googleapis.com/token", "POST", urllib.parse.urlencode({
+                  "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+                  "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode())
+              tok = json.loads(body).get("access_token") if st == 200 else None
+              for v in ids("YT_IDS"):
+                  if not tok:
+                      print(f"YouTube {v}: no access token ({st})"); continue
+                  req = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?id={v}", method="DELETE",
+                                               headers={"Authorization": f"Bearer {tok}"})
+                  try:
+                      urllib.request.urlopen(req, timeout=60); print(f"YouTube {v}: DELETED")
+                  except urllib.error.HTTPError as e:
+                      print(f"YouTube {v}: NOT deleted ({e.code}) {e.read().decode()[:200]}")
+          tok = os.environ.get("META_ACCESS_TOKEN", "")
+          for kind, key in (("Facebook", "FB_IDS"), ("Instagram", "IG_IDS")):
+              for v in ids(key):
+                  st, body = call(f"https://graph.facebook.com/v21.0/{v}?access_token={urllib.parse.quote(tok)}", "DELETE")
+                  print(f"{kind} {v}: {'DELETED' if st == 200 and 'true' in body else f'NOT deleted ({st}) {body[:200]}'}")
+          EOF
