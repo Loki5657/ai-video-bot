@@ -1,0 +1,726 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-12-02",
+  "topic": "ABC alphabet song A to Z: the chorus sings all 26 letters in order; the verses give letters with a word each (A apple, B ball, C cat)",
+  "language": "English",
+  "title": "ABC Song for Kids | Learn the Alphabet A to Z Sing Along",
+  "description": "Sing from A all the way to Z with Benny the bear cub and Pip the parrot! Little ones learn every letter of the alphabet with one easy picture word each, plus a catchy chorus that says all 26 letters in order. Perfect for early readers who love to clap and sing along.\nLearning words: A apple, B ball, C cat, D drum, E elephant, F fish, G goat, H hat, I igloo, J jeep, K kite, L lion, M moon, N nest, O owl, P pig, Q quilt, R robot, S sun, T train, U umbrella, V violin, W whale, X x-ray, Y yo-yo, Z zebra.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "abc song",
+    "alphabet song",
+    "abc song for kids",
+    "learn the alphabet",
+    "abc for toddlers",
+    "phonics song",
+    "a to z song",
+    "letters song",
+    "nursery rhymes",
+    "sing along",
+    "preschool learning",
+    "kids alphabet"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#F0529C",
+    "size": "large"
+  },
+  "artStyle": "2D hand-drawn kids TV cartoon, thick outlines, cheerful saturated colours, expressive faces",
+  "characters": [
+    {
+      "name": "Benny the Bear Cub",
+      "name_en": "Benny",
+      "look": "Small round brown bear cub with a honey-gold tummy patch, big friendly black eyes, tiny round ears, rosy cheeks, wearing a grass-green hoodie, always smiling."
+    },
+    {
+      "name": "Pip the Parrot",
+      "name_en": "Pip",
+      "look": "Small cheerful green parrot with a bright yellow belly, orange curved beak, sky-blue wing tips, big round happy eyes."
+    }
+  ],
+  "thumbnail": {
+    "picture": "Benny the bear cub and Pip the parrot in a big joyful close-up, cheeks together, mouths wide open singing, on a sunny grassy hill with colourful bunting flags and floating music notes.",
+    "text": "ABC Song!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "A is for apple, round and red",
+          "B is for ball beside my bed",
+          "C is for cat and D for drum",
+          "E is for elephant, here they come!"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "H I J K L M N O P",
+          "Q R S T U V",
+          "W X Y Z, come sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "F is for fish that swims so free",
+          "G is for goat beneath a tree",
+          "H is for hat and I for igloo",
+          "J is for jeep, honk honk, hello too!"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "H I J K L M N O P",
+          "Q R S T U V",
+          "W X Y Z, come sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "K is for kite up in the sky",
+          "L is for lion roaring high",
+          "M is for moon that shines so bright",
+          "N is for nest and O owl's flight"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "H I J K L M N O P",
+          "Q R S T U V",
+          "W X Y Z, come sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 4",
+        "kind": "verse",
+        "lines": [
+          "P is for pig in muddy ground",
+          "Q is for quilt, warm and round",
+          "R is for robot and S for sun",
+          "T is for train, come have some fun!"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "H I J K L M N O P",
+          "Q R S T U V",
+          "W X Y Z, come sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 5",
+        "kind": "verse",
+        "lines": [
+          "U is for umbrella in the rain",
+          "V is for violin, play again",
+          "W is for whale and X for x-ray",
+          "Y is for yo-yo, Z zebra, hooray!"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "H I J K L M N O P",
+          "Q R S T U V",
+          "W X Y Z, come sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "We sang from A to Z today",
+          "Come back soon and sing away!"
+        ],
+        "duration_ms": 10400
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "ABC Song for Kids",
+        "picture": "Benny the bear cub and Pip the parrot standing on a bright green hilltop under a blue sky, waving hello with happy smiles, colourful flag bunting strung between two trees behind them.",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "A is for apple, round and red",
+        "picture": "Benny the bear cub in a sunny orchard holding up one shiny red apple, smiling at the viewer.",
+        "motion": "Benny lifts the apple and tilts his head.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "B is for ball beside my bed",
+        "picture": "Cosy bedroom with a big striped bouncy ball on the rug, Pip the parrot perched on the bedframe pointing at it.",
+        "motion": "Pip flaps a wing and the ball gently rocks.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "C is for cat and D for drum",
+        "picture": "A fluffy orange cat sitting next to a shiny red toy drum in a bright playroom, Benny tapping the drum.",
+        "motion": "Benny taps the drum and the cat's tail swishes.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "E is for elephant, here they come!",
+        "picture": "A friendly grey elephant walking across a sunny savanna path, Pip flying happily beside its trunk.",
+        "motion": "The elephant strolls and swings its trunk, Pip flutters alongside.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, come sing with me!",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "F is for fish that swims so free",
+        "picture": "A bright blue fish swimming in clear turquoise water, Pip the parrot peeking from a rock above, both smiling.",
+        "motion": "The fish wiggles its tail and bubbles float up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "G is for goat beneath a tree",
+        "picture": "A little white goat standing under a leafy green tree on a grassy farm, Benny patting its head.",
+        "motion": "The goat nods and Benny pats gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H is for hat and I for igloo",
+        "picture": "Benny wearing a cheerful red hat standing beside a small round snow igloo in a sparkly snowy scene.",
+        "motion": "Benny touches his hat and snowflakes drift down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "J is for jeep, honk honk, hello too!",
+        "picture": "Pip the parrot driving a little yellow jeep along a sunny dirt road, waving a wing.",
+        "motion": "The jeep bounces forward and Pip waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, come sing with me!",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "K is for kite up in the sky",
+        "picture": "Benny holding the string of a bright rainbow kite flying high in a clear blue sky at the park.",
+        "motion": "The kite sways and Benny looks up smiling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "L is for lion roaring high",
+        "picture": "A friendly golden lion cub sitting on a sunny rock with a big happy open mouth, Pip perched nearby.",
+        "motion": "The lion cub lifts its head and Pip flaps.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "M is for moon that shines so bright",
+        "picture": "A big smiling crescent moon in a deep blue starry sky, Pip the parrot flying across it.",
+        "motion": "The moon twinkles and Pip glides past.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "N is for nest and O owl's flight",
+        "picture": "A cosy round nest in a tree branch with a cute brown owl spreading its wings to fly, Benny watching below.",
+        "motion": "The owl flaps its wings and Benny waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, come sing with me!",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "P is for pig in muddy ground",
+        "picture": "A happy pink pig splashing in a muddy puddle on a sunny farm, Benny giggling beside the fence.",
+        "motion": "The pig wiggles and mud splashes gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Q is for quilt, warm and round",
+        "picture": "A cosy patchwork quilt folded on a little bed, Pip the parrot snuggling on top of it.",
+        "motion": "Pip nestles into the soft quilt.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "R is for robot and S for sun",
+        "picture": "A cute blue toy robot waving beside a big smiling yellow sun in a bright backyard, Benny next to it.",
+        "motion": "The robot waves its arm and the sun's rays sparkle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "T is for train, come have some fun!",
+        "picture": "A cheerful red train chugging along a track through green hills, Pip riding in the front carriage.",
+        "motion": "The train rolls forward and puffs happy clouds.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, come sing with me!",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "U is for umbrella in the rain",
+        "picture": "Benny holding a big polka-dot umbrella under soft falling rain on a cheerful street, smiling.",
+        "motion": "Raindrops fall and Benny tilts the umbrella.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "V is for violin, play again",
+        "picture": "Pip the parrot holding a tiny wooden violin and bow, eyes closed happily, music notes floating.",
+        "motion": "Pip sways and draws the bow.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "W is for whale and X for x-ray",
+        "picture": "A big friendly blue whale in the sparkling sea beside a glowing x-ray picture of a happy little fish, Benny pointing.",
+        "motion": "The whale spouts water and Benny points.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Y is for yo-yo, Z zebra, hooray!",
+        "picture": "Pip spinning a bright red yo-yo while a smiling black-and-white zebra trots past on sunny grass.",
+        "motion": "The yo-yo spins up and down and the zebra prances.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, come sing with me!",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "We sang from A to Z today",
+        "picture": "Benny and Pip waving goodbye on the sunny hilltop, arms and wings raised high, bunting flags fluttering.",
+        "motion": "Benny and Pip wave both arms and wings.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come back soon and sing away!",
+        "picture": "Benny and Pip blowing happy kisses to the viewer under a bright sky with floating music notes.",
+        "motion": "They blow kisses and the notes float up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Sing the whole alphabet with us!",
+    "title": "Sing the whole alphabet with us!",
+    "scenes": [
+      {
+        "text": "A B C D E F G",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, come sing with me!",
+        "picture": "Benny and Pip hopping together on a sunny grassy hilltop with colourful bunting flags and floating music notes all around.",
+        "motion": "Benny and Pip hop in time and the music notes drift upward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "A fun A to Z alphabet song for little learners with Benny and Pip. Sing every letter and learn a picture word for each one!",
+    "hashtags": [
+      "abcsong",
+      "alphabet",
+      "kidssongs",
+      "nurseryrhymes",
+      "preschool",
+      "learnwithsong",
+      "toddlerlearning",
+      "singalong"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 3
+}
