@@ -463,14 +463,15 @@ async function main(): Promise<number> {
     const times = scenes.map((sc) => sc.line === undefined || sc.line < 0 ? 0
       : lines.find((l) => l.section === sc.section && l.line === sc.line)?.start ?? 0);
     for (let i = 1; i < times.length; i++) times[i] = Math.max(times[i], times[i - 1] + 0.5);
-    // The Short: from where the first chorus is sung to where the part after it starts (two parts if under 25 s).
+    // The Short: exactly the first chorus, from where it is sung to where the part after it starts. Only the chorus's
+    // pictures are animated for the Short, so it never runs on into the next verse (that added still pictures to the
+    // Dec 2 ABC Short; owner's rule: no still pictures in kids videos). A 20-25 s Short is fine: Shorts loop.
     const end = await duration(file);
     const firstLine = (si: number) => lines.find((l) => l.section === si)?.start;
     const nextStart = (si: number) => { for (let j = si + 1; j < script.song!.sections.length; j++) { const t = firstLine(j); if (t !== undefined) return t; } return end; };
     const c = Math.max(0, script.song.shortSection);
     const ws = Math.max(0, (firstLine(c) ?? 0) - 0.4);
-    let we = nextStart(c);
-    if (we - ws < 25) we = nextStart(script.song.sections.findIndex((_, j) => j > c && firstLine(j) !== undefined));
+    const we = nextStart(c);
     // A rhyme is a Short from start to end.
     song = { file, times, short: script.song.shortSection < 0 ? [0, end] : [ws, Math.min(we, ws + 58, end)] };
   }
