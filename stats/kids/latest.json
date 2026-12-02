@@ -1,10 +1,10 @@
 {
   "channel": "kids",
   "name": "Little Minds Telugu English",
-  "updatedAt": "2026-12-01T07:46:04.936Z",
+  "updatedAt": "2026-12-02T14:28:37.976Z",
   "period": {
-    "from": "2026-11-03",
-    "to": "2026-12-01",
+    "from": "2026-11-04",
+    "to": "2026-12-02",
     "days": 28
   },
   "youtube": {
@@ -20,13 +20,13 @@
     "url": "https://www.youtube.com/channel/UCQ9kVbboTsHeP0vfBKnBe3g",
     "allTime": {
       "subscribers": 4710,
-      "views": 4213878,
-      "videos": 13
+      "views": 4214573,
+      "videos": 18
     },
     "totals": {
-      "videos": 8,
-      "views": 126,
-      "likes": 29,
+      "videos": 12,
+      "views": 207,
+      "likes": 38,
       "comments": 0,
       "shares": null,
       "watchMinutes": null,
@@ -37,13 +37,65 @@
     "daily": [],
     "videos": [
       {
+        "id": "C75p0WNhfVc",
+        "title": "Telugu Rhymes for Kids | Fish Song (చేప పాట)",
+        "url": "https://youtu.be/C75p0WNhfVc",
+        "published": "2026-12-02T13:11:50Z",
+        "privacy": "public",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "H3bp0mIrzc0",
+        "title": "చిన్ని చేప - Fish ఈదింది! #Shorts",
+        "url": "https://youtu.be/H3bp0mIrzc0",
+        "published": "2026-12-02T13:11:20Z",
+        "privacy": "public",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "ZWBRJ1x63a0",
+        "title": "ABC Song for Kids | Learn the Alphabet A to Z Sing Along",
+        "url": "https://youtu.be/ZWBRJ1x63a0",
+        "published": "2026-12-02T02:15:53Z",
+        "privacy": "public",
+        "views": 8,
+        "likes": 6,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "mqL9AyzgOzs",
+        "title": "Sing the whole alphabet with us! #Shorts",
+        "url": "https://youtu.be/mqL9AyzgOzs",
+        "published": "2026-12-02T02:15:04Z",
+        "privacy": "public",
+        "views": 9,
+        "likes": 2,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
         "id": "9dWmEzg0qkU",
         "title": "Numbers 11 to 20 Song | Count in Space Sing Along",
         "url": "https://youtu.be/9dWmEzg0qkU",
         "published": "2026-12-01T03:20:24Z",
         "privacy": "public",
-        "views": 52,
-        "likes": 8,
+        "views": 85,
+        "likes": 9,
         "comments": 0,
         "shares": null,
         "subscribers": null,
@@ -55,7 +107,7 @@
         "url": "https://youtu.be/tzDIua4LofI",
         "published": "2026-12-01T03:20:21Z",
         "privacy": "public",
-        "views": 11,
+        "views": 20,
         "likes": 2,
         "comments": 0,
         "shares": null,
@@ -68,7 +120,7 @@
         "url": "https://youtu.be/NSAFAV7Tmp8",
         "published": "2026-11-30T13:41:30Z",
         "privacy": "public",
-        "views": 6,
+        "views": 7,
         "likes": 4,
         "comments": 0,
         "shares": null,
@@ -81,7 +133,7 @@
         "url": "https://youtu.be/_DeHww0BhfQ",
         "published": "2026-11-30T13:41:07Z",
         "privacy": "public",
-        "views": 18,
+        "views": 23,
         "likes": 3,
         "comments": 0,
         "shares": null,
@@ -107,7 +159,7 @@
         "url": "https://youtu.be/VqOyQz8G87Q",
         "published": "2026-11-30T03:04:47Z",
         "privacy": "public",
-        "views": 8,
+        "views": 11,
         "likes": 2,
         "comments": 0,
         "shares": null,
@@ -133,7 +185,7 @@
         "url": "https://youtu.be/42S8uFnHR3o",
         "published": "2026-11-29T07:16:38Z",
         "privacy": "public",
-        "views": 9,
+        "views": 20,
         "likes": 2,
         "comments": 0,
         "shares": null,
@@ -146,7 +198,7 @@
         "url": "https://youtu.be/ZDV1G1cb7GI",
         "published": "2025-09-17T16:00:26Z",
         "privacy": "public",
-        "views": 568,
+        "views": 609,
         "likes": 10,
         "comments": 0,
         "shares": null,
@@ -211,8 +263,8 @@
         "url": "https://youtu.be/9pf9PMTeX0M",
         "published": "2025-09-14T18:30:13Z",
         "privacy": "public",
-        "views": 4212430,
-        "likes": 22119,
+        "views": 4213223,
+        "likes": 22122,
         "comments": 0,
         "shares": null,
         "subscribers": null,
@@ -230,14 +282,14 @@
     "allTime": {
       "followers": 8,
       "following": 8,
-      "posts": 22
+      "posts": 24
     },
     "totals": {
-      "videos": 4,
-      "views": 486,
-      "likes": 16,
+      "videos": 6,
+      "views": 990,
+      "likes": 26,
       "comments": 0,
-      "shares": 3,
+      "shares": 4,
       "newFollowers": null,
       "unfollows": null,
       "revenue": null
@@ -245,64 +297,88 @@
     "revenueNote": "Instagram does not share earnings through its API.",
     "videos": [
       {
+        "id": "17886479946627466",
+        "title": "A sweet Telugu-English sing-along chorus about a little fish swimming in the pond. Your to",
+        "url": "https://www.instagram.com/reel/DgcocnthBNC/",
+        "published": "2026-12-02T13:12:02+0000",
+        "views": 88,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 52
+      },
+      {
+        "id": "18083418419401630",
+        "title": "A fun A to Z alphabet song for little learners with Benny and Pip. Sing every letter and l",
+        "url": "https://www.instagram.com/reel/Dgbdl_xgWx6/",
+        "published": "2026-12-02T02:17:56+0000",
+        "views": 159,
+        "likes": 6,
+        "comments": 0,
+        "shares": 1,
+        "saves": 0,
+        "reach": 120
+      },
+      {
         "id": "17910081792670078",
         "title": "Nova and Bolt count from eleven to twenty with bright space things. A fun sing-along to he",
         "url": "https://www.instagram.com/reel/DgY_-KnTtTi/",
         "published": "2026-12-01T03:20:39+0000",
-        "views": 208,
-        "likes": 5,
+        "views": 360,
+        "likes": 6,
         "comments": 0,
         "shares": 2,
         "saves": 0,
-        "reach": 149
+        "reach": 251
       },
       {
         "id": "17916181104589771",
         "title": "Sing along with Milo and Coco and learn six colors! 🌈 Red, blue, yellow, green, orange an",
         "url": "https://www.instagram.com/reel/DgXjxnaTmKL/",
         "published": "2026-11-30T13:55:02+0000",
-        "views": 181,
-        "likes": 4,
+        "views": 214,
+        "likes": 5,
         "comments": 0,
         "shares": 1,
         "saves": 0,
-        "reach": 122
+        "reach": 141
       },
       {
         "id": "18661382749000718",
         "title": "మను, రవి, మిఠాయితో కలిసి కప్‌కేక్‌లు చేస్తూ లెక్కలు నేర్చుకోండి. పిల్లలకు కలపడం, తీసివేయడం",
         "url": "https://www.instagram.com/reel/DgWaiN9TK92/",
         "published": "2026-11-30T03:15:01+0000",
-        "views": 30,
-        "likes": 3,
+        "views": 40,
+        "likes": 4,
         "comments": 0,
         "shares": 0,
         "saves": 0,
-        "reach": 19
+        "reach": 24
       },
       {
         "id": "18102891671414462",
         "title": "చిన్నారులతో కలిసి ఒకటి నుంచి పది వరకు తెలుగులో, ఇంగ్లీష్‌లో లెక్కపెట్టడం నేర్పే సరదా కథ. ప",
         "url": "https://www.instagram.com/reel/DgUGnh1NOcP/",
         "published": "2026-11-29T05:42:37+0000",
-        "views": 52,
+        "views": 60,
         "likes": 4,
         "comments": 0,
         "shares": 0,
         "saves": 0,
-        "reach": 41
+        "reach": 44
       },
       {
         "id": "18531615070060867",
         "title": "Get ready for an enchanting adventure from A to Z! ✨ Join Leo the Little Fox and his glowi",
         "url": "https://www.instagram.com/reel/DOoat2zjboB/",
         "published": "2025-09-15T17:37:24+0000",
-        "views": 139,
+        "views": 142,
         "likes": 3,
         "comments": 0,
         "shares": 0,
         "saves": 0,
-        "reach": 128
+        "reach": 130
       },
       {
         "id": "18022994498546992",
@@ -406,7 +482,7 @@
         "url": "https://www.instagram.com/reel/DOlLBXJDdcK/",
         "published": "2025-09-14T11:22:32+0000",
         "views": null,
-        "likes": 2,
+        "likes": 3,
         "comments": 0,
         "shares": null,
         "saves": null,
@@ -466,7 +542,7 @@
         "url": "https://www.instagram.com/reel/DOlBNc1DdUf/",
         "published": "2025-09-14T09:56:56+0000",
         "views": null,
-        "likes": 2,
+        "likes": 3,
         "comments": 0,
         "shares": null,
         "saves": null,
@@ -508,7 +584,7 @@
       "likes": 0
     },
     "totals": {
-      "videos": 4,
+      "videos": 6,
       "views": 0,
       "likes": null,
       "comments": null,
@@ -518,6 +594,26 @@
       "revenue": 0
     },
     "videos": [
+      {
+        "id": "1875403590126727",
+        "title": "A sweet Telugu-English sing-along chorus about a little fish swimming in the pond. Your to",
+        "url": "https://www.facebook.com/reel/1875403590126727/",
+        "published": "2026-12-02T13:11:02+0000",
+        "views": 0,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
+      {
+        "id": "41544298275160899",
+        "title": "A fun A to Z alphabet song for little learners with Benny and Pip. Sing every letter and l",
+        "url": "https://www.facebook.com/reel/41544298275160899/",
+        "published": "2026-12-02T02:14:32+0000",
+        "views": 0,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
       {
         "id": "1714078676842029",
         "title": "Nova and Bolt count from eleven to twenty with bright space things. A fun sing-along to he",
