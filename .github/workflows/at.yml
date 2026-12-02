@@ -1,0 +1,49 @@
+name: Start at a set time
+run-name: "at ${{ inputs.at }} | ${{ inputs.workflow }} ${{ inputs.fields }}"
+
+# A timer that does not depend on GitHub's schedules (which often do not fire) or on the Mac being awake: this run
+# waits on GitHub until `at` (e.g. 2026-12-02T18:20:00+05:30), then starts `workflow` with `fields`
+# ("channel=kids format=rhyme auto=true"). A job may run at most 6 hours, so a longer wait hands over to a fresh run.
+# Double starts are safe: script.yml's guard stops a second daily run, and posts are never made twice.
+on:
+  workflow_dispatch:
+    inputs:
+      at:
+        description: "When (ISO time with +05:30)"
+        type: string
+      workflow:
+        description: "Workflow file to start, e.g. script.yml"
+        type: string
+      fields:
+        description: "Its inputs, space separated: key=value key=value"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Wait, then start
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AT: ${{ inputs.at }}
+          WF: ${{ inputs.workflow }}
+          FIELDS: ${{ inputs.fields }}
+        run: |
+          target=$(date -d "$AT" +%s)
+          left=$(( target - $(date +%s) ))
+          echo "Waiting $(( left / 60 )) minutes for $AT"
+          if [ "$left" -gt 18000 ]; then
+            sleep 18000
+            gh workflow run at.yml -R "$GITHUB_REPOSITORY" -f at="$AT" -f workflow="$WF" -f fields="$FIELDS"
+            echo "Handed over to a fresh run"; exit 0
+          fi
+          [ "$left" -gt 0 ] && sleep "$left"
+          args=(); for kv in $FIELDS; do args+=(-f "$kv"); done
+          gh workflow run "$WF" -R "$GITHUB_REPOSITORY" "${args[@]}"
+          echo "Started $WF $FIELDS at $(TZ=Asia/Kolkata date)"
