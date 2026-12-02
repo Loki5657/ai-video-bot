@@ -1,0 +1,32 @@
+name: Start missed videos
+
+# GitHub's once-a-day timers often do not fire (Dec 2 2026: the 05:50 FarmTechi run never started, and the Mac
+# backup check was asleep). Frequent timers like this one do run, so every 15 minutes this does what the Mac backup
+# check does: start any of today's daily runs, due queue posts and compilations that have not started yet
+# (scripts/backup-timer.mjs). If both start the same slot, the guard in script.yml stops the later run.
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # "Run workflow" for the missed runs
+
+concurrency:
+  group: starter
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Start what is due and not started
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node scripts/backup-timer.mjs
