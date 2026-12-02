@@ -1,10 +1,10 @@
 {
   "channel": "farm",
   "name": "FarmTechi",
-  "updatedAt": "2026-12-01T07:46:45.290Z",
+  "updatedAt": "2026-12-02T14:29:20.648Z",
   "period": {
-    "from": "2026-11-03",
-    "to": "2026-12-01",
+    "from": "2026-11-04",
+    "to": "2026-12-02",
     "days": 28
   },
   "youtube": {
@@ -20,13 +20,13 @@
     "url": "https://www.youtube.com/channel/UCze2aH5yfXiu3rraowyMDpg",
     "allTime": {
       "subscribers": 41,
-      "views": 3335,
-      "videos": 51
+      "views": 3546,
+      "videos": 54
     },
     "totals": {
-      "videos": 7,
-      "views": 611,
-      "likes": 16,
+      "videos": 10,
+      "views": 998,
+      "likes": 22,
       "comments": 0,
       "shares": null,
       "watchMinutes": null,
@@ -37,12 +37,51 @@
     "daily": [],
     "videos": [
       {
+        "id": "3aNFAeuo8CM",
+        "title": "El Nino Warm Winter: Rabi Crops at Risk | చలి లేని చలికాలం? #Shorts",
+        "url": "https://youtu.be/3aNFAeuo8CM",
+        "published": "2026-12-02T06:32:14Z",
+        "privacy": "public",
+        "views": 185,
+        "likes": 3,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "o4v0uty4N7Y",
+        "title": "NDRF Drought Relief | తెలంగాణ రూ.20,046 కోట్లు | కరువు సాయం పూర్తి వివరాలు",
+        "url": "https://youtu.be/o4v0uty4N7Y",
+        "published": "2026-12-02T02:12:39Z",
+        "privacy": "public",
+        "views": 2,
+        "likes": 1,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
+        "id": "V_QKzMSTz1s",
+        "title": "NDRF Drought Relief: తెలంగాణ రూ.20,046 కోట్లు సాయం #Shorts",
+        "url": "https://youtu.be/V_QKzMSTz1s",
+        "published": "2026-12-02T02:10:00Z",
+        "privacy": "public",
+        "views": 43,
+        "likes": 1,
+        "comments": 0,
+        "shares": null,
+        "subscribers": null,
+        "watchHours": null
+      },
+      {
         "id": "wuvulHHY8Fs",
         "title": "సాయిల్ హెల్త్ కార్డ్: మీ నేలకు ఉచిత పరీక్ష - పూర్తి వివరాలు",
         "url": "https://youtu.be/wuvulHHY8Fs",
         "published": "2026-12-01T02:11:34Z",
         "privacy": "public",
-        "views": 3,
+        "views": 4,
         "likes": 1,
         "comments": 0,
         "shares": null,
@@ -55,8 +94,8 @@
         "url": "https://youtu.be/HahKmjEn6jg",
         "published": "2026-12-01T02:09:49Z",
         "privacy": "public",
-        "views": 14,
-        "likes": 1,
+        "views": 89,
+        "likes": 2,
         "comments": 0,
         "shares": null,
         "subscribers": null,
@@ -81,7 +120,7 @@
         "url": "https://youtu.be/2x3_-_7AlI0",
         "published": "2026-11-30T02:48:35Z",
         "privacy": "public",
-        "views": 45,
+        "views": 123,
         "likes": 4,
         "comments": 0,
         "shares": null,
@@ -107,7 +146,7 @@
         "url": "https://youtu.be/CDHq9qWs7yA",
         "published": "2026-11-29T04:22:58Z",
         "privacy": "public",
-        "views": 399,
+        "views": 402,
         "likes": 5,
         "comments": 0,
         "shares": null,
@@ -646,45 +685,6 @@
         "shares": null,
         "subscribers": null,
         "watchHours": null
-      },
-      {
-        "id": "iA9JZSBOtd8",
-        "title": "Pubg game 8 kills 4 vs 4",
-        "url": "https://youtu.be/iA9JZSBOtd8",
-        "published": "2023-01-20T14:28:29Z",
-        "privacy": "public",
-        "views": 45,
-        "likes": 1,
-        "comments": 0,
-        "shares": null,
-        "subscribers": null,
-        "watchHours": null
-      },
-      {
-        "id": "L1fUdOueARc",
-        "title": "Hilights",
-        "url": "https://youtu.be/L1fUdOueARc",
-        "published": "2022-11-25T05:57:01Z",
-        "privacy": "public",
-        "views": 6,
-        "likes": 1,
-        "comments": 0,
-        "shares": null,
-        "subscribers": null,
-        "watchHours": null
-      },
-      {
-        "id": "hV17ID5Z0U8",
-        "title": "Pubg hang",
-        "url": "https://youtu.be/hV17ID5Z0U8",
-        "published": "2022-11-03T05:37:00Z",
-        "privacy": "public",
-        "views": 46,
-        "likes": 2,
-        "comments": 0,
-        "shares": null,
-        "subscribers": null,
-        "watchHours": null
       }
     ]
   },
@@ -696,12 +696,12 @@
     "allTime": {
       "followers": 1,
       "following": 3,
-      "posts": 4
+      "posts": 6
     },
     "totals": {
-      "videos": 2,
-      "views": 134,
-      "likes": 4,
+      "videos": 4,
+      "views": 985,
+      "likes": 13,
       "comments": 0,
       "shares": 0,
       "newFollowers": null,
@@ -711,16 +711,40 @@
     "revenueNote": "Instagram does not share earnings through its API.",
     "videos": [
       {
-        "id": "18510226216097147",
-        "title": "సాయిల్ హెల్త్ కార్డ్ పథకంతో మీ నేలను పరీక్షించి, ఏ ఎరువు ఎంత వేయాలో తెలుసుకోవచ్చు. తక్కువ ",
-        "url": "https://www.instagram.com/reel/DgY4wEvuLZk/",
-        "published": "2026-12-01T02:17:33+0000",
-        "views": 10,
+        "id": "17909688204606633",
+        "title": "చలికాలంలో చలే లేదు... పంటకు ప్రమాదమా? 🌡️",
+        "url": "https://www.instagram.com/reel/DgcFI3EtS4t/",
+        "published": "2026-12-02T08:03:39+0000",
+        "views": 141,
         "likes": 1,
         "comments": 0,
         "shares": 0,
         "saves": 0,
-        "reach": 9
+        "reach": 129
+      },
+      {
+        "id": "18095474888234048",
+        "title": "తెలంగాణ కరువు సాయం కోసం రూ.20,046 కోట్లు కేంద్రానికి అడిగారు. ఎల్ నినో వల్ల 365 మండలాల్లో ",
+        "url": "https://www.instagram.com/reel/DgbdCxUv7Wd/",
+        "published": "2026-12-02T02:13:08+0000",
+        "views": 684,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 591
+      },
+      {
+        "id": "18510226216097147",
+        "title": "సాయిల్ హెల్త్ కార్డ్ పథకంతో మీ నేలను పరీక్షించి, ఏ ఎరువు ఎంత వేయాలో తెలుసుకోవచ్చు. తక్కువ ",
+        "url": "https://www.instagram.com/reel/DgY4wEvuLZk/",
+        "published": "2026-12-01T02:17:33+0000",
+        "views": 37,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 27
       },
       {
         "id": "18174648442481917",
@@ -758,7 +782,7 @@
       "likes": 0
     },
     "totals": {
-      "videos": 3,
+      "videos": 5,
       "views": 0,
       "likes": 1,
       "comments": null,
@@ -768,6 +792,26 @@
       "revenue": 0
     },
     "videos": [
+      {
+        "id": "1162911426288699",
+        "title": "చలికాలంలో చలే లేదు... పంటకు ప్రమాదమా? 🌡️",
+        "url": "https://www.facebook.com/reel/1162911426288699/",
+        "published": "2026-12-02T06:31:45+0000",
+        "views": 0,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
+      {
+        "id": "2116737208964255",
+        "title": "తెలంగాణ కరువు సాయం కోసం రూ.20,046 కోట్లు కేంద్రానికి అడిగారు. ఎల్ నినో వల్ల 365 మండలాల్లో ",
+        "url": "https://www.facebook.com/reel/2116737208964255/",
+        "published": "2026-12-02T02:09:34+0000",
+        "views": 0,
+        "likes": null,
+        "comments": null,
+        "shares": null
+      },
       {
         "id": "1660297352540544",
         "title": "సాయిల్ హెల్త్ కార్డ్ పథకంతో మీ నేలను పరీక్షించి, ఏ ఎరువు ఎంత వేయాలో తెలుసుకోవచ్చు. తక్కువ ",
