@@ -100,7 +100,7 @@ export interface PublishManifest {
   long?: string; // missing when only Shorts were made (--shorts-only)
   outroSeconds?: number; // length of the ending clip at the end of the long video (compilations cut it out)
   thumbnail?: string;
-  shorts: Record<string, { file: string; hook: string; title?: string; caption: string }>;
+  shorts: Record<string, { file: string; hook: string; title?: string; caption: string; postAt?: string }>; // postAt: ISO, post not before
   products?: string[]; // Amazon search terms for affiliate links (see src/publish/affiliate.ts)
   format?: string; // kids: "song", "rhyme" or "story" (decides which get a YouTube Short: publish.youtube.shortsFor)
 }

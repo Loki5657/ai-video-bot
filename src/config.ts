@@ -32,6 +32,11 @@ const SettingsSchema = z.object({
     // Rhymes: short sung nursery rhymes (a vertical Short only), in the channel's own language.
     rhymeLanguage: z.string().default("Telugu"),
     rhymeSeconds: z.number().min(20).max(300).default(55),
+    // true: the rhyme is a Short only (Chorus, Verse, Chorus, ~40 s, every picture animated), no long video.
+    // Kids plan from 2026-12-03 (owner: "1 long + 3 Shorts a day, views first").
+    rhymeShortOnly: z.boolean().default(false),
+    // Songs: a second Short from the same song (its 2nd verse + chorus), posted later that day at this India time.
+    secondShortAt: z.string().regex(/^\d{2}:\d{2}$/).nullish(),
     rhymeTopics: z.array(z.string()).default([]),
     rhymeSound: z.string().default("cheerful Indian children's nursery rhyme, sweet clear female vocal, light tabla, flute and bells, bouncy simple melody, 100 BPM, sing-along"),
     topics: z.array(z.string()).default([]),           // rotated one per day
