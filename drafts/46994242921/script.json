@@ -1,0 +1,726 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-12-02",
+  "topic": "ABC alphabet song A to Z: the chorus sings all 26 letters in order; the verses give letters with a word each (A apple, B ball, C cat)",
+  "language": "English",
+  "title": "ABC Song for Kids | A to Z Alphabet Sing Along",
+  "description": "Hop along with Remi the Red Panda and Biba the Bunny as they sing their way through the whole alphabet. Each letter gets its own bright, friendly picture and a simple word, said, repeated and sung so little ones can follow A to Z with a catchy chorus. A gentle, cheerful way to learn letters and new words together.\nLearning words: ant, bus, car, duck, egg, frog, guitar, hat, iguana, jellyfish, kangaroo, leaf, mouse, nest, octopus, penguin, quilt, rainbow, sun, tent, unicorn, violin, wagon, xylophone, yarn, zoo.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "abc song",
+    "alphabet song for kids",
+    "learn the alphabet",
+    "a to z song",
+    "abc for toddlers",
+    "phonics song",
+    "letters song",
+    "nursery rhymes",
+    "preschool learning",
+    "sing along",
+    "kids learning song",
+    "abc sing along"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#2E2A6B",
+    "box_color": "#FFE44D",
+    "size": "large"
+  },
+  "artStyle": "2D hand-drawn kids TV cartoon, thick outlines, cheerful saturated colours, expressive faces",
+  "characters": [
+    {
+      "name": "Remi the Red Panda",
+      "name_en": "Remi the Red Panda",
+      "look": "small rust-orange red panda cub with a cream face, dark reddish eye patches, fluffy cream-and-brown ringed tail, big friendly brown eyes and rosy cheeks, wearing a little leafy green scarf"
+    },
+    {
+      "name": "Biba the Bunny",
+      "name_en": "Biba the Bunny",
+      "look": "fluffy white bunny with long floppy ears, soft pink inner ears, round sky-blue eyes, tiny pink nose, wearing a bright yellow polka-dot bow between her ears"
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Remi the Red Panda and Biba the Bunny singing side by side with open happy mouths, floating music notes and a rainbow behind them in a sunny meadow",
+    "text": "ABC Song!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "A is for ant upon the ground,",
+          "B is for bus going round and round,",
+          "C is for car driving down the street,",
+          "D is for duck, E is for egg so sweet,"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G,",
+          "H I J K L M N O P,",
+          "Q R S T U V so free,",
+          "W X Y Z, now sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "F is for frog that hops so high,",
+          "G is for guitar, let's play and try,",
+          "H is for hat, I is for iguana too,",
+          "J is for jellyfish in the ocean blue,"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G,",
+          "H I J K L M N O P,",
+          "Q R S T U V so free,",
+          "W X Y Z, now sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "K is for kangaroo, hop hop hop,",
+          "L is for leaf on a tree top,",
+          "M is for mouse, N is for nest,",
+          "O is for octopus, the sea loves best,"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G,",
+          "H I J K L M N O P,",
+          "Q R S T U V so free,",
+          "W X Y Z, now sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 4",
+        "kind": "verse",
+        "lines": [
+          "P is for penguin, waddle with me,",
+          "Q is for quilt, cosy as can be,",
+          "R is for rainbow up in the sky,",
+          "S is for sun, T is for tent nearby,"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G,",
+          "H I J K L M N O P,",
+          "Q R S T U V so free,",
+          "W X Y Z, now sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 5",
+        "kind": "verse",
+        "lines": [
+          "U is for unicorn, V for violin,",
+          "W is for wagon, let the fun begin,",
+          "X is for xylophone, Y is for yarn,",
+          "Z is for zoo, down by the barn,"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G,",
+          "H I J K L M N O P,",
+          "Q R S T U V so free,",
+          "W X Y Z, now sing with me!"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "We sang from A all the way to Z,",
+          "Sing again, come play with me!"
+        ],
+        "duration_ms": 10400
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "ABC Song for Kids",
+        "picture": "Remi the Red Panda and Biba the Bunny standing in a sunny green meadow with colourful balloons and fluffy clouds, both waving hello with big smiles at the viewer",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "A is for ant upon the ground,",
+        "picture": "Sunny garden path, Remi the Red Panda crouching with a happy grin to watch one big friendly ant crawling on the brown ground",
+        "motion": "The ant crawls forward and Remi points at it.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "B is for bus going round and round,",
+        "picture": "Cheerful town street, Biba the Bunny sitting safely inside a bright yellow bus, smiling and waving through the closed window",
+        "motion": "The bus wheels turn and Biba waves from her seat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "C is for car driving down the street,",
+        "picture": "Sunny open road with green hills, Remi the Red Panda sitting in a little red toy car with a big grin, holding the wheel",
+        "motion": "The car rolls along and Remi steers.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "D is for duck, E is for egg so sweet,",
+        "picture": "Grassy pond edge, Biba the Bunny gently holding one white egg while a plump yellow duck sits smiling beside her",
+        "motion": "The duck flaps its wings and Biba smiles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V so free,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, now sing with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "F is for frog that hops so high,",
+        "picture": "Lily-pad pond in morning light, a cheerful green frog caught mid-hop while Remi the Red Panda claps on the bank",
+        "motion": "The frog hops up and Remi claps.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "G is for guitar, let's play and try,",
+        "picture": "Cozy wooden porch, Biba the Bunny strumming a small brown guitar with a happy face",
+        "motion": "Biba strums the guitar and taps her foot.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H is for hat, I is for iguana too,",
+        "picture": "Sunny beach with palm trees, Remi the Red Panda wearing a big floppy sun hat beside a friendly green iguana",
+        "motion": "The iguana nods and Remi tips his hat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "J is for jellyfish in the ocean blue,",
+        "picture": "Underwater scene with soft light, Biba the Bunny in a round bubble helmet waving at a glowing pink jellyfish",
+        "motion": "The jellyfish floats gently and Biba waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V so free,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, now sing with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "K is for kangaroo, hop hop hop,",
+        "picture": "Grassy sunny outback, a friendly tan kangaroo hopping while Remi the Red Panda cheers beside it",
+        "motion": "The kangaroo hops and Remi jumps with joy.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "L is for leaf on a tree top,",
+        "picture": "Tall leafy tree, Biba the Bunny sitting on a branch holding one big green leaf and smiling",
+        "motion": "The leaf sways and Biba grins.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "M is for mouse, N is for nest,",
+        "picture": "Quiet garden corner, a tiny grey mouse beside a round twig nest while Remi the Red Panda peeks gently",
+        "motion": "The mouse wiggles its whiskers.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "O is for octopus, the sea loves best,",
+        "picture": "Deep blue sea with coral, a smiling purple octopus waving its tentacles while Biba the Bunny giggles in a bubble helmet",
+        "motion": "The octopus wiggles its tentacles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V so free,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, now sing with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "P is for penguin, waddle with me,",
+        "picture": "Snowy icy shore, a chubby black-and-white penguin waddling while Remi the Red Panda copies its wobble",
+        "motion": "Both waddle side to side.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Q is for quilt, cosy as can be,",
+        "picture": "Warm bedroom at bedtime, Biba the Bunny snuggled happily under a colourful patchwork quilt",
+        "motion": "Biba cuddles into the quilt.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "R is for rainbow up in the sky,",
+        "picture": "Fresh green meadow after rain, Remi the Red Panda pointing up at a bright arching rainbow",
+        "motion": "The rainbow shimmers and Remi points up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "S is for sun, T is for tent nearby,",
+        "picture": "Sunny campsite, Biba the Bunny standing beside a little blue tent with a smiling golden sun above",
+        "motion": "The sun beams and Biba waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V so free,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, now sing with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "U is for unicorn, V for violin,",
+        "picture": "Sparkly magical garden, a gentle white unicorn standing beside Remi the Red Panda who holds a tiny violin",
+        "motion": "The unicorn tosses its mane softly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "W is for wagon, let the fun begin,",
+        "picture": "Sunny park path, Biba the Bunny cheerfully pulling a little red wagon behind her",
+        "motion": "The wagon rolls and Biba grins.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "X is for xylophone, Y is for yarn,",
+        "picture": "Bright playroom, Remi the Red Panda tapping a rainbow xylophone with a soft ball of yarn resting nearby",
+        "motion": "Remi taps the bars and colourful notes pop up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Z is for zoo, down by the barn,",
+        "picture": "Sunny zoo gateway next to a red farm barn, Biba the Bunny and Remi the Red Panda waving happily at the entrance",
+        "motion": "Both wave with big smiles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V so free,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, now sing with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "We sang from A all the way to Z,",
+        "picture": "Remi the Red Panda and Biba the Bunny hugging happily in a sunny meadow with a big rainbow behind them",
+        "motion": "The two friends sway gently together.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Sing again, come play with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny waving goodbye and blowing kisses to the viewer in the bright meadow",
+        "motion": "Both wave and blow a kiss.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "A B C, now sing with me!",
+    "title": "A B C, now sing with me!",
+    "scenes": [
+      {
+        "text": "A B C D E F G,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H I J K L M N O P,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Q R S T U V so free,",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "W X Y Z, now sing with me!",
+        "picture": "Remi the Red Panda and Biba the Bunny dancing together in a bright meadow with a rainbow arch and floating music notes above them",
+        "motion": "The two friends sway and bounce to the beat.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "A super simple A to Z alphabet sing-along with Remi and Biba. Perfect for toddlers learning their letters.",
+    "hashtags": [
+      "abcsong",
+      "alphabet",
+      "kidssongs",
+      "nurseryrhymes",
+      "preschool",
+      "learnletters",
+      "singalong",
+      "toddlerlearning"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 5
+}
