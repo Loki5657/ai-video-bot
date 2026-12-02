@@ -1,0 +1,428 @@
+{
+  "channel": "farm",
+  "date": "2026-12-02",
+  "topic": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines",
+  "language": "Telugu",
+  "title": "Telangana Drought Relief | కౌలు రైతులకు పరిహారం అందుతుందా? | పూర్తి వివరాలు",
+  "description": "తెలంగాణలో కరువు పరిహారం కౌలు రైతులకు ఎందుకు అందకపోవచ్చో ఈ వీడియోలో చెప్పుకుందాం. రైతు స్వరాజ్య వేదిక లేవనెత్తిన సమస్యలు, ఎకరాకు రూ.10,000 డిమాండ్, కేంద్ర బృందం పర్యటన వివరాలు అన్నీ ఇక్కడే.\n\nSources:\n- https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/\n- https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece\n- https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239\n\nThis video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
+  "tags": [
+    "Telangana drought",
+    "tenant farmers",
+    "kaulu rythu",
+    "drought relief",
+    "Rythu Swarajya Vedika",
+    "crop loss",
+    "cotton farmers",
+    "Yadadri",
+    "input subsidy",
+    "NDRF",
+    "kharif 2026",
+    "AP Telangana farming"
+  ],
+  "theme": {
+    "font": "Ramabhadra",
+    "text_color": "#FFFFFF",
+    "box_color": "#7A0E0E",
+    "size": "large"
+  },
+  "thumbnail": {
+    "text": "ఎకరాకు ₹10,000?",
+    "picture": "a worried Indian farmer standing in a dried-up cracked cotton field with wilted plants, close-up of his face showing concern, bright daylight"
+  },
+  "products": [],
+  "sources": [
+    "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+    "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+    "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+  ],
+  "facts": [
+    {
+      "claim": "Tenant farmers who suffered crop losses in Telangana may be excluded from drought relief because their names are rarely recorded by agriculture officials during crop assessment.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "The farmers' organisation Rythu Swarajya Vedika (RSV) raised this issue and submitted a memorandum to a Central drought assessment team.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV demanded financial assistance of Rs 10,000 per acre for every affected cultivator, whether land is rainfed or irrigated.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "Though there is a provision in the app for tenant cultivators, due to lack of clear registration instructions, fewer than 1 per cent of tenant cultivators are recorded in crop loss enumeration.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV cited studies estimating that about 36 per cent of Telangana's farmers cultivate leased land.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV proposed that tenant farmers be allowed to submit self-declarations, verified by local agriculture officials, so relief reaches the actual cultivators and not landowners.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "When disaster relief input subsidy is issued, it gets deposited in the landowner's account, not the actual cultivator's.",
+      "sourceUrls": [
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece"
+      ]
+    },
+    {
+      "claim": "Cotton farmers in parts of Yadadri got about one quintal against an expected yield of 10 to 12 quintals.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV said lakhs of farmers suffered yield losses exceeding 50 per cent, well above the 33 per cent threshold for drought relief.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV said damage was not limited to cotton and red gram but also hit soybean, paddy, maize, green gram, black gram, millets and others, and some already harvested losses were overlooked.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV said paddy losses remained unrecorded in parts of Yadadri and officials had not visited some outlying hamlets.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "RSV called it discriminatory that rainfed farmers get only Rs 4,400 per acre while those with assured irrigation get Rs 8,800 per acre.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    },
+    {
+      "claim": "The Central Inter-Ministerial Team was on a three-day visit to Telangana, met officials including the Chief Secretary, visited five districts and interacted with farmers to assess drought severity and rainfall deficit.",
+      "sourceUrls": [
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece"
+      ]
+    },
+    {
+      "claim": "The Telangana government sought assistance of Rs 20,046.26 crore from the Centre under the National Disaster Response Fund for drought triggered by El Nino conditions during kharif 2026.",
+      "sourceUrls": [
+        "https://www.thehindu.com/news/national/telangana/telangana-drought-include-all-crops-tenant-farmers-in-assessment-recommend-10000-per-acre-aid-rsv-urges-central-team/article71769279.ece"
+      ]
+    },
+    {
+      "claim": "RSV recalled that after the October 2020 floods the Centre sanctioned only Rs 187 crore against Telangana's request for Rs 552 crore.",
+      "sourceUrls": [
+        "https://urbanacres.in/tenant-farmers-risk-exclusio-ua848057f932313e8e/",
+        "https://www.deccanchronicle.com/southern-states/telangana/tenant-farmers-who-suffered-crop-losses-may-be-left-out-of-drought-relief-rsv-2010239"
+      ]
+    }
+  ],
+  "long": {
+    "wordCount": 586,
+    "scenes": [
+      {
+        "text": "పంట మొత్తం పోయింది. కానీ పరిహారం మాత్రం రాకపోవచ్చు. ఎందుకు అని ఎప్పుడైనా ఆలోచించారా? మీరు కౌలు రైతు అయితే ఈ విషయం మీకు చాలా ముఖ్యం. జాగ్రత్తగా వినండి. ఎందుకంటే ఇది మీ కష్టానికి సంబంధించిన విషయం.",
+        "visual_keywords": [
+          "dry cotton field",
+          "farmer worried",
+          "cracked soil"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "తెలంగాణలో కౌలు రైతుల పేర్లు పంట నష్టం లెక్కల్లో చాలా అరుదుగా నమోదు అవుతున్నాయి. పంట అంచనా వేసేటప్పుడు వ్యవసాయ అధికారులు పొలం యజమాని పేరే రికార్డుల్లోకి వేస్తారు. అసలు సాగు చేసిన మీ పేరు మాత్రం కనిపించదు.",
+        "visual_keywords": [
+          "land records",
+          "government register",
+          "farm documents"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "అందుకే కరువు పరిహారం నుంచి కౌలు రైతులు బయటపడే ప్రమాదం ఉంది. రికార్డుల్లో పేరు లేకపోతే సహాయం రాదు కదా. కష్టం అంతా మీదే, కానీ గుర్తింపు మాత్రం లేదు. ఈ సమస్యను అడుగడుగునా అర్థం చేసుకుందాం.",
+        "visual_keywords": [
+          "empty hands",
+          "drought field",
+          "rural village"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు యాప్ విషయానికి వద్దాం. పంట నష్టం నమోదు చేసే యాప్‌లో కౌలు రైతులకు ప్రొవిజన్ ఉంది. అంటే మీ పేరు కూడా వేసే అవకాశం ఉంది. ఇది మంచి ఏర్పాటే. కానీ అక్కడే అసలు చిక్కు ఉంది.",
+        "visual_keywords": [
+          "mobile app",
+          "smartphone farmer",
+          "data entry"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "స్పష్టమైన రిజిస్ట్రేషన్ సూచనలు లేవు. ఎలా నమోదు చేయాలో ఎవరికీ తెలియదు. అందుకే ఒక్క శాతం కన్నా తక్కువ మందే కౌలు రైతులు ఇప్పటివరకు నమోదు అయ్యారు. అవకాశం ఉన్నా వాడుకోలేని పరిస్థితి ఇది.",
+        "visual_keywords": [
+          "form filling",
+          "confused farmer",
+          "paperwork"
+        ],
+        "photo": null,
+        "card": "కేవలం 1% కన్నా తక్కువ నమోదు"
+      },
+      {
+        "text": "ఇది చిన్న సంఖ్య కాదు. అధ్యయనాల ప్రకారం తెలంగాణలో దాదాపు 36 శాతం రైతులు కౌలు భూమిలోనే సాగు చేస్తున్నారు. అంటే ప్రతి ముగ్గురిలో ఒకరికి పైగా కౌలు రైతులే. చాలా మంది లెక్కల్లోకి రావడం లేదు.",
+        "visual_keywords": [
+          "green farmland",
+          "plough field",
+          "rural landscape"
+        ],
+        "photo": null,
+        "card": "36% కౌలు భూమిలో సాగు"
+      },
+      {
+        "text": "మరి డబ్బు ఎవరి ఖాతాలో పడుతుంది? ఇక్కడ అసలు సమస్య మొదలవుతుంది. విపత్తు పరిహారం అంటే ఇన్‌పుట్ సబ్సిడీ. దాన్ని ఇచ్చినప్పుడు అది సాగు చేసిన వారి ఖాతాలోకి కాదు, భూమి యజమాని ఖాతాలోకే వెళ్తుంది.",
+        "visual_keywords": [
+          "bank passbook",
+          "money transfer",
+          "account number"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "నిజంగా కష్టపడి పొలంలో సాగు చేసిన కౌలు రైతుకు ఆ డబ్బు చేరదు. పెట్టుబడి పెట్టింది మీరు, నష్టం పొందింది మీరు, కానీ సహాయం వేరే వారికి. ఇది పెద్ద సమస్య అని రైతు స్వరాజ్య వేదిక అనే రైతు సంఘం గట్టిగా లేవనెత్తింది.",
+        "visual_keywords": [
+          "farmer meeting",
+          "protest banner",
+          "field workers"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మరి RSV ఏం అడిగింది? నష్టపోయిన ప్రతి సాగుదారుకు ఎకరాకు పది వేల రూపాయల సహాయం కావాలని కోరింది. వర్షాధారమైనా, సాగునీరు ఉన్నా తేడా లేకుండా అందరికీ ఒకేలా ఇవ్వాలని అడిగింది. ఇది సమానత్వ డిమాండ్.",
+        "visual_keywords": [
+          "rupee notes",
+          "irrigation canal",
+          "rainfed crop"
+        ],
+        "photo": null,
+        "card": "ఎకరాకు రూ.10,000 డిమాండ్"
+      },
+      {
+        "text": "ఇంకో ముఖ్యమైన ప్రతిపాదన కూడా చేసింది. కౌలు రైతులు స్వయం ప్రకటన ఇస్తే, స్థానిక అధికారులు దాన్ని ధ్రువీకరిస్తే, పరిహారం అసలు సాగుదారుకే చేరుతుందని చెప్పింది. ఈ డిమాండ్లతో కేంద్ర కరువు బృందానికి మెమోరాండం కూడా ఇచ్చారు.",
+        "visual_keywords": [
+          "signed declaration",
+          "official stamp",
+          "memorandum document"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు అసలు పంట నష్టం ఎంతో చూద్దాం. యాదాద్రి కొన్ని ప్రాంతాల్లో పత్తి పరిస్థితి చూస్తే గుండె బరువెక్కుతుంది. ఎకరాకు పది నుంచి పన్నెండు క్వింటాళ్లు రావాల్సింది. కానీ చేతికి వచ్చింది ఒక్క క్వింటాలే. అంటే దాదాపు పంట మొత్తం పోయినట్టే కదా?",
+        "visual_keywords": [
+          "dry cotton field",
+          "withered cotton plant",
+          "empty cotton boll"
+        ],
+        "photo": null,
+        "card": "12 క్వింటాళ్లకు బదులు 1 క్వింటాల్"
+      },
+      {
+        "text": "ఇది చిన్న నష్టం కాదు కదా? లక్షల మంది రైతులకు యాభై శాతం కన్నా ఎక్కువ దిగుబడి పోయిందని RSV చెప్పింది. కరువు పరిహారం రావాలంటే ముప్పై మూడు శాతం నష్టం చాలు. అంటే ఆ గడువు దాటిపోయింది. వీళ్లందరికీ అర్హత ఉంది.",
+        "visual_keywords": [
+          "cracked dry soil",
+          "failed crop field"
+        ],
+        "photo": null,
+        "card": "50% పైగా దిగుబడి నష్టం"
+      },
+      {
+        "text": "నష్టం పత్తి, కందికే ఆగలేదు. సోయాబీన్, వరి, మొక్కజొన్న, పెసర, మినుము, చిరుధాన్యాలు అన్నీ దెబ్బతిన్నాయి. అంటే దాదాపు ప్రతి పంటకూ దెబ్బ. పైగా ఇప్పటికే కోసిన పంటల నష్టం కొన్ని చోట్ల లెక్కలోకే రాలేదు. అది పెద్ద లోపం.",
+        "visual_keywords": [
+          "soybean field drought",
+          "maize crop damage",
+          "harvested grain pile"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "యాదాద్రి కొన్ని చోట్ల వరి నష్టం నమోదే కాలేదని RSV చెప్పింది. కొన్ని మారుమూల గూడేలకు అధికారులు అసలు వెళ్లలేదట. నమోదు కాకపోతే పరిహారం రాదు. మీ ఊరికి ఎన్యుమరేషన్ బృందం వచ్చిందా? రాకపోతే అడగాల్సిందే, వదలొద్దు.",
+        "visual_keywords": [
+          "remote village fields",
+          "paddy field survey"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇప్పుడు ఇంకో ముఖ్యమైన తేడా చూద్దాం. వర్షాధార రైతుకు ఎకరాకు కేవలం నాలుగు వేల నాలుగు వందల రూపాయలే ఇస్తున్నారు. వర్షాధారం అంటే ఆకాశం చూసి పండించడం. సాగునీటి సౌకర్యం లేదు. అలాంటి రైతుకు ఇది చాలా తక్కువ కదా?",
+        "visual_keywords": [
+          "rainfed farmland",
+          "rain clouds field"
+        ],
+        "photo": null,
+        "card": "వర్షాధారం రూ.4,400"
+      },
+      {
+        "text": "సాగునీరు ఉన్న రైతుకు మాత్రం ఎకరాకు ఎనిమిది వేల ఎనిమిది వందల రూపాయలు ఇస్తున్నారు. అంటే సరిగ్గా రెట్టింపు. నష్టం ఇద్దరికీ ఒకటే అయినప్పుడు ఈ తేడా ఎందుకు? ఇది వివక్షతతో కూడుకున్నదని RSV అభిప్రాయపడింది.",
+        "visual_keywords": [
+          "irrigation canal field",
+          "drip irrigation crop"
+        ],
+        "photo": null,
+        "card": "సాగునీరు రూ.8,800"
+      },
+      {
+        "text": "ఇక కేంద్రం ఏం చేసిందో చూద్దాం. కేంద్ర అంతర్ మంత్రిత్వ బృందం మూడు రోజులు తెలంగాణలో పర్యటించింది. ఐదు జిల్లాల్లో తిరిగింది. కరువు తీవ్రత, వర్షపాత లోటు అంచనా వేయడానికే ఈ పర్యటన. చీఫ్ సెక్రటరీతో సహా అధికారులను కలిసింది. నేరుగా రైతులతోనూ మాట్లాడింది.",
+        "visual_keywords": [
+          "government officials meeting",
+          "field inspection team"
+        ],
+        "photo": "Telangana Secretariat Hyderabad",
+        "card": null
+      },
+      {
+        "text": "ఈ కరువు వెనుక ఎల్ నినో పరిస్థితులు ఉన్నాయి. ఎల్ నినో అంటే వర్షాలు తగ్గించే వాతావరణ పరిస్థితి. ఖరీఫ్ 2026 నష్టానికి రాష్ట్రం కేంద్రానికి ఎంత అడిగిందో తెలుసా? ఏకంగా ఇరవై వేల నలభై ఆరు కోట్ల రూపాయలు. జాతీయ విపత్తు నిధి నుంచి కోరింది.",
+        "visual_keywords": [
+          "drought parched land",
+          "dry reservoir"
+        ],
+        "photo": null,
+        "card": "రూ.20,046 కోట్లు అభ్యర్థన"
+      },
+      {
+        "text": "కానీ గతం గుర్తు చేసుకుందాం. 2020 వరదల తర్వాత రాష్ట్రం ఐదు వందల యాభై రెండు కోట్లు అడిగితే, కేంద్రం కేవలం నూట ఎనభై ఏడు కోట్లే ఇచ్చిందని RSV గుర్తు చేసింది. అంటే అడిగినదాంట్లో కొంచెమే. అందుకే జాగ్రత్తగా ఉండాలి.",
+        "visual_keywords": [
+          "flood damaged farmland",
+          "government funds documents"
+        ],
+        "photo": null,
+        "card": "రూ.552 కోరితే రూ.187"
+      },
+      {
+        "text": "చివరగా మీకో మాట. మీరు కౌలు రైతు అయితే, పంట నష్టం నమోదులో మీ పేరు ఉందో లేదో అధికారులను అడగండి. స్వయం ప్రకటన, స్థానిక ధ్రువీకరణ గురించి మాట్లాడండి. ఇవన్నీ RSV డిమాండ్లు, ప్రభుత్వ అభ్యర్థనల ఆధారంగా చెప్పాం. తుది నిర్ణయం కేంద్రానిదే. వీడియో నచ్చితే లైక్ చేయండి, పంచుకోండి, FarmTechi సబ్‌స్క్రైబ్ చేయండి. సోర్సెస్ డిస్క్రిప్షన్‌లో ఉన్నాయి.",
+        "visual_keywords": [
+          "farmer filling form",
+          "farmer at field"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 64,
+    "hook": "కౌలు రైతుల పేరు కరువు పరిహారంలో ఎందుకు ఉండదు?",
+    "title": "Telangana Drought Relief | కౌలు రైతులకు పరిహారం అందుతుందా?",
+    "scenes": [
+      {
+        "text": "కౌలు రైతుల పేరు కరువు పరిహారంలో ఎందుకు ఉండదు?",
+        "visual_keywords": [
+          "dry cotton field",
+          "cracked soil"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "నిజమే. అధికారులు సర్వే చేసేప్పుడు కౌలు రైతుల పేర్లు రాయరు. అందుకే ఒక్క శాతం లోపే నమోదవుతున్నారు.",
+        "visual_keywords": [
+          "survey documents",
+          "farmer field"
+        ],
+        "photo": null,
+        "card": "Under 1% tenants recorded"
+      },
+      {
+        "text": "తెలంగాణలో 36 శాతం రైతులు కౌలు భూమిలోనే సాగు చేస్తారు. పరిహారం మాత్రం భూ యజమాని ఖాతాలోకి వెళ్తుంది.",
+        "visual_keywords": [
+          "bank passbook",
+          "land document"
+        ],
+        "photo": null,
+        "card": "36% farmers on leased land"
+      },
+      {
+        "text": "యాదాద్రిలో పత్తి 10-12 క్వింటాళ్లకు బదులు ఒక్క క్వింటాల్ వచ్చింది.",
+        "visual_keywords": [
+          "cotton boll",
+          "harvest sack"
+        ],
+        "photo": null,
+        "card": "1 quintal instead of 10-12"
+      },
+      {
+        "text": "రైతు సంఘం ఎకరాకు పదివేల రూపాయలు పరిహారం అడిగింది. కౌలు రైతులకు స్వీయ ధ్రువీకరణ అవకాశం ఇవ్వాలని కోరింది.",
+        "visual_keywords": [
+          "memorandum paper",
+          "farmers meeting"
+        ],
+        "photo": null,
+        "card": "Rs 10,000 per acre demanded"
+      },
+      {
+        "text": "పూర్తి వివరాలు FarmTechi యూట్యూబ్ ఛానల్‌లో చూడండి, సబ్‌స్క్రైబ్ చేయండి.",
+        "visual_keywords": [
+          "subscribe button",
+          "smartphone farmer"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ],
+    "caption": "తెలంగాణలో కరువు పరిహారం కౌలు రైతులకు అందుతుందా? పేర్లు నమోదు కాక చాలామంది మిగిలిపోతున్నారు. ఎకరాకు పదివేల రూపాయలు, స్వీయ ధ్రువీకరణ డిమాండ్ గురించి ఈ వీడియోలో తెలుసుకోండి. మీ ఊళ్లో కౌలు రైతుల పేరు సర్వేలో నమోదైందా?",
+    "hashtags": [
+      "Telangana",
+      "DroughtRelief",
+      "TenantFarmers",
+      "కౌలురైతులు",
+      "Agriculture",
+      "FarmNews",
+      "Telugu",
+      "CropLoss",
+      "FarmTechi",
+      "AndhraPradesh",
+      "RythuNews"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 9
+}
