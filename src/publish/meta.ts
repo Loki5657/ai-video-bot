@@ -40,7 +40,7 @@ async function uploadBytes(uploadUrl: string, file: string): Promise<void> {
  * Publishes a Reel on the Facebook Page. Returns the video ID.
  * publish=false (used by the key check) uploads the file but never publishes it, then deletes it.
  */
-export async function postFacebookReel(file: string, description: string, publish = true): Promise<string> {
+export async function postFacebookReel(file: string, description: string, publish = true, cover?: string | null): Promise<string> {
   const page = process.env.FB_PAGE_ID ?? "";
   const start = await post<{ video_id: string; upload_url: string }>(graph(`${page}/video_reels`), { upload_phase: "start" });
   await uploadBytes(start.upload_url, file);
@@ -54,7 +54,50 @@ export async function postFacebookReel(file: string, description: string, publis
     video_state: "PUBLISHED",
     description: description.slice(0, 2200),
   });
+  if (cover) await facebookThumbnail(start.video_id, cover);
   return start.video_id;
+}
+
+/** Multipart POST with one picture file (Graph API). */
+async function postPicture<T>(url: string, file: string, params: Record<string, string>): Promise<T> {
+  const form = new FormData();
+  for (const [k, v] of Object.entries({ ...params, access_token: token() })) form.append(k, v);
+  form.append("source", new Blob([readFileSync(file)], { type: "image/jpeg" }), "cover.jpg");
+  const res = await fetch(url, { method: "POST", body: form });
+  const data = (await res.json().catch(() => ({}))) as T & { error?: { message?: string } };
+  if (!res.ok || data.error) throw new Error(`Meta API ${res.status}: ${data.error?.message ?? JSON.stringify(data).slice(0, 200)}`);
+  return data;
+}
+
+/** The Reel's cover on Facebook (owner's rule: every video has a proper thumbnail). The Reel is fine without one. */
+async function facebookThumbnail(videoId: string, cover: string): Promise<void> {
+  // Right after publishing, Facebook may still be processing the Reel: try 3 times, 30 s apart.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await postPicture(graph(`${videoId}/thumbnails`), cover, { is_preferred: "true" });
+      return console.log("    Facebook cover set");
+    } catch (e) {
+      if (attempt >= 3) return console.warn(`    ! Facebook cover not set: ${(e as Error).message.slice(0, 160)}`);
+      await sleep(30_000);
+    }
+  }
+}
+
+/**
+ * A public web address of a picture, for Instagram's cover_url (Instagram fetches covers from the web): the picture
+ * is uploaded to the Facebook Page as an unpublished photo (never shown on the Page) and its picture address is used.
+ */
+async function publicPictureUrl(file: string): Promise<string | null> {
+  try {
+    const page = process.env.FB_PAGE_ID ?? "";
+    const photo = await postPicture<{ id: string }>(graph(`${page}/photos`), file, { published: "false" });
+    const res = await fetch(`${graph(photo.id)}?fields=images&access_token=${encodeURIComponent(token())}`);
+    const body = (await res.json().catch(() => ({}))) as { images?: { source: string; width: number }[] };
+    return [...(body.images ?? [])].sort((a, b) => b.width - a.width)[0]?.source ?? null;
+  } catch (e) {
+    console.warn(`    ! Instagram cover not prepared: ${(e as Error).message.slice(0, 160)}`);
+    return null;
+  }
 }
 
 /** A public download address of a video already posted on the Page (Instagram can fetch the video from it). */
@@ -88,14 +131,16 @@ async function instagramSafe(file: string): Promise<string> {
   }
 }
 
-export async function postInstagramReel(file: string, caption: string, publish = true, backupUrl?: () => Promise<string | null>): Promise<string> {
+export async function postInstagramReel(file: string, caption: string, publish = true, backupUrl?: () => Promise<string | null>,
+  cover?: string | null): Promise<string> {
   file = await instagramSafe(file);
+  const coverUrl = cover && publish ? await publicPictureUrl(cover) : null;
   // Instagram's upload server sometimes answers "ProcessingFailedError", e.g. right after the same video was
   // posted as a Facebook Reel (a few minutes later it is accepted). So wait and try again twice (2, then 4 minutes);
   // then let Instagram fetch the video from its Facebook copy instead (backupUrl), else start over a few times.
   for (let attempt = 1; ; attempt++) {
     try {
-      return await instagramOnce(file, caption, publish);
+      return await instagramOnce(file, caption, publish, undefined, coverUrl);
     } catch (e) {
       const msg = (e as Error).message;
       if (/ProcessingFailed/.test(msg) && publish && attempt <= 2) {
@@ -107,7 +152,7 @@ export async function postInstagramReel(file: string, caption: string, publish =
         const url = await backupUrl().catch(() => null);
         if (url) {
           console.warn("    Instagram upload server refused the file: letting Instagram fetch it from the Facebook copy instead");
-          return await instagramOnce(file, caption, publish, url);
+          return await instagramOnce(file, caption, publish, url, coverUrl);
         }
       }
       if (attempt >= 3 || !/ProcessingFailed|retriable|timed out|ECONNRESET|5\d\d /.test(msg)) throw e;
@@ -117,13 +162,14 @@ export async function postInstagramReel(file: string, caption: string, publish =
   }
 }
 
-async function instagramOnce(file: string, caption: string, publish: boolean, videoUrl?: string): Promise<string> {
+async function instagramOnce(file: string, caption: string, publish: boolean, videoUrl?: string, coverUrl?: string | null): Promise<string> {
   const ig = process.env.IG_USER_ID ?? "";
   const container = await post<{ id: string; uri: string }>(graph(`${ig}/media`), {
     media_type: "REELS",
     ...(videoUrl ? { video_url: videoUrl } : { upload_type: "resumable" }),
     caption: caption.slice(0, 2200),
     share_to_feed: "true",
+    ...(coverUrl ? { cover_url: coverUrl } : {}),
   });
   if (!videoUrl) await uploadBytes(container.uri, file);
 

@@ -6,6 +6,7 @@ import { facebookConfigured, facebookVideoSource, instagramConfigured, postFaceb
 import { uploadToYoutube, youtubeConfigured } from "./youtube";
 import { type Platform, withLinks } from "./links";
 import { withProducts } from "./affiliate";
+import { shortCover } from "./cover";
 
 // Phase 3: posts a day's videos. Platforms without keys are skipped, so this is safe to run any time.
 //   npm run publish                 -> newest folder in out/
@@ -115,26 +116,34 @@ async function main(): Promise<number> {
   const ytShorts = (!m.format || cfg.youtube.shortsFor.includes(m.format)) && !skipToday;
   if (skipToday) console.log(`  - youtube short: skipped today (compilation day: YouTube's ~6 uploads a day are used up)`);
   else if (!ytShorts) console.log(`  - youtube short: skipped (a ${m.format}'s Short goes to Facebook and Instagram only)`);
+  // Every Short / Reel gets a cover picture (owner's rule, Dec 2026), made once per short from the video's thumbnail.
+  const covers = new Map<string, string | null>();
+  const coverOf = async (key: string, s: { file: string }) => {
+    if (!covers.has(key)) covers.set(key, await shortCover({ thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined,
+      short: join(dir, s.file), out: join(dir, `cover-${key}.jpg`) }));
+    return covers.get(key) ?? null;
+  };
   for (const lang of ytShorts ? withOwn(cfg.youtube.shortLanguages) : []) {
     for (const [key, s] of shortsOf(lang)) {
       const name = s.title?.trim() || s.hook;
       const title = `${name.length > 88 ? `${name.slice(0, 85)}...` : name} #Shorts`;
-      await job("youtube", "short", key, youtubeConfigured(), () =>
+      await job("youtube", "short", key, youtubeConfigured(), async () =>
         uploadToYoutube({ file: join(dir, s.file), title, description: links(s.caption, "youtube", true), tags: m.tags,
-          language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids" }));
+          language: langCode(settings, lang), privacy: cfg.youtube.privacy, madeForKids: settings.kind === "kids",
+          thumbnail: (await coverOf(key, s)) ?? undefined }));
     }
   }
 
   // Facebook and Instagram Reels
   for (const lang of withOwn(cfg.facebook.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), () => postFacebookReel(join(dir, s.file), links(s.caption, "facebook")));
+    for (const [key, s] of shortsOf(lang)) await job("facebook", "reel", key, facebookConfigured(), async () => postFacebookReel(join(dir, s.file), links(s.caption, "facebook"), true, await coverOf(key, s)));
   }
   for (const lang of withOwn(cfg.instagram.languages)) {
-    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), () => postInstagramReel(join(dir, s.file), links(s.caption, "instagram"), true, async () => {
+    for (const [key, s] of shortsOf(lang)) await job("instagram", "reel", key, instagramConfigured(), async () => postInstagramReel(join(dir, s.file), links(s.caption, "instagram"), true, async () => {
       // The same short's Facebook Reel (posted just before, or on an earlier run)
       const fb = loadPosts().find((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === "facebook" && p.language === key);
       return fb ? facebookVideoSource(fb.id) : null;
-    }));
+    }, await coverOf(key, s)));
   }
 
   if (failures.length) {
