@@ -133,6 +133,32 @@ const soundKey = (w: string) => latin(w).toLowerCase()
   .replace(/v/g, "w").replace(/z/g, "s").replace(/(.)\1+/g, "$1");
 
 /**
+ * When each lyric line starts, from words heard with times (undefined: not found). Words are matched in order
+ * (longest common subsequence); a Telugu lyric word also matches the same sounds heard in Latin letters. A line
+ * found by a later word (e.g. only its English word) starts that many words earlier (~0.45 s a word).
+ */
+export function matchLines(lines: string[], heard: { text: string; start: number }[]): (number | undefined)[] {
+  const lyric: { w: string; line: number; pos: number }[] = lines.flatMap((l, li) => words(l).map((w, pos) => ({ w, line: li, pos })));
+  const got = heard.flatMap((h) => words(h.text).map((w) => ({ w, start: h.start })));
+  const keyOf = new Map<string, string>();
+  const key_ = (w: string) => keyOf.get(w) ?? (keyOf.set(w, soundKey(w)), keyOf.get(w)!);
+  const same = (x: string, y: string) => x === y || (x.length >= 4 && y.length >= 4 && (x.startsWith(y.slice(0, 4)) || y.startsWith(x.slice(0, 4))))
+    // Telugu lyric vs. Latin letters heard (or the other way): the same consonant sounds
+    || (/[^\x00-\x7f]/.test(x) !== /[^\x00-\x7f]/.test(y) && key_(x).length >= 2 && key_(x) === key_(y));
+  const n = lyric.length, m = got.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = same(lyric[i].w, got[j].w) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const lineStart: (number | undefined)[] = lines.map(() => undefined);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (same(lyric[i].w, got[j].w) && dp[i][j] === dp[i + 1][j + 1] + 1) {
+      lineStart[lyric[i].line] ??= Math.max(0, got[j].start - lyric[i].pos * 0.45); i++; j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  return lineStart;
+}
+
+/**
  * When each lyric line starts. Each part's place in the song is known exactly (its length was fixed); inside a part,
  * forced alignment gives the line starts. Lines it cannot place sensibly are spread evenly over their part.
  */
@@ -170,7 +196,8 @@ export async function lineTimes(o: { song: string; sections: SongSection[]; mock
       const lyricsFile = `${o.song}.lyrics.txt`;
       writeFileSync(lyricsFile, lyricsText);
       const lang = (o.language ?? "en").slice(0, 2);
-      const pass = async (l: string) => JSON.parse((await run(process.env.WHISPER_PYTHON || "python3", ["src/video/align.py", o.song, lyricsFile, l]))
+      const pass = async (l: string) => JSON.parse((await run(process.env.WHISPER_PYTHON || "python3",
+        ["src/video/align.py", o.song, lyricsFile, l, ...(lang === "en" ? [] : ["pieces"])]))
         .trim().split("\n").pop() || "[]") as { text: string; start: number }[];
       heard = await pass(lang);
       source = "Whisper";
@@ -188,22 +215,7 @@ export async function lineTimes(o: { song: string; sections: SongSection[]; mock
   if (!heard.length) { console.warn("    lyrics timing: no alignment, lines spread evenly"); return even; }
 
   // Match lyric words to heard words in order (longest common subsequence, tolerant of small mishearings).
-  const lyric: { w: string; line: number }[] = even.flatMap((e, li) => words(o.sections[e.section].lines[e.line]).map((w) => ({ w, line: li })));
-  const got = heard.flatMap((h) => words(h.text).map((w) => ({ w, start: h.start })));
-  const keyOf = new Map<string, string>();
-  const key_ = (w: string) => keyOf.get(w) ?? (keyOf.set(w, soundKey(w)), keyOf.get(w)!);
-  const same = (x: string, y: string) => x === y || (x.length >= 4 && y.length >= 4 && (x.startsWith(y.slice(0, 4)) || y.startsWith(x.slice(0, 4))))
-    // Telugu lyric vs. Latin letters heard (or the other way): the same consonant sounds
-    || (/[^\x00-\x7f]/.test(x) !== /[^\x00-\x7f]/.test(y) && key_(x).length >= 2 && key_(x) === key_(y));
-  const n = lyric.length, m = got.length;
-  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
-    dp[i][j] = same(lyric[i].w, got[j].w) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const lineStart: (number | undefined)[] = even.map(() => undefined);
-  for (let i = 0, j = 0; i < n && j < m;) {
-    if (same(lyric[i].w, got[j].w) && dp[i][j] === dp[i + 1][j + 1] + 1) { lineStart[lyric[i].line] ??= got[j].start; i++; j++; }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
-  }
+  const lineStart = matchLines(even.map((e) => o.sections[e.section].lines[e.line]), heard);
   // A line's start is trusted only if it comes after the previous trusted one.
   let last = -1;
   for (let li = 0; li < lineStart.length; li++) {
