@@ -2,6 +2,8 @@ import { createWriteStream, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 export type Orientation = "landscape" | "portrait";
 
@@ -60,7 +62,7 @@ export class Footage {
         if (!link) continue;
         this.used.add(c.id);
         const file = await this.download(c.id, link);
-        if (file) return file;
+        if (file && !(await greenScreen(file, c.duration))) return file;
       }
     }
     return null;
@@ -68,7 +70,7 @@ export class Footage {
 
   private avoided(tags: string): boolean {
     const t = ` ${words(tags).join(" ")} `;
-    return this.avoid.some((a) => t.includes(` ${words(a).join(" ")} `));
+    return [...ALWAYS_AVOID, ...this.avoid].some((a) => t.includes(` ${words(a).join(" ")} `));
   }
 
   private fits(c: Candidate): boolean {
@@ -147,6 +149,32 @@ export class Footage {
     await pipeline(Readable.fromWeb(res.body as never), createWriteStream(out));
     return out;
   }
+}
+
+/**
+ * Editing material, not footage: green-screen "LIKE VIDEO" / subscribe buttons, overlays, templates. Two FarmTechi
+ * Shorts (Soil Health Card, Dairy Farming, Dec 2026) showed a green "LIKE VIDEO" clip and YouTube made it the thumbnail.
+ */
+const ALWAYS_AVOID = ["green screen", "greenscreen", "chroma", "chromakey", "chroma key", "subscribe", "subscriber",
+  "like button", "youtube", "overlay", "template", "notification", "alpha channel", "lower third", "transition", "intro", "outro"];
+
+/** True when a clip is mostly flat chroma green (a green-screen effect whose tags did not say so). */
+async function greenScreen(file: string, seconds: number): Promise<boolean> {
+  for (const at of [Math.min(1, seconds / 4), seconds / 2]) {
+    const px = await promisify(execFile)("ffmpeg", ["-v", "error", "-ss", at.toFixed(2), "-i", file, "-frames:v", "1",
+      "-vf", "scale=32:32", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], { encoding: "buffer" })
+      .then((r: { stdout: Buffer }) => r.stdout).catch(() => Buffer.alloc(0));
+    // Chroma green is bright, saturated and flat; a paddy field is green too, but uneven (light, shade, texture).
+    const gs: number[] = [];
+    for (let i = 0; i + 2 < px.length; i += 3) {
+      const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
+      if (g > 140 && g - Math.max(r, b) > 70) gs.push(g);
+    }
+    const mean = gs.reduce((a, b) => a + b, 0) / (gs.length || 1);
+    const sd = Math.sqrt(gs.reduce((a, b) => a + (b - mean) ** 2, 0) / (gs.length || 1));
+    if (px.length >= 3 && gs.length / (px.length / 3) > 0.25 && sd < 14) return true;
+  }
+  return false;
 }
 
 /** Search results for this run (Pixabay asks apps to cache; also saves calls when Shorts reuse keywords). */

@@ -293,8 +293,13 @@ async function renderVideo(o: {
   const clips: (Visual | null)[] = [];
   const parts: string[] = [];
 
+  // News-style Shorts keep the last headline card on screen when a scene has none, so every frame has a headline:
+  // YouTube picks a Short's thumbnail from its frames (Dec 2026: frames without text made dull thumbnails).
+  let lastCard: string | undefined;
   for (let i = 0; i < o.scenes.length; i++) {
     const scene = o.scenes[i];
+    if (scene.card) lastCard = scene.card;
+    const card = scene.card ?? (o.name.startsWith("short") && !o.book ? lastCard : undefined);
     const n = String(i).padStart(3, "0");
     const audio = join(dir, `a${n}.wav`);
     // Kids: a character's line is spoken in that character's own voice; everything else by the narrator.
@@ -307,7 +312,7 @@ async function renderVideo(o: {
     clips.push(clip);
 
     const ass = join(dir, `c${n}.ass`);
-    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: o.settings.video.cards ? scene.card ?? undefined : undefined,
+    writeFileSync(ass, sceneText({ text: scene.text, seconds: spoken, style, captions: o.settings.video.burnCaptions, card: o.settings.video.cards ? card : undefined,
       cta: i === o.scenes.length - 1 ? (o.name.startsWith("short") ? o.settings.video.shortCta
         : outroFor(o.settings.channel) ? undefined : o.settings.video.cta) : undefined }));
     const part = join(dir, `s${n}.mp4`);
