@@ -1,0 +1,726 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "rhyme",
+  "date": "2026-12-02",
+  "topic": "fish in the pond (చేప) rhyme",
+  "language": "Telugu",
+  "title": "Telugu Rhymes for Kids | Fish Song (చేప పాట)",
+  "description": "Join Minnu the orange fish and Dodo the blue fish as they swim through a sunny pond and meet friendly pond creatures. Little ones learn simple Telugu words with their English names, plus colours, in a gentle bouncy sing-along. మిన్ను, డోడో అనే రెండు చిన్ని చేపలతో కలిసి పిల్లలు చెరువులో ఈదుతూ, జంతువులు, రంగుల పేర్లను తెలుగులో, ఇంగ్లీష్‌లో నేర్చుకుంటారు. సులభమైన మాటలతో, పదేపదే వచ్చే పల్లవితో హాయిగా పాడుకునే పాట. Learning words: చేప - Fish, నీరు - Water, బుడగ - Bubble, పచ్చ - Green, ఎరుపు - Red, తెలుపు - White, కప్ప - Frog, తాబేలు - Turtle, తామర - Lotus, తూనీగ - Dragonfly, నీలి - Blue, పసుపు - Yellow, రాయి - Stone, బాతు - Duck, సూర్యుడు - Sun.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "telugu rhymes for kids",
+    "fish song telugu",
+    "చేప పాట",
+    "telugu nursery rhymes",
+    "pond animals telugu",
+    "telugu learning song",
+    "toddler telugu song",
+    "bilingual telugu english",
+    "colours telugu rhyme",
+    "kids fish rhyme",
+    "telugu baby songs",
+    "sing along telugu"
+  ],
+  "theme": {
+    "font": "Timmana",
+    "text_color": "#FFFFFF",
+    "box_color": "#1E88C7",
+    "size": "large"
+  },
+  "artStyle": "glossy 3D toy render, characters like smooth vinyl toys, candy colours, soft reflections, playroom feel",
+  "characters": [
+    {
+      "name": "మిన్ను",
+      "name_en": "Minnu",
+      "look": "Round glossy orange goldfish toy, big sparkly black eyes, cheerful smile, flowy yellow-gold fins and tail, tiny white belly, a little bubble near the mouth."
+    },
+    {
+      "name": "డోడో",
+      "name_en": "Dodo",
+      "look": "Small round glossy sky-blue fish toy, big friendly eyes, little pink lips, white rounded belly, wavy blue fins and a small cheerful tail."
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Minnu the orange fish and Dodo the blue fish swimming side by side in bright green pond water, smiling at the viewer with tiny bubbles rising around them.",
+    "text": "చేప పాట!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "cheerful Indian children's nursery rhyme, sweet clear female vocal, light tabla, flute and bells, bouncy simple melody, 100 BPM, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 3000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "పచ్చని - Green నీళ్ళు చల్లగా",
+          "చేప ఆడే గల గలా",
+          "ఎరుపు చేప - Red మెరిసెను",
+          "తెలుపు చేప - White కదిలెను"
+        ],
+        "duration_ms": 19160
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "చిన్ని చేప - Fish ఈదింది",
+          "నీటిలో - Water ఆడింది",
+          "తుళ్ళి తుళ్ళి ఎగిరింది",
+          "బుడగ - Bubble చేసింది"
+        ],
+        "duration_ms": 19560
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "బుల్లి కప్ప - Frog గంతేసె",
+          "నీటిలో అది ఈదేసె",
+          "తాబేలు - Turtle వచ్చెను",
+          "ఒడ్డున నెమ్మది నిలిచెను"
+        ],
+        "duration_ms": 19160
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "చిన్ని చేప - Fish ఈదింది",
+          "నీటిలో - Water ఆడింది",
+          "తుళ్ళి తుళ్ళి ఎగిరింది",
+          "బుడగ - Bubble చేసింది"
+        ],
+        "duration_ms": 19560
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "తామర - Lotus పువ్వు పూసెను",
+          "గాలికి అది ఊగెను",
+          "తూనీగ - Dragonfly వాలెను",
+          "రెక్కలు ఆడిస్తూ ఎగిరెను"
+        ],
+        "duration_ms": 19160
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "చిన్ని చేప - Fish ఈదింది",
+          "నీటిలో - Water ఆడింది",
+          "తుళ్ళి తుళ్ళి ఎగిరింది",
+          "బుడగ - Bubble చేసింది"
+        ],
+        "duration_ms": 19560
+      },
+      {
+        "name": "Verse 4",
+        "kind": "verse",
+        "lines": [
+          "నీలి చేప - Blue ఈదెను",
+          "పసుపు చేప - Yellow పాడెను",
+          "రాయి - Stone కింద దాగెను",
+          "గుల్ల పట్టి ఆడెను"
+        ],
+        "duration_ms": 19160
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "చిన్ని చేప - Fish ఈదింది",
+          "నీటిలో - Water ఆడింది",
+          "తుళ్ళి తుళ్ళి ఎగిరింది",
+          "బుడగ - Bubble చేసింది"
+        ],
+        "duration_ms": 19560
+      },
+      {
+        "name": "Verse 5",
+        "kind": "verse",
+        "lines": [
+          "బాతు - Duck తేలుతూ వచ్చెను",
+          "చేపతో ఆడుతూ నవ్వెను",
+          "సూర్యుడు - Sun దిగెను",
+          "చేపలు నిద్దుర పోయెను"
+        ],
+        "duration_ms": 19160
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "చిన్ని చేప - Fish ఈదింది",
+          "నీటిలో - Water ఆడింది",
+          "తుళ్ళి తుళ్ళి ఎగిరింది",
+          "బుడగ - Bubble చేసింది"
+        ],
+        "duration_ms": 19560
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "చిన్ని చేప - Fish కి బై బై",
+          "మళ్ళీ పాడుదాం రండి హాయ్"
+        ],
+        "duration_ms": 9780
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "Telugu Rhymes for Kids",
+        "picture": "Minnu the orange fish and Dodo the blue fish floating in a sunny green pond among lily pads, waving their fins hello at the viewer with happy smiles.",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "పచ్చని - Green నీళ్ళు చల్లగా",
+        "picture": "A clear bright green pond with gentle ripples, Minnu the orange fish floating happily in the middle, soft sunlight sparkling on the water.",
+        "motion": "The water ripples gently and Minnu sways side to side.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "చేప ఆడే గల గలా",
+        "picture": "Minnu the orange fish darting playfully through sparkling green pond water, tiny bubbles trailing behind, wide cheerful smile.",
+        "motion": "Minnu wiggles forward and bubbles float up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "ఎరుపు చేప - Red మెరిసెను",
+        "picture": "A shiny red fish gliding beside Minnu in the sunny pond, its red scales glowing, both looking at the viewer with happy faces.",
+        "motion": "The red fish shimmers and glides slowly past.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "తెలుపు చేప - White కదిలెను",
+        "picture": "A glossy white fish swimming near Minnu among pale lily pads, bright and clean, gentle smile, soft reflections on the water.",
+        "motion": "The white fish waves its tail and moves slowly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "చిన్ని చేప - Fish ఈదింది",
+        "picture": "Minnu the orange fish swimming happily across a sunny green pond, big sparkly eyes looking at the viewer, lily pads in the background.",
+        "motion": "Minnu swims forward with a cheerful wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో - Water ఆడింది",
+        "picture": "Minnu and Dodo the blue fish playing together in clear pond water, splashy ripples around them, both smiling.",
+        "motion": "Both fish twirl in the water and ripples spread.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తుళ్ళి తుళ్ళి ఎగిరింది",
+        "picture": "Minnu leaping just above the pond surface in a playful hop, droplets sparkling, Dodo watching with a cheerful face.",
+        "motion": "Minnu hops up and splashes back gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "బుడగ - Bubble చేసింది",
+        "picture": "Minnu blowing a string of round shiny bubbles that float up through the sunny green water, big happy grin.",
+        "motion": "Bubbles rise up and pop softly at the top.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "బుల్లి కప్ప - Frog గంతేసె",
+        "picture": "A small cheerful green frog hopping on a round lily pad in the sunny pond, Minnu watching from the water with a smile.",
+        "motion": "The frog hops once on the lily pad.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో అది ఈదేసె",
+        "picture": "The green frog swimming with little kicks across the pond, Minnu paddling beside it, bubbles around them.",
+        "motion": "The frog kicks its legs and glides in the water.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తాబేలు - Turtle వచ్చెను",
+        "picture": "A friendly little turtle with a shiny green shell swimming slowly into the pond scene, Dodo the blue fish greeting it happily.",
+        "motion": "The turtle paddles gently toward the fish.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "ఒడ్డున నెమ్మది నిలిచెను",
+        "picture": "The little turtle resting calmly on a smooth stone at the sunny pond edge, Dodo peeking up from the water with a smile.",
+        "motion": "The turtle settles down and blinks slowly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "చిన్ని చేప - Fish ఈదింది",
+        "picture": "Minnu the orange fish swimming happily across a sunny green pond, big sparkly eyes looking at the viewer, lily pads in the background.",
+        "motion": "Minnu swims forward with a cheerful wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో - Water ఆడింది",
+        "picture": "Minnu and Dodo the blue fish playing together in clear pond water, splashy ripples around them, both smiling.",
+        "motion": "Both fish twirl in the water and ripples spread.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తుళ్ళి తుళ్ళి ఎగిరింది",
+        "picture": "Minnu leaping just above the pond surface in a playful hop, droplets sparkling, Dodo watching with a cheerful face.",
+        "motion": "Minnu hops up and splashes back gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "బుడగ - Bubble చేసింది",
+        "picture": "Minnu blowing a string of round shiny bubbles that float up through the sunny green water, big happy grin.",
+        "motion": "Bubbles rise up and pop softly at the top.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "తామర - Lotus పువ్వు పూసెను",
+        "picture": "A big pink lotus flower blooming on the sunny pond surface, Minnu floating beneath its broad green leaf, smiling up.",
+        "motion": "The lotus petals open gently in the breeze.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "గాలికి అది ఊగెను",
+        "picture": "The pink lotus swaying softly in a light breeze above shimmering pond water, Dodo bobbing happily nearby.",
+        "motion": "The lotus sways and the water shimmers.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తూనీగ - Dragonfly వాలెను",
+        "picture": "A bright blue-green dragonfly landing on the tip of a lotus bud, Minnu peeking up from the water with wide curious eyes.",
+        "motion": "The dragonfly settles and folds its wings.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "రెక్కలు ఆడిస్తూ ఎగిరెను",
+        "picture": "The shiny dragonfly flying up over the sunny pond with glittering wings, Minnu and Dodo watching with happy faces.",
+        "motion": "The dragonfly flutters its wings and lifts off.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "చిన్ని చేప - Fish ఈదింది",
+        "picture": "Minnu the orange fish swimming happily across a sunny green pond, big sparkly eyes looking at the viewer, lily pads in the background.",
+        "motion": "Minnu swims forward with a cheerful wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో - Water ఆడింది",
+        "picture": "Minnu and Dodo the blue fish playing together in clear pond water, splashy ripples around them, both smiling.",
+        "motion": "Both fish twirl in the water and ripples spread.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తుళ్ళి తుళ్ళి ఎగిరింది",
+        "picture": "Minnu leaping just above the pond surface in a playful hop, droplets sparkling, Dodo watching with a cheerful face.",
+        "motion": "Minnu hops up and splashes back gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "బుడగ - Bubble చేసింది",
+        "picture": "Minnu blowing a string of round shiny bubbles that float up through the sunny green water, big happy grin.",
+        "motion": "Bubbles rise up and pop softly at the top.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "నీలి చేప - Blue ఈదెను",
+        "picture": "Dodo the blue fish gliding brightly through the sunny pond water, scales shining blue, big cheerful smile at the viewer.",
+        "motion": "Dodo swims smoothly and his fins ripple.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "పసుపు చేప - Yellow పాడెను",
+        "picture": "A glossy yellow fish beside Dodo, mouth open as if singing, both looking happy in sparkling water.",
+        "motion": "The yellow fish opens and closes its mouth singing.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "రాయి - Stone కింద దాగెను",
+        "picture": "Minnu peeking playfully from behind a smooth grey stone at the bottom of the clear pond, grinning.",
+        "motion": "Minnu peeks out and hides behind the stone.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "గుల్ల పట్టి ఆడెను",
+        "picture": "Minnu nudging a small shiny shell along the sandy pond floor, Dodo watching the game with a smile.",
+        "motion": "Minnu pushes the shell and it rolls gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "చిన్ని చేప - Fish ఈదింది",
+        "picture": "Minnu the orange fish swimming happily across a sunny green pond, big sparkly eyes looking at the viewer, lily pads in the background.",
+        "motion": "Minnu swims forward with a cheerful wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో - Water ఆడింది",
+        "picture": "Minnu and Dodo the blue fish playing together in clear pond water, splashy ripples around them, both smiling.",
+        "motion": "Both fish twirl in the water and ripples spread.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తుళ్ళి తుళ్ళి ఎగిరింది",
+        "picture": "Minnu leaping just above the pond surface in a playful hop, droplets sparkling, Dodo watching with a cheerful face.",
+        "motion": "Minnu hops up and splashes back gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "బుడగ - Bubble చేసింది",
+        "picture": "Minnu blowing a string of round shiny bubbles that float up through the sunny green water, big happy grin.",
+        "motion": "Bubbles rise up and pop softly at the top.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "బాతు - Duck తేలుతూ వచ్చెను",
+        "picture": "A fluffy yellow duck floating on top of the sunny pond, Minnu looking up at it from the water with a big smile.",
+        "motion": "The duck glides across the water, feet paddling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "చేపతో ఆడుతూ నవ్వెను",
+        "picture": "The yellow duck and Minnu playing together, the duck dipping its beak while Minnu giggles in the sparkling water.",
+        "motion": "The duck dips its beak and Minnu wiggles happily.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "సూర్యుడు - Sun దిగెను",
+        "picture": "A warm golden sun setting low over the calm pond, soft orange glow on the water, Dodo watching peacefully.",
+        "motion": "The sun sinks slowly and the sky glows warm.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "చేపలు నిద్దుర పోయెను",
+        "picture": "Minnu and Dodo resting cosily near a lily pad in the calm evening pond, eyes gently closed with sleepy smiles.",
+        "motion": "The two fish drift softly and close their eyes.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "చిన్ని చేప - Fish ఈదింది",
+        "picture": "Minnu the orange fish swimming happily across a sunny green pond, big sparkly eyes looking at the viewer, lily pads in the background.",
+        "motion": "Minnu swims forward with a cheerful wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో - Water ఆడింది",
+        "picture": "Minnu and Dodo the blue fish playing together in clear pond water, splashy ripples around them, both smiling.",
+        "motion": "Both fish twirl in the water and ripples spread.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తుళ్ళి తుళ్ళి ఎగిరింది",
+        "picture": "Minnu leaping just above the pond surface in a playful hop, droplets sparkling, Dodo watching with a cheerful face.",
+        "motion": "Minnu hops up and splashes back gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "బుడగ - Bubble చేసింది",
+        "picture": "Minnu blowing a string of round shiny bubbles that float up through the sunny green water, big happy grin.",
+        "motion": "Bubbles rise up and pop softly at the top.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "చిన్ని చేప - Fish కి బై బై",
+        "picture": "Minnu and Dodo waving their fins goodbye in the twinkling evening pond, warm friendly smiles at the viewer.",
+        "motion": "Both fish wave their fins and nod.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "మళ్ళీ పాడుదాం రండి హాయ్",
+        "picture": "Minnu and Dodo side by side in the gentle moonlit pond, beckoning cheerfully as if inviting the viewer to sing again.",
+        "motion": "The two fish bob happily and wave again.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "చిన్ని చేప - Fish ఈదింది!",
+    "title": "చిన్ని చేప - Fish ఈదింది!",
+    "scenes": [
+      {
+        "text": "చిన్ని చేప - Fish ఈదింది",
+        "picture": "Minnu the orange fish swimming happily across a sunny green pond, big sparkly eyes looking at the viewer, lily pads in the background.",
+        "motion": "Minnu swims forward with a cheerful wiggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "నీటిలో - Water ఆడింది",
+        "picture": "Minnu and Dodo the blue fish playing together in clear pond water, splashy ripples around them, both smiling.",
+        "motion": "Both fish twirl in the water and ripples spread.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "తుళ్ళి తుళ్ళి ఎగిరింది",
+        "picture": "Minnu leaping just above the pond surface in a playful hop, droplets sparkling, Dodo watching with a cheerful face.",
+        "motion": "Minnu hops up and splashes back gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "బుడగ - Bubble చేసింది",
+        "picture": "Minnu blowing a string of round shiny bubbles that float up through the sunny green water, big happy grin.",
+        "motion": "Bubbles rise up and pop softly at the top.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "A sweet Telugu-English sing-along chorus about a little fish swimming in the pond. Your toddler learns fish, water and bubble in both languages.",
+    "hashtags": [
+      "telugurhymes",
+      "fishsong",
+      "చేపపాట",
+      "kidssongs",
+      "nurseryrhymes",
+      "toddlerlearning",
+      "bilingualkids",
+      "singalong"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
