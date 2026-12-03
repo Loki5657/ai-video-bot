@@ -243,7 +243,8 @@ def prop(d, im, name, t, a, sc=None):
             f = ImageFont.truetype(FONT_BOLD, int(70 * SS))
             if hgt > 40 * SS:
                 shown = val * min(1, ease(a * 1.2 - k * 0.15))
-                d.text((x, base - hgt - 50 * SS), f"{shown:,.0f}{unit}" if val >= 10 else f"{shown:.1f}{unit}", font=f, fill=INK, anchor="mm")
+                num = f"{shown:,.0f}" if val >= 10 else f"{shown:.1f}"
+                d.text((x, base - hgt - 50 * SS), f"Rs {num}" if unit in ("₹", "Rs") else f"{num}{unit}", font=f, fill=INK, anchor="mm")
     elif name in ("wheat", "wheatDry"):
         for k in range(7):
             x = W * SS * (0.10 + k * 0.13); y = H * SS * 0.80

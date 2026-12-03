@@ -82,7 +82,7 @@ const RIGHT_SIDE = new Set<string>(["money", "phone", "drop", "sacks", "tractor"
 export function toRenderStory(s: StickmanStory, voice: string) {
   return {
     voice,
-    rate: "+6%",
+    rate: "+12%", // ~50-55 s Shorts (the first automatic one ran 65 s at +6%)
     scenes: s.scenes.map((sc) => {
       const bars = sc.props.includes("bars") && (sc.bars?.length ?? 0) >= 2;
       // Objects drawn at the right side: at most one per scene (two piled up behind the expert in tests).
