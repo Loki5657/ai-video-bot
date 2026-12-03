@@ -31,7 +31,7 @@ on:
       format:
         description: "Kids channel: song, rhyme or story for this run (default = the channel's setting)"
         type: choice
-        options: [default, song, rhyme, story]
+        options: [default, song, rhyme, story, stickman]
         default: default
       auto:
         description: "Post it automatically, like the daily run (counts as today's daily video, so a late daily run skips)"
@@ -165,6 +165,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           pipx install edge-tts==7.3.1 > /dev/null
+          # FarmTechi stickman Shorts: drawn with Pillow (Chrome, already on the runner, writes the Telugu text)
+          if [ "${{ steps.ch.outputs.format }}" = "stickman" ] || [ "${{ inputs.format }}" = "stickman" ]; then
+            python3 -m venv "$RUNNER_TEMP/stick" && "$RUNNER_TEMP/stick/bin/pip" install -q pillow \
+              && echo "STICKMAN_PYTHON=$RUNNER_TEMP/stick/bin/python" >> "$GITHUB_ENV"
+          fi
           # Kids songs: Whisper (free) finds when each lyric line is sung
           if [ "${{ steps.ch.outputs.kind }}" = "kids" ]; then
             python3 -m venv "$RUNNER_TEMP/whisper" && "$RUNNER_TEMP/whisper/bin/pip" install -q faster-whisper \

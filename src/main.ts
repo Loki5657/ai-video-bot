@@ -91,6 +91,47 @@ async function main(): Promise<number> {
   const system = systemPrompt(settings, topic);
   const facts = await extractFacts(story.angle, articles, system);
   console.log(`    ${facts.facts.length} verified facts`);
+  if (format === "stickman") return saveStickman();
+
+  // FarmTechi stickman Short: the checked facts told by a farmer and an expert (no long video). Every number shown on
+  // screen must come from the facts, else it is written once more, then refused.
+  async function saveStickman(): Promise<number> {
+    const { writeStickman } = await import("./stickman/write");
+    const digits = (t: string) => (t.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,]/g, "").replace(/\.$/, ""));
+    const known = new Set(facts.facts.flatMap((f) => digits(f.claim)));
+    const invented = (st: Awaited<ReturnType<typeof writeStickman>>) => st.scenes.flatMap((sc) => [sc.big, sc.caption ?? "",
+      ...(sc.bars ?? []).map((b) => String(b.value))]).flatMap(digits).filter((n) => !known.has(n) && n !== "100" && n !== "0" && !/^20\d\d$/.test(n));
+    console.log("4/6 Writing the stickman story...");
+    let st = await writeStickman(story.angle, facts, settings, system);
+    let bad = invented(st);
+    if (bad.length) {
+      console.warn(`    numbers not in the facts: ${bad.join(", ")}; writing it again`);
+      st = await writeStickman(story.angle, facts, settings, `${system}\nNEVER show a number that is not in the facts (last time: ${bad.join(", ")}).`);
+      bad = invented(st);
+    }
+    const articleUrls = new Set(articles.map((a) => a.url));
+    const cited = [...new Set(facts.facts.flatMap((f) => f.sourceUrls))].filter((u) => articleUrls.has(u));
+    const result = {
+      channel: settings.channel, kind: "stickman", format: "stickman", date, topic, language: settings.language, title: st.title,
+      description: st.caption_points.join("\n"), tags: st.tags, sources: cited.length ? cited : [...articleUrls], facts: facts.facts,
+      stickman: st, long: { wordCount: 0, scenes: [] }, short: { wordCount: 0, hook: st.title, title: st.title, scenes: [], caption: "", hashtags: st.hashtags },
+      safety: { passed: !bad.length, issues: bad.length ? [`numbers not in the facts: ${bad.join(", ")}`] : [], warnings: [] as string[] },
+      modelCalls: callsUsed(),
+    };
+    console.log(`    Title: ${st.title} | ${st.scenes.length} scenes, ${st.scenes.reduce((n, sc) => n + sc.say.split(/\s+/).length, 0)} words`);
+    if (dryRun) { console.log(JSON.stringify(st, null, 2)); return bad.length ? 2 : 0; }
+    const outDir = join(process.cwd(), "out", date);
+    mkdirSync(outDir, { recursive: true });
+    if (bad.length) {
+      writeFileSync(join(outDir, "script.rejected.json"), JSON.stringify(result, null, 2));
+      console.error(`    REFUSED: numbers not in the facts: ${bad.join(", ")}`);
+      return 2;
+    }
+    writeFileSync(join(outDir, "script.json"), JSON.stringify(result, null, 2));
+    markSeen(story.items, date, { topic, title: st.title, angle: story.angle });
+    console.log(`    Saved out/${date}/script.json | Model calls used: ${callsUsed()}`);
+    return 0;
+  }
 
   // 4. Scripts
   console.log("4/6 Writing scripts...");

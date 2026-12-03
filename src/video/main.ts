@@ -412,6 +412,10 @@ async function main(): Promise<number> {
   mkdirSync(outDir, { recursive: true });
   const workDir = join(outDir, "work");
   console.log(`\n== Videos for ${date}${mock ? " | MOCK (no API calls)" : mockVoice ? " | test tone instead of voice" : ""}`);
+  // FarmTechi stickman Shorts: drawn by code (scripts/stickman/stickman.py), a Short only.
+  if ((script as { kind?: string }).kind === "stickman") {
+    return (await import("../stickman/render")).makeStickmanVideo(script as never, settings, outDir, workDir);
+  }
 
   const manifest: PublishManifest = {
     channel: settings.channel,
