@@ -34,7 +34,8 @@ export class AiImages {
 
     for (let attempt = 1; attempt <= 4; attempt++) {
       try {
-        const cf = Boolean(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !this.cfUsedUp;
+        // Cloudflare's free model draws squares only: tall (Short) pictures come from the others (Replicate: 9:16).
+        const cf = Boolean(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !this.cfUsedUp && width >= height;
         const bytes = cf ? await this.cloudflare(prompt, seed)
           : process.env.POLLINATIONS_TOKEN ? await this.pollinations(prompt, seed, width, height)
           : process.env.REPLICATE_API_TOKEN ? await this.replicate(prompt, width, height)

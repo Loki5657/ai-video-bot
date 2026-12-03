@@ -121,7 +121,9 @@ async function main(): Promise<number> {
   // Every Short / Reel gets a cover picture (owner's rule, Dec 2026), made once per short from the video's thumbnail.
   const covers = new Map<string, string | null>();
   const coverOf = async (key: string, s: { file: string }) => {
-    if (!covers.has(key)) covers.set(key, await shortCover({ thumbnail: m.thumbnail ? join(dir, m.thumbnail) : undefined,
+    // Kids songs/rhymes: a full-screen frame of the Short itself (their Shorts fill the screen; the wide thumbnail would sit in blur).
+    const kidsTall = m.format === "song" || m.format === "rhyme";
+    if (!covers.has(key)) covers.set(key, await shortCover({ thumbnail: m.thumbnail && !kidsTall ? join(dir, m.thumbnail) : undefined,
       short: join(dir, s.file), out: join(dir, `cover-${key}.jpg`) }));
     return covers.get(key) ?? null;
   };

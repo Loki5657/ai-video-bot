@@ -100,6 +100,9 @@ const SettingsSchema = z.object({
       maxAnimatedClips: z.number().int().min(0).default(0),
       // Kinds of kids video where EVERY picture is animated (no still pictures at all), e.g. ["song", "rhyme"].
       animateAllFor: z.array(z.string()).default([]),
+      // Kids songs/rhymes: the Shorts get their own tall (9:16) animated pictures that fill the phone screen with
+      // nothing cut off (owner's rule 2026-12-03), instead of the wide picture over a blurred copy.
+      tallShorts: z.boolean().default(false),
       // "480p" (cheapest, ~$0.05 a clip on Replicate) or "720p" (~$0.11).
       animationResolution: z.enum(["480p", "720p"]).default("480p"),
       // Caption font per language (must be installed; the workflow installs Noto fonts).

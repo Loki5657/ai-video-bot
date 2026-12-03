@@ -63,6 +63,55 @@ interface Storybook {
   seed: number;
   /** Picture description -> its checked visual (made before rendering by prepareKidsVisuals); null = none usable. */
   prepared?: Map<string, Visual | null>;
+  /** The same for Shorts: tall (9:16) pictures, animated, that fill the phone screen with nothing cut off. */
+  tall?: Map<string, Visual | null>;
+}
+
+// Owner's rule (2026-12-03): kids Shorts fill the whole phone screen AND nothing is cut off, so the Short's pictures
+// are drawn tall (9:16) from the start, not cropped from the wide ones.
+/** No long video: a Short-only rhyme, or songs made as Shorts only (songs.longVideo false). */
+function shortOnlyRhymeOf(script: Script, settings: Settings): boolean {
+  return (script.format === "rhyme" && (script.song?.shortSection ?? 0) < 0) || (script.format === "song" && !settings.songs.longVideo);
+}
+
+const TALL_HINT = ". Tall vertical phone-screen picture (9:16 portrait): the characters big and fully inside the frame, "
+  + "whole bodies visible in the middle, nothing important near the edges, sky or ground above and below them";
+
+/** Tall, animated versions of the Short's pictures (each checked; one more try for a broken one). */
+async function prepareTallVisuals(book: Storybook, scenes: Scene[], pictures: string[], workDir: string): Promise<void> {
+  const prompts = [...new Set(pictures.map((p) => p.trim()))];
+  const motionOf = new Map(scenes.filter((s) => s.picture).map((s) => [s.picture!.trim(), s.motion || s.picture!]));
+  const draw = (p: string, round: number) => book.ai.draw(picturePrompt(p + TALL_HINT, book.artStyle, book.characters), book.seed + 31 + round * 7919, 1080, 1920);
+  const files = new Map<string, string | null>();
+  for (const p of prompts) files.set(p, await draw(p, 0));
+  const drawn = prompts.filter((p) => files.get(p));
+  const bad = await findBroken(drawn.map((p) => ({ file: files.get(p)!, expect: p })), workDir);
+  for (const i of bad.keys()) files.set(drawn[i], await draw(drawn[i], 1));
+  book.animator.max += prompts.length;
+  const out = new Map<string, Visual | null>();
+  for (const p of prompts) {
+    const img = files.get(p);
+    if (!img) { out.set(p, null); continue; }
+    let clip = await book.animator.animate(img, motionOf.get(p) ?? p);
+    if (clip && (await findBroken([{ file: clip, expect: p, clip: true }], workDir)).size) {
+      book.animator.max += 1;
+      clip = await book.animator.animate(img, motionOf.get(p) ?? p, 1);
+      if (clip && (await findBroken([{ file: clip, expect: p, clip: true }], workDir)).size) clip = null;
+    }
+    // Only a truly tall clip is used; otherwise the wide picture is animated instead (a Short never shows a still).
+    const [w, h] = clip ? (await run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", clip]))
+      .trim().split(",").map(Number) : [0, 0];
+    if (clip && h > w) { out.set(p, { kind: "video", file: clip }); continue; }
+    const wide = book.prepared?.get(p);
+    if (wide?.kind === "image") {
+      book.animator.max += 1;
+      const wclip = await book.animator.animate(wide.file, motionOf.get(p) ?? p, 2);
+      out.set(p, wclip ? { kind: "video", file: wclip } : wide);
+    } else out.set(p, wide ?? { kind: "image", file: img });
+    console.log(`    tall clip for "${p.slice(0, 40)}" not usable (${clip ? `${w}x${h}` : "failed"}): the wide picture is used`);
+  }
+  book.tall = out;
+  console.log(`    tall Short pictures: ${[...out.values()].filter((v) => v?.kind === "video").length}/${prompts.length} animated (fill the phone screen)`);
 }
 
 /**
@@ -161,7 +210,9 @@ function voiceFor(settings: Settings, language: string): Voice {
  * 4. a plain background.
  */
 async function pickVisual(scene: Scene, photos: Photos, footage: Footage, places: string[], index: number,
-  before: (Visual | null)[], book?: Storybook, size?: { width: number; height: number }): Promise<Visual | null> {
+  before: (Visual | null)[], book?: Storybook, size?: { width: number; height: number }, tall = false): Promise<Visual | null> {
+  const t = tall && scene.picture ? book?.tall?.get(scene.picture.trim()) : undefined;
+  if (t) return t; // the Short's own tall picture/clip
   if (book?.prepared && scene.picture && book.prepared.has(scene.picture.trim())) {
     const v = book.prepared.get(scene.picture.trim());
     if (v) return v;
@@ -231,7 +282,7 @@ async function renderSong(o: {
     if (frames < 1) continue;
     const seconds = frames / 30;
     const scene = o.scenes[i];
-    const clip = await pickVisual(scene, null as unknown as Photos, null as unknown as Footage, [], i, clips, o.book);
+    const clip = await pickVisual(scene, null as unknown as Photos, null as unknown as Footage, [], i, clips, o.book, undefined, o.layout.height > o.layout.width);
     clips.push(clip);
     const n = String(i).padStart(3, "0");
     const ass = join(dir, `c${n}.ass`);
@@ -460,8 +511,14 @@ async function main(): Promise<number> {
     const shortPictures = (script.song
       ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection || moreVerses.includes(sc.section ?? -9))
       : script.short.scenes).map((sc) => sc.picture).filter(Boolean) as string[];
-    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, shortPictures,
+    // Tall Shorts: the wide pictures animate only what the long video repeats (its chorus); the Shorts get tall ones.
+    const tall = Boolean(settings.video.tallShorts && script.song && !shortsOnly);
+    const longHasChorus = !shortOnlyRhymeOf(script, settings) && script.song!.shortSection >= 0;
+    const wideMust = tall ? (longHasChorus ? longScenes.filter((sc) => sc.section === script.song!.shortSection).map((sc) => sc.picture).filter(Boolean) as string[] : [])
+      : shortPictures;
+    await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, wideMust,
       settings.video.animateAllFor.includes(script.format ?? (script.kind === "kids" ? "story" : "")));
+    if (tall) await prepareTallVisuals(book, longScenes, shortPictures, workDir);
   }
 
   // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].
@@ -497,8 +554,7 @@ async function main(): Promise<number> {
   }
 
   // 1. YouTube long video + thumbnail
-  const shortOnlyRhyme = (script.format === "rhyme" && (script.song?.shortSection ?? 0) < 0)
-    || (script.format === "song" && !settings.songs.longVideo); // Shorts only (no long video)
+  const shortOnlyRhyme = shortOnlyRhymeOf(script, settings); // Shorts only (no long video)
   if (shortsOnly || shortOnlyRhyme) console.log(`1/3 YouTube video: skipped (${shortOnlyRhyme ? "Shorts only" : "--shorts-only"})`);
   else {
     console.log("1/3 YouTube video...");
