@@ -52,7 +52,7 @@ const SettingsSchema = z.object({
   schedule: z.string().default(""),
   // Kids: several daily videos of different kinds, each at its own time (UTC cron); "from" = first day (India date).
   // Daily or weekday times (UTC cron, last field "*" or days like "1-5", "0,6"); format: kids only (song / rhyme / story).
-  schedules: z.array(z.object({ cron: z.string(), format: z.enum(["song", "rhyme", "story"]).optional(), from: z.string().optional() })).default([]),
+  schedules: z.array(z.object({ cron: z.string(), format: z.enum(["song", "rhyme", "story", "stickman"]).optional(), from: z.string().optional() })).default([]),
   // Its accounts' GitHub secrets start with this, e.g. "KIDS_" -> KIDS_YT_REFRESH_TOKEN, KIDS_FB_PAGE_ID.
   // The news channel uses "" (the original YT_REFRESH_TOKEN, FB_PAGE_ID ...).
   secretPrefix: z.string().regex(/^([A-Z0-9]+_)?$/).default(""),

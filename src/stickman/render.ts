@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import type { Settings } from "../config";
 import type { PublishManifest } from "../types";
 import { duration, run } from "../video/exec";
+import { addSubscribe } from "../video/subscribe";
 import { type StickmanStory, toRenderStory } from "./write";
 
 /** A stickman script (src/stickman/write.ts) -> out/<date>/short-<language>.mp4 + publish.json (a Short/Reel only). */
@@ -17,6 +18,7 @@ export async function makeStickmanVideo(script: { date: string; title: string; l
   await run(process.env.STICKMAN_PYTHON || "python3", ["scripts/stickman/stickman.py", storyFile, dir]);
   const file = `short-${script.language}.mp4`;
   copyFileSync(join(dir, "short.mp4"), join(outDir, file));
+  await addSubscribe(join(outDir, file)); // ends with SUBSCRIBE (bell) & FOLLOW, like every Short
   const seconds = await duration(join(outDir, file));
   if (seconds < 20 || seconds > 90) throw new Error(`The stickman Short came out ${seconds.toFixed(0)} s long (expected 30-75 s)`);
   console.log(`    -> ${join(outDir, file)} (${seconds.toFixed(0)}s)`);
