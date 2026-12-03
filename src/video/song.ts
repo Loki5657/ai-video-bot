@@ -107,7 +107,56 @@ async function aceStep(sections: SongSection[], sound: string, totalMs: number, 
   return out;
 }
 
-const words = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}'\s]/gu, " ").split(/\s+/).filter(Boolean);
+// \p{M} keeps Telugu vowel signs inside their word (without it "చిన్ని" fell apart into letters).
+const words = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}'\s]/gu, " ").split(/\s+/).filter(Boolean);
+
+// Telugu in Latin letters, roughly as Whisper's English pass writes sung Telugu ("చిన్ని చేప" -> "chinni cheepa").
+const TE_V: Record<string, string> = { "అ": "a", "ఆ": "aa", "ఇ": "i", "ఈ": "ii", "ఉ": "u", "ఊ": "uu", "ఋ": "ru", "ఎ": "e", "ఏ": "ee", "ఐ": "ai", "ఒ": "o", "ఓ": "oo", "ఔ": "au" };
+const TE_C: Record<string, string> = { "క": "k", "ఖ": "kh", "గ": "g", "ఘ": "gh", "ఙ": "n", "చ": "ch", "ఛ": "chh", "జ": "j", "ఝ": "jh", "ఞ": "n", "ట": "t", "ఠ": "th",
+  "డ": "d", "ఢ": "dh", "ణ": "n", "త": "t", "థ": "th", "ద": "d", "ధ": "dh", "న": "n", "ప": "p", "ఫ": "ph", "బ": "b", "భ": "bh", "మ": "m", "య": "y", "ర": "r",
+  "ఱ": "r", "ల": "l", "ళ": "l", "వ": "v", "శ": "sh", "ష": "sh", "స": "s", "హ": "h" };
+const TE_S: Record<string, string> = { "ా": "aa", "ి": "i", "ీ": "ii", "ు": "u", "ూ": "uu", "ృ": "ru", "ె": "e", "ే": "ee", "ై": "ai", "ొ": "o", "ో": "oo", "ౌ": "au", "్": "", "ం": "m", "ః": "h" };
+function latin(w: string): string {
+  let out = "";
+  const ch = [...w];
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch[i];
+    if (TE_C[c]) out += TE_C[c] + (TE_S[ch[i + 1]] === undefined ? "a" : "");
+    else if (TE_S[c] !== undefined) out += TE_S[c];
+    else out += TE_V[c] ?? c;
+  }
+  return out;
+}
+/** A sound key for loose matching across spellings: consonants only, voiced = unvoiced ("cheepa", "jipa" -> "cp"). */
+const soundKey = (w: string) => latin(w).toLowerCase()
+  .replace(/[^a-z]/g, "").replace(/[aeiouyh]/g, "").replace(/j/g, "c").replace(/b/g, "p").replace(/d/g, "t").replace(/g/g, "k")
+  .replace(/v/g, "w").replace(/z/g, "s").replace(/(.)\1+/g, "$1");
+
+/**
+ * When each lyric line starts, from words heard with times (undefined: not found). Words are matched in order
+ * (longest common subsequence); a Telugu lyric word also matches the same sounds heard in Latin letters. A line
+ * found by a later word (e.g. only its English word) starts that many words earlier (~0.45 s a word).
+ */
+export function matchLines(lines: string[], heard: { text: string; start: number }[]): (number | undefined)[] {
+  const lyric: { w: string; line: number; pos: number }[] = lines.flatMap((l, li) => words(l).map((w, pos) => ({ w, line: li, pos })));
+  const got = heard.flatMap((h) => words(h.text).map((w) => ({ w, start: h.start })));
+  const keyOf = new Map<string, string>();
+  const key_ = (w: string) => keyOf.get(w) ?? (keyOf.set(w, soundKey(w)), keyOf.get(w)!);
+  const same = (x: string, y: string) => x === y || (x.length >= 4 && y.length >= 4 && (x.startsWith(y.slice(0, 4)) || y.startsWith(x.slice(0, 4))))
+    // Telugu lyric vs. Latin letters heard (or the other way): the same consonant sounds
+    || (/[^\x00-\x7f]/.test(x) !== /[^\x00-\x7f]/.test(y) && key_(x).length >= 2 && key_(x) === key_(y));
+  const n = lyric.length, m = got.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = same(lyric[i].w, got[j].w) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const lineStart: (number | undefined)[] = lines.map(() => undefined);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (same(lyric[i].w, got[j].w) && dp[i][j] === dp[i + 1][j + 1] + 1) {
+      lineStart[lyric[i].line] ??= Math.max(0, got[j].start - lyric[i].pos * 0.45); i++; j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  return lineStart;
+}
 
 /**
  * When each lyric line starts. Each part's place in the song is known exactly (its length was fixed); inside a part,
@@ -146,27 +195,27 @@ export async function lineTimes(o: { song: string; sections: SongSection[]; mock
     try {
       const lyricsFile = `${o.song}.lyrics.txt`;
       writeFileSync(lyricsFile, lyricsText);
-      const out = await run(process.env.WHISPER_PYTHON || "python3", ["src/video/align.py", o.song, lyricsFile, (o.language ?? "en").slice(0, 2)]);
-      heard = JSON.parse(out.trim().split("\n").pop() || "[]");
+      const lang = (o.language ?? "en").slice(0, 2);
+      const pass = async (l: string) => JSON.parse((await run(process.env.WHISPER_PYTHON || "python3",
+        ["src/video/align.py", o.song, lyricsFile, l, ...(lang === "en" ? [] : ["pieces"])]))
+        .trim().split("\n").pop() || "[]") as { text: string; start: number }[];
+      heard = await pass(lang);
       source = "Whisper";
+      // Bilingual rhymes ("తాబేలు - Turtle వచ్చెను"): Whisper hears Telugu singing badly (Dec 2 2026: 11/42 lines, so the
+      // pictures drifted away from the words) but English words well. A second, English pass finds the English word
+      // of each line; both passes together place the lines.
+      if (lang !== "en" && /[a-z]{3,}/i.test(lyricsText)) {
+        const en = await pass("en").catch(() => []);
+        heard = [...heard, ...en].sort((a, b) => a.start - b.start);
+        source = "Whisper (two passes)";
+      }
     } catch (e) { console.warn(`    lyrics timing: Whisper unavailable (${(e as Error).message.slice(0, 160)})`); }
   }
   heard = heard.filter((w) => words(w.text).length);
   if (!heard.length) { console.warn("    lyrics timing: no alignment, lines spread evenly"); return even; }
 
   // Match lyric words to heard words in order (longest common subsequence, tolerant of small mishearings).
-  const lyric: { w: string; line: number }[] = even.flatMap((e, li) => words(o.sections[e.section].lines[e.line]).map((w) => ({ w, line: li })));
-  const got = heard.flatMap((h) => words(h.text).map((w) => ({ w, start: h.start })));
-  const same = (x: string, y: string) => x === y || (x.length >= 4 && y.length >= 4 && (x.startsWith(y.slice(0, 4)) || y.startsWith(x.slice(0, 4))));
-  const n = lyric.length, m = got.length;
-  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
-    dp[i][j] = same(lyric[i].w, got[j].w) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-  const lineStart: (number | undefined)[] = even.map(() => undefined);
-  for (let i = 0, j = 0; i < n && j < m;) {
-    if (same(lyric[i].w, got[j].w) && dp[i][j] === dp[i + 1][j + 1] + 1) { lineStart[lyric[i].line] ??= got[j].start; i++; j++; }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
-  }
+  const lineStart = matchLines(even.map((e) => o.sections[e.section].lines[e.line]), heard);
   // A line's start is trusted only if it comes after the previous trusted one.
   let last = -1;
   for (let li = 0; li < lineStart.length; li++) {

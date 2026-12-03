@@ -445,19 +445,22 @@ async function main(): Promise<number> {
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
+  // Songs with songs.secondShortAt: a second Short from the 2nd verse (+ its chorus); -1 = none.
+  const secondVerse = script.song && script.format === "song" && settings.songs.secondShortAt && !shortsOnly
+    ? script.song.sections.map((x, i) => (x.kind === "verse" ? i : -1)).filter((i) => i >= 0)[1] ?? -1 : -1;
   if (book && !mock) {
     console.log("    Preparing and checking the pictures...");
     // The Short's pictures: a song's Short is cut from one part of the song (-1 = all of it); others have their own scenes.
     const longScenes = script.long.scenes as (Scene & { section?: number })[];
     const shortPictures = (script.song
-      ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection)
+      ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection || sc.section === secondVerse)
       : script.short.scenes).map((sc) => sc.picture).filter(Boolean) as string[];
     await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, shortPictures,
       settings.video.animateAllFor.includes(script.format ?? (script.kind === "kids" ? "story" : "")));
   }
 
   // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].
-  let song: { file: string; times: number[]; short: [number, number] } | undefined;
+  let song: { file: string; times: number[]; short: [number, number]; second?: [number, number] } | undefined;
   if (script.song && book) {
     console.log("    Making the song...");
     const maker = script.song.maker ?? "ace-step";
@@ -479,6 +482,12 @@ async function main(): Promise<number> {
     const we = nextStart(c);
     // A rhyme is a Short from start to end.
     song = { file, times, short: script.song.shortSection < 0 ? [0, end] : [ws, Math.min(we, ws + 58, end)] };
+    // The second Short: the 2nd verse and the chorus after it (both animated), ending where the next part starts.
+    if (secondVerse >= 0 && firstLine(secondVerse) !== undefined) {
+      const s2 = Math.max(0, firstLine(secondVerse)! - 0.4);
+      const chorusAfter = script.song.sections.findIndex((x, j) => j > secondVerse && x.kind === "chorus");
+      song.second = [s2, Math.min(nextStart(chorusAfter >= 0 ? chorusAfter : secondVerse), s2 + 58, end)];
+    }
   }
 
   // 1. YouTube long video + thumbnail
@@ -504,12 +513,15 @@ async function main(): Promise<number> {
     { key: script.language, lang: script.language, short: script.short, reuse: false },
     ...Object.entries(script.shortTranslations ?? {}).map(([lang, short]) => ({ key: lang, lang, short, reuse: true })),
     ...(script.moreShorts ?? []).map((short, i) => ({ key: `${script.language}-${i + 2}`, lang: script.language, short, reuse: false })),
+    ...(!longOnly && song?.second ? [{ key: `${script.language}-2`, lang: script.language, reuse: false,
+      short: { ...script.short, title: `${script.title.split(" | ")[0]} | ${script.song!.sections[secondVerse].lines[0] ?? "Part 2"}`.slice(0, 88) } }] : []),
   ];
   let shortClips: (Visual | null)[] | undefined;
   const allShortClips: (Visual | null)[] = [];
   for (const { key, lang, short, reuse } of shorts) {
-    const clips = song && book && key === script.language
-      ? await renderSong({ name: `short-${key}`, scenes: script.long.scenes, times: song.times, song: song.file, window: song.short,
+    const second = key === `${script.language}-2` && song?.second;
+    const clips = song && book && (key === script.language || second)
+      ? await renderSong({ name: `short-${key}`, scenes: script.long.scenes, times: song.times, song: song.file, window: second || song.short,
         layout: SHORT, settings, workDir, out: join(outDir, `short-${key}.mp4`), theme: mainTheme, book, fade: true })
       : await renderVideo({ name: `short-${key}`, scenes: short.scenes, language: lang, layout: SHORT,
       footage: tall, photos: tallPhotos, places, settings, workDir, out: join(outDir, `short-${key}.mp4`),
@@ -537,7 +549,7 @@ async function main(): Promise<number> {
   const ask = settings.kind === "kids" ? "" : `\n\n👍 Like · 🔁 Share · 🔔 Subscribe to ${settings.channelName} for more!`;
   manifest.description = `${script.description}${ask}${creditText}`;
 
-  if (manifest.long) {
+  if (manifest.long || (book && shortOnlyRhyme)) {
     const thumbAss = join(workDir, "thumb.ass");
     writeFileSync(thumbAss, titleCaption(script.title, 5, { width: 1280, height: 720, ...themeStyle(mainTheme),
       fontSize: 64, alignment: 5, marginV: 0, wordsPerLine: 99 }, true));
@@ -570,7 +582,10 @@ async function main(): Promise<number> {
       `${short.caption}${ask}\n\n${short.hashtags.map((h) => `#${h.replace(/^#/, "").replace(/\s+/g, "")}`).join(" ")}\n\n` +
       `Made with the help of AI (script, voice and visuals).` +
       `${script.sources.length ? `\n\nSources:\n${script.sources.map((s) => `- ${s}`).join("\n")}` : ""}${creditText}`;
-    manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption };
+    manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption,
+      // The second song Short goes out later the same day (more Shorts spread over the day = more views).
+      ...(key === `${script.language}-2` && song?.second && settings.songs.secondShortAt
+        ? { postAt: `${script.date}T${settings.songs.secondShortAt}:00+05:30` } : {}) };
     // Ready to copy when uploading by hand: the YouTube Short, and the Instagram/Facebook Reel (links differ).
     writeFileSync(join(outDir, `short-${key}.txt`), `===== YOUTUBE SHORT =====\nTITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n`
       + `${withLinks(caption, "youtube", settings.publish.links)}\n\n===== INSTAGRAM REEL CAPTION =====\n`

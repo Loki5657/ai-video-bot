@@ -107,7 +107,9 @@ async function main(): Promise<number> {
   }
   // Every short of a language: "English", plus extra shorts "English-2", "English-3" (e.g. kids teaser / best moment / lesson).
   // One Short/Reel per video by default (the extra ones stay in the folder for posting by hand).
-  const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k]) => k === lang || (cfg.allShorts && k.startsWith(`${lang}-`)));
+  // A Short with a later postAt (e.g. the kids' second song Short at 12:30) waits: it is put in the post queue below.
+  const later = (s: { postAt?: string }) => Boolean(s.postAt && Date.parse(s.postAt) > Date.now());
+  const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k, s]) => (k === lang || (cfg.allShorts && k.startsWith(`${lang}-`))) && !later(s));
   // The video's own language is always posted (a Telugu channel's shorts are Telugu), plus any listed ones.
   const withOwn = (list: string[]) => [...new Set([m.language, ...list])];
   // Kids: only some kinds of video get a YouTube Short (YouTube allows ~6 uploads a day for all channels together).
@@ -144,6 +146,16 @@ async function main(): Promise<number> {
       const fb = loadPosts().find((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === "facebook" && p.language === key);
       return fb ? facebookVideoSource(fb.id) : null;
     }, await coverOf(key, s)));
+  }
+
+  // Shorts for later: a post-queue item for each (posted by "Publish videos" when its time comes; see publish.yml).
+  for (const [key, s] of Object.entries(m.shorts).filter(([, s]) => later(s))) {
+    const run = process.env.SOURCE_RUN;
+    if (!run) { console.log(`  - ${key}: to post at ${s.postAt} (post it then with "Publish videos")`); continue; }
+    mkdirSync("publish-queue", { recursive: true });
+    const f = join("publish-queue", `${m.date}-${settings.channel}-${key}.json`);
+    writeFileSync(f, `${JSON.stringify({ run_id: run, at: s.postAt, platforms: "all", note: `${m.title}: Short ${key}` }, null, 2)}\n`);
+    console.log(`  - ${key}: queued for ${s.postAt} (${f})`);
   }
 
   if (failures.length) {

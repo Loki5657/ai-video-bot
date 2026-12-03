@@ -80,7 +80,12 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
   // 3-5 minutes (user rule): N rounds of verse + chorus (~41 s each), then an outro. Songs and rhymes alike.
   const pairs = Math.max(3, Math.min(6, Math.round((s.seconds - 15) / 41)));
   const rounds = Array.from({ length: pairs }, (_, i) => `Verse ${i + 1} (4 lines), Chorus (${i ? "same " : ""}4 lines)`).join(", ");
-  const structure = `Structure (about ${s.seconds} seconds when sung${rhyme ? ", a sung nursery rhyme" : ""}): ${rounds},
+  // A Short-only rhyme starts with its catchiest part (the chorus) so it hooks in the first second.
+  const shortOnly = rhyme && settings.songs.rhymeShortOnly;
+  const structure = shortOnly
+    ? `Structure (about ${s.seconds} seconds when sung, a sung nursery rhyme made as a YouTube Short): Chorus (4 lines),
+Verse 1 (4 lines), Chorus (the same 4 lines again). No outro.`
+    : `Structure (about ${s.seconds} seconds when sung${rhyme ? ", a sung nursery rhyme" : ""}): ${rounds},
 Outro (2 lines: a happy goodbye, "sing again with us" style).
 Each verse brings NEW things (never repeat a verse); the verses together cover the whole topic (e.g. all 26 letters, all the numbers).${rhyme
     ? "\nLines of 3-6 words with a strong bouncy beat that small children can clap to and repeat." : ""}`;
@@ -144,7 +149,7 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
 
 
   // Lengths: a short instrumental intro, then every sung line gets the same time; parts stay within the music AI's limits.
-  const introMs = rhyme ? 3000 : 5000;
+  const introMs = shortOnly ? 1200 : rhyme ? 3000 : 5000;
   const sung = plan.sections.reduce((n, x) => n + x.lines.length, 0);
   const perLine = Math.min(5000, Math.max(2800, Math.round((s.seconds * 1000 - introMs) / sung)));
   const sections: SongSection[] = [
@@ -161,7 +166,7 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
       visual_keywords: ["kids music"], section: si + 1, line: li, card: null }))),
   ];
   const chorus = sections.findIndex((x) => x.kind === "chorus");
-  const shortScenes = scenes.filter((x) => x.section === chorus);
+  const shortScenes = shortOnly ? scenes : scenes.filter((x) => x.section === chorus);
 
   const result = {
     channel: settings.channel,
@@ -178,8 +183,8 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
     characters: plan.characters,
     thumbnail: plan.thumbnail,
     sources: [] as string[],
-    // The Short is the first chorus (songs and rhymes both have a long video too).
-    song: { sound: s.sound, sections, shortSection: chorus, maker: s.maker },
+    // The Short is the first chorus; a Short-only rhyme is all Short (-1).
+    song: { sound: s.sound, sections, shortSection: shortOnly ? -1 : chorus, maker: s.maker },
     long: { wordCount: 0, scenes },
     short: { wordCount: 0, hook: plan.short.hook, title: plan.short.hook, scenes: shortScenes, caption: plan.short.caption, hashtags: plan.short.hashtags },
     shortTranslations: {},
