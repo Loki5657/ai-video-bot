@@ -41,7 +41,7 @@ on:
   # config/channels/<id>.json. The Studio app rewrites the lines between BEGIN and END.
   # BEGIN schedules
   schedule:
-    - cron: "15 0 * * *"   # farm stickman Short (posted ~06:30 IST)
+    - cron: "30 1 * * *"   # farm stickman Short (posted ~07:30 IST; posts only 07:00-22:00)
     - cron: "15 13 * * *"   # farm stickman Short (posted ~19:30 IST)
     - cron: "50 1 * * 1-5"   # kids song (Mon-Fri, posted ~08:00 IST)
     - cron: "20 3 * * 0,6"   # kids song (Sat-Sun, posted ~09:30 IST)

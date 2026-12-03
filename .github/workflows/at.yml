@@ -1,10 +1,11 @@
 name: Start at a set time
 run-name: "at ${{ inputs.at }} | ${{ inputs.workflow }} ${{ inputs.fields }}"
 
-# A timer that does not depend on GitHub's schedules (which often do not fire) or on the Mac being awake: this run
-# waits on GitHub until `at` (e.g. 2026-12-02T18:20:00+05:30), then starts `workflow` with `fields`
-# ("channel=kids format=rhyme auto=true"). A job may run at most 6 hours, so a longer wait hands over to a fresh run.
-# Double starts are safe: script.yml's guard stops a second daily run, and posts are never made twice.
+# A timer that does not depend on GitHub's schedules (which often fire hours late or not at all) or on the Mac being
+# awake: this run waits on GitHub until `at` (e.g. 2026-12-04T05:45:00+05:30), then starts `workflow` with `fields`
+# ("channel=kids format=song auto=true"). A job may run at most 6 hours, so a longer wait hands over to a fresh run.
+# workflow "plan" = the daily planner (scripts/plan-day.mjs): it starts that day's waiters and books itself for the
+# next day, so the daily videos keep coming with no schedule at all. Double starts are safe (script.yml's guard).
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +13,7 @@ on:
         description: "When (ISO time with +05:30)"
         type: string
       workflow:
-        description: "Workflow file to start, e.g. script.yml"
+        description: "Workflow file to start (e.g. script.yml), or plan"
         type: string
       fields:
         description: "Its inputs, space separated: key=value key=value"
@@ -28,7 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
-      - name: Wait, then start
+      - name: Wait
+        id: w
         env:
           GH_TOKEN: ${{ github.token }}
           AT: ${{ inputs.at }}
@@ -40,10 +42,33 @@ jobs:
           echo "Waiting $(( left / 60 )) minutes for $AT"
           if [ "$left" -gt 18000 ]; then
             sleep 18000
-            gh workflow run at.yml -R "$GITHUB_REPOSITORY" -f at="$AT" -f workflow="$WF" -f fields="$FIELDS"
-            echo "Handed over to a fresh run"; exit 0
+            for i in 1 2 3; do
+              gh workflow run at.yml -R "$GITHUB_REPOSITORY" -f at="$AT" -f workflow="$WF" -f fields="$FIELDS" && break
+              sleep 30
+            done
+            echo "handed=1" >> "$GITHUB_OUTPUT"; echo "Handed over to a fresh run"; exit 0
           fi
           [ "$left" -gt 0 ] && sleep "$left"
+          echo "Time reached: $(TZ=Asia/Kolkata date)"
+
+      - uses: actions/checkout@v4
+        if: steps.w.outputs.handed != '1' && inputs.workflow == 'plan'
+      - name: Plan the day
+        if: steps.w.outputs.handed != '1' && inputs.workflow == 'plan'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/plan-day.mjs
+
+      - name: Start
+        if: steps.w.outputs.handed != '1' && inputs.workflow != 'plan'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WF: ${{ inputs.workflow }}
+          FIELDS: ${{ inputs.fields }}
+        run: |
           args=(); for kv in $FIELDS; do args+=(-f "$kv"); done
-          gh workflow run "$WF" -R "$GITHUB_REPOSITORY" "${args[@]}"
+          for i in 1 2 3; do
+            gh workflow run "$WF" -R "$GITHUB_REPOSITORY" "${args[@]}" && break
+            sleep 30
+          done
           echo "Started $WF $FIELDS at $(TZ=Asia/Kolkata date)"

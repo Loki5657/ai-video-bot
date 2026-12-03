@@ -72,6 +72,21 @@ async function main(): Promise<number> {
   const cfg = settings.publish;
   console.log(`\n== Publishing ${m.date}: ${m.title}`);
 
+  // Owner's rule (2026-12-03): posts go out only between 07:00 and 22:00 India time. Outside it, the whole bundle is put in
+  // the post queue for 07:05 (the daily planner runs a queue check then). --now posts anyway (a person asked for it).
+  const istMin = Math.floor((Date.now() / 60000 + 330) % 1440);
+  if ((istMin < 7 * 60 || istMin >= 22 * 60) && !args.includes("--now")) {
+    const next = new Date(Date.now() + 330 * 60000 + (istMin < 7 * 60 ? 0 : 24 * 3600e3)).toISOString().slice(0, 10);
+    const at = `${next}T07:05:00+05:30`;
+    if (process.env.SOURCE_RUN) {
+      mkdirSync("publish-queue", { recursive: true });
+      const f = join("publish-queue", `${m.date}-${settings.channel}-window-${process.env.SOURCE_RUN}.json`);
+      writeFileSync(f, `${JSON.stringify({ run_id: process.env.SOURCE_RUN, at, platforms: "all", note: `${m.title}: ready outside 07:00-22:00` }, null, 2)}\n`);
+      console.log(`  Outside the posting hours (07:00-22:00 India): queued for ${at} (${f})`);
+    } else console.log(`  Outside the posting hours (07:00-22:00 India): post it after 07:00 (or use --now)`);
+    return 0;
+  }
+
   const done = loadPosts();
   const failures: string[] = [];
   // Channel links, plus Amazon product links where they can be clicked (long YouTube video, Facebook).
