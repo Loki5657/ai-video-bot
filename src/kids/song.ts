@@ -44,7 +44,9 @@ const system = (s: Settings, language: string) => `You write ORIGINAL sing-along
 Lyrics, description, hook and caption are in ${language}${language === "English" ? "" : ` (${language} script, simple words small children use at home; an English learning word may follow its ${language} word, e.g. "ఏనుగు - Elephant")`}; picture, motion, art_style and character looks are in English.
 Rules:
 - 100% original words. Never reuse or adapt lyrics of existing songs or nursery rhymes, never name real singers, bands, songs,
-  albums, films, cartoon or brand characters, and no real or famous people.
+  albums, films, cartoon or brand characters, and no real or famous people. ONE exception: when the topic starts with
+  "CLASSIC:", it names a traditional public-domain nursery rhyme (centuries old, no author's rights); then use its traditional
+  public-domain words, and write any extra verses yourself in the same pattern. Never copy any modern channel's version.
 - Gentle, happy and safe: nothing scary, no danger a child could copy, no mean jokes or stereotypes.
 - Very simple words, short lines (3 to 8 words), a steady bouncy rhythm, lots of repetition.
 - RHYME IN PAIRS (AABB) in every verse, chorus and bridge: line 1 rhymes with line 2, line 3 rhymes with line 4, on the LAST word
@@ -59,7 +61,8 @@ Rules:
   with a word each, two letters per line where needed, so that the verses together cover all 26 letters A to Z. Only the letters may follow the usual order; every other word is your own.
 - picture (every line): a detailed description of the illustration for that line: setting, which characters (AT MOST 2 or 3),
   what they do, expressions. Bright and cheerful. Never any text, letters or numbers written in the picture.
-- motion: what moves if the picture is animated, in one short, simple sentence (small movements: wave, nod, hop, sway).
+- motion: what moves when the picture is animated, in one short sentence: a BIG happy action small children love (dance and
+  wiggle, jump, spin round, clap, flap wings, wave both arms, bounce, peek-a-boo), never characters just standing still.
 ${VARIETY_RULES}`;
 
 export async function makeKidsSong(settings: Settings, o: { date: string; dryRun: boolean; query?: string; format?: "song" | "rhyme" }): Promise<number> {
@@ -75,6 +78,9 @@ export async function makeKidsSong(settings: Settings, o: { date: string; dryRun
   const topic = o.query?.trim() || planned || (s.topics.length ? s.topics[day % s.topics.length] : rhyme ? "a happy nursery rhyme" : "a fun learning song");
   const before = recentlyCovered(3650).slice(-60);
   console.log(`\n== ${o.date} | channel: ${settings.channel} (kids ${rhyme ? "rhyme" : "song"}) | topic: ${topic}${o.dryRun ? " | DRY RUN" : ""}`);
+  // "CLASSIC: Twinkle Twinkle Little Star" = a traditional public-domain rhyme (its old words allowed); else all original.
+  const classic = /^CLASSIC:/i.test(topic) ? topic.replace(/^CLASSIC:\s*/i, "").split(/[:(]/)[0].trim() : "";
+  const mascots = settings.songs.mascots;
 
   console.log(`1/3 Writing the ${rhyme ? "rhyme" : "song"}...`);
   // 3-5 minutes (user rule): N rounds of verse + chorus (~41 s each), then an outro. Songs and rhymes alike.
@@ -102,15 +108,18 @@ in ${s.language} and right after it in English, e.g. "ఏనుగు - Elephant
 ${s.language}. The description: 2 sentences in English for parents, then the same in ${s.language}, then the learning words as
 "${s.language} - English" pairs.` : "";
   let plan = await geminiJson(`Write ${rhyme ? `an original sung nursery rhyme in ${s.language}` : "a sing-along learning song"} about: ${topic}.${bilingual}
-It must be different from these earlier videos (new angle, NEW characters, new words, and other things shown than they did):
+It must be different from these earlier videos (new angle, new words, and other things shown than they did):
 ${before.length ? before.map((b) => `- ${b}`).join("\n") : "- (none yet)"}
 ${structure}
 Every chorus repeats exactly the same 4 lines and the same pictures.
 ${titleRule}
 description: 2-3 friendly sentences for parents (what the child learns), then one line listing the learning words.
-tags: up to 12 search phrases parents use. characters: 1-3 of our own cute recurring-style characters (kids or animals),
+tags: up to 12 search phrases parents use. characters: ${mascots.length && !rhyme
+    ? `the channel's own mascots, in every song so children know them: ${mascots.map((m) => `${m.name} (${m.look})`).join("; ")};
+use exactly these names and looks (1 more character only if the topic needs one)`
+    : "1-3 of our own cute recurring-style characters (kids or animals)"},
 each with name, name_en and a detailed fixed look so every picture draws them the same.
-art_style: exactly this (today's look, every video has its own): "${styleFor(rhyme ? "rhyme" : "song")}".
+art_style: exactly this: "${settings.songs.artStyle || styleFor(rhyme ? "rhyme" : "song")}".
 theme: on-screen lyric look: a playful bold font from ${fontChoices(s.language)}; bright colours with strong contrast.
 thumbnail: picture = the characters in a big joyful close-up doing the song's main thing; text = 2-4 BIG words (e.g. "Colors Song!").
 intro_picture: the opening picture (characters waving hello in the song's setting).
@@ -125,7 +134,8 @@ Return JSON: {"title":"...","summary":"one line: what the song teaches and how",
 
   console.log("2/3 Safety review for children...");
   const reviewOf = (p: SongPlan) => geminiJson(`Review this song video for children aged 2-6 strictly. Fail it for: anything scary or violent, unsafe behaviour
-a child could copy, lyrics copied from an existing song or nursery rhyme (singing the alphabet letters or numbers in order is fine), real singers/songs/brands/characters or famous people,
+a child could copy, lyrics copied from an existing song or nursery rhyme (singing the alphabet letters or numbers in order is fine${classic
+    ? `; this video is the classic "${classic}": its traditional public-domain words are allowed, a modern channel's version is not` : ""}), real singers/songs/brands/characters or famous people,
 wrong facts, letters or numbers, wrong English translations of the learning words, lyrics too hard for small children, pairs of lines (1-2, 3-4) whose last words do not rhyme,
 or a [picture: ...] that asks for written words in the drawing.
 Title: ${p.title}\nCharacters: ${JSON.stringify(p.characters)}
@@ -176,7 +186,8 @@ Every pair of lines (1-2, 3-4) must end in real rhyming words. Return the whole 
     topic,
     language: s.language,
     title: plan.title,
-    description: `${plan.description}\n\nAn original Little Minds song: words, music and pictures made with the help of AI.`,
+    description: `${plan.description}\n\n${classic ? `A classic nursery rhyme (traditional, public domain), sung and animated by Little Minds: music and pictures made with the help of AI.`
+      : "An original Little Minds song: words, music and pictures made with the help of AI."}`,
     tags: plan.tags,
     theme: plan.theme,
     artStyle: plan.art_style,

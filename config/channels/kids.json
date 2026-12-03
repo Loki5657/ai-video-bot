@@ -136,16 +136,22 @@
     "topics": [
       "ABC phonics song: each letter with its sound and a word",
       "numbers 1 to 10 counting song",
+      "CLASSIC: Baa Baa Black Sheep",
       "colors song: red, blue, yellow, green, orange, purple",
       "shapes song: circle, square, triangle, rectangle, star, heart",
+      "CLASSIC: Humpty Dumpty",
       "fruits song",
       "animal sounds song on the farm",
+      "CLASSIC: Row Row Row Your Boat",
       "body parts song: head, shoulders, knees, toes, eyes, ears, nose, mouth",
       "days of the week song",
+      "CLASSIC: Hickory Dickory Dock",
       "brush your teeth song (good habits)",
       "vegetables song",
+      "CLASSIC: If You Are Happy and You Know It, clap your hands",
       "wild animals song (jungle)",
       "wash your hands song (good habits)",
+      "CLASSIC: Head Shoulders Knees and Toes",
       "numbers 11 to 20 counting song",
       "opposites song: big and small, up and down, hot and cold",
       "vehicles song: car, bus, train, plane, boat, bike",
@@ -190,10 +196,10 @@
       "2026-12-02": "ABC alphabet song A to Z: the chorus sings all 26 letters in order; the verses give letters with a word each (A apple, B ball, C cat)",
       "2026-12-03": "ABC phonics song, part 1, letters A to M: each letter, its sound and a word (A says a, a, apple)",
       "2026-12-04": "ABC phonics song, part 2, letters N to Z: each letter, its sound and a word (N says n, n, nest)",
-      "2026-12-05": "numbers 1 to 10 counting song: count things one by one; the chorus counts from 1 to 10",
-      "2026-12-06": "animal sounds song on the farm: each farm animal and the sound it makes",
+      "2026-12-05": "CLASSIC: Twinkle Twinkle Little Star: the traditional words; Benny and Pip look at the night sky",
+      "2026-12-06": "CLASSIC: Old MacDonald Had a Farm: the traditional pattern, one farm animal and its sound per verse (cow moo, duck quack, pig oink, sheep baa)",
       "2026-12-07": "ABC animals song: A to Z with an animal for each letter (A alligator, B bear, C cow)",
-      "2026-12-08": "shapes song: circle, square, triangle, rectangle, star, heart, each found in things around us"
+      "2026-12-08": "CLASSIC: Johny Johny Yes Papa: the traditional words, a playful kitchen scene, then good habits"
     },
     "rhymeSeconds": 40,
     "rhymeShortOnly": true,
@@ -201,7 +207,18 @@
     "moreShortsAt": [
       "12:30",
       "16:30"
-    ]
+    ],
+    "mascots": [
+      {
+        "name": "Benny",
+        "look": "small round brown bear cub with a honey-gold tummy patch, big friendly black eyes, tiny round ears, rosy cheeks, wearing a grass-green hoodie, always smiling"
+      },
+      {
+        "name": "Pip",
+        "look": "small cheerful green parrot with a bright yellow belly, orange curved beak, sky-blue wing tips, big round happy eyes"
+      }
+    ],
+    "artStyle": "bright 3D animated cartoon, Pixar-like, soft rounded shapes, big shiny eyes, vivid saturated colours, soft sunny light, cheerful"
   },
   "schedules": [
     {

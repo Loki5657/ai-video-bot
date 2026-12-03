@@ -35,6 +35,9 @@ const SettingsSchema = z.object({
     // true: the rhyme is a Short only (Chorus, Verse, Chorus, ~40 s, every picture animated), no long video.
     // Kids plan from 2026-12-03 (owner: "1 long + 3 Shorts a day, views first").
     rhymeShortOnly: z.boolean().default(false),
+    // Kids songs: the channel's own characters in every song (children recognise and look for them) and one bright look.
+    mascots: z.array(z.object({ name: z.string(), look: z.string() })).default([]),
+    artStyle: z.string().default(""), // empty = a different look each day (src/kids/style.ts)
     // Songs: more Shorts from the same song, one per later verse (verse 2 + chorus, verse 3 + chorus...), each posted
     // later that day at these India times (e.g. ["12:30", "16:30"]).
     moreShortsAt: z.array(z.string().regex(/^\d{2}:\d{2}$/)).default([]),
