@@ -1,0 +1,449 @@
+{
+  "channel": "farm",
+  "date": "2026-12-03",
+  "topic": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines",
+  "language": "Telugu",
+  "title": "El Nino Monsoon | ఈసారి వర్షాలు ఎందుకు తక్కువ | పంట నష్టం అసలు కథ",
+  "description": "ఈ ఏడాది రుతుపవన వర్షాలు సగటు కంటే దాదాపు 13% తక్కువ పడ్డాయి. ఎల్ నినో వల్ల వరి, మొక్కజొన్న, పప్పుధాన్యాల దిగుబడి తగ్గింది, ఆహార ధరలు పెరిగాయి. తెలుగు రైతులు దేనిని గమనించాలో ఈ వీడియోలో చెబుతున్నాం.\n\nSources:\n- https://uniquetimes.org/weak-monsoon-raises-risks-for-indias-farmers-and-economic-growth/\n- https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/\n- https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/\n- https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm\n\nThis video was made with the help of AI (script, voice and visuals) and is based on the sources listed above.",
+  "tags": [
+    "monsoon 2026",
+    "el nino",
+    "crop loss",
+    "andhra pradesh farming",
+    "telangana farming",
+    "food prices",
+    "drought relief",
+    "rural wages",
+    "agriculture news",
+    "telugu farming",
+    "rice crop",
+    "mgnrega"
+  ],
+  "theme": {
+    "font": "Ramabhadra",
+    "text_color": "#FFF4E0",
+    "box_color": "#7A2E12",
+    "size": "large"
+  },
+  "thumbnail": {
+    "text": "13% తక్కువ వర్షం!",
+    "picture": "a worried Indian farmer standing in a dry cracked paddy field holding wilted rice plants, close-up of his face and the crop, bright daylight"
+  },
+  "products": [],
+  "sources": [
+    "https://uniquetimes.org/weak-monsoon-raises-risks-for-indias-farmers-and-economic-growth/",
+    "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+    "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+    "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+  ],
+  "facts": [
+    {
+      "claim": "Monsoon rainfall between June and September was nearly 13% below average, the sharpest deficit in more than a decade.",
+      "sourceUrls": [
+        "https://uniquetimes.org/weak-monsoon-raises-risks-for-indias-farmers-and-economic-growth/",
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "The weak rainfall is linked to El Niño, which disrupted summer harvests and winter sowing.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "Government estimates show lower output for summer-sown crops including rice, corn/maize and pulses.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "Significant crop losses were reported in Telangana, Andhra Pradesh, Maharashtra and Karnataka.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "More than half of India's districts are facing rainfall deficits, according to a farmers' organisation.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/"
+      ]
+    },
+    {
+      "claim": "Farmers who must replant face higher costs for seed, fuel/diesel and labour, with uncertain yields.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/"
+      ]
+    },
+    {
+      "claim": "Agriculture growth slowed to 2.1% in the July-September quarter, down from 3.6% the previous quarter and 3.2% a year earlier.",
+      "sourceUrls": [
+        "https://uniquetimes.org/weak-monsoon-raises-risks-for-indias-farmers-and-economic-growth/",
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "Agriculture contributes about 14% of India's economy and employs more than 40% of the workforce.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "Tractor sales fell 16% year-on-year in October, and fertiliser sales fell 52.1% between April and October.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/"
+      ]
+    },
+    {
+      "claim": "Demand for work under the government rural employment guarantee scheme rose 41% year-on-year between August and October.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/"
+      ]
+    },
+    {
+      "claim": "Rural wage growth slowed to about 3.3%, down from 6% to 8% a year earlier.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/"
+      ]
+    },
+    {
+      "claim": "Retail inflation rose to 6.09% in October, above the RBI's 6% upper limit, while food prices climbed nearly 9%, led by edible oils and sugar.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "Farmers' groups are seeking Rs 10,000 per acre in state relief, loan-interest waivers, subsidised inputs, free rations and formal drought declarations.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    },
+    {
+      "claim": "The India Meteorological Department expects a warmer winter, with El Niño likely to persist until May 2027.",
+      "sourceUrls": [
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/"
+      ]
+    },
+    {
+      "claim": "The RBI said foodgrain buffer stocks and government measures could help cushion the impact on agriculture and rural demand.",
+      "sourceUrls": [
+        "https://odishabytes.com/weak-monsoon-squeezes-indian-farm-incomes-as-food-prices-climb-and-rural-spending-falters/",
+        "https://urbanacres.in/weak-monsoon-puts-indias-rur-ua8fd1794c63fb5e29/",
+        "https://indiabusinesstrade.in/el-nino-threatens-indias-farm-sector-growth.htm"
+      ]
+    }
+  ],
+  "long": {
+    "wordCount": 605,
+    "scenes": [
+      {
+        "text": "ఈసారి వర్షాలు ఎందుకు మొండికేశాయి? రైతు మిత్రులారా, ఈ ఏడాది జూన్ నుంచి సెప్టెంబర్ దాకా వర్షాలు సగటు కంటే దాదాపు 13% తక్కువ పడ్డాయి. అంటే పొలానికి కావాల్సిన నీళ్లు సరిగా రాలేదు. ఈ నాలుగు నెలలే మన పంటలకు ముఖ్యమైన కాలం.",
+        "visual_keywords": [
+          "dry cracked field",
+          "rain clouds",
+          "empty canal"
+        ],
+        "photo": null,
+        "card": "వర్షాలు 13% తక్కువ"
+      },
+      {
+        "text": "ఇది నిజమే. కానీ ఇది మామూలు లోటు కాదు. పదేళ్లలోనే ఇదే అతి పెద్ద లోటు. అంటే చాలా కాలంగా మనం చూడని పరిస్థితి. ఇంత తక్కువ వర్షం చాలా అరుదు. ఇది మన పొలాలపై ఎలా ప్రభావం చూపిందో ఇప్పుడు అడుగడుగునా చూద్దాం.",
+        "visual_keywords": [
+          "parched soil",
+          "farmer field",
+          "dry monsoon"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మరి ఈ తక్కువ వర్షానికి కారణం ఏంటి? దీనికి ఎల్ నినో కారణం అని చెబుతున్నారు. ఇది సముద్రం వేడెక్కడంతో వాతావరణం మారిపోయే ఒక పరిస్థితి. ఆ వేడి గాలుల వల్ల మేఘాలు సరిగా ఏర్పడవు. దీనివల్ల వర్షాలు సరిగా పడవు.",
+        "visual_keywords": [
+          "ocean waves",
+          "weather map",
+          "storm clouds"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఈ ఎల్ నినో వేసవి పంట కోతలను దెబ్బతీసింది. చలికాలం విత్తే విత్తనాలనూ దెబ్బతీసింది. అంటే రెండు సీజన్లూ దెబ్బ తిన్నాయి. ఒక రైతు సంఘం ప్రకారం, దేశంలో సగం జిల్లాలకు పైగా వర్షపు లోటులో ఉన్నాయి. అంటే ఇది మన ఒక్క ఊరి కష్టం కాదు.",
+        "visual_keywords": [
+          "sowing seeds",
+          "harvest field",
+          "drought district"
+        ],
+        "photo": null,
+        "card": "సగం జిల్లాలు లోటులో"
+      },
+      {
+        "text": "నీళ్లు తక్కువైతే పంట దిగుబడి తగ్గుతుంది కదా? అదే జరిగింది. వరి, మొక్కజొన్న, పప్పుధాన్యాల దిగుబడి తక్కువ అని ప్రభుత్వ అంచనాలు చెబుతున్నాయి. ఇవి మనం ఎక్కువగా పండించే పంటలే. ఇవి తగ్గితే మన నిత్యం తినే ధాన్యంపైనే ప్రభావం.",
+        "visual_keywords": [
+          "rice paddy",
+          "maize crop",
+          "pulses grains"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "పంట నష్టం అన్ని చోట్లా ఒకేలా లేదు. తెలంగాణ, ఆంధ్రప్రదేశ్, మహారాష్ట్ర, కర్ణాటకలో నష్టం ఎక్కువగా ఉంది. అంటే మన రెండు రాష్ట్రాల రైతులపై దెబ్బ బాగా పడింది. మన చుట్టుపక్కల ఊళ్లలోనే ఈ నష్టం కనిపిస్తోంది. అందుకే ఇది మనందరి సమస్య.",
+        "visual_keywords": [
+          "damaged crop",
+          "wilted plants",
+          "farmer inspecting"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇక్కడ అసలు కష్టం ఏంటో చెప్పనా? పంట పోతే మళ్లీ విత్తాలి. కానీ ఆ రైతులకు విత్తనం, డీజిల్, కూలీ ఖర్చులు అన్నీ మళ్లీ పెరుగుతాయి. ఒకసారి పెట్టిన ఖర్చు రెండోసారి పెట్టాల్సి వస్తోంది. అయినా దిగుబడి వస్తుందో లేదో తెలియదు.",
+        "visual_keywords": [
+          "diesel pump",
+          "seed bag",
+          "farm labour"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మరి ఇది రైతు ఆదాయంపై ఎలా పడింది? జూలై-సెప్టెంబర్‌లో వ్యవసాయ వృద్ధి 2.1%కి తగ్గింది. ముందు త్రైమాసికంలో అది 3.6% ఉండేది. ఏడాది క్రితం 3.2% ఉంది. అంటే వ్యవసాయం వేగం బాగా తగ్గింది.",
+        "visual_keywords": [
+          "falling graph",
+          "rupee notes",
+          "economy chart"
+        ],
+        "photo": null,
+        "card": "వృద్ధి 2.1%కి తగ్గింది"
+      },
+      {
+        "text": "ఇది ఎందుకు అంత పెద్ద విషయం? ఎందుకంటే వ్యవసాయం దేశ ఆర్థిక వ్యవస్థలో దాదాపు 14% వాటా. 40% పైగా మందికి పని ఇస్తుంది. అంటే మనలాంటి కోట్ల మందిపై దీని ప్రభావం ఉంటుంది. ఊరు మొత్తం దీనిపైనే ఆధారపడుతుంది.",
+        "visual_keywords": [
+          "farm workers",
+          "village economy",
+          "agriculture field"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇంకో గుర్తింపు చూడండి. అక్టోబర్‌లో ట్రాక్టర్ అమ్మకాలు 16% పడ్డాయి. ఎరువుల అమ్మకాలు ఏప్రిల్ నుంచి అక్టోబర్ దాకా ఏకంగా 52.1% తగ్గాయి. అంటే రైతుల చేతిలో డబ్బు తగ్గిందని, ఖర్చు పెట్టడానికి జంకుతున్నారని అర్థం.",
+        "visual_keywords": [
+          "tractor dealership",
+          "fertiliser bags",
+          "empty shop"
+        ],
+        "photo": null,
+        "card": "ఎరువుల అమ్మకాలు 52% తగ్గాయి"
+      },
+      {
+        "text": "పని దొరక్కపోతే రైతులు, కూలీలు ఏం చేస్తారు? ఉపాధి హామీ పని వైపు చూస్తారు. అంటే ప్రభుత్వం ఇచ్చే పని. ఆగస్టు నుంచి అక్టోబర్ దాకా ఈ పని డిమాండ్ ఏకంగా 41% పెరిగింది. ఇది చిన్న మార్పు కాదు, పెద్ద సంకేతం.",
+        "visual_keywords": [
+          "rural workers",
+          "manual labour",
+          "farm field work"
+        ],
+        "photo": null,
+        "card": "MGNREGA work demand up 41%"
+      },
+      {
+        "text": "పొలంలో పని ఎందుకు తగ్గింది? పంట నష్టం వల్ల పొలంలో పని తగ్గింది కదా. అందుకే జనం ప్రభుత్వ పని కోసం ఎక్కువగా వస్తున్నారు. అదే సమయంలో గ్రామీణ వేతనాల పెరుగుదల దాదాపు 3.3%కి మందగించింది. గతంలో ఇది 6 నుంచి 8% ఉండేది.",
+        "visual_keywords": [
+          "wage payment",
+          "rupee notes",
+          "village road"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇది చిన్న విషయం కాదు మిత్రులారా. కూలీ డబ్బు తక్కువగా పెరిగితే, కుటుంబ ఖర్చులు ఎలా నడుస్తాయి? ఒకవైపు ఆదాయం ఆగిపోయింది. మరోవైపు ధరలు పెరుగుతున్నాయి. అక్టోబర్‌లో రిటైల్ ద్రవ్యోల్బణం 6.09%కి ఎక్కింది. ఇది ఆర్బీఐ పెట్టిన 6% హద్దు కూడా దాటింది.",
+        "visual_keywords": [
+          "grocery market",
+          "price tags",
+          "shopping basket"
+        ],
+        "photo": null,
+        "card": "Retail inflation 6.09% in October"
+      },
+      {
+        "text": "ఇంకో దెబ్బ ఏంటంటే, ఆహార ధరలు దాదాపు 9% పెరిగాయి. ఇందులో వంట నూనెలు, చక్కెర ముందున్నాయి. అంటే రోజూ ఇంట్లో వాడే నిత్యావసర సరుకులు కొనడం మరింత కష్టం అవుతోంది. ఆదాయం తగ్గి, ఖర్చు పెరిగితే కుటుంబంపై ఒత్తిడి ఎక్కువే కదా.",
+        "visual_keywords": [
+          "cooking oil bottles",
+          "sugar sack",
+          "kitchen staples"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇలాంటి కష్టంలో రైతు సంఘాలు ఊరుకోలేదు. అవి ప్రభుత్వం దగ్గర సాయం అడుగుతున్నాయి. ముందుగా, పంట నష్టానికి ఎకరాకు రూ.10,000 రాష్ట్ర సాయం ఇవ్వాలని కోరుతున్నాయి. నష్టపోయిన ప్రతి ఎకరాకు ఈ డబ్బు వెంటనే చేతికి అందాలని వాళ్ల డిమాండ్.",
+        "visual_keywords": [
+          "farmers protest",
+          "demand petition",
+          "agricultural field"
+        ],
+        "photo": null,
+        "card": "Rs 10,000 per acre relief sought"
+      },
+      {
+        "text": "అంతేకాదు, తీసుకున్న రుణాలపై వడ్డీ మాఫీ చేయాలంటున్నారు. రాయితీపై విత్తనం, ఎరువులు ఇవ్వాలని అడుగుతున్నారు. కుటుంబాలకు ఉచిత రేషన్ కూడా కావాలని కోరుతున్నారు. ఇవన్నీ ఈ కష్ట కాలంలో రైతుకు కొంత ఊరట, ధైర్యం ఇవ్వడానికే.",
+        "visual_keywords": [
+          "loan documents",
+          "fertiliser bags",
+          "ration shop"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇంకో ముఖ్యమైన డిమాండ్ ఏంటి? అధికారికంగా కరువు ప్రకటన చేయాలని కోరుతున్నారు. కరువు ప్రకటిస్తేనే చాలా ప్రభుత్వ సాయాలు, పరిహారాలు రైతులకు అందుతాయి. అదే లేకపోతే చాలా సాయం ఆగిపోతుంది. అందుకే ఈ గుర్తింపు రైతులకు చాలా అవసరం.",
+        "visual_keywords": [
+          "dry cracked soil",
+          "drought field",
+          "government notice"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మరి ముందు ముందు ఏం జరగొచ్చు? వాతావరణ శాఖ ప్రకారం ఈ చలికాలం వెచ్చగా ఉంటుందని అంచనా. అంటే చలి తక్కువ, వేడి ఎక్కువ. చలికాలంలో వేడి ఎక్కువైతే, ఆ కాలంలో వేసే రబీ పంటలపై ప్రభావం పడొచ్చు.",
+        "visual_keywords": [
+          "winter sky",
+          "thermometer heat",
+          "wheat field"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ఇంకో ఆందోళన కలిగించే మాట. ఎల్ నినో 2027 మే దాకా కొనసాగవచ్చని చెబుతున్నారు. అంటే ఈ వర్ష లోటు ఒక్క ఏడాదితో ఆగకపోవచ్చు. కానీ ఆహార ధాన్యాల నిల్వలు, ప్రభుత్వ చర్యలు ఈ దెబ్బ నుంచి కొంత ఊరట ఇవ్వొచ్చని ఆర్బీఐ చెప్పింది.",
+        "visual_keywords": [
+          "grain storage",
+          "warehouse sacks",
+          "cloudy sky"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "చివరగా ఏం గుర్తుంచుకోవాలి? నీటి లోటు, పంట నష్టం రెండింటినీ దృష్టిలో పెట్టుకోండి. మళ్లీ విత్తే ముందు ఖర్చులు ఎక్కువ, దిగుబడి అనిశ్చితం అని గుర్తుంచుకోండి. మీ ప్రాంతంలో కరువు ప్రకటన, సాయం వార్తలను గమనిస్తూ ఉండండి. ఈ వీడియో నచ్చితే లైక్, షేర్ చేయండి. FarmTechiని సబ్‌స్క్రైబ్ చేయండి. సోర్సెస్ డిస్క్రిప్షన్‌లో ఉన్నాయి.",
+        "visual_keywords": [
+          "farmer in field",
+          "water irrigation",
+          "notebook planning"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 59,
+    "hook": "ఈసారి వర్షాలు ఎందుకు తక్కువ పడ్డాయి?",
+    "title": "El Nino Monsoon | వర్షాలు తక్కువ | పంట నష్టం అసలు కథ",
+    "scenes": [
+      {
+        "text": "ఈసారి వర్షాలు ఎందుకు తక్కువ పడ్డాయి?",
+        "visual_keywords": [
+          "dry cracked field",
+          "monsoon clouds",
+          "farmland drought"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "అది నిజమే. ఈ ఏడాది వర్షాలు 13% తక్కువ. పదేళ్లలో ఇదే పెద్ద కొరత. ఎల్ నినో కారణం.",
+        "visual_keywords": [
+          "dry soil",
+          "rain gauge",
+          "cloudy sky"
+        ],
+        "photo": null,
+        "card": "వర్షాలు 13% తక్కువ"
+      },
+      {
+        "text": "తెలంగాణ, ఆంధ్రలో పంట నష్టం ఎక్కువ. వరి, మొక్కజొన్న, పప్పుధాన్యాలు దెబ్బ తిన్నాయి.",
+        "visual_keywords": [
+          "damaged paddy",
+          "dry maize",
+          "pulses crop"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "మళ్లీ విత్తనం వేయాలంటే? విత్తనం, డీజిల్, కూలీ ఖర్చు పెరుగుతుంది.",
+        "visual_keywords": [
+          "sowing seeds",
+          "diesel pump",
+          "farm labour"
+        ],
+        "photo": null,
+        "card": null
+      },
+      {
+        "text": "ట్రాక్టర్ అమ్మకాలు 16% పడ్డాయి. రైతు సంఘాలు ఎకరాకు పదివేల సాయం అడుగుతున్నాయి.",
+        "visual_keywords": [
+          "tractor field",
+          "farmer protest",
+          "currency notes"
+        ],
+        "photo": null,
+        "card": "ఎకరాకు పదివేల సాయం"
+      },
+      {
+        "text": "ఈ శీతాకాలం కూడా వెచ్చగా ఉంటుందట. పూర్తి వివరాలకు FarmTechi చానల్ చూడండి, సబ్‌స్క్రైబ్ చేయండి.",
+        "visual_keywords": [
+          "warm sunrise",
+          "dry field",
+          "weather map"
+        ],
+        "photo": null,
+        "card": null
+      }
+    ],
+    "caption": "ఈ ఏడాది వర్షాలు పదేళ్లలో లేనంత తక్కువ. తెలంగాణ, ఆంధ్రలో పంట నష్టం, పెరిగిన ఖర్చులు, రైతుల డిమాండ్లు అన్నీ ఇక్కడ. మీ ఊళ్లో వర్షాలు ఎలా పడ్డాయి? కామెంట్‌లో చెప్పండి.",
+    "hashtags": [
+      "farming",
+      "telugufarmers",
+      "elnino",
+      "monsoon",
+      "croploss",
+      "andhrapradesh",
+      "telangana",
+      "agriculture",
+      "rythu",
+      "farmtechi",
+      "indianfarming"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 9
+}
