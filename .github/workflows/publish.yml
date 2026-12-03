@@ -142,7 +142,8 @@ jobs:
               git add -A publish-queue
             fi
           fi
-          git add -A state publish-queue
+          git add -A state
+          [ -d publish-queue ] && git add -A publish-queue
           git diff --cached --quiet || (git commit -m "Record published videos" && git pull --rebase -X theirs -q && git push)
 
       - name: Fail if an upload failed

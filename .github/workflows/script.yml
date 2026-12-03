@@ -234,7 +234,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state drafts publish-queue   # publish-queue: Shorts to post later today (kids' second song Short)
+          git add -A state drafts
+          [ -d publish-queue ] && git add -A publish-queue   # Shorts to post later today (kids' song Shorts 2 and 3)
           git diff --cached --quiet || (git commit -m "Update state" && git pull --rebase -X theirs -q && git push)
 
       - name: Fail the run if something failed
