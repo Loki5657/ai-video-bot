@@ -445,22 +445,22 @@ async function main(): Promise<number> {
   const mainTheme = await themeFor(script, script.language, settings, workDir);
   console.log(`    Text style: ${mainTheme.font}, ${mainTheme.textColor} on ${mainTheme.boxColor}`);
 
-  // Songs with songs.secondShortAt: a second Short from the 2nd verse (+ its chorus); -1 = none.
-  const secondVerse = script.song && script.format === "song" && settings.songs.secondShortAt && !shortsOnly
-    ? script.song.sections.map((x, i) => (x.kind === "verse" ? i : -1)).filter((i) => i >= 0)[1] ?? -1 : -1;
+  // Songs with songs.moreShortsAt: one more Short per later verse (verse 2 + its chorus, verse 3 + its chorus...).
+  const moreVerses = script.song && script.format === "song" && !shortsOnly
+    ? script.song.sections.map((x, i) => (x.kind === "verse" ? i : -1)).filter((i) => i >= 0).slice(1, 1 + settings.songs.moreShortsAt.length) : [];
   if (book && !mock) {
     console.log("    Preparing and checking the pictures...");
     // The Short's pictures: a song's Short is cut from one part of the song (-1 = all of it); others have their own scenes.
     const longScenes = script.long.scenes as (Scene & { section?: number })[];
     const shortPictures = (script.song
-      ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection || sc.section === secondVerse)
+      ? longScenes.filter((sc) => script.song!.shortSection < 0 || sc.section === script.song!.shortSection || moreVerses.includes(sc.section ?? -9))
       : script.short.scenes).map((sc) => sc.picture).filter(Boolean) as string[];
     await prepareKidsVisuals(book, [...script.long.scenes, ...script.short.scenes, ...(script.moreShorts ?? []).flatMap((x) => x.scenes)], workDir, shortPictures,
       settings.video.animateAllFor.includes(script.format ?? (script.kind === "kids" ? "story" : "")));
   }
 
   // Songs: the music first (ACE-Step or ElevenLabs), then when each line is sung; scene i starts at times[i].
-  let song: { file: string; times: number[]; short: [number, number]; second?: [number, number] } | undefined;
+  let song: { file: string; times: number[]; short: [number, number]; more: { verse: number; window: [number, number] }[] } | undefined;
   if (script.song && book) {
     console.log("    Making the song...");
     const maker = script.song.maker ?? "ace-step";
@@ -481,18 +481,20 @@ async function main(): Promise<number> {
     const ws = Math.max(0, (firstLine(c) ?? 0) - 0.4);
     const we = nextStart(c);
     // A rhyme is a Short from start to end.
-    song = { file, times, short: script.song.shortSection < 0 ? [0, end] : [ws, Math.min(we, ws + 58, end)] };
-    // The second Short: the 2nd verse and the chorus after it (both animated), ending where the next part starts.
-    if (secondVerse >= 0 && firstLine(secondVerse) !== undefined) {
-      const s2 = Math.max(0, firstLine(secondVerse)! - 0.4);
-      const chorusAfter = script.song.sections.findIndex((x, j) => j > secondVerse && x.kind === "chorus");
-      song.second = [s2, Math.min(nextStart(chorusAfter >= 0 ? chorusAfter : secondVerse), s2 + 58, end)];
+    song = { file, times, short: script.song.shortSection < 0 ? [0, end] : [ws, Math.min(we, ws + 58, end)], more: [] };
+    // More Shorts: each later verse and the chorus after it (all animated), ending where the next part starts.
+    for (const v of moreVerses) {
+      if (firstLine(v) === undefined) continue;
+      const s2 = Math.max(0, firstLine(v)! - 0.4);
+      const chorusAfter = script.song.sections.findIndex((x, j) => j > v && x.kind === "chorus");
+      song.more.push({ verse: v, window: [s2, Math.min(nextStart(chorusAfter >= 0 ? chorusAfter : v), s2 + 58, end)] });
     }
   }
 
   // 1. YouTube long video + thumbnail
-  const shortOnlyRhyme = script.format === "rhyme" && (script.song?.shortSection ?? 0) < 0;
-  if (shortsOnly || shortOnlyRhyme) console.log(`1/3 YouTube video: skipped (${shortOnlyRhyme ? "a rhyme is a Short only" : "--shorts-only"})`);
+  const shortOnlyRhyme = (script.format === "rhyme" && (script.song?.shortSection ?? 0) < 0)
+    || (script.format === "song" && !settings.songs.longVideo); // Shorts only (no long video)
+  if (shortsOnly || shortOnlyRhyme) console.log(`1/3 YouTube video: skipped (${shortOnlyRhyme ? "Shorts only" : "--shorts-only"})`);
   else {
     console.log("1/3 YouTube video...");
     const wide = new Footage("landscape", join(workDir, "clips-wide"), mock, settings.video.avoidFootageTags, settings.video.footageRegion);
@@ -513,13 +515,14 @@ async function main(): Promise<number> {
     { key: script.language, lang: script.language, short: script.short, reuse: false },
     ...Object.entries(script.shortTranslations ?? {}).map(([lang, short]) => ({ key: lang, lang, short, reuse: true })),
     ...(script.moreShorts ?? []).map((short, i) => ({ key: `${script.language}-${i + 2}`, lang: script.language, short, reuse: false })),
-    ...(!longOnly && song?.second ? [{ key: `${script.language}-2`, lang: script.language, reuse: false,
-      short: { ...script.short, title: `${script.title.split(" | ")[0]} | ${script.song!.sections[secondVerse].lines[0] ?? "Part 2"}`.slice(0, 88) } }] : []),
+    ...(longOnly ? [] : (song?.more ?? []).map((x, i) => ({ key: `${script.language}-${i + 2}`, lang: script.language, reuse: false,
+      short: { ...script.short, title: `${script.title.split(" | ")[0]} | ${script.song!.sections[x.verse].lines[0] ?? `Part ${i + 2}`}`.slice(0, 88) } }))),
   ];
   let shortClips: (Visual | null)[] | undefined;
   const allShortClips: (Visual | null)[] = [];
   for (const { key, lang, short, reuse } of shorts) {
-    const second = key === `${script.language}-2` && song?.second;
+    const more = song?.more[Number(key.slice(script.language.length + 1)) - 2];
+    const second = key.startsWith(`${script.language}-`) && more ? more.window : undefined;
     const clips = song && book && (key === script.language || second)
       ? await renderSong({ name: `short-${key}`, scenes: script.long.scenes, times: song.times, song: song.file, window: second || song.short,
         layout: SHORT, settings, workDir, out: join(outDir, `short-${key}.mp4`), theme: mainTheme, book, fade: true })
@@ -584,8 +587,8 @@ async function main(): Promise<number> {
       `${script.sources.length ? `\n\nSources:\n${script.sources.map((s) => `- ${s}`).join("\n")}` : ""}${creditText}`;
     manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption,
       // The second song Short goes out later the same day (more Shorts spread over the day = more views).
-      ...(key === `${script.language}-2` && song?.second && settings.songs.secondShortAt
-        ? { postAt: `${script.date}T${settings.songs.secondShortAt}:00+05:30` } : {}) };
+      ...(song?.more.length && key.startsWith(`${script.language}-`) && settings.songs.moreShortsAt[Number(key.slice(script.language.length + 1)) - 2]
+        ? { postAt: `${script.date}T${settings.songs.moreShortsAt[Number(key.slice(script.language.length + 1)) - 2]}:00+05:30` } : {}) };
     // Ready to copy when uploading by hand: the YouTube Short, and the Instagram/Facebook Reel (links differ).
     writeFileSync(join(outDir, `short-${key}.txt`), `===== YOUTUBE SHORT =====\nTITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n`
       + `${withLinks(caption, "youtube", settings.publish.links)}\n\n===== INSTAGRAM REEL CAPTION =====\n`

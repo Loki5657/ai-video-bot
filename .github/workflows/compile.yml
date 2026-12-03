@@ -6,8 +6,8 @@ run-name: "compilation | ${{ inputs.channel || 'kids' }} | ${{ inputs.format || 
 # Songs and stories are separate compilations. Only videos that were really posted are used, never tests, and
 # nothing is made when fewer than 2 new videos came since the last compilation of that kind.
 on:
-  schedule:
-    - cron: "30 5 * * 0"   # Sunday 11:00 India time: songs
+  # schedule:
+    # - cron: "30 5 * * 0"   # Sunday 11:00 India time: songs (paused 2026-12-03: Shorts only, no long videos)
     # - cron: "30 5 * * 3"   # Wednesday 11:00 India time: stories (paused 2026-12-01 with the stories)
   workflow_dispatch:
     inputs:

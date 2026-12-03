@@ -35,8 +35,11 @@ const SettingsSchema = z.object({
     // true: the rhyme is a Short only (Chorus, Verse, Chorus, ~40 s, every picture animated), no long video.
     // Kids plan from 2026-12-03 (owner: "1 long + 3 Shorts a day, views first").
     rhymeShortOnly: z.boolean().default(false),
-    // Songs: a second Short from the same song (its 2nd verse + chorus), posted later that day at this India time.
-    secondShortAt: z.string().regex(/^\d{2}:\d{2}$/).nullish(),
+    // Songs: more Shorts from the same song, one per later verse (verse 2 + chorus, verse 3 + chorus...), each posted
+    // later that day at these India times (e.g. ["12:30", "16:30"]).
+    moreShortsAt: z.array(z.string().regex(/^\d{2}:\d{2}$/)).default([]),
+    // false: songs are made as Shorts only (no long video). Owner's plan from 2026-12-03: 6 Shorts a day, views first.
+    longVideo: z.boolean().default(true),
     rhymeTopics: z.array(z.string()).default([]),
     rhymeSound: z.string().default("cheerful Indian children's nursery rhyme, sweet clear female vocal, light tabla, flute and bells, bouncy simple melody, 100 BPM, sing-along"),
     topics: z.array(z.string()).default([]),           // rotated one per day
