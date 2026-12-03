@@ -1,0 +1,726 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-12-03",
+  "topic": "ABC phonics song, part 1, letters A to M: each letter, its sound and a word (A says a, a, apple)",
+  "language": "English",
+  "title": "ABC Phonics Song for Kids | Letters A to M Sing Along",
+  "description": "Join Lulu the Lamb and Tiko the Toucan as they learn phonics from A to M, hearing each letter, its sound, and a cheerful word to match. Little ones will say it, hear it again, and sing it in a bouncy repeating chorus. A gentle, happy first step into reading.\nLearning words: A ant, B bee, C crab, D dolphin, E egg, F fox, G gift, H horse, I inchworm, J jet, K koala, L lamp, M mitten.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "abc phonics song",
+    "phonics for kids",
+    "letters a to m",
+    "alphabet song for kids",
+    "learn letter sounds",
+    "abc song",
+    "phonics song part 1",
+    "sing along for kids",
+    "preschool learning song",
+    "letter sounds song",
+    "nursery rhymes",
+    "toddler alphabet"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#FF6F3C",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon still, Pixar-like, soft rounded shapes, big shiny eyes, vivid colours, soft sunny light",
+  "characters": [
+    {
+      "name": "Lulu the Lamb",
+      "name_en": "Lulu",
+      "look": "a small fluffy lamb standing on two legs, soft cream-white curly wool, big round brown eyes, little pink nose, a pink bow on her left ear, wearing a tiny sunny-yellow scarf, cheerful friendly smile"
+    },
+    {
+      "name": "Tiko the Toucan",
+      "name_en": "Tiko",
+      "look": "a small round toucan with glossy black feathers, a big bright yellow-and-orange beak, teal patches around big friendly eyes, little teal wings, chubby orange feet, always smiling"
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Lulu the Lamb and Tiko the Toucan singing together in a sunny green meadow, mouths open happily, music notes floating around them, looking at the viewer",
+    "text": "ABC Phonics!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "A says a, a, ant upon the ground",
+          "B says b, b, buzzing bee is found",
+          "C says c, c, crab down by the sea",
+          "Clap your hands and sing with me"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "Come and sing along with me",
+          "H I J K L and M",
+          "Letters are our favourite gem"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "D says d, d, dolphin jumps up high",
+          "E says e, e, egg beneath the sky",
+          "F says f, f, fox with fluffy tail",
+          "Let us learn along the trail"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "Come and sing along with me",
+          "H I J K L and M",
+          "Letters are our favourite gem"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "G says g, g, gift so bright and new",
+          "H says h, h, horse so brave and true",
+          "I says i, i, inchworm on the ground",
+          "Happy letter friends all around"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "Come and sing along with me",
+          "H I J K L and M",
+          "Letters are our favourite gem"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 4",
+        "kind": "verse",
+        "lines": [
+          "J says j, j, jet goes zooming by",
+          "K says k, k, koala, oh so shy",
+          "L says l, l, lamp that glows at night",
+          "Letters shining warm and bright"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "Come and sing along with me",
+          "H I J K L and M",
+          "Letters are our favourite gem"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 5",
+        "kind": "verse",
+        "lines": [
+          "M says m, m, mitten soft and warm",
+          "Keeps us cozy in a storm",
+          "A to M, we sang them all",
+          "Come and join our letter call"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "A B C D E F G",
+          "Come and sing along with me",
+          "H I J K L and M",
+          "Letters are our favourite gem"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "Wave goodbye, we had such fun",
+          "Sing again with everyone"
+        ],
+        "duration_ms": 10400
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "ABC Phonics Song for Kids",
+        "picture": "Lulu the Lamb and Tiko the Toucan standing side by side in a bright sunny meadow with flowers and a blue sky, waving hello at the viewer with big happy smiles",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "A says a, a, ant upon the ground",
+        "picture": "Lulu the Lamb in a sunny garden watching a tiny black ant walking along the ground, smiling at the viewer",
+        "motion": "Lulu leans close as the little ant scurries along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "B says b, b, buzzing bee is found",
+        "picture": "Tiko the Toucan in a flower meadow watching a fat fuzzy yellow-and-black bee hover near a daisy, happy face",
+        "motion": "The bee wobbles in the air as Tiko tilts his head.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "C says c, c, crab down by the sea",
+        "picture": "Lulu on a golden sandy beach beside a bright orange crab waving one claw, both smiling at the viewer",
+        "motion": "The crab waves its claw and Lulu waves back.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Clap your hands and sing with me",
+        "picture": "Lulu and Tiko together on the sunny beach clapping hoof and wing, looking joyfully at the viewer",
+        "motion": "Both clap in time and bounce a little.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come and sing along with me",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H I J K L and M",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters are our favourite gem",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "D says d, d, dolphin jumps up high",
+        "picture": "Tiko by a sparkling blue ocean as a happy grey dolphin leaps high out of the water, splashing drops, Tiko cheering",
+        "motion": "The dolphin arcs up and splashes down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "E says e, e, egg beneath the sky",
+        "picture": "Lulu in a cozy sunny kitchen holding one smooth white egg in a little blue bowl, smiling at the viewer",
+        "motion": "Lulu cradles the bowl and tilts it gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "F says f, f, fox with fluffy tail",
+        "picture": "A friendly orange fox cub with a big bushy tail sitting in an autumn field next to Tiko, both smiling at the viewer",
+        "motion": "The fox's bushy tail swishes slowly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Let us learn along the trail",
+        "picture": "Lulu and Tiko walking happily along a leafy woodland trail, waving at the viewer",
+        "motion": "Both step forward and wave.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come and sing along with me",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H I J K L and M",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters are our favourite gem",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "G says g, g, gift so bright and new",
+        "picture": "Lulu in a cheerful festive room holding a bright blue gift box tied with ribbon, excited face at the viewer",
+        "motion": "Lulu hugs the gift box and bounces.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "H says h, h, horse so brave and true",
+        "picture": "A gentle brown horse standing in a green farm field with Tiko perched on the wooden fence, both smiling at the viewer",
+        "motion": "The horse nods and Tiko flaps his little wings.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "I says i, i, inchworm on the ground",
+        "picture": "A tiny bright green inchworm arching along a big leaf while Lulu looks at it closely with a gentle smile",
+        "motion": "The inchworm humps along the leaf slowly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Happy letter friends all around",
+        "picture": "Lulu and Tiko in a flowery garden spinning happily together, looking at the viewer",
+        "motion": "Both twirl gently among the flowers.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come and sing along with me",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H I J K L and M",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters are our favourite gem",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "J says j, j, jet goes zooming by",
+        "picture": "Tiko in a sunny open field watching a small white jet zoom across a bright blue sky, pointing up with a wing",
+        "motion": "The jet streaks across as Tiko follows it with his eyes.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "K says k, k, koala, oh so shy",
+        "picture": "A soft grey koala hugging a leafy eucalyptus branch while Lulu stands beside it waving, both smiling at the viewer",
+        "motion": "The koala peeks out and Lulu waves gently.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "L says l, l, lamp that glows at night",
+        "picture": "A cozy bedroom at night with a warm glowing table lamp, Lulu sitting happily in the soft light",
+        "motion": "The lamp light glows softly as Lulu settles in.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters shining warm and bright",
+        "picture": "Lulu and Tiko in the cozy warm-lit room smiling at the viewer with gentle light around them",
+        "motion": "Both lean together and smile warmly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come and sing along with me",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H I J K L and M",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters are our favourite gem",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "M says m, m, mitten soft and warm",
+        "picture": "Lulu in a gentle snowy scene wearing one soft red mitten, rosy cheeks, smiling at the viewer",
+        "motion": "Lulu holds up the mitten and snowflakes drift down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Keeps us cozy in a storm",
+        "picture": "Lulu and Tiko snuggled under a warm blanket by a window as soft snow falls outside, both smiling",
+        "motion": "Both pull the blanket up and giggle.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "A to M, we sang them all",
+        "picture": "Lulu and Tiko jumping joyfully in a sunny meadow with arms and wings up, celebrating",
+        "motion": "Both hop up with a happy cheer.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Come and join our letter call",
+        "picture": "Lulu and Tiko beckoning the viewer with big smiles in the flowery meadow",
+        "motion": "Both wave their arms, inviting the viewer in.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "A B C D E F G",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come and sing along with me",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H I J K L and M",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters are our favourite gem",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Wave goodbye, we had such fun",
+        "picture": "Lulu and Tiko waving goodbye in the sunny meadow with big happy smiles at the viewer",
+        "motion": "Both wave slowly and smile.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Sing again with everyone",
+        "picture": "Lulu and Tiko blowing kisses and beckoning, with confetti and music notes floating around them",
+        "motion": "Both blow a kiss as confetti drifts down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 11,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "A B C all the way to M!",
+    "title": "A B C all the way to M!",
+    "scenes": [
+      {
+        "text": "A B C D E F G",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come and sing along with me",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "H I J K L and M",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letters are our favourite gem",
+        "picture": "Lulu and Tiko standing together in a bright green meadow under a blue sky, singing with mouths open, music notes floating around them, big smiles at the viewer",
+        "motion": "Both sway side to side as music notes drift up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "A bouncy phonics sing-along teaching letters A to M with a fun sound and word for each. Perfect for little ones starting to read.",
+    "hashtags": [
+      "abcphonics",
+      "phonicssong",
+      "letterSounds",
+      "toddlerlearning",
+      "nurseryrhymes",
+      "singalong",
+      "preschool",
+      "learnalphabet"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 4
+}
