@@ -131,7 +131,7 @@
   "songs": {
     "enabled": false,
     "language": "English",
-    "seconds": 140,
+    "seconds": 240,
     "topics": [
       "ABC phonics song: each letter with its sound and a word",
       "numbers 1 to 10 counting song",
@@ -196,7 +196,7 @@
     },
     "rhymeSeconds": 40,
     "rhymeShortOnly": true,
-    "longVideo": false,
+    "longVideo": true,
     "moreShortsAt": [
       "12:30",
       "16:30"
@@ -216,12 +216,12 @@
     {
       "cron": "50 12 * * 1-5",
       "format": "rhyme",
-      "from": "2026-12-02"
+      "from": "2099-01-01"
     },
     {
       "cron": "50 11 * * 0,6",
       "format": "rhyme",
-      "from": "2026-12-02"
+      "from": "2099-01-01"
     },
     {
       "cron": "43 11 * * *",

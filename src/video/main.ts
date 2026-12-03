@@ -6,6 +6,7 @@ import { loadSettings, type Settings } from "../config";
 import type { PublishManifest, Scene, ShortScript } from "../types";
 import { sceneText, titleCaption, type CaptionStyle } from "./captions";
 import { duration, run } from "./exec";
+import { addSubscribe } from "./subscribe";
 import { Footage, footageSource } from "./footage";
 import { creditLines, Photos } from "./photos";
 import { addMusic, concat, prepareIntro, renderScene, thumbnail, type Visual } from "./render";
@@ -532,6 +533,7 @@ async function main(): Promise<number> {
       theme: lang === script.language ? mainTheme : await themeFor(script, lang, settings, workDir), book });
     shortClips ??= clips;
     allShortClips.push(...clips);
+    await addSubscribe(join(outDir, `short-${key}.mp4`)); // every Short ends with SUBSCRIBE (bell) & FOLLOW
   }
 
   // 3. Texts: description and captions, with credits for the photos and footage actually used
