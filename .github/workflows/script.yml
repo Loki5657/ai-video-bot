@@ -83,6 +83,10 @@ jobs:
             [ "$FORMAT" = "default" ] && FORMAT="-"
           else
           read -r CH FORMAT FROM <<< "$(node -e 'const fs=require("fs");const s=process.env.SCHEDULE.trim();for(const f of fs.readdirSync("config/channels")){const c=JSON.parse(fs.readFileSync("config/channels/"+f,"utf8"));const x=(c.schedules||[]).find((y)=>y.cron.trim()===s);if(x||(c.schedule||"").trim()===s){console.log(f.slice(0,-5),x?x.format:"-",x&&x.from?x.from:"-");break}}')"
+          # A timer run more than 40 minutes late stops: the starters (starter.yml, the Mac) have started that slot by
+          # then. Dec 3 2026: GitHub ran Dec 2's timers ~21 hours late, and they posted repeat videos at 3 and 5 AM.
+          LATE=$(node -e 'const [m,h]=process.env.SCHEDULE.trim().split(/\s+/);const n=new Date();const t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),+h,+m);let d=(n-t)/60000;if(d<-60)d+=1440;console.log(Math.round(d))')
+          if [ "$LATE" -gt 40 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "This timer run is $LATE minutes late; the starters handle that slot, so it stops."; exit 0; fi
           fi
           if [ -z "$CH" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "No channel uses this time any more (it was changed), so this run stops."; exit 0; fi
           TODAY=$(TZ=Asia/Kolkata date +%F)
