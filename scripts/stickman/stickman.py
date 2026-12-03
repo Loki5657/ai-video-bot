@@ -233,10 +233,12 @@ def prop(d, im, name, t, a, sc=None):
         base = H * SS * 0.62
         vals = [b["value"] for b in (sc or {}).get("bars") or [{"value": 100}, {"value": 87}]][:2]
         top_v = max(max(vals), 1e-6)
+        # close numbers (e.g. 2,300 vs 2,369): bars start from a floor so the difference shows
+        floor = min(vals) * 0.85 if min(vals) > 0 and min(vals) / top_v > 0.8 else 0
         unit = (sc or {}).get("barsUnit", "%")
         for k, (val, col) in enumerate(zip(vals, ((90, 160, 230), (240, 120, 50)))):
             x = W * SS * (0.30 + k * 0.40)
-            hgt = 330 * SS * val / top_v * ease(a * 1.2 - k * 0.15)
+            hgt = 330 * SS * (0.25 + 0.75 * (val - floor) / max(top_v - floor, 1e-6)) * ease(a * 1.2 - k * 0.15) if floor else 330 * SS * val / top_v * ease(a * 1.2 - k * 0.15)
             d.rounded_rectangle([x - 85 * SS, base - hgt, x + 85 * SS, base], radius=int(18 * SS), fill=col, outline=INK, width=int(7 * SS))
             f = ImageFont.truetype(FONT_BOLD, int(70 * SS))
             if hgt > 40 * SS:
@@ -312,8 +314,8 @@ def prop(d, im, name, t, a, sc=None):
         d.rounded_rectangle([x - 46 * s, y + 40 * s, x + 46 * s, y + 70 * s], radius=int(10 * s), fill=(60, 170, 90))
     elif name == "bug":  # crop pests
         for k in range(3):
-            cx = W * SS * (0.70 + k * 0.09) + math.sin(t * 4 + k * 2) * 25 * SS
-            cy = H * SS * (0.52 + 0.06 * math.sin(t * 3 + k))
+            cx = W * SS * (0.74 + k * 0.08) + math.sin(t * 4 + k * 2) * 25 * SS
+            cy = H * SS * (0.40 + k * 0.05 + 0.04 * math.sin(t * 3 + k))
             r = 34 * s
             d.ellipse([cx - r, cy - r * 0.7, cx + r, cy + r * 0.7], fill=(70, 120, 40), outline=INK, width=int(5 * s))
             for side in (-1, 1):

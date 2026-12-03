@@ -75,6 +75,8 @@ Return ONLY JSON: {"title","caption_points","question","hashtags","tags","scenes
   return story;
 }
 
+const RIGHT_SIDE = new Set<string>(["money", "phone", "drop", "sacks", "tractor", "bug"]);
+
 /** The renderer's story.json: fixed, tested spots (two people at 0.32 / 0.68, one at 0.42, small expert next to a bar chart). */
 export function toRenderStory(s: StickmanStory, voice: string) {
   return {
@@ -82,7 +84,9 @@ export function toRenderStory(s: StickmanStory, voice: string) {
     rate: "+6%",
     scenes: s.scenes.map((sc) => {
       const bars = sc.props.includes("bars") && (sc.bars?.length ?? 0) >= 2;
-      const props = bars ? ["bars"] : sc.props.filter((p) => p !== "bars");
+      // Objects drawn at the right side: at most one per scene (two piled up behind the expert in tests).
+      const side = sc.props.filter((p) => RIGHT_SIDE.has(p)).slice(0, 1);
+      const props = bars ? ["bars"] : [...sc.props.filter((p) => p !== "bars" && !RIGHT_SIDE.has(p)), ...side].slice(0, 2);
       const people = [
         ...(sc.farmer || sc.speaker === "farmer" ? [{ char: "farmer", pose: sc.farmer ?? "talk" }] : []),
         ...(sc.expert || sc.speaker === "expert" ? [{ char: "expert", pose: sc.expert ?? "talk" }] : []),
@@ -90,8 +94,8 @@ export function toRenderStory(s: StickmanStory, voice: string) {
       const who = bars
         ? [{ char: sc.speaker, x: 0.5, pose: "point", scale: 0.72, y: 0.86 }]
         : people.length === 2
-          ? [{ ...people[0], x: 0.32 }, { ...people[1], x: 0.68, look: -1 }]
-          : [{ ...people[0], x: 0.42 }];
+          ? side.length ? [{ ...people[0], x: 0.22 }, { ...people[1], x: 0.52, look: -1 }] : [{ ...people[0], x: 0.32 }, { ...people[1], x: 0.68, look: -1 }]
+          : [{ ...people[0], x: side.length ? 0.36 : 0.42 }];
       return { say: sc.say, big: sc.big, caption: sc.caption ?? undefined, bg: sc.bg, props, who, speaker: sc.speaker,
         ...(bars ? { bars: sc.bars!.slice(0, 2), barsUnit: sc.barsUnit ?? "" } : {}) };
     }),
