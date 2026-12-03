@@ -488,7 +488,7 @@ function startsOn(d) {
   if (d === tomorrow) return "Starts tomorrow";
   return "Starts " + new Date(d + "T12:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
 }
-const FORMAT_ICON = { song: "🎵", rhyme: "🎶", story: "📖", video: "🎬" };
+const FORMAT_ICON = { song: "🎵", rhyme: "🎶", story: "📖", stickman: "🧍", video: "🎬" };
 const PLAT = [["youtube", "▶", "YouTube"], ["instagram", "◎", "Instagram"], ["facebook", "f", "Facebook"]];
 // Platform circles: coloured = posted, grey = not yet, red ring = should have been posted but was not.
 // YouTube counts as posted when the long video and the Short are both up (a rhyme has only the Short).
