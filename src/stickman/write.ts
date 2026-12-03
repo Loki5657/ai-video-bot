@@ -49,7 +49,8 @@ Scenes (6-9), in this order:
 1. HOOK (farmer speaks): a surprising, worried or curious question about the news, in the first 2 seconds. No greeting.
 2-N. The expert explains the facts that matter most to a farmer: what happened, the numbers, who gets it / who is hit, what to do now.
    The farmer may react in 1-2 of them (short).
-LAST. Expert: one practical tip, then ask viewers a question for the comments, then "ఫార్మ్ టెక్కీ ని ఫాలో అవ్వండి!".
+LAST. Expert: one practical tip, then ask viewers a question for the comments, then "ఫార్మ్ టెక్కీ ని సబ్స్క్రైబ్ చేసి బెల్ బటన్ నొక్కండి!"
+   (subscribe + bell, so they get the next news first).
 
 Each scene:
 - say: what is spoken, in simple spoken ${settings.language} like village farmers talk (short sentences, 8-22 words). Write numbers as
