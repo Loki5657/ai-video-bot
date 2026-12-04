@@ -93,6 +93,10 @@ async function prepareTallVisuals(book: Storybook, scenes: Scene[], pictures: st
     const img = files.get(p);
     if (!img) { out.set(p, null); continue; }
     let clip = await book.animator.animate(img, motionOf.get(p) ?? p);
+    if (!clip) { // Replicate sometimes fails a job (e.g. E8765): one more try before falling back
+      book.animator.max += 1;
+      clip = await book.animator.animate(img, motionOf.get(p) ?? p, 3);
+    }
     if (clip && (await findBroken([{ file: clip, expect: p, clip: true }], workDir)).size) {
       book.animator.max += 1;
       clip = await book.animator.animate(img, motionOf.get(p) ?? p, 1);
