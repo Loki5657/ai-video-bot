@@ -42,7 +42,7 @@ const timeOf = (cron) => {
 const GRACE = 10 * 60e3; // GitHub gets the first 10 minutes
 const due = (t) => t + GRACE <= now && now - t < LATEST_HOURS * 3600e3;
 const runsToday = (workflow) => json("run", "list", "-R", REPO, "--workflow", workflow, "--created", `>=${new Date(midnight).toISOString()}`,
-  "--limit", "100", "--json", "displayTitle,event,status,conclusion");
+  "--limit", "100", "--json", "displayTitle,event,status,conclusion,createdAt");
 const file = (path) => Buffer.from(json("api", `repos/${REPO}/contents/${path}`).content, "base64").toString("utf8");
 
 // 1. Daily videos (config/channels/*.json: "schedule" or "schedules" [{cron, format, from}]).
@@ -57,7 +57,8 @@ for (const f of json("api", `repos/${REPO}/contents/config/channels`).filter((x)
     if (days && !days.has(weekday)) continue; // a weekday time: not today
     if (!due(t)) continue;
     const fmt = s.format ? ` | ${s.format}` : "";
-    const started = runs.some((r) => r.displayTitle.startsWith(`${s.cron.trim()} |`)
+    // Only runs created from 30 minutes before this slot count (a channel can have 2 slots of the same kind a day).
+    const started = runs.filter((r) => !r.createdAt || Date.parse(r.createdAt) >= t - 30 * 60e3).some((r) => r.displayTitle.startsWith(`${s.cron.trim()} |`)
       || (r.displayTitle.startsWith(`${ch} |`) && r.displayTitle.endsWith(`${fmt} | auto`) && (fmt || !/ \| (song|rhyme|story) \| auto$/.test(r.displayTitle))));
     if (started) continue;
     log(`starting ${ch}${fmt} (due ${new Date(t + IST).toISOString().slice(11, 16)} IST, GitHub's timer did not start it)`);

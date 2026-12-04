@@ -91,7 +91,9 @@ jobs:
           TODAY=$(TZ=Asia/Kolkata date +%F)
           if [ "$FROM" != "-" ] && [[ "$TODAY" < "$FROM" ]]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "$CH $FORMAT starts on $FROM, so this run stops."; exit 0; fi
           [ "$FORMAT" = "-" ] && FORMAT=""
-          SINCE=$(date -u -d "$(TZ=Asia/Kolkata date +%F) 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          # Only runs from the last 4 hours count: a slot started twice (planner + backups) is caught, while a
+          # channel's second slot of the day (FarmTechi 07:00 and 18:45, same format) still runs.
+          SINCE=$(date -u -d "4 hours ago" +%Y-%m-%dT%H:%M:%SZ)
           N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow script.yml --created ">=$SINCE" --limit 60 \
             --json databaseId,displayTitle,conclusion \
             -q "[.[] | select(.databaseId < ${{ github.run_id }})
