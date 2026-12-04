@@ -123,6 +123,8 @@ jobs:
         env:
           CHANNEL_INPUT: ${{ inputs.channel }}
           SCHEDULE: ${{ github.event.schedule }}
+          FORMAT_INPUT: ${{ inputs.format }}
+          AUTO_INPUT: ${{ inputs.auto }}
 
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code

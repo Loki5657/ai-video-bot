@@ -57,11 +57,13 @@ for (const f of readdirSync("config/channels").filter((x) => x.endsWith(".json")
     if (s.from && today < s.from) continue;
     const at = slotTime(s.cron);
     if (!at || Date.parse(at) < now - 30 * 60e3) continue; // not today, or long past
-    waiter(at, "script.yml", `channel=${ch} format=${s.format ?? "default"} auto=true`);
+    if (s.format === "song" && /^COMPILE:/i.test(c.songs?.plan?.[today] ?? "")) {
+      waiter(at, "compile.yml", `channel=${ch} format=song plan=${today}`); // reuses posted videos: no new song today
+    } else waiter(at, "script.yml", `channel=${ch} format=${s.format ?? "default"} auto=true`);
     started = true;
   }
   // Later Shorts of a song (post queue): a posting check 2 minutes after each time.
-  if (started && c.songs?.moreShortsAt?.length) {
+  if (started && c.songs?.moreShortsAt?.length && !/^COMPILE:/i.test(c.songs?.plan?.[today] ?? "")) {
     for (const hm of c.songs.moreShortsAt) {
       const at = `${today}T${hm}:00+05:30`;
       if (Date.parse(at) < now) continue;

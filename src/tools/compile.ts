@@ -21,6 +21,13 @@ const lib = arg("dir", "library");
 const format = arg("format", "story");
 const minutes = Number(arg("minutes", format === "song" ? "40" : "45")) || 40;
 const settings = loadSettings();
+// A planned compilation (songs.plan "<date>": "COMPILE: <base>,<base> | <what it is>"): exactly these library videos, in
+// this order, e.g. Phonics A-M + N-Z = one A-Z Phonics video (reuses posted videos: no new pictures, clips or songs).
+const planDate = arg("plan", "");
+const planned = planDate ? (settings.songs.plan[planDate] ?? "").match(/^COMPILE:\s*([^|]+)\|?\s*(.*)$/i) : null;
+if (planDate && !planned) { console.log(`No compilation planned for ${planDate}.`); process.exit(0); }
+const only = planned ? planned[1].split(",").map((b) => b.trim()).filter(Boolean) : [];
+const hint = planned ? planned[2].trim() : "";
 const date = new Date().toISOString().slice(0, 10);
 const outDir = join("out", date);
 const work = join("out", "compile-work");
@@ -45,14 +52,15 @@ const before = new Set(comps[format]?.videos ?? []);
 // Newest first (names start with the date).
 const candidates = readdirSync(lib).filter((f) => f.endsWith(".json")).sort().reverse().map((f) => f.replace(/\.json$/, ""))
   .map((base) => ({ base, meta: Meta.parse(JSON.parse(readFileSync(join(lib, `${base}.json`), "utf8"))) }))
-  .filter((c) => posted.has(c.base.split("-").pop()) && formatOf(c.meta) === format)
+  .filter((c) => only.length ? only.includes(c.base) : posted.has(c.base.split("-").pop()) && formatOf(c.meta) === format)
+  .sort((a, b) => only.length ? only.indexOf(a.base) - only.indexOf(b.base) : 0)
   .slice(0, 25);
 if (process.argv.includes("--pick")) {
   candidates.forEach((c) => console.log(c.base));
   process.exit(0);
 }
 const fresh = candidates.filter((c) => !before.has(c.base)).length;
-if (candidates.length < 2 || fresh < 2) {
+if (candidates.length < 2 || (fresh < 2 && !only.length)) {
   console.log(`No ${format} compilation this time: ${candidates.length} posted ${format} video(s), ${fresh} new since the last compilation (need 2+).`);
   process.exit(0);
 }
@@ -67,7 +75,7 @@ for (const { base, meta } of candidates) {
   items.push({ base, title: meta.title, tags: meta.tags, language: meta.language, mp4,
     jpg: existsSync(join(lib, `${base}.jpg`)) ? join(lib, `${base}.jpg`) : null, outro: meta.outroSeconds ?? 0,
     seconds: (await duration(mp4)) - (meta.outroSeconds ?? 0) });
-  if (items.length >= 2 && items.reduce((n, i) => n + i.seconds, 0) >= minutes * 60) break;
+  if (!only.length && items.length >= 2 && items.reduce((n, i) => n + i.seconds, 0) >= minutes * 60) break;
 }
 if (items.length < 2) { console.log(`No ${format} compilation: fewer than 2 videos could be downloaded.`); process.exit(0); }
 const total = items.reduce((n, i) => n + i.seconds, 0);
@@ -113,7 +121,7 @@ const meta = await geminiJson(`Write YouTube metadata for a COMPILATION video on
 ${settings.styleGuide ? `Channel: ${settings.styleGuide.slice(0, 400)}\n` : ""}It joins these ${items.length} videos, ${length} minutes in total:
 ${items.map((i) => `- ${i.title}`).join("\n")}
 Language: ${language} (you may mix in English search words parents use, like ${format === "song" ? '"Kids Songs", "Nursery Rhymes", "Sing Along"' : '"Kids Stories", "Moral Stories", "Kids Learning"'}).
-title: at most 90 characters, says it is a compilation and its length (e.g. "| ${length} Minutes"), honest, no clickbait.
+${hint ? `WHAT THIS VIDEO IS: ${hint}. The title starts with what parents search for it.\n` : ""}title: at most 90 characters, says it is a compilation and its length (e.g. "| ${length} Minutes"), honest, no clickbait.
 description: 2-4 friendly sentences for parents about what children will learn and enjoy (no chapter list, it is added automatically).
 tags: up to 15.
 Return JSON: {"title":"...","description":"...","tags":["..."]}`,
@@ -152,7 +160,7 @@ Style: Sub,${font.font},64,&H00FFFFFF,&H00FFFFFF,&H00702A12,&H64000000,1,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\pos(640,320)}${items.length} IN 1
+Dialogue: 0,0:00:00.00,0:00:05.00,Big,,0,0,0,,{\\pos(640,320)}${/A to Z/i.test(hint) ? "A to Z" : `${items.length} IN 1`}
 Dialogue: 0,0:00:00.00,0:00:05.00,Sub,,0,0,0,,{\\pos(640,440)}${sub}
 `);
   const fp = (p: string) => `'${resolve(p).replace(/:/g, "\\:").replace(/'/g, "\\'")}'`;

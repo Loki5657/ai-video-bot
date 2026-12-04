@@ -29,6 +29,10 @@ on:
         description: "Post it on YouTube (off = only make it, download it from the run)"
         type: boolean
         default: true
+      plan:
+        description: "Optional: a date whose songs.plan entry is 'COMPILE: <library videos> | <what it is>'"
+        type: string
+        default: ""
 
 permissions:
   contents: write      # saves what was posted
@@ -42,6 +46,7 @@ jobs:
       CHANNEL: ${{ inputs.channel || 'kids' }}
       FORMAT: ${{ inputs.format || (github.event.schedule == '30 5 * * 0' && 'song' || 'story') }}
       MINUTES: ${{ inputs.minutes || '40' }}
+      PLAN: ${{ inputs.plan }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,7 +65,7 @@ jobs:
         run: |
           mkdir -p library
           gh release download "library-$CHANNEL" -D library --pattern "*.json" --pattern "*.jpg"
-          for b in $(npx tsx src/tools/compile.ts --dir=library "--format=$FORMAT" --pick); do
+          for b in $(npx tsx src/tools/compile.ts --dir=library "--format=$FORMAT" ${PLAN:+"--plan=$PLAN"} --pick); do
             gh release download "library-$CHANNEL" -D library --pattern "$b.mp4"
           done
           ls -la library
@@ -68,7 +73,7 @@ jobs:
       - name: Join them
         id: join
         run: |
-          npx tsx src/tools/compile.ts --dir=library "--format=$FORMAT" "--minutes=$MINUTES"
+          npx tsx src/tools/compile.ts --dir=library "--format=$FORMAT" "--minutes=$MINUTES" ${PLAN:+"--plan=$PLAN"}
           ls out/*/publish.json >/dev/null 2>&1 && echo "made=true" >> "$GITHUB_OUTPUT" || true
         env:
           LLM_PROVIDER: claude

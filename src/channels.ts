@@ -32,8 +32,14 @@ if (cmd === "pick") {
   const slot = schedule ? s.schedules.find((x) => x.cron.trim() === schedule) : undefined;
   const format = slot?.format ?? "";
   const todayIst = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
-  const skip = Boolean(slot?.from && todayIst < slot.from); // not started yet, or paused
+  let skip = Boolean(slot?.from && todayIst < slot.from); // not started yet, or paused
   if (skip) console.log(`This time (${schedule}) starts on ${slot!.from}: nothing to make today.`);
+  // A compilation day (songs.plan "<date>": "COMPILE: ..."): the song slot makes nothing; the planner posts the compilation.
+  // (automatic runs only: timers, planner and starters; a song asked for by hand is still made)
+  const auto = Boolean(schedule) || process.env.AUTO_INPUT === "true";
+  const kindOfRun = format || (process.env.FORMAT_INPUT && process.env.FORMAT_INPUT !== "default" ? process.env.FORMAT_INPUT : "");
+  const compileDay = auto && kindOfRun === "song" && /^COMPILE:/i.test(s.songs.plan[todayIst] ?? "");
+  if (compileDay) { skip = true; console.log(`Compilation day (${todayIst}): no new song today.`); }
   const lines = `id=${id}\nprefix=${s.secretPrefix}\nkind=${s.kind}\nformat=${format}\nskip=${skip ? "yes" : "no"}\n`;
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, lines);
   console.log(`Channel: ${id} (${s.channelName}, ${s.kind})${format ? ` | ${format}` : ""}`);
