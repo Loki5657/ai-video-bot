@@ -54,7 +54,8 @@ LAST. Expert: one practical tip, then ask viewers a question for the comments, t
 
 Each scene:
 - say: what is spoken, in simple spoken ${settings.language} like village farmers talk (short sentences, 8-22 words). Write numbers as
-  words (e.g. "పదమూడు శాతం", "ఇరవై వేల కోట్లు") so the voice reads them right. Total spoken words: 100-140.
+  words (e.g. "పదమూడు శాతం", "ఇరవై వేల కోట్లు") so the voice reads them right. Total spoken words: 85-105 (the Short must
+  stay under 58 seconds: Instagram refused a 67-second one).
 - big: 2-5 words shown huge at the top: the key fact with its number in digits (e.g. "వర్షం 13% తక్కువ", "₹6,000 జమ").
 - caption: one short supporting line in ${settings.language} (digits allowed, English names allowed), or null.
 - bg: one of ${BACKGROUNDS.join(", ")} matching the mood (hot = heat, dry = drought, green = good crops/schemes, night = late news).

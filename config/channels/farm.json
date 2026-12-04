@@ -86,7 +86,7 @@
       "Telugu": {
         "languageCode": "te-IN",
         "edgeVoice": "te-IN-MohanNeural",
-        "speakingRate": 1,
+        "speakingRate": 1.08,
         "sarvamSpeaker": "tarun_te_narration",
         "sarvamTemperature": 0.6
       }

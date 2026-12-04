@@ -32,6 +32,7 @@ export async function makeStickmanVideo(script: { date: string; title: string; l
   await addSubscribe(join(outDir, file)); // ends with SUBSCRIBE (bell) & FOLLOW, like every Short
   const seconds = await duration(join(outDir, file));
   if (seconds < 20 || seconds > 90) throw new Error(`The stickman Short came out ${seconds.toFixed(0)} s long (expected 30-75 s)`);
+  if (seconds > 59) console.warn(`    ! ${seconds.toFixed(0)} s: Instagram may refuse Reels over ~60 s (fewer words next time)`);
   console.log(`    -> ${join(outDir, file)} (${seconds.toFixed(0)}s)`);
 
   const s = script.stickman;
