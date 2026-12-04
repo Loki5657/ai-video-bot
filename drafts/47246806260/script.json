@@ -1,0 +1,671 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-12-04",
+  "topic": "ABC phonics song, part 2, letters N to Z: each letter, its sound and a word (N says n, n, nest)",
+  "language": "English",
+  "title": "ABC Phonics Song for Kids | Letters N to Z Sing Along",
+  "description": "Join Benny and Pip for part two of our phonics adventure! Little ones hear each letter from N to Z, its sound, and a cheerful example word, said and sung so toddlers can read along. A bouncy repeating chorus makes the letter sounds easy to remember.\nLearning words: N nest, O ox, P pig, Q queen, R ring, S sun, T tent, U umbrella, V van, W wing, X fox, Y yak, Z zip.\n\nAn original Little Minds song: words, music and pictures made with the help of AI.",
+  "tags": [
+    "phonics song",
+    "abc phonics",
+    "letter sounds",
+    "abc song for kids",
+    "phonics for kids",
+    "learn letters",
+    "alphabet song",
+    "n to z phonics",
+    "kids learning song",
+    "preschool phonics",
+    "nursery rhymes",
+    "sing along"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFFFFF",
+    "box_color": "#1E66D0",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon, Pixar-like, soft rounded shapes, big shiny eyes, vivid saturated colours, soft sunny light, cheerful",
+  "characters": [
+    {
+      "name": "Benny",
+      "name_en": "Benny",
+      "look": "small round brown bear cub with a honey-gold tummy patch, big friendly black eyes, tiny round ears, rosy cheeks, wearing a grass-green hoodie, always smiling"
+    },
+    {
+      "name": "Pip",
+      "name_en": "Pip",
+      "look": "small cheerful green parrot with a bright yellow belly, orange curved beak, sky-blue wing tips, big round happy eyes"
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Benny and Pip singing with wide open smiles in a sunny meadow full of floating colourful balloons, both looking at the viewer",
+    "text": "Phonics N to Z!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "N says n, n, nest",
+          "Little birds fly home to rest",
+          "O says o, o, ox so strong",
+          "P says p, p, pig comes along"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "N O P Q R S T",
+          "U V W X Y Z",
+          "Sing the sounds along with me",
+          "Letter friends from N to Z"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "Q says q, q, queen so grand",
+          "R says r, r, ring on her hand",
+          "S says s, s, sun up high",
+          "Shining brightly in the sky"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "N O P Q R S T",
+          "U V W X Y Z",
+          "Sing the sounds along with me",
+          "Letter friends from N to Z"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "T says t, t, tent so tall",
+          "U says u, u, umbrella for all",
+          "V says v, v, van so neat",
+          "Driving down the busy street"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "N O P Q R S T",
+          "U V W X Y Z",
+          "Sing the sounds along with me",
+          "Letter friends from N to Z"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 4",
+        "kind": "verse",
+        "lines": [
+          "W says w, w, wing",
+          "Birds flap and start to sing",
+          "X says ks, ks, fox",
+          "Peeking out behind the rocks"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "N O P Q R S T",
+          "U V W X Y Z",
+          "Sing the sounds along with me",
+          "Letter friends from N to Z"
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 5",
+        "kind": "verse",
+        "lines": [
+          "Y says y, y, yak",
+          "Climbing up the mountain track",
+          "Z says z, z, zip",
+          "Close your coat and take a trip"
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "We sang the sounds from N to Z",
+          "Come back soon and sing with me"
+        ],
+        "duration_ms": 10400
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "ABC Phonics Song for Kids",
+        "picture": "Benny and Pip waving both arms hello in a bright flower meadow with colourful balloons floating up into a sunny blue sky",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "N says n, n, nest",
+        "picture": "On a leafy green tree branch, Benny points up at a cozy round nest with tiny speckled eggs while Pip peeks over the edge",
+        "motion": "Pip flaps his wings and peeks over the nest.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Little birds fly home to rest",
+        "picture": "Warm sunset sky over the tree as two tiny bluebirds flutter softly down into the nest, Benny waving gently below",
+        "motion": "The little birds flap down and snuggle into the nest.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "O says o, o, ox so strong",
+        "picture": "Sunny green farm field, a big friendly brown ox with gentle eyes stands by a wooden fence, Pip perched on its horn",
+        "motion": "The ox swishes its tail and nods its big head.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "P says p, p, pig comes along",
+        "picture": "Muddy farm pen under a blue sky, a round pink pig trots happily through the mud while Benny giggles at the fence",
+        "motion": "The pig wiggles its curly tail and trots along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "N O P Q R S T",
+        "picture": "Benny and Pip dance together in a sunny flower meadow with colourful balloons floating up, big happy smiles at the viewer",
+        "motion": "Benny and Pip dance and wiggle, clapping along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "U V W X Y Z",
+        "picture": "Benny and Pip bounce on a grassy green hill under a bright rainbow, arms raised high, laughing",
+        "motion": "Both jump up with their arms raised high.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Sing the sounds along with me",
+        "picture": "Close-up of Benny and Pip clapping together with confetti falling around them, looking happily at the viewer",
+        "motion": "They clap their hands as confetti twirls down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letter friends from N to Z",
+        "picture": "Benny and Pip hold hands and spin in a circle in a bright park with fluttering butterflies",
+        "motion": "They spin round together giggling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Q says q, q, queen so grand",
+        "picture": "Shiny golden castle hall, a cheerful cartoon queen with a sparkly crown waves kindly while Benny bows with a big smile",
+        "motion": "The queen waves her hand and swishes her gown.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "R says r, r, ring on her hand",
+        "picture": "Close-up of the queen's open hand holding a sparkling golden ring, Pip fluttering beside it amazed",
+        "motion": "Pip flaps as the ring sparkles with twinkles.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "S says s, s, sun up high",
+        "picture": "Bright blue sky over a grassy hill, a big smiling yellow sun shines high above as Benny and Pip shade their eyes looking up",
+        "motion": "The sun's rays stretch out and shimmer warmly.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Shining brightly in the sky",
+        "picture": "Green meadow full of flowers with the bright sun overhead, a yellow butterfly flutters while Benny twirls happily",
+        "motion": "Benny twirls as the butterfly flutters around him.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "N O P Q R S T",
+        "picture": "Benny and Pip dance together in a sunny flower meadow with colourful balloons floating up, big happy smiles at the viewer",
+        "motion": "Benny and Pip dance and wiggle, clapping along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "U V W X Y Z",
+        "picture": "Benny and Pip bounce on a grassy green hill under a bright rainbow, arms raised high, laughing",
+        "motion": "Both jump up with their arms raised high.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Sing the sounds along with me",
+        "picture": "Close-up of Benny and Pip clapping together with confetti falling around them, looking happily at the viewer",
+        "motion": "They clap their hands as confetti twirls down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letter friends from N to Z",
+        "picture": "Benny and Pip hold hands and spin in a circle in a bright park with fluttering butterflies",
+        "motion": "They spin round together giggling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "T says t, t, tent so tall",
+        "picture": "Grassy campsite among pine trees, a tall striped tent stands bright in the sun while Benny peeks out of the tent flap smiling",
+        "motion": "Benny pops out of the tent flap and waves.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "U says u, u, umbrella for all",
+        "picture": "Rainy town street with shiny puddles, Pip holds up a big colourful umbrella keeping dry while Benny splashes gently",
+        "motion": "Pip twirls the umbrella as raindrops bounce.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "V says v, v, van so neat",
+        "picture": "Cheerful town road, a shiny blue van with round headlights parked by a friendly shop, Benny waving from the window",
+        "motion": "The van's wheels roll and its headlights blink.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Driving down the busy street",
+        "picture": "Bright town zebra crossing with lamp posts and little houses, the blue van rolls gently along while Pip flies beside it",
+        "motion": "The van bounces along as Pip flies alongside.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "N O P Q R S T",
+        "picture": "Benny and Pip dance together in a sunny flower meadow with colourful balloons floating up, big happy smiles at the viewer",
+        "motion": "Benny and Pip dance and wiggle, clapping along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "U V W X Y Z",
+        "picture": "Benny and Pip bounce on a grassy green hill under a bright rainbow, arms raised high, laughing",
+        "motion": "Both jump up with their arms raised high.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Sing the sounds along with me",
+        "picture": "Close-up of Benny and Pip clapping together with confetti falling around them, looking happily at the viewer",
+        "motion": "They clap their hands as confetti twirls down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letter friends from N to Z",
+        "picture": "Benny and Pip hold hands and spin in a circle in a bright park with fluttering butterflies",
+        "motion": "They spin round together giggling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "W says w, w, wing",
+        "picture": "Bright blue sky with fluffy clouds, a colourful bird spreads one big feathered wing while Benny and Pip flap their arms like wings",
+        "motion": "Everyone flaps their wings and arms together.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Birds flap and start to sing",
+        "picture": "Morning treetop, a little flock of songbirds open their beaks happily while Pip joins the chorus",
+        "motion": "The birds bob and chirp as Pip sings along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "X says ks, ks, fox",
+        "picture": "Autumn forest with orange leaves, a fluffy red fox with a bushy tail stands smiling while Benny crouches nearby",
+        "motion": "The fox wags its bushy tail and tilts its head.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Peeking out behind the rocks",
+        "picture": "Mossy grey boulders in the forest, the red fox peeks out playfully from behind a rock while Pip hovers above",
+        "motion": "The fox peeks out and ducks back behind the rocks.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "N O P Q R S T",
+        "picture": "Benny and Pip dance together in a sunny flower meadow with colourful balloons floating up, big happy smiles at the viewer",
+        "motion": "Benny and Pip dance and wiggle, clapping along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "U V W X Y Z",
+        "picture": "Benny and Pip bounce on a grassy green hill under a bright rainbow, arms raised high, laughing",
+        "motion": "Both jump up with their arms raised high.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Sing the sounds along with me",
+        "picture": "Close-up of Benny and Pip clapping together with confetti falling around them, looking happily at the viewer",
+        "motion": "They clap their hands as confetti twirls down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letter friends from N to Z",
+        "picture": "Benny and Pip hold hands and spin in a circle in a bright park with fluttering butterflies",
+        "motion": "They spin round together giggling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Y says y, y, yak",
+        "picture": "Snowy mountain slope, a big shaggy yak with curved horns stands calmly while Benny in a cozy scarf waves hello",
+        "motion": "The yak shakes its shaggy fur and steps forward.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Climbing up the mountain track",
+        "picture": "Rocky mountain path with blue sky, the shaggy yak climbs steadily upward while Pip flutters cheerfully beside it",
+        "motion": "The yak climbs as Pip bounces along the path.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Z says z, z, zip",
+        "picture": "Cozy sunny bedroom, Benny zips up a bright yellow jacket with a big zipper while Pip claps happily",
+        "motion": "Benny pulls the zipper up and gives a thumbs up.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Close your coat and take a trip",
+        "picture": "Sunny front door with a packed little bag, Benny in his jacket ready to go while Pip waves a tiny flag",
+        "motion": "Benny bounces happily holding the bag as Pip waves the flag.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "We sang the sounds from N to Z",
+        "picture": "Benny and Pip hug happily in the flower meadow at golden sunset with balloons drifting up, waving goodbye to the viewer",
+        "motion": "Benny and Pip wave both arms and hug.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Come back soon and sing with me",
+        "picture": "Benny and Pip blow cheerful kisses in the glowing meadow as butterflies flutter around them",
+        "motion": "They blow kisses and wave sweetly at the viewer.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "N to Z, sing the sounds with me!",
+    "title": "N to Z, sing the sounds with me!",
+    "scenes": [
+      {
+        "text": "N O P Q R S T",
+        "picture": "Benny and Pip dance together in a sunny flower meadow with colourful balloons floating up, big happy smiles at the viewer",
+        "motion": "Benny and Pip dance and wiggle, clapping along.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "U V W X Y Z",
+        "picture": "Benny and Pip bounce on a grassy green hill under a bright rainbow, arms raised high, laughing",
+        "motion": "Both jump up with their arms raised high.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Sing the sounds along with me",
+        "picture": "Close-up of Benny and Pip clapping together with confetti falling around them, looking happily at the viewer",
+        "motion": "They clap their hands as confetti twirls down.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Letter friends from N to Z",
+        "picture": "Benny and Pip hold hands and spin in a circle in a bright park with fluttering butterflies",
+        "motion": "They spin round together giggling.",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "Benny and Pip teach the letter sounds from N to Z with fun example words. Perfect phonics practice for little learners.",
+    "hashtags": [
+      "phonics",
+      "abcsong",
+      "lettersounds",
+      "kidslearning",
+      "preschool",
+      "singalong",
+      "nurseryrhymes",
+      "learnletters"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
