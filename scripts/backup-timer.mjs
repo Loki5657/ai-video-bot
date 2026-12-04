@@ -65,6 +65,18 @@ for (const f of json("api", `repos/${REPO}/contents/config/channels`).filter((x)
   }
 }
 
+// 1b. The daily planner chain (at.yml "plan"): if no planner is waiting for tomorrow, book one (GitHub sometimes loses
+// a long-waiting run, which would stop all following days).
+try {
+  const tomorrow = new Date(now + IST + 24 * 3600e3).toISOString().slice(0, 10);
+  const waiting = json("run", "list", "-R", REPO, "--workflow", "at.yml", "--limit", "100", "--json", "displayTitle,status")
+    .filter((r) => r.status !== "completed" && r.displayTitle.includes(`at ${tomorrow}T`) && r.displayTitle.includes("| plan"));
+  if (!waiting.length) {
+    log(`no planner waiting for ${tomorrow}: booking one`);
+    gh("workflow", "run", "at.yml", "-R", REPO, "-f", `at=${tomorrow}T00:05:00+05:30`, "-f", "workflow=plan", "-f", "fields=");
+  }
+} catch (e) { log(`planner check failed: ${e.message.slice(0, 120)}`); }
+
 // 2. Post queue: an item whose time has come, when no posting run is going on.
 try {
   const items = json("api", `repos/${REPO}/contents/publish-queue`).filter((x) => x.name.endsWith(".json"));

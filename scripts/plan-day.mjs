@@ -22,9 +22,15 @@ const gh = (...a) => {
     catch (e) { if (i >= 3) throw e; execFileSync("sleep", [String(15 * i)]); }
   }
 };
+// Waiters already booked (a waiter that is still waiting): never book the same one twice.
+const booked = new Set(DRY ? [] : JSON.parse(gh("run", "list", "-R", REPO, "--workflow", "at.yml", "--limit", "100", "--json", "displayTitle,status")
+  || "[]").filter((r) => r.status !== "completed").map((r) => r.displayTitle.trim()));
 const waiter = (at, workflow, fields) => {
+  const title = `at ${at} | ${workflow} ${fields}`.trim();
+  if (booked.has(title)) return console.log(`  ${at}  ${workflow} ${fields} (already booked)`);
   console.log(`  ${at}  ${workflow} ${fields}`);
   gh("workflow", "run", "at.yml", "-R", REPO, "-f", `at=${at}`, "-f", `workflow=${workflow}`, "-f", `fields=${fields}`);
+  booked.add(title);
 };
 // "M H * * D" (UTC) -> today's India time as an ISO string, or null when not today.
 const slotTime = (cron) => {
@@ -65,5 +71,7 @@ for (const f of readdirSync("config/channels").filter((x) => x.endsWith(".json")
 }
 // A queue check at 07:05: anything that was ready outside the posting hours (07:00-22:00 India) goes out then.
 if (Date.parse(`${today}T07:05:00+05:30`) > now) waiter(`${today}T07:05:00+05:30`, "publish.yml", "run_id=queue");
-// Tomorrow's plan.
+// Tomorrow's plan, twice (00:05 and 00:35): GitHub sometimes loses a long-waiting run (Dec 4 2026), and a second
+// planner only books what is not booked yet. The Mac backup check also re-books a missing plan (backup-timer.mjs).
 waiter(`${tomorrow}T00:05:00+05:30`, "plan", "");
+waiter(`${tomorrow}T00:35:00+05:30`, "plan", "");
