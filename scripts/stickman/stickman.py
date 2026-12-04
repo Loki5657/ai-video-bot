@@ -131,12 +131,15 @@ SKIN = {"farmer": (198, 134, 66), "expert": (224, 172, 105)}
 TOWEL, TOWEL_D = (238, 120, 40), (196, 88, 26)
 
 
-def shirt_of(char, bg):
-    """Owner's pick (Dec 4 2026): the farmer wears a white kurta on green/sky/night scenes and a green shirt on dry/hot
-    ones, so he always stands out; the expert wears a light blue shirt."""
-    if char == "expert":
-        return (120, 170, 220)
-    return (90, 160, 90) if bg in ("hot", "dry") else (246, 246, 240)
+# Owner's pick (Dec 4 2026): the farmer wears a white kurta when the video is mostly green/sky/night scenes and a green
+# shirt when it is mostly dry/hot ones, so he stands out; ONE look for the whole video (characters stay the same in every
+# scene). The expert always wears a light blue shirt.
+_dry = sum(1 for sc in story["scenes"] if sc.get("bg") in ("hot", "dry"))
+FARMER_SHIRT = (90, 160, 90) if _dry > len(story["scenes"]) / 2 else (246, 246, 240)
+
+
+def shirt_of(char, bg=None):
+    return (120, 170, 220) if char == "expert" else FARMER_SHIRT
 
 
 def figure(d, char, x, y, scale, pose, t, talk, look=1, seed=0, bg="sky"):
