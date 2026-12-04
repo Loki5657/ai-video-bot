@@ -1,0 +1,46 @@
+name: List recent posts
+run-name: "list posts | ${{ inputs.channel }}"
+
+# Read only: the latest Facebook Page videos/Reels and Instagram media of a channel, to spot double posts
+# (e.g. Instagram's "also share to Facebook" posting the same Reel a second time).
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [farm, kids]
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: List
+        env:
+          TOKEN: ${{ inputs.channel == 'kids' && secrets.KIDS_META_ACCESS_TOKEN || secrets.FARM_META_ACCESS_TOKEN }}
+          PAGE: ${{ inputs.channel == 'kids' && secrets.KIDS_FB_PAGE_ID || secrets.FARM_FB_PAGE_ID }}
+          IG: ${{ inputs.channel == 'kids' && secrets.KIDS_IG_USER_ID || secrets.FARM_IG_USER_ID }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          tok = urllib.parse.quote(os.environ["TOKEN"])
+          def get(path):
+              try:
+                  with urllib.request.urlopen(f"https://graph.facebook.com/v21.0/{path}&access_token={tok}", timeout=60) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  return {"error": e.read().decode()[:300]}
+          fb = get(f"{os.environ['PAGE']}/videos?fields=id,created_time,description,permalink_url,source&limit=15")
+          print("== Facebook Page videos/Reels (newest first)")
+          for v in fb.get("data", []):
+              print(f"  {v['created_time'][:16]}  {v['id']}  {(v.get('description') or '').replace(chr(10),' ')[:70]}")
+          if "error" in fb: print("  ", fb["error"])
+          ig = get(f"{os.environ['IG']}/media?fields=id,timestamp,caption,media_product_type,permalink&limit=15")
+          print("== Instagram media (newest first)")
+          for m in ig.get("data", []):
+              print(f"  {m['timestamp'][:16]}  {m['id']}  {m.get('media_product_type','')}  {m.get('permalink','')}  {(m.get('caption') or '').replace(chr(10),' ')[:50]}")
+          if "error" in ig: print("  ", ig["error"])
+          EOF
