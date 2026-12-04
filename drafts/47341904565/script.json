@@ -1,0 +1,283 @@
+{
+  "channel": "farm",
+  "kind": "stickman",
+  "format": "stickman",
+  "date": "2026-12-04",
+  "topic": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines",
+  "language": "Telugu",
+  "title": "Telangana Drought Severe Central Team Rabi Crops | రబీకి ముప్పు?",
+  "description": "కేంద్ర బృందం ఐదు జిల్లాల్లో మూడు రోజుల పర్యటన\nతెలంగాణలో కరువు తీవ్రంగా ఉందని తేల్చింది\n37 లక్షల ఎకరాల్లో 32 లక్షలు బోరు నీళ్లపై ఆధారం\n85% భూమి గట్టి రాయి నేల, నీటి నిల్వ తక్కువ\nముఖ్య కార్యదర్శి కేంద్రాన్ని సాయం కోరారు",
+  "tags": [
+    "Telangana drought",
+    "rabi crop",
+    "groundwater",
+    "central team",
+    "farming news",
+    "AP Telangana farmers",
+    "Nalgonda",
+    "Vikarabad",
+    "agriculture scheme",
+    "FarmTechi"
+  ],
+  "sources": [
+    "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/",
+    "https://www.newsbytesapp.com/news/india/central-team-visits-telangana-to-assess-super-el-nino-impact/tldr"
+  ],
+  "facts": [
+    {
+      "claim": "A Central team found drought conditions to be severe in Telangana after a three-day field inspection in five districts.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/",
+        "https://www.newsbytesapp.com/news/india/central-team-visits-telangana-to-assess-super-el-nino-impact/tldr"
+      ]
+    },
+    {
+      "claim": "The team was led by Franklin L Khobung, joint secretary of the Union Ministry of Agriculture and Farmers' Welfare.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "The team toured Nalgonda on Monday, Rangareddy and Sangareddy on Tuesday, and Vikarabad and Yadadri Bhuvanagiri on Wednesday, December 2.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "The team inspected standing crops, interacted with farmers and assessed rainfall deficit and drought severity on the ground.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "The team met Chief Secretary Sanjay Jaju, who briefed them on agriculture challenges due to Super El Niño.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/",
+        "https://www.newsbytesapp.com/news/india/central-team-visits-telangana-to-assess-super-el-nino-impact/tldr"
+      ]
+    },
+    {
+      "claim": "The Chief Secretary urged the Centre to extend adequate financial and other assistance to farmers.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "Further action will follow after the team submits their report.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "Rabi crops largely depend on groundwater for cultivation and could take a hit due to falling reserves.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "Lower rainfall could result in lower groundwater reserves two months later, because rainwater takes time to seep through soil and fractured rock to replenish reserves.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "Nearly 32 lakh acre out of the 37 lakh acre planned for Rabi cultivation is expected to depend on groundwater.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "Nearly 85 per cent of Telangana's geographical area is covered by crystalline hard-rock formations with limited groundwater storage capacity.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    },
+    {
+      "claim": "Groundwater storage generally improved during Kharif and monsoon months, while negative water storage was observed during Rabi and summer when groundwater extraction for irrigation increased.",
+      "sourceUrls": [
+        "https://www.siasat.com/centre-flags-severe-drought-in-telangana-rabi-cultivation-may-suffer-3592279/"
+      ]
+    }
+  ],
+  "stickman": {
+    "title": "Telangana Drought Severe Central Team Rabi Crops | రబీకి ముప్పు?",
+    "caption_points": [
+      "కేంద్ర బృందం ఐదు జిల్లాల్లో మూడు రోజుల పర్యటన",
+      "తెలంగాణలో కరువు తీవ్రంగా ఉందని తేల్చింది",
+      "37 లక్షల ఎకరాల్లో 32 లక్షలు బోరు నీళ్లపై ఆధారం",
+      "85% భూమి గట్టి రాయి నేల, నీటి నిల్వ తక్కువ",
+      "ముఖ్య కార్యదర్శి కేంద్రాన్ని సాయం కోరారు"
+    ],
+    "question": "మీ బోరులో నీళ్లు తగ్గాయా?",
+    "hashtags": [
+      "Telangana",
+      "Drought",
+      "RabiCrop",
+      "FarmTechi",
+      "కరువు",
+      "రైతులు"
+    ],
+    "tags": [
+      "Telangana drought",
+      "rabi crop",
+      "groundwater",
+      "central team",
+      "farming news",
+      "AP Telangana farmers",
+      "Nalgonda",
+      "Vikarabad",
+      "agriculture scheme",
+      "FarmTechi"
+    ],
+    "scenes": [
+      {
+        "say": "తెలంగాణలో కరువు తీవ్రంగా ఉందని కేంద్రం చెప్పిందా?",
+        "big": "కరువు తీవ్రం",
+        "caption": "కేంద్ర బృందం తేల్చింది",
+        "bg": "dry",
+        "props": [
+          "noRain"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "worried",
+        "expert": null,
+        "speaker": "farmer"
+      },
+      {
+        "say": "అవును. కేంద్ర బృందం మూడు రోజులు ఐదు జిల్లాల్లో తిరిగింది. కరువు తీవ్రంగా ఉందని తేల్చింది.",
+        "big": "5 జిల్లాలు",
+        "caption": "3 రోజుల క్షేత్ర పర్యటన",
+        "bg": "dry",
+        "props": [
+          "sun",
+          "noRain"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "talk",
+        "speaker": "expert"
+      },
+      {
+        "say": "నల్గొండ, రంగారెడ్డి, సంగారెడ్డి, వికారాబాద్, యాదాద్రి చూశారు. పంటలు చూసి రైతులతో మాట్లాడారు.",
+        "big": "పంటలు పరిశీలన",
+        "caption": "ఐదు జిల్లాల్లో పర్యటన",
+        "bg": "dry",
+        "props": [
+          "wheatDry"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "idle",
+        "expert": "point",
+        "speaker": "expert"
+      },
+      {
+        "say": "రబీ దెబ్బ తినొచ్చు. ముప్పైఏడు లక్షల ఎకరాల్లో ముప్పైరెండు లక్షలు బోరు నీళ్లపైనే ఆధారం.",
+        "big": "32/37 లక్షల ఎకరాలు",
+        "caption": "రబీ ఎక్కువగా బోరుపైనే",
+        "bg": "dry",
+        "props": [
+          "bars"
+        ],
+        "bars": [
+          {
+            "value": 37,
+            "label": "మొత్తం రబీ"
+          },
+          {
+            "value": 32,
+            "label": "బోరుపై"
+          }
+        ],
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "pointL",
+        "speaker": "expert"
+      },
+      {
+        "say": "వర్షం తక్కువైతే రెండు నెలల తర్వాత భూగర్భ జలాలు తగ్గుతాయి. ఎనభైఐదు శాతం గట్టి రాయి నేల.",
+        "big": "85% రాయి నేల",
+        "caption": "నీటి నిల్వ తక్కువ",
+        "bg": "dry",
+        "props": [
+          "drop",
+          "noRain"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "talk",
+        "speaker": "expert"
+      },
+      {
+        "say": "అయ్యో, మరి బోర్లలో నీళ్లు సరిపోతాయా?",
+        "big": "బోరు నీళ్లు?",
+        "caption": null,
+        "bg": "hot",
+        "props": [
+          "drop"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "worried",
+        "expert": null,
+        "speaker": "farmer"
+      },
+      {
+        "say": "ముఖ్య కార్యదర్శి కేంద్రాన్ని సాయం అడిగారు. బృందం నివేదిక ఇచ్చాక ముందుకు చర్యలు వస్తాయి.",
+        "big": "నివేదిక తర్వాత చర్యలు",
+        "caption": "రాష్ట్రం సాయం కోరింది",
+        "bg": "night",
+        "props": [
+          "money"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "idle",
+        "expert": "point",
+        "speaker": "expert"
+      },
+      {
+        "say": "నీటిని జాగ్రత్తగా వాడండి, డ్రిప్ వాడితే మంచిది. మీ బోరులో నీళ్లు తగ్గాయా? కామెంట్ చేయండి. ఫార్మ్ టెక్కీ ని సబ్‌స్క్రైబ్ చేసి బెల్ బటన్ నొక్కండి!",
+        "big": "డ్రిప్ వాడండి",
+        "caption": "నీళ్లు పొదుపుగా వాడండి",
+        "bg": "green",
+        "props": [
+          "drop"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "happy",
+        "expert": "happy",
+        "speaker": "expert"
+      }
+    ]
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": []
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Telangana Drought Severe Central Team Rabi Crops | రబీకి ముప్పు?",
+    "title": "Telangana Drought Severe Central Team Rabi Crops | రబీకి ముప్పు?",
+    "scenes": [],
+    "caption": "",
+    "hashtags": [
+      "Telangana",
+      "Drought",
+      "RabiCrop",
+      "FarmTechi",
+      "కరువు",
+      "రైతులు"
+    ]
+  },
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 3
+}
