@@ -323,8 +323,12 @@ async function todayOf(c: { id: string; times: Slot[] }, runs: GhRun[], posts: P
     const base = { time: t.time, format: t.format || "video" };
     if (t.from && today < t.from) return { ...base, state: "later", from: t.from };
     const fmt = t.format ? ` | ${t.format}` : "";
-    const run = runs.find((r) => istDate(Date.parse(r.createdAt)) === today && (r.displayTitle.startsWith(`${t.cron} |`)
+    // Several runs can start for one slot (planner, starters, GitHub's timer); the extra ones stop themselves.
+    // Show the one that posted, else one still making, else a failed one, else the newest.
+    const cands = runs.filter((r) => istDate(Date.parse(r.createdAt)) === today && (r.displayTitle.startsWith(`${t.cron} |`)
       || (r.displayTitle.startsWith(`${c.id} |`) && r.displayTitle.endsWith(`${fmt} | auto`) && (fmt !== "" || single))));
+    const run = cands.find((r) => posts.some((p) => p.run === String(r.databaseId)))
+      ?? cands.find((r) => r.status !== "completed") ?? cands.find((r) => r.conclusion === "failure") ?? cands[0];
     if (!run) {
       if (hm < t.time) return { ...base, state: "upcoming" };
       const late = (Date.parse(`${today}T${t.time}:00+05:30`) - now) / -60_000;
