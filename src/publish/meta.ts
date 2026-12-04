@@ -116,13 +116,14 @@ export async function facebookVideoSource(videoId: string): Promise<string | nul
  * A copy in exactly the format Instagram's servers expect: constant 30 fps (joined scenes drift slightly, e.g.
  * 29.997 fps, and Instagram rejects that with "ProcessingFailedError" / error 2207076), 48 kHz AAC, H.264 High
  * 4.0, TV colour range (pictures give full-range "yuvj420p" video, which Instagram also rejects with 2207076),
- * moderate bitrate, index at the start. Falls back to the original when ffmpeg is not installed.
+ * a steady 3.5 Mbps (flat stickman drawings came out at 0.4 Mbps and Instagram kept failing them with 2207076, even
+ * from the Facebook copy), index at the start. Falls back to the original when ffmpeg is not installed.
  */
 async function instagramSafe(file: string): Promise<string> {
   const out = file.replace(/\.mp4$/, "") + ".instagram.mp4";
   try {
     await run("ffmpeg", ["-y", "-v", "error", "-i", file, "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-r", "30", "-fps_mode", "cfr", "-c:v", "libx264", "-profile:v", "high",
-      "-level", "4.0", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-preset", "veryfast", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
+      "-level", "4.0", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-preset", "veryfast", "-b:v", "3500k", "-minrate", "3500k", "-maxrate", "3500k", "-bufsize", "7000k", "-x264-params", "nal-hrd=cbr",
       "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", out]);
     return out;
   } catch (e) {
