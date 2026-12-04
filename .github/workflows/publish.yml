@@ -34,6 +34,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the LATEST records and post queue, not the commit from when this run was started (Dec 4: a
+                      # queued run used an old copy, did not see a Short just posted, and posted it a second time)
 
       - name: Choose what to post
         id: q
