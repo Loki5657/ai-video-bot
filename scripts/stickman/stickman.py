@@ -127,21 +127,37 @@ def limb(d, a, b_len, ang, w):
     return ex, ey
 
 
-def figure(d, char, x, y, scale, pose, t, talk, look=1, seed=0):
-    """(x, y) = feet on the ground, in supersampled pixels."""
+SKIN = {"farmer": (198, 134, 66), "expert": (224, 172, 105)}
+TOWEL, TOWEL_D = (238, 120, 40), (196, 88, 26)
+
+
+def shirt_of(char, bg):
+    """Owner's pick (Dec 4 2026): the farmer wears a white kurta on green/sky/night scenes and a green shirt on dry/hot
+    ones, so he always stands out; the expert wears a light blue shirt."""
+    if char == "expert":
+        return (120, 170, 220)
+    return (90, 160, 90) if bg in ("hot", "dry") else (246, 246, 240)
+
+
+def figure(d, char, x, y, scale, pose, t, talk, look=1, seed=0, bg="sky"):
+    """(x, y) = feet on the ground, in supersampled pixels. A stick figure with a shirt and a proper face."""
     S = scale * SS
     w = int(15 * S)
     sway = math.sin(t * 2.2 + seed) * 4 * S
     bounce = (abs(math.sin(t * 6)) * 18 * S) if pose == "happy" else 0
     hip = (x + sway * 0.3, y - 250 * S - bounce)
     neck = (x + sway, hip[1] - 230 * S)
+    shirt = shirt_of(char, bg)
     # legs
     step = math.sin(t * 2.2 + seed) * 3
     for side in (-1, 1):
         knee = limb(d, hip, 130 * S, 90 + side * (12 + step), w)
         limb(d, knee, 125 * S, 90 + side * 6, w)
-    d.line([hip, neck], fill=INK, width=w)
-    # arms (talking arm moves)
+    # shirt (kurta): a soft trapezoid from the shoulders to below the hips
+    d.polygon([(neck[0] - 52 * S, neck[1] + 22 * S), (neck[0] + 52 * S, neck[1] + 22 * S),
+               (hip[0] + 60 * S, hip[1] + 28 * S), (hip[0] - 60 * S, hip[1] + 28 * S)], fill=shirt, outline=INK)
+    d.line([(neck[0], neck[1] + 22 * S), (neck[0], neck[1] + 85 * S)], fill=INK, width=int(4 * S))  # placket
+    # arms (talking arm moves), with short sleeves in the shirt colour
     p = POSES.get(pose, POSES["idle"])
     wave_amp = 18 if pose in ("talk", "happy") and talk > 0.02 else 6
     for side, key in ((-1, "L"), (1, "R")):
@@ -149,46 +165,64 @@ def figure(d, char, x, y, scale, pose, t, talk, look=1, seed=0):
         if look < 0:  # mirror
             a1, a2 = 180 - p["L" if key == "R" else "R"][0], 180 - p["L" if key == "R" else "R"][1]
         osc = math.sin(t * 5 + side + seed) * wave_amp
-        sh = (neck[0], neck[1] + 30 * S)
-        el = limb(d, sh, 105 * S, a1 + (osc if key == ("R" if look > 0 else "L") else osc * 0.25), w)
+        sh = (neck[0] + side * 30 * S, neck[1] + 32 * S)
+        ang = a1 + (osc if key == ("R" if look > 0 else "L") else osc * 0.25)
+        el = limb(d, sh, 105 * S, ang, w)
         limb(d, el, 100 * S, a2 + osc * 1.3, w)
+        sx, sy = sh[0] + math.cos(math.radians(ang)) * 45 * S, sh[1] + math.sin(math.radians(ang)) * 45 * S
+        d.line([sh, (sx, sy)], fill=shirt, width=int(w * 2.1))
+        d.line([sh, (sx, sy)], fill=INK, width=max(1, int(2 * S)))
     # head
     r = 78 * S
     hc = (neck[0], neck[1] - r + 6 * S)
-    d.ellipse([hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r], fill=(255, 255, 255), outline=INK, width=w)
-    # accessories
-    if char == "farmer":  # orange head towel (talapaga) with a tail
-        d.chord([hc[0] - r * 1.08, hc[1] - r * 1.15, hc[0] + r * 1.08, hc[1] + r * 0.35], 180, 360, fill=(238, 120, 40), outline=INK, width=int(w * 0.6))
+    skin = SKIN.get(char, (255, 255, 255))
+    for side in (-1, 1):  # ears
+        d.ellipse([hc[0] + side * r - 12 * S, hc[1] - 2 * S, hc[0] + side * r + 12 * S, hc[1] + 26 * S], fill=skin, outline=INK, width=int(5 * S))
+    d.ellipse([hc[0] - r, hc[1] - r, hc[0] + r, hc[1] + r], fill=skin, outline=INK, width=w)
+    ex = 14 * S * look  # eyes and mouth turn a little towards where the figure looks
+    if char == "farmer":  # wrapped head towel above the eyebrows, knot and tail on the back side
+        d.chord([hc[0] - r * 1.02, hc[1] - r * 1.05, hc[0] + r * 1.02, hc[1] + r * 0.2], 180, 360, fill=TOWEL, outline=INK, width=int(5 * S))
         for k in range(3):
-            yy = hc[1] - r * (0.85 - k * 0.22)
-            d.line([(hc[0] - r * 0.9, yy), (hc[0] + r * 0.9, yy - 6 * S)], fill=(200, 90, 30), width=int(6 * S))
-        tail = [(hc[0] + r * 0.9 * -look, hc[1] - r * 0.3), (hc[0] + r * 1.5 * -look, hc[1] + r * 0.2), (hc[0] + r * 1.25 * -look, hc[1] + r * 0.45)]
-        d.polygon(tail, fill=(238, 120, 40), outline=INK)
-        d.arc([hc[0] - r * 0.45, hc[1] + r * 0.12, hc[0] + r * 0.45, hc[1] + r * 0.5], 200, 340, fill=INK, width=int(9 * S))  # moustache
-    elif char == "expert":  # green cap + glasses
-        d.chord([hc[0] - r * 1.02, hc[1] - r * 1.1, hc[0] + r * 1.02, hc[1] + r * 0.2], 180, 360, fill=(40, 150, 70), outline=INK, width=int(w * 0.6))
-        d.rounded_rectangle([hc[0] + (r * 0.1 if look > 0 else -r * 1.5), hc[1] - r * 0.5, hc[0] + (r * 1.5 if look > 0 else -r * 0.1), hc[1] - r * 0.32],
+            yy = hc[1] - r * 0.98 + r * 0.53 * (0.35 + k * 0.22)
+            d.arc([hc[0] - r * 0.95, yy - 18 * S, hc[0] + r * 0.95, yy + 28 * S], 200, 340, fill=TOWEL_D, width=int(5 * S))
+        kx, ky = hc[0] - look * r * 0.85, hc[1] - r * 0.7
+        d.ellipse([kx - 18 * S, ky - 16 * S, kx + 18 * S, ky + 16 * S], fill=TOWEL, outline=INK, width=int(4 * S))
+        d.polygon([(kx - look * 10 * S, ky), (kx - look * 52 * S, ky + 30 * S), (kx - look * 34 * S, ky + 46 * S), (kx - look * 4 * S, ky + 14 * S)],
+                  fill=TOWEL, outline=INK)
+    elif char == "expert":  # green cap with a peak, and glasses
+        d.chord([hc[0] - r * 1.02, hc[1] - r * 1.08, hc[0] + r * 1.02, hc[1] + r * 0.1], 180, 360, fill=(40, 150, 70), outline=INK, width=int(5 * S))
+        d.rounded_rectangle([hc[0] + (r * 0.1 if look > 0 else -r * 1.5), hc[1] - r * 0.5, hc[0] + (r * 1.5 if look > 0 else -r * 0.1), hc[1] - r * 0.34],
                             radius=int(8 * S), fill=(30, 120, 55), outline=INK, width=int(5 * S))
-    # face
-    ex = 24 * S * look
-    mood = pose
-    for k in (-1, 1):
-        cx, cy = hc[0] + k * 28 * S + ex * 0.6, hc[1] - 8 * S
-        blink = (t * 1.3 + seed) % 3.7 < 0.12
+    ey = hc[1] - 4 * S
+    blink = (t * 1.3 + seed) % 3.7 < 0.12
+    for side in (-1, 1):
+        cx = hc[0] + side * 30 * S + ex
         if blink:
-            d.line([(cx - 10 * S, cy), (cx + 10 * S, cy)], fill=INK, width=int(6 * S))
+            d.line([(cx - 13 * S, ey), (cx + 13 * S, ey)], fill=INK, width=int(6 * S))
         else:
-            d.ellipse([cx - 9 * S, cy - 12 * S, cx + 9 * S, cy + 12 * S], fill=INK)
-        if mood == "worried":
-            d.line([(cx - 14 * S, cy - 26 * S - k * 6 * S), (cx + 14 * S, cy - 26 * S + k * 6 * S)], fill=INK, width=int(6 * S))
-    mx, my = hc[0] + ex * 0.6, hc[1] + 34 * S
+            d.ellipse([cx - 15 * S, ey - 18 * S, cx + 15 * S, ey + 18 * S], fill=(255, 255, 255), outline=INK, width=int(4 * S))
+            d.ellipse([cx - 8 * S + ex * 0.3, ey - 8 * S, cx + 8 * S + ex * 0.3, ey + 10 * S], fill=INK)
+            d.ellipse([cx - 4 * S + ex * 0.3, ey - 6 * S, cx + 1 * S + ex * 0.3, ey - 1 * S], fill=(255, 255, 255))
+        if char == "expert":  # glasses
+            d.ellipse([cx - 22 * S, ey - 22 * S, cx + 22 * S, ey + 22 * S], outline=INK, width=int(4 * S))
+        tilt = (8 if pose == "worried" else -2 if pose == "happy" else 0) * side
+        d.line([(cx - 14 * S, ey - 30 * S - tilt * S), (cx + 14 * S, ey - 30 * S + tilt * S)], fill=INK, width=int(6 * S))  # brows
+    if char == "expert":
+        d.line([(hc[0] - 8 * S + ex, ey), (hc[0] + 8 * S + ex, ey)], fill=INK, width=int(4 * S))  # glasses bridge
+    d.arc([hc[0] - 8 * S + ex, hc[1] + 8 * S, hc[0] + 8 * S + ex, hc[1] + 24 * S], 20, 160, fill=INK, width=int(4 * S))  # nose
+    mx, my = hc[0] + ex, hc[1] + 46 * S
+    if char == "farmer":  # thick moustache
+        for side in (-1, 1):
+            m0 = (mx, hc[1] + 30 * S)
+            d.polygon([m0, (mx + side * 18 * S, m0[1] - 8 * S), (mx + side * 36 * S, m0[1] - 4 * S), (mx + side * 46 * S, m0[1] + 6 * S),
+                       (mx + side * 34 * S, m0[1] + 4 * S), (mx + side * 18 * S, m0[1] + 8 * S), (mx, m0[1] + 6 * S)], fill=INK)
     if talk > 0.015:
         o = min(1.0, talk * 9)
-        d.ellipse([mx - 20 * S, my - (6 + 16 * o) * S, mx + 20 * S, my + (6 + 16 * o) * S], fill=(120, 30, 40), outline=INK, width=int(5 * S))
-    elif mood == "worried":
-        d.arc([mx - 22 * S, my - 4 * S, mx + 22 * S, my + 22 * S], 200, 340, fill=INK, width=int(6 * S))
+        d.ellipse([mx - 16 * S, my - (4 + 12 * o) * S, mx + 16 * S, my + (4 + 12 * o) * S], fill=(120, 30, 40), outline=INK, width=int(4 * S))
+    elif pose == "worried":
+        d.arc([mx - 20 * S, my - 2 * S, mx + 20 * S, my + 20 * S], 200, 340, fill=INK, width=int(6 * S))
     else:
-        d.arc([mx - 24 * S, my - 22 * S, mx + 24 * S, my + 10 * S], 20, 160, fill=INK, width=int(6 * S))
+        d.arc([mx - 24 * S, my - 18 * S, mx + 24 * S, my + 10 * S], 20, 160, fill=INK, width=int(6 * S))
 
 
 # ---------------- props ----------------
@@ -374,7 +408,8 @@ for f in range(N):
         enter = ease((lt + 0.35) / 0.35)
         x = W * SS * who["x"] + (1 - enter) * (W * SS * (0.6 if who["x"] > 0.5 else -0.6))
         pose = who.get("pose", "talk" if speaking else "idle")
-        figure(d, who["char"], x, H * SS * who.get("y", 0.82), who.get("scale", 1.0), pose, t, talk, who.get("look", 1), seed=k * 1.7)
+        figure(d, who["char"], x, H * SS * who.get("y", 0.82), who.get("scale", 1.0), pose, t, talk, who.get("look", 1), seed=k * 1.7,
+               bg=sc.get("bg", "sky"))
     frame = im.resize((W, H), Image.LANCZOS).convert("RGBA")
     # text: big fact (top), labels, caption (bottom), badge
     if sc["_big"] is not None:
