@@ -51,7 +51,7 @@ on:
 
 permissions:
   contents: write                # lets the job save state/seen.json back to the repo
-  actions: read                  # lets the guard see today's earlier runs
+  actions: write                 # the guard sees today's runs; a Facebook/Instagram retry starts its timer
 
 concurrency:
   group: script-${{ inputs.channel || github.event.schedule }}
@@ -230,6 +230,7 @@ jobs:
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           SOURCE_RUN: ${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}   # starts the timer for a Facebook/Instagram retry
           # This channel's own accounts (secrets named <prefix>YT_REFRESH_TOKEN etc.). Only the OAuth client may be shared.
           YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}

@@ -22,7 +22,7 @@ on:
 
 permissions:
   contents: write      # saves state/published.json so nothing is posted twice, and empties the queue
-  actions: read        # downloads the videos from the other run
+  actions: write       # downloads the videos from the other run; a Facebook/Instagram retry starts its timer
 
 concurrency:
   group: publish
@@ -117,6 +117,7 @@ jobs:
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           SOURCE_RUN: ${{ steps.q.outputs.run }}
+          GH_TOKEN: ${{ github.token }}   # starts the timer for a Facebook/Instagram retry
           ONLY: ${{ steps.q.outputs.platforms == 'facebook and instagram' && 'facebook,instagram' || steps.q.outputs.platforms == 'youtube' && 'youtube' || '' }}
           YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets[format('{0}YT_CLIENT_SECRET', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_SECRET }}

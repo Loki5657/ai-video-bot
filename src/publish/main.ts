@@ -7,6 +7,7 @@ import { uploadToYoutube, youtubeConfigured } from "./youtube";
 import { type Platform, withLinks } from "./links";
 import { withProducts } from "./affiliate";
 import { shortCover } from "./cover";
+import { run } from "../video/exec";
 
 // Phase 3: posts a day's videos. Platforms without keys are skipped, so this is safe to run any time.
 //   npm run publish                 -> newest folder in out/
@@ -173,6 +174,26 @@ async function main(): Promise<number> {
     const f = join("publish-queue", `${m.date}-${settings.channel}-${key}.json`);
     writeFileSync(f, `${JSON.stringify({ run_id: run, at: s.postAt, platforms: "all", note: `${m.title}: Short ${key}` }, null, 2)}\n`);
     console.log(`  - ${key}: queued for ${s.postAt} (${f})`);
+  }
+
+  // Facebook/Instagram sometimes refuse a Reel and accept the same file 20-30 minutes later (Instagram 2207076,
+  // Dec 2026): a retry is queued for 25 minutes later (07:05 next morning if that is past 22:00) and a timer is
+  // started for it, so nobody has to do it by hand. "Publish videos" tries a queue item at most 3 times.
+  const metaFailed = failures.some((f) => /^(instagram|facebook) /.test(f));
+  if (metaFailed && process.env.SOURCE_RUN) {
+    const later = Date.now() + 25 * 60_000;
+    const minIst = Math.floor((later / 60000 + 330) % 1440);
+    const day = new Date(later + 330 * 60000 + (minIst >= 22 * 60 ? 24 * 3600e3 : 0)).toISOString().slice(0, 10);
+    const at = minIst >= 22 * 60 || minIst < 7 * 60 ? `${day}T07:05:00+05:30` : new Date(later + 330 * 60000).toISOString().slice(0, 19) + "+05:30";
+    mkdirSync("publish-queue", { recursive: true });
+    const f = join("publish-queue", `${m.date}-${settings.channel}-retry-${process.env.SOURCE_RUN}.json`);
+    const tries = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")).tries ?? 0) : 0;
+    writeFileSync(f, `${JSON.stringify({ run_id: process.env.SOURCE_RUN, at, platforms: "facebook and instagram", tries, note: `${m.title}: retry Facebook/Instagram` }, null, 2)}\n`);
+    console.log(`  Facebook/Instagram retry queued for ${at} (${f})`);
+    if (process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY) {
+      await run("gh", ["workflow", "run", "at.yml", "-R", process.env.GITHUB_REPOSITORY, "-f", `at=${at}`, "-f", "workflow=publish.yml", "-f", "fields=run_id=queue"])
+        .then(() => console.log("  timer started for the retry")).catch((e: Error) => console.warn(`  (retry timer not started: ${e.message.slice(0, 100)})`));
+    }
   }
 
   if (failures.length) {
