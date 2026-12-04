@@ -1,10 +1,10 @@
 {
   "channel": "news",
   "name": "My News Channel",
-  "updatedAt": "2026-12-03T18:50:58.053Z",
+  "updatedAt": "2026-12-04T23:56:14.256Z",
   "period": {
-    "from": "2026-11-05",
-    "to": "2026-12-03",
+    "from": "2026-11-06",
+    "to": "2026-12-04",
     "days": 28
   },
   "youtube": {
