@@ -98,7 +98,12 @@ async function main(): Promise<number> {
   async function saveStickman(): Promise<number> {
     const { writeStickman } = await import("./stickman/write");
     const digits = (t: string) => (t.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,]/g, "").replace(/\.$/, ""));
-    const known = new Set(facts.facts.flatMap((f) => digits(f.claim)));
+    // Numbers in the facts, also when written as words ("nine-digit" = 9, "twenty" = 20)
+    const WORDS: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9",
+      ten: "10", eleven: "11", twelve: "12", fifteen: "15", twenty: "20", thirty: "30", forty: "40", fifty: "50", hundred: "100",
+      first: "1", second: "2", third: "3", fourth: "4", fifth: "5", half: "50" };
+    const wordNums = (t: string) => (t.toLowerCase().match(/[a-z]+/g) ?? []).map((w) => WORDS[w]).filter(Boolean) as string[];
+    const known = new Set(facts.facts.flatMap((f) => [...digits(f.claim), ...wordNums(f.claim)]));
     const invented = (st: Awaited<ReturnType<typeof writeStickman>>) => st.scenes.flatMap((sc) => [sc.big, sc.caption ?? "",
       ...(sc.bars ?? []).map((b) => String(b.value))]).flatMap(digits).filter((n) => !known.has(n) && n !== "100" && n !== "0" && !/^20\d\d$/.test(n));
     console.log("4/6 Writing the stickman story...");
