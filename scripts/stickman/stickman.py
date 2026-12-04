@@ -30,10 +30,12 @@ def back(t, s=1.7):
 
 
 # ---------------- voice ----------------
-def tts(text, path):
-    subprocess.run([EDGE, "-v", story.get("voice", "te-IN-MohanNeural"), f"--rate={story.get('rate', '+6%')}", "-t", text,
-                    "--write-media", path + ".mp3"], check=True, capture_output=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path + ".mp3", "-af",
+def tts(text, path, given=None):
+    """given = a voice file already made by the bot (e.g. Sarvam's Tarun); else Edge TTS reads the text."""
+    if not given:
+        subprocess.run([EDGE, "-v", story.get("voice", "te-IN-MohanNeural"), f"--rate={story.get('rate', '+6%')}", "-t", text,
+                        "--write-media", path + ".mp3"], check=True, capture_output=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", given or path + ".mp3", "-af",
                     "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
                     "-ar", "44100", "-ac", "1", path], check=True)
     with wave.open(path) as w:
@@ -340,7 +342,7 @@ GAP = 0.35
 timeline, audio = [], []
 t0 = 0.6  # a short silence at the start
 for i, sc in enumerate(scenes):
-    dur, env, smp = tts(sc["say"], os.path.join(work, f"v{i}.wav"))
+    dur, env, smp = tts(sc["say"], os.path.join(work, f"v{i}.wav"), sc.get("audio"))
     sc["_start"], sc["_dur"], sc["_env"] = t0, dur, env
     audio.append((t0, smp))
     sc["_cap"] = text_png(sc["caption"], f"cap{i}", size=64, width=940) if sc.get("caption") else None

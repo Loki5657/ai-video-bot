@@ -79,5 +79,17 @@
       "format": "stickman",
       "from": "2026-12-04"
     }
-  ]
+  ],
+  "video": {
+    "tts": "sarvam",
+    "voices": {
+      "Telugu": {
+        "languageCode": "te-IN",
+        "edgeVoice": "te-IN-MohanNeural",
+        "speakingRate": 1,
+        "sarvamSpeaker": "tarun_te_narration",
+        "sarvamTemperature": 0.6
+      }
+    }
+  }
 }

@@ -4,6 +4,7 @@ import type { Settings } from "../config";
 import type { PublishManifest } from "../types";
 import { duration, run } from "../video/exec";
 import { addSubscribe } from "../video/subscribe";
+import { speak } from "../video/tts";
 import { type StickmanStory, toRenderStory } from "./write";
 
 /** A stickman script (src/stickman/write.ts) -> out/<date>/short-<language>.mp4 + publish.json (a Short/Reel only). */
@@ -13,7 +14,17 @@ export async function makeStickmanVideo(script: { date: string; title: string; l
   mkdirSync(dir, { recursive: true });
   const voice = settings.video.voices[script.language]?.edgeVoice ?? "te-IN-MohanNeural";
   const storyFile = join(dir, "story.json");
-  writeFileSync(storyFile, JSON.stringify(toRenderStory(script.stickman, voice), null, 2));
+  const story = toRenderStory(script.stickman, voice);
+  // The channel's voice engine (FarmTechi: Sarvam "Tarun" narration) reads each line first; Edge is the fallback.
+  const v = settings.video.voices[script.language];
+  if (settings.video.tts !== "edge" && v) {
+    for (const [i, sc] of story.scenes.entries()) {
+      const file = join(dir, `voice${i}.wav`);
+      try { await speak(sc.say, { ...v, engine: settings.video.tts }, file); (sc as { audio?: string }).audio = file; }
+      catch (e) { console.warn(`    voice line ${i + 1}: ${settings.video.tts} failed (${(e as Error).message.slice(0, 100)}), Edge reads it`); }
+    }
+  }
+  writeFileSync(storyFile, JSON.stringify(story, null, 2));
   console.log(`1/2 Drawing the stickman Short (${script.stickman.scenes.length} scenes)...`);
   await run(process.env.STICKMAN_PYTHON || "python3", ["scripts/stickman/stickman.py", storyFile, dir]);
   const file = `short-${script.language}.mp4`;
