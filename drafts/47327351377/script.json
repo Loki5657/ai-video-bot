@@ -1,0 +1,300 @@
+{
+  "channel": "farm",
+  "kind": "stickman",
+  "format": "stickman",
+  "date": "2026-12-04",
+  "topic": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines",
+  "language": "Telugu",
+  "title": "Bird Flu H5N1 Outbreak India | కోళ్లకు బర్డ్ ఫ్లూ, రైతులు ఏం చేయాలి?",
+  "description": "ఛత్తీస్‌గఢ్ సర్కారీ ఫారంలో 4 రోజుల్లో దాదాపు 1,000 కోళ్లు మృతి\nపరీక్షల్లో H5N1 బర్డ్ ఫ్లూ నిర్ధారణ, 18,525 కోళ్లు తొలగింపు\nఫారం చుట్టూ 1 km ఇన్‌ఫెక్టెడ్ జోన్, 10 km నిఘా జోన్\n10 km పరిధిలో కోళ్లు, గుడ్ల అమ్మకం, రవాణా నిషేధం\nచచ్చిన కోళ్లను చేతులతో ముట్టుకోవద్దు, గ్లవ్స్ మాస్క్ వాడండి\nWHO ప్రకారం బాగా ఉడికించిన కోడి, గుడ్లు సురక్షితం",
+  "tags": [
+    "bird flu",
+    "H5N1",
+    "avian influenza India",
+    "poultry farming",
+    "chicken safety",
+    "Chhattisgarh bird flu",
+    "Tamil Nadu bird flu",
+    "egg safety",
+    "poultry outbreak",
+    "FarmTechi",
+    "Telugu farming",
+    "AP Telangana farmers"
+  ],
+  "sources": [
+    "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm",
+    "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled",
+    "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+  ],
+  "facts": [
+    {
+      "claim": "Bird flu (avian influenza H5N1) outbreaks have been recorded across India, including in Tamil Nadu, Kerala and Chhattisgarh.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm"
+      ]
+    },
+    {
+      "claim": "At a government poultry farm in the Sakalo area of Chhattisgarh's Surguja district, about 1,000 chickens died suddenly over four days.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm",
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled",
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+      ]
+    },
+    {
+      "claim": "Samples from the dead birds were sent to the National Institute of High Security Animal Diseases in Bhopal, and lab tests confirmed the H5N1 virus in samples from three birds.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm",
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled",
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+      ]
+    },
+    {
+      "claim": "Authorities culled 18,525 chickens and destroyed thousands of eggs and a large stock of poultry feed to contain the outbreak.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm",
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled"
+      ]
+    },
+    {
+      "claim": "The culled birds, eggs and feed were buried in deep pits, and staff wore PPE kits and followed strict biosecurity protocols.",
+      "sourceUrls": [
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled"
+      ]
+    },
+    {
+      "claim": "Authorities declared the area within one kilometre of the farm an 'infected zone' and the area within 10 kilometres a 'surveillance zone'.",
+      "sourceUrls": [
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled",
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+      ]
+    },
+    {
+      "claim": "Sale and transportation of poultry and poultry products were banned throughout the 10-km zone to stop the virus spreading.",
+      "sourceUrls": [
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled",
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+      ]
+    },
+    {
+      "claim": "In Tamil Nadu the H5N1 virus was reported in Cuddalore poultry farms and in a wild bird in Coimbatore, and the Animal Husbandry Department strengthened farm surveillance; Kerala increased vigilance along its border with Tamil Nadu.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm"
+      ]
+    },
+    {
+      "claim": "Compensation will be provided to eligible affected poultry owners in accordance with government norms after disposal and disinfection are completed.",
+      "sourceUrls": [
+        "https://www.nationalheraldindia.com/national/chhattisgarh-bird-flu-confirmed-at-surguja-govt-poultry-farm-over-18500-chickens-culled",
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+      ]
+    },
+    {
+      "claim": "Avian influenza mainly circulates among birds and human infections are uncommon; people with close unprotected contact with infected birds or contaminated environments are at greater risk.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm"
+      ]
+    },
+    {
+      "claim": "Poultry workers and people involved in culling or disposal are at higher risk and should use protective equipment like gloves, masks and appropriate clothing and footwear.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm"
+      ]
+    },
+    {
+      "claim": "Farms should disinfect equipment, restrict unnecessary visitors, and report unusual or sudden bird deaths as soon as possible; officials advised against handling dead birds with bare hands and to seek medical attention if symptoms develop.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm"
+      ]
+    },
+    {
+      "claim": "According to the WHO, properly prepared and fully cooked poultry and eggs are safe to eat during flu outbreaks, and people should avoid raw or undercooked poultry and eggs or meat from birds that were sick or died unexpectedly.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm"
+      ]
+    },
+    {
+      "claim": "Health officials reported zero human cases in Tamil Nadu after the Cuddalore outbreak, and health monitoring of farm workers with antiviral medicines if needed was undertaken in Chhattisgarh.",
+      "sourceUrls": [
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-recorded-across-india-key-symptoms-and-safety-rules-for-chicken-and-eggs-20048423.htm",
+        "https://www.cnbctv18.com/india/bird-flu-outbreak-reported-at-govt-poultry-farm-in-chhattisgarh-surveillance-intensified-20046540.htm"
+      ]
+    }
+  ],
+  "stickman": {
+    "title": "Bird Flu H5N1 Outbreak India | కోళ్లకు బర్డ్ ఫ్లూ, రైతులు ఏం చేయాలి?",
+    "caption_points": [
+      "ఛత్తీస్‌గఢ్ సర్కారీ ఫారంలో 4 రోజుల్లో దాదాపు 1,000 కోళ్లు మృతి",
+      "పరీక్షల్లో H5N1 బర్డ్ ఫ్లూ నిర్ధారణ, 18,525 కోళ్లు తొలగింపు",
+      "ఫారం చుట్టూ 1 km ఇన్‌ఫెక్టెడ్ జోన్, 10 km నిఘా జోన్",
+      "10 km పరిధిలో కోళ్లు, గుడ్ల అమ్మకం, రవాణా నిషేధం",
+      "చచ్చిన కోళ్లను చేతులతో ముట్టుకోవద్దు, గ్లవ్స్ మాస్క్ వాడండి",
+      "WHO ప్రకారం బాగా ఉడికించిన కోడి, గుడ్లు సురక్షితం"
+    ],
+    "question": "మీ ఊళ్లో ఇప్పుడు కోళ్ల ధరలు ఎలా ఉన్నాయి?",
+    "hashtags": [
+      "BirdFlu",
+      "H5N1",
+      "AvianInfluenza",
+      "PoultryFarming",
+      "FarmTechi",
+      "బర్డ్ఫ్లూ",
+      "కోళ్లఫారం"
+    ],
+    "tags": [
+      "bird flu",
+      "H5N1",
+      "avian influenza India",
+      "poultry farming",
+      "chicken safety",
+      "Chhattisgarh bird flu",
+      "Tamil Nadu bird flu",
+      "egg safety",
+      "poultry outbreak",
+      "FarmTechi",
+      "Telugu farming",
+      "AP Telangana farmers"
+    ],
+    "scenes": [
+      {
+        "say": "కోళ్లు ఒక్కసారిగా గుట్టలుగా చనిపోతున్నాయా? ఎందుకో తెలుసా?",
+        "big": "కోళ్లు ఎందుకు చస్తున్నాయి?",
+        "caption": null,
+        "bg": "night",
+        "props": [
+          "bug"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "worried",
+        "expert": null,
+        "speaker": "farmer"
+      },
+      {
+        "say": "ఛత్తీస్‌గఢ్‌లో ఒక సర్కారీ కోళ్ల ఫారంలో నాలుగు రోజుల్లో దాదాపు వెయ్యి కోళ్లు చనిపోయాయి.",
+        "big": "1,000 కోళ్లు చనిపోయాయి",
+        "caption": "ఛత్తీస్‌గఢ్, సుర్గుజా జిల్లా",
+        "bg": "night",
+        "props": [
+          "bug"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "talk",
+        "speaker": "expert"
+      },
+      {
+        "say": "పరీక్షల్లో H5N1 బర్డ్ ఫ్లూ నిర్ధారణ అయింది. పద్దెనిమిది వేల ఐదొందల కోళ్లను తొలగించారు.",
+        "big": "18,525 కోళ్లు తొలగింపు",
+        "caption": "H5N1 నిర్ధారణ అయింది",
+        "bg": "night",
+        "props": [
+          "bug"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "point",
+        "speaker": "expert"
+      },
+      {
+        "say": "అయ్యో! మన ఊళ్లో కూడా వస్తుందా? ఇప్పుడు ఏం చేయాలి?",
+        "big": "మన ఊళ్లో వస్తుందా?",
+        "caption": null,
+        "bg": "dry",
+        "props": [
+          "phone"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "worried",
+        "expert": null,
+        "speaker": "farmer"
+      },
+      {
+        "say": "ఫారం చుట్టూ ఒక కిలోమీటర్ ఇన్‌ఫెక్టెడ్ జోన్ పెట్టారు. పది కిలోమీటర్ల వరకు కోళ్లు, గుడ్ల అమ్మకం, రవాణా ఆపారు.",
+        "big": "10 km జోన్ లో ఆపారు",
+        "caption": "అమ్మకం, రవాణా నిషేధం",
+        "bg": "dry",
+        "props": [
+          "sacks"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "pointL",
+        "speaker": "expert"
+      },
+      {
+        "say": "మనుషులకు ఇది చాలా అరుదుగా వస్తుంది. కానీ చచ్చిన కోళ్లను చేతులతో ముట్టుకోవద్దు. గ్లవ్స్, మాస్క్ తప్పక వాడండి.",
+        "big": "గ్లవ్స్, మాస్క్ వాడండి",
+        "caption": null,
+        "bg": "green",
+        "props": [
+          "bug"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "point",
+        "speaker": "expert"
+      },
+      {
+        "say": "డబ్ల్యూహెచ్ఓ ప్రకారం బాగా ఉడికించిన కోడి, గుడ్లు తినడం సురక్షితం. పచ్చివి, సగం ఉడికినవి మాత్రం వద్దు.",
+        "big": "ఉడికించినవే సేఫ్",
+        "caption": "WHO సూచన",
+        "bg": "green",
+        "props": [
+          "wheat"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "talk",
+        "speaker": "expert"
+      },
+      {
+        "say": "కోళ్లు అకస్మాత్తుగా చస్తే వెంటనే అధికారులకు చెప్పండి. అర్హులైన రైతులకు పరిహారం ఇస్తారు. మీ ఊళ్లో కోళ్ల ధరలు ఎలా ఉన్నాయి? కామెంట్ చేయండి. ఫార్మ్ టెక్కీ ని సబ్స్క్రైబ్ చేసి బెల్ బటన్ నొక్కండి!",
+        "big": "వెంటనే చెప్పండి",
+        "caption": "అర్హులకు పరిహారం",
+        "bg": "green",
+        "props": [
+          "money",
+          "phone"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "happy",
+        "speaker": "expert"
+      }
+    ]
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": []
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Bird Flu H5N1 Outbreak India | కోళ్లకు బర్డ్ ఫ్లూ, రైతులు ఏం చేయాలి?",
+    "title": "Bird Flu H5N1 Outbreak India | కోళ్లకు బర్డ్ ఫ్లూ, రైతులు ఏం చేయాలి?",
+    "scenes": [],
+    "caption": "",
+    "hashtags": [
+      "BirdFlu",
+      "H5N1",
+      "AvianInfluenza",
+      "PoultryFarming",
+      "FarmTechi",
+      "బర్డ్ఫ్లూ",
+      "కోళ్లఫారం"
+    ]
+  },
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 3
+}
