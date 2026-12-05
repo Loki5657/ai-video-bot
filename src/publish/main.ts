@@ -217,7 +217,7 @@ async function main(): Promise<number> {
     const at = minIst >= 22 * 60 || minIst < 7 * 60 ? `${day}T07:05:00+05:30` : new Date(later + 330 * 60000).toISOString().slice(0, 19) + "+05:30";
     mkdirSync("publish-queue", { recursive: true });
     const f = join("publish-queue", `${m.date}-${settings.channel}-retry-${process.env.SOURCE_RUN}-${prevTry + 1}.json`);
-    writeFileSync(f, `${JSON.stringify({ run_id: process.env.SOURCE_RUN, at, platforms: "facebook and instagram", note: `${m.title}: retry ${prevTry + 1} of 3 (Facebook/Instagram)` }, null, 2)}\n`);
+    writeFileSync(f, `${JSON.stringify({ run_id: process.env.SOURCE_RUN, at, platforms: "facebook and instagram", ...(allShortsNow ? { all_shorts: true } : {}), note: `${m.title}: retry ${prevTry + 1} of 3 (Facebook/Instagram)` }, null, 2)}\n`);
     console.log(`  Facebook/Instagram retry queued for ${at} (${f})`);
     if (process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY) {
       await run("gh", ["workflow", "run", "at.yml", "-R", process.env.GITHUB_REPOSITORY, "-f", `at=${at}`, "-f", "workflow=publish.yml", "-f", "fields=run_id=queue"])

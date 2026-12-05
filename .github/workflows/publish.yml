@@ -66,7 +66,7 @@ jobs:
             const out = process.env.GITHUB_OUTPUT;
             if (!due) { console.log(`Nothing due (${items.length} waiting).`); fs.appendFileSync(out, "skip=true\n"); process.exit(0); }
             console.log(`Posting ${due.f} (due ${due.at})`);
-            fs.appendFileSync(out, `run=${due.run_id}\nplatforms=${due.platforms || "all"}\nfile=${due.f}\n`);
+            fs.appendFileSync(out, `run=${due.run_id}\nplatforms=${due.platforms || "all"}\nfile=${due.f}\n${due.all_shorts ? "allshorts=true\n" : ""}`);
           '
 
       - uses: actions/setup-node@v4
@@ -118,7 +118,7 @@ jobs:
         if: steps.q.outputs.skip != 'true'
         continue-on-error: true
         # A run started by hand for one video (not the queue) = the owner asked for it now: allowed outside 07:00-22:00.
-        run: npm run publish -- --dir=downloaded ${ONLY:+"--only=$ONLY"} ${{ github.event_name == 'workflow_dispatch' && inputs.run_id != 'queue' && inputs.run_id != '' && '--now' || '' }} ${{ inputs.shorts_now && '--all-shorts' || '' }}
+        run: npm run publish -- --dir=downloaded ${ONLY:+"--only=$ONLY"} ${{ github.event_name == 'workflow_dispatch' && inputs.run_id != 'queue' && inputs.run_id != '' && '--now' || '' }} ${{ (inputs.shorts_now || steps.q.outputs.allshorts == 'true') && '--all-shorts' || '' }}
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           SOURCE_RUN: ${{ steps.q.outputs.run }}
