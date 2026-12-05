@@ -144,19 +144,21 @@ export async function postInstagramReel(file: string, caption: string, publish =
       return await instagramOnce(file, caption, publish, undefined, coverUrl);
     } catch (e) {
       const msg = (e as Error).message;
-      if (/ProcessingFailed/.test(msg) && publish && attempt <= 2) {
+      // "Media upload has failed with error code 2207076" (Dec 4-5 2026, FarmTechi Reels) is the same refusal in other words.
+      const refused = /ProcessingFailed|2207076|could not process/.test(msg);
+      if (refused && publish && attempt <= 2) {
         console.warn(`    Instagram is not ready for this video yet (try ${attempt}); waiting ${attempt * 2} minutes...`);
         await sleep(attempt * 120_000);
         continue;
       }
-      if (/ProcessingFailed/.test(msg) && backupUrl) {
+      if (refused && backupUrl) {
         const url = await backupUrl().catch(() => null);
         if (url) {
           console.warn("    Instagram upload server refused the file: letting Instagram fetch it from the Facebook copy instead");
           return await instagramOnce(file, caption, publish, url, coverUrl);
         }
       }
-      if (attempt >= 3 || !/ProcessingFailed|retriable|timed out|ECONNRESET|5\d\d /.test(msg)) throw e;
+      if (attempt >= 3 || !(refused || /retriable|timed out|ECONNRESET|5\d\d /.test(msg))) throw e;
       console.warn(`    Instagram try ${attempt} failed (${msg.slice(0, 120)}), trying again in ${attempt * 30}s...`);
       await sleep(attempt * 30_000);
     }
