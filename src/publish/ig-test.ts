@@ -13,7 +13,7 @@ const tests = process.argv.slice(2).map((a) => {
   return { name, file, cover };
 });
 
-const results = await Promise.all(tests.map(async (t) => {
+const one = async (t: (typeof tests)[number]) => {
   const started = Date.now();
   try {
     const file = t.file.startsWith("safe:") ? await instagramSafe(t.file.slice(5)) : t.file;
@@ -24,6 +24,14 @@ const results = await Promise.all(tests.map(async (t) => {
   } catch (e) {
     return `${t.name}: REFUSED - ${(e as Error).message.slice(0, 160)}`;
   }
-}));
+};
+// IG_TEST_SEQUENTIAL=1: one upload at a time (parallel uploads may disturb each other).
+const results: string[] = [];
+if (process.env.IG_TEST_SEQUENTIAL) for (const t of tests) { const r = await one(t); console.log(r); results.push(r); }
+else results.push(...(await Promise.all(tests.map(one))));
+// The account's publishing limit (posts in the last 24 h).
+const ig = process.env.IG_USER_ID ?? "";
+const lim = await fetch(`https://graph.facebook.com/v21.0/${ig}/content_publishing_limit?fields=config,quota_usage&access_token=${encodeURIComponent(process.env.META_ACCESS_TOKEN ?? "")}`);
+console.log("publishing limit:", (await lim.text()).slice(0, 300));
 console.log("\n==== Instagram test results ====");
 for (const r of results) console.log(r);

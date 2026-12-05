@@ -12,6 +12,10 @@ on:
       video_run:
         description: "Run ID of the video run to test"
         required: true
+      sequential:
+        description: "One upload at a time"
+        type: boolean
+        default: true
       compare_run:
         description: "Optional: run ID of another channel's video that Instagram accepts (tested on this account too)"
         required: false
@@ -55,7 +59,8 @@ jobs:
           META_ACCESS_TOKEN: ${{ inputs.channel == 'farm' && secrets.FARM_META_ACCESS_TOKEN || secrets.KIDS_META_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ inputs.channel == 'farm' && secrets.FARM_FB_PAGE_ID || secrets.KIDS_FB_PAGE_ID }}
           IG_USER_ID: ${{ inputs.channel == 'farm' && secrets.FARM_IG_USER_ID || secrets.KIDS_IG_USER_ID }}
+          IG_TEST_SEQUENTIAL: ${{ inputs.sequential && '1' || '' }}
         run: |
-          set -- synth=t/synth.mp4 orig=t/orig.mp4 bot_copy=safe:t/orig.mp4 bot_copy_with_cover=safe:t/orig2.mp4@t/cover.jpg grain=t/grain.mp4 plain=t/plain.mp4 silent=t/silent.mp4 first15=t/first15.mp4
+          set -- synth=t/synth.mp4 orig=t/orig.mp4 bot_copy=safe:t/orig.mp4 bot_copy_with_cover=safe:t/orig2.mp4@t/cover.jpg plain=t/plain.mp4 silent=t/silent.mp4
           [ -f t/other.mp4 ] && set -- "$@" other_channel_video=safe:t/other.mp4
           npx tsx src/publish/ig-test.ts "$@"
