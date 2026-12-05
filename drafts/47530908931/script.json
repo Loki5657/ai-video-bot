@@ -1,0 +1,671 @@
+{
+  "channel": "kids",
+  "kind": "kids",
+  "format": "song",
+  "date": "2026-12-05",
+  "topic": "CLASSIC: Twinkle Twinkle Little Star: the traditional words; Benny and Pip look at the night sky",
+  "language": "English",
+  "title": "Twinkle Twinkle Little Star | Lullaby Sing Along for Kids",
+  "description": "Snuggle up with Benny the bear cub and Pip the parrot for the gentle classic Twinkle Twinkle Little Star. Little ones hear the soothing rhyme said and sung with a repeating chorus, perfect for bedtime and calm time. Learning words: star, sky, moon, night, high, light, twinkle, diamond.\n\nA classic nursery rhyme (traditional, public domain), sung and animated by Little Minds: music and pictures made with the help of AI.",
+  "tags": [
+    "twinkle twinkle little star",
+    "nursery rhymes",
+    "lullaby for kids",
+    "bedtime song for kids",
+    "classic nursery rhyme",
+    "sing along for kids",
+    "songs for toddlers",
+    "night sky song",
+    "twinkle star song",
+    "kids lullaby",
+    "songs for babies",
+    "little star song"
+  ],
+  "theme": {
+    "font": "Chewy",
+    "text_color": "#FFF3B0",
+    "box_color": "#2A2A6A",
+    "size": "large"
+  },
+  "artStyle": "bright 3D animated cartoon, Pixar-like, soft rounded shapes, big shiny eyes, vivid saturated colours, soft sunny light, cheerful",
+  "characters": [
+    {
+      "name": "Benny",
+      "name_en": "Benny",
+      "look": "small round brown bear cub with a honey-gold tummy patch, big friendly black eyes, tiny round ears, rosy cheeks, wearing a grass-green hoodie, always smiling"
+    },
+    {
+      "name": "Pip",
+      "name_en": "Pip",
+      "look": "small cheerful green parrot with a bright yellow belly, orange curved beak, sky-blue wing tips, big round happy eyes"
+    }
+  ],
+  "thumbnail": {
+    "picture": "Big joyful close-up of Benny and Pip on a grassy hill at night, both looking up with wide shiny eyes and happy open smiles, pointing at one huge golden twinkling star, deep blue starry sky behind them",
+    "text": "Twinkle Star!"
+  },
+  "sources": [],
+  "song": {
+    "sound": "happy upbeat children's pop song, bright clear female lead vocal with a children's choir on the chorus, ukulele, xylophone, hand claps, bouncy bass, 112 BPM, very catchy simple melody, sing-along",
+    "sections": [
+      {
+        "name": "Intro",
+        "kind": "intro",
+        "duration_ms": 5000,
+        "lines": []
+      },
+      {
+        "name": "Verse 1",
+        "kind": "verse",
+        "lines": [
+          "Night has come, the sky is deep,",
+          "Baby owls are nearly asleep,",
+          "Benny and Pip look up with me,",
+          "At the brightest star we see."
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Twinkle, twinkle, little star,",
+          "How I wonder what you are!",
+          "Up above the world so high,",
+          "Like a diamond in the sky."
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 2",
+        "kind": "verse",
+        "lines": [
+          "When the blazing sun is gone,",
+          "When he nothing shines upon,",
+          "Then you show your little light,",
+          "Twinkle, twinkle, all the night."
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Twinkle, twinkle, little star,",
+          "How I wonder what you are!",
+          "Up above the world so high,",
+          "Like a diamond in the sky."
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 3",
+        "kind": "verse",
+        "lines": [
+          "Then the traveller in the dark",
+          "Thanks you for your tiny spark;",
+          "He could not see which way to go,",
+          "If you did not twinkle so."
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Twinkle, twinkle, little star,",
+          "How I wonder what you are!",
+          "Up above the world so high,",
+          "Like a diamond in the sky."
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 4",
+        "kind": "verse",
+        "lines": [
+          "In the dark blue sky you keep,",
+          "And often through my curtains peep,",
+          "For you never shut your eye,",
+          "Till the sun is in the sky."
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Chorus",
+        "kind": "chorus",
+        "lines": [
+          "Twinkle, twinkle, little star,",
+          "How I wonder what you are!",
+          "Up above the world so high,",
+          "Like a diamond in the sky."
+        ],
+        "duration_ms": 20800
+      },
+      {
+        "name": "Verse 5",
+        "kind": "verse",
+        "lines": [
+          "As your bright and tiny spark",
+          "Lights the traveller in the dark,",
+          "Though I know not what you are,",
+          "Twinkle, twinkle, little star."
+        ],
+        "duration_ms": 20400
+      },
+      {
+        "name": "Outro",
+        "kind": "outro",
+        "lines": [
+          "Goodnight little star so bright,",
+          "Sing again tomorrow night!"
+        ],
+        "duration_ms": 10400
+      }
+    ],
+    "shortSection": 2,
+    "maker": "ace-step"
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": [
+      {
+        "text": "Twinkle Twinkle Little Star",
+        "picture": "Benny and Pip standing on a soft grassy hilltop under a deep blue night sky full of little stars, both waving hello with big happy smiles, a round yellow crescent moon glowing beside them",
+        "motion": "the characters wave hello and bounce to the music",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 0,
+        "line": -1
+      },
+      {
+        "text": "Night has come, the sky is deep,",
+        "picture": "Benny and Pip sitting cosy on a grassy hill, deep navy sky above with tiny sparkling stars, both looking up with soft gentle smiles",
+        "motion": "Benny and Pip sway gently and point up at the sky together",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Baby owls are nearly asleep,",
+        "picture": "A fluffy little brown owl sitting on a leafy branch with half-closed sleepy eyes and a tiny yawn, Pip waving softly beside it",
+        "motion": "the baby owl slowly blinks sleepy eyes and tucks its head under a wing",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Benny and Pip look up with me,",
+        "picture": "Benny and Pip lying back on the soft grass, paws and wing behind their heads, gazing up with wide happy eyes at the glittering sky",
+        "motion": "Benny and Pip wiggle happily and kick their legs as they gaze up",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "At the brightest star we see.",
+        "picture": "Close-up of Benny and Pip's delighted faces lit golden, one enormous twinkling star shining right above them",
+        "motion": "the big star pulses bright and Benny and Pip clap with joy",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 1,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Twinkle, twinkle, little star,",
+        "picture": "Benny and Pip on a grassy hill at night, both pointing up at one big twinkly golden star, huge happy smiles",
+        "motion": "Benny and Pip bounce gently and wave both arms up at the twinkling star",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "How I wonder what you are!",
+        "picture": "Benny with a paw on his chin wondering, Pip tilting his head curiously, a glowing star floating above them",
+        "motion": "Benny tilts his head side to side and Pip spins round once wondering",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Up above the world so high,",
+        "picture": "Wide view of a tiny round hill with Benny and Pip small below, an enormous deep blue sky full of sparkling stars above",
+        "motion": "the whole starry sky shimmers and twinkles above the little hill",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Like a diamond in the sky.",
+        "picture": "Big close-up of a sparkling diamond-shaped star throwing rainbow glints, Benny and Pip gazing up in happy awe",
+        "motion": "the diamond star sparkles and spins slowly while Benny and Pip clap",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "When the blazing sun is gone,",
+        "picture": "A warm orange sun dipping below a hill horizon, sky turning purple and blue, Benny waving bye to the sun with a smile",
+        "motion": "the sun sinks down slowly while Benny waves goodbye with both paws",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "When he nothing shines upon,",
+        "picture": "A quiet dusky garden going dark, flowers closing their petals, Pip perched on a fence watching calmly",
+        "motion": "the flowers gently close their petals as the garden dims",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Then you show your little light,",
+        "picture": "A single bright star popping to life in the darkening sky, Benny and Pip pointing with delighted open mouths",
+        "motion": "the little star pops out and twinkles brightly for the first time",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Twinkle, twinkle, all the night.",
+        "picture": "A whole sky filling with sparkling stars over a dark meadow, Benny and Pip spinning happily beneath them",
+        "motion": "dozens of tiny stars pop out one by one and twinkle across the sky",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 3,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Twinkle, twinkle, little star,",
+        "picture": "Benny and Pip on a grassy hill at night, both pointing up at one big twinkly golden star, huge happy smiles",
+        "motion": "Benny and Pip bounce gently and wave both arms up at the twinkling star",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "How I wonder what you are!",
+        "picture": "Benny with a paw on his chin wondering, Pip tilting his head curiously, a glowing star floating above them",
+        "motion": "Benny tilts his head side to side and Pip spins round once wondering",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Up above the world so high,",
+        "picture": "Wide view of a tiny round hill with Benny and Pip small below, an enormous deep blue sky full of sparkling stars above",
+        "motion": "the whole starry sky shimmers and twinkles above the little hill",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Like a diamond in the sky.",
+        "picture": "Big close-up of a sparkling diamond-shaped star throwing rainbow glints, Benny and Pip gazing up in happy awe",
+        "motion": "the diamond star sparkles and spins slowly while Benny and Pip clap",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 4,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Then the traveller in the dark",
+        "picture": "A cheerful little snail with a tiny lantern on its shell travelling along a dark path, Pip flying gently beside it",
+        "motion": "the snail travels along the path and its little lantern glows warmly",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Thanks you for your tiny spark;",
+        "picture": "The little snail looking up and smiling thankfully at a bright sparkling star above the path, Benny waving happily",
+        "motion": "the snail looks up and waves a thank you as the star sparks bright",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "He could not see which way to go,",
+        "picture": "A dark winding path through gentle hills, Benny pointing kindly to show the way, Pip hovering close",
+        "motion": "Benny points along the winding path and Pip flaps his wings beside him",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "If you did not twinkle so.",
+        "picture": "The path now softly lit by many twinkling stars, the little snail happily rolling along with its glowing lantern",
+        "motion": "stars twinkle brighter and the whole path lights up softly",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 5,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Twinkle, twinkle, little star,",
+        "picture": "Benny and Pip on a grassy hill at night, both pointing up at one big twinkly golden star, huge happy smiles",
+        "motion": "Benny and Pip bounce gently and wave both arms up at the twinkling star",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "How I wonder what you are!",
+        "picture": "Benny with a paw on his chin wondering, Pip tilting his head curiously, a glowing star floating above them",
+        "motion": "Benny tilts his head side to side and Pip spins round once wondering",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Up above the world so high,",
+        "picture": "Wide view of a tiny round hill with Benny and Pip small below, an enormous deep blue sky full of sparkling stars above",
+        "motion": "the whole starry sky shimmers and twinkles above the little hill",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Like a diamond in the sky.",
+        "picture": "Big close-up of a sparkling diamond-shaped star throwing rainbow glints, Benny and Pip gazing up in happy awe",
+        "motion": "the diamond star sparkles and spins slowly while Benny and Pip clap",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 6,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "In the dark blue sky you keep,",
+        "picture": "A cosy bedroom window with a deep blue starry sky outside, Benny peeking out with a soft happy smile",
+        "motion": "Benny rests his chin on the windowsill and the stars twinkle outside",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "And often through my curtains peep,",
+        "picture": "Soft yellow curtains parting a little at a window, one bright star peeking through the gap, Pip perched on the sill",
+        "motion": "the curtains flutter open and a star plays peek-a-boo through them",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "For you never shut your eye,",
+        "picture": "A friendly smiling star with gentle sparkling points shining steadily, Benny and Pip waving up at it from the window",
+        "motion": "the smiling star sparkles steadily while Benny and Pip wave",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Till the sun is in the sky.",
+        "picture": "Hint of soft pink dawn at the horizon with the last star glowing, Benny and Pip yawning sweetly by the window",
+        "motion": "a soft pink glow rises slowly as the last star gently fades",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 7,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Twinkle, twinkle, little star,",
+        "picture": "Benny and Pip on a grassy hill at night, both pointing up at one big twinkly golden star, huge happy smiles",
+        "motion": "Benny and Pip bounce gently and wave both arms up at the twinkling star",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "How I wonder what you are!",
+        "picture": "Benny with a paw on his chin wondering, Pip tilting his head curiously, a glowing star floating above them",
+        "motion": "Benny tilts his head side to side and Pip spins round once wondering",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Up above the world so high,",
+        "picture": "Wide view of a tiny round hill with Benny and Pip small below, an enormous deep blue sky full of sparkling stars above",
+        "motion": "the whole starry sky shimmers and twinkles above the little hill",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Like a diamond in the sky.",
+        "picture": "Big close-up of a sparkling diamond-shaped star throwing rainbow glints, Benny and Pip gazing up in happy awe",
+        "motion": "the diamond star sparkles and spins slowly while Benny and Pip clap",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 8,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "As your bright and tiny spark",
+        "picture": "A tiny bright star twinkling over a calm dark meadow, little fireflies glowing nearby, Benny smiling up softly",
+        "motion": "the tiny star sparks bright while fireflies blink and float around",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Lights the traveller in the dark,",
+        "picture": "The little lantern snail from before happily travelling a star-lit path, Pip gliding gently overhead",
+        "motion": "the snail rolls along as the starlight lights its path",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Though I know not what you are,",
+        "picture": "Benny and Pip side by side on the hill, paw on chin and wing on cheek, gazing up curiously at a glowing star",
+        "motion": "Benny and Pip shrug happily and tilt their heads at the star",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Twinkle, twinkle, little star.",
+        "picture": "Benny and Pip hugging gently on the grassy hill, one big golden star twinkling warmly above them, cosy and content",
+        "motion": "Benny and Pip hug and sway as the big star twinkles above",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 9,
+        "line": 3,
+        "card": null
+      },
+      {
+        "text": "Goodnight little star so bright,",
+        "picture": "Benny and Pip snuggled together waving goodnight up at a gently glowing star, soft moon beside it",
+        "motion": "Benny and Pip wave goodnight and the star glows softly brighter",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "Sing again tomorrow night!",
+        "picture": "Benny and Pip blowing a happy kiss to the viewer on the starry hilltop, crescent moon smiling behind them",
+        "motion": "Benny and Pip blow a kiss and wave both arms happily at the viewer",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 10,
+        "line": 1,
+        "card": null
+      }
+    ]
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "Twinkle, twinkle, little star!",
+    "title": "Twinkle, twinkle, little star!",
+    "scenes": [
+      {
+        "text": "Twinkle, twinkle, little star,",
+        "picture": "Benny and Pip on a grassy hill at night, both pointing up at one big twinkly golden star, huge happy smiles",
+        "motion": "Benny and Pip bounce gently and wave both arms up at the twinkling star",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 0,
+        "card": null
+      },
+      {
+        "text": "How I wonder what you are!",
+        "picture": "Benny with a paw on his chin wondering, Pip tilting his head curiously, a glowing star floating above them",
+        "motion": "Benny tilts his head side to side and Pip spins round once wondering",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 1,
+        "card": null
+      },
+      {
+        "text": "Up above the world so high,",
+        "picture": "Wide view of a tiny round hill with Benny and Pip small below, an enormous deep blue sky full of sparkling stars above",
+        "motion": "the whole starry sky shimmers and twinkles above the little hill",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 2,
+        "card": null
+      },
+      {
+        "text": "Like a diamond in the sky.",
+        "picture": "Big close-up of a sparkling diamond-shaped star throwing rainbow glints, Benny and Pip gazing up in happy awe",
+        "motion": "the diamond star sparkles and spins slowly while Benny and Pip clap",
+        "visual_keywords": [
+          "kids music"
+        ],
+        "section": 2,
+        "line": 3,
+        "card": null
+      }
+    ],
+    "caption": "Sing the classic Twinkle Twinkle Little Star with Benny and Pip under a twinkly night sky. A gentle bedtime sing-along for little ones.",
+    "hashtags": [
+      "twinkletwinkle",
+      "nurseryrhymes",
+      "lullaby",
+      "bedtimesong",
+      "kidssongs",
+      "singalong",
+      "toddlers",
+      "littleminds"
+    ]
+  },
+  "shortTranslations": {},
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 2
+}
