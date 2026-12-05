@@ -14,9 +14,11 @@ import { run } from "../video/exec";
 //   npm run publish -- --dir=PATH   -> a folder with publish.json (or one that contains date folders)
 //   --auto                          -> only does something when settings.publish.autoPublish is true
 //   --only=facebook,instagram       -> post only to these platforms (e.g. YouTube is uploaded by hand)
+//   --all-shorts                    -> also the Shorts booked for later (owner asked to post everything now)
 const args = process.argv.slice(2);
 const only = args.find((a) => a.startsWith("--only="))?.split("=")[1]?.split(",").map((p) => p.trim()).filter(Boolean) ?? [];
 const auto = args.includes("--auto");
+const allShortsNow = args.includes("--all-shorts");
 const dirArg = args.find((a) => a.startsWith("--dir="))?.split("=")[1] ?? "out";
 
 const stateDir = join("state", channelId());
@@ -39,6 +41,21 @@ function savePost(p: Post): void {
   const posts = [...loadPosts(), p].slice(-1000);
   mkdirSync(stateDir, { recursive: true });
   writeFileSync(stateFile, JSON.stringify({ posts }, null, 2)); // saved after every post, so a crash never re-posts
+}
+
+// YouTube's upload limit: farm and kids share one Google project, about 6 uploads a day, reset at 1:30 PM IST
+// (08:00 UTC). Past it an upload fails and its retries push the backlog into the next days (Dec 5: a late song's
+// extra Shorts would have pushed every day after it over the limit). So once 6 are used, YouTube is skipped for
+// that video (Facebook/Instagram still get it), and the next day starts in sync again.
+const YT_DAILY_UPLOADS = 6;
+const YT_SHARED_CHANNELS = ["farm", "kids"];
+function youtubeUploadsSinceReset(): number {
+  const reset = new Date();
+  reset.setUTCHours(8, 0, 0, 0);
+  if (reset.getTime() > Date.now()) reset.setUTCDate(reset.getUTCDate() - 1);
+  return YT_SHARED_CHANNELS.map((c) => join("state", c, "published.json")).filter((f) => existsSync(f))
+    .flatMap((f) => (JSON.parse(readFileSync(f, "utf8")) as { posts: Post[] }).posts)
+    .filter((p) => p.platform === "youtube" && Date.parse(p.at) >= reset.getTime()).length;
 }
 
 function findManifest(dir: string): string {
@@ -102,6 +119,10 @@ async function main(): Promise<number> {
     if (done.some((p) => p.date === m.date && (p.title ?? m.title) === m.title && p.platform === platform && p.kind === kind && p.language === language)) {
       return console.log(`  - ${label}: already posted`);
     }
+    if (platform === "youtube" && YT_SHARED_CHANNELS.includes(settings.channel)) {
+      const used = youtubeUploadsSinceReset();
+      if (used >= YT_DAILY_UPLOADS) return console.log(`  - ${label}: skipped, YouTube's ${YT_DAILY_UPLOADS} uploads for today are used (${used}; resets 1:30 PM IST)`);
+    }
     try {
       console.log(`  - ${label}: uploading...`);
       const id = await fn();
@@ -124,7 +145,7 @@ async function main(): Promise<number> {
   // Every short of a language: "English", plus extra shorts "English-2", "English-3" (e.g. kids teaser / best moment / lesson).
   // One Short/Reel per video by default (the extra ones stay in the folder for posting by hand).
   // A Short with a later postAt (e.g. the kids' second song Short at 12:30) waits: it is put in the post queue below.
-  const later = (s: { postAt?: string }) => Boolean(s.postAt && Date.parse(s.postAt) > Date.now());
+  const later = (s: { postAt?: string }) => !allShortsNow && Boolean(s.postAt && Date.parse(s.postAt) > Date.now());
   const shortsOf = (lang: string) => Object.entries(m.shorts).filter(([k, s]) => (k === lang || (cfg.allShorts && k.startsWith(`${lang}-`))) && !later(s));
   // The video's own language is always posted (a Telugu channel's shorts are Telugu), plus any listed ones.
   const withOwn = (list: string[]) => [...new Set([m.language, ...list])];
