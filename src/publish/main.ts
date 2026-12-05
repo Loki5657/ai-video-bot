@@ -168,11 +168,11 @@ async function main(): Promise<number> {
 
   // Shorts for later: a post-queue item for each (posted by "Publish videos" when its time comes; see publish.yml).
   for (const [key, s] of Object.entries(m.shorts).filter(([, s]) => later(s))) {
-    const run = process.env.SOURCE_RUN;
-    if (!run) { console.log(`  - ${key}: to post at ${s.postAt} (post it then with "Publish videos")`); continue; }
+    const runId = process.env.SOURCE_RUN;
+    if (!runId) { console.log(`  - ${key}: to post at ${s.postAt} (post it then with "Publish videos")`); continue; }
     mkdirSync("publish-queue", { recursive: true });
     const f = join("publish-queue", `${m.date}-${settings.channel}-${key}.json`);
-    writeFileSync(f, `${JSON.stringify({ run_id: run, at: s.postAt, platforms: "all", note: `${m.title}: Short ${key}` }, null, 2)}\n`);
+    writeFileSync(f, `${JSON.stringify({ run_id: runId, at: s.postAt, platforms: "all", note: `${m.title}: Short ${key}` }, null, 2)}\n`);
     console.log(`  - ${key}: queued for ${s.postAt} (${f})`);
     // Its own posting check 2 minutes later (the planner's fixed checks may be at other times, e.g. a late song's Shorts).
     if (process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY && s.postAt) {
