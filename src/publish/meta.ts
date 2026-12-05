@@ -113,17 +113,17 @@ export async function facebookVideoSource(videoId: string): Promise<string | nul
  * Instagram discards unpublished uploads after 24 hours.
  */
 /**
- * A copy in exactly the format Instagram's servers expect: constant 30 fps (joined scenes drift slightly, e.g.
- * 29.997 fps, and Instagram rejects that with "ProcessingFailedError" / error 2207076), 48 kHz AAC, H.264 High
- * 4.0, TV colour range (pictures give full-range "yuvj420p" video, which Instagram also rejects with 2207076),
- * a steady 3.5 Mbps (flat stickman drawings came out at 0.4 Mbps and Instagram kept failing them with 2207076, even
- * from the Facebook copy), index at the start. Falls back to the original when ffmpeg is not installed.
+ * A copy in the format Instagram's servers expect: constant 30 fps (joined scenes drift slightly, e.g. 29.997 fps),
+ * 48 kHz AAC, H.264 High 4.0, TV colour range (pictures give full-range "yuvj420p" video), index at the start.
+ * No constant-bitrate filler: the Dec 4 "steady 3.5 Mbps" copy (nal-hrd=cbr pads flat stickman videos with filler
+ * data) was refused by Instagram's upload server 5 times in 6 on Dec 5 tests, on both accounts, while the
+ * original file mostly passed. Falls back to the original when ffmpeg is not installed.
  */
 export async function instagramSafe(file: string): Promise<string> {
   const out = file.replace(/\.mp4$/, "") + ".instagram.mp4";
   try {
     await run("ffmpeg", ["-y", "-v", "error", "-i", file, "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-r", "30", "-fps_mode", "cfr", "-c:v", "libx264", "-profile:v", "high",
-      "-level", "4.0", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-preset", "veryfast", "-b:v", "3500k", "-minrate", "3500k", "-maxrate", "3500k", "-bufsize", "7000k", "-x264-params", "nal-hrd=cbr",
+      "-level", "4.0", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-preset", "veryfast", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M",
       "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", out]);
     return out;
   } catch (e) {
@@ -134,35 +134,37 @@ export async function instagramSafe(file: string): Promise<string> {
 
 export async function postInstagramReel(file: string, caption: string, publish = true, backupUrl?: () => Promise<string | null>,
   cover?: string | null): Promise<string> {
-  file = await instagramSafe(file);
+  const safe = await instagramSafe(file);
   const coverUrl = cover && publish ? await publicPictureUrl(cover) : null;
-  // Instagram's upload server sometimes answers "ProcessingFailedError", e.g. right after the same video was
-  // posted as a Facebook Reel (a few minutes later it is accepted). So wait and try again twice (2, then 4 minutes);
-  // then let Instagram fetch the video from its Facebook copy instead (backupUrl), else start over a few times.
-  for (let attempt = 1; ; attempt++) {
+  // Instagram's upload server refuses some uploads at random ("ProcessingFailedError" / error 2207076; Dec 5 tests:
+  // the same file passed on one try and failed on the next, on the FarmTechi account most of all). A refusal comes
+  // back within seconds, so: up to 6 quick tries, switching between the original file and the Instagram-format copy,
+  // then let Instagram fetch the video from its Facebook copy instead (backupUrl).
+  const order = safe === file ? [file] : [file, safe];
+  let last: Error = new Error("Instagram upload not tried");
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const f = order[(attempt - 1) % order.length];
     try {
-      return await instagramOnce(file, caption, publish, undefined, coverUrl);
+      return await instagramOnce(f, caption, publish, undefined, coverUrl);
     } catch (e) {
-      const msg = (e as Error).message;
-      // "Media upload has failed with error code 2207076" (Dec 4-5 2026, FarmTechi Reels) is the same refusal in other words.
+      last = e as Error;
+      const msg = last.message;
       const refused = /ProcessingFailed|2207076|could not process/.test(msg);
-      if (refused && publish && attempt <= 2) {
-        console.warn(`    Instagram is not ready for this video yet (try ${attempt}); waiting ${attempt * 2} minutes...`);
-        await sleep(attempt * 120_000);
-        continue;
+      if (!(refused || /retriable|timed out|ECONNRESET|5\d\d /.test(msg))) throw last;
+      if (attempt < 6) {
+        console.warn(`    Instagram refused try ${attempt} (${f === file ? "original file" : "Instagram copy"}: ${msg.slice(0, 90)}); trying again in 45s...`);
+        await sleep(45_000);
       }
-      if (refused && backupUrl) {
-        const url = await backupUrl().catch(() => null);
-        if (url) {
-          console.warn("    Instagram upload server refused the file: letting Instagram fetch it from the Facebook copy instead");
-          return await instagramOnce(file, caption, publish, url, coverUrl);
-        }
-      }
-      if (attempt >= 3 || !(refused || /retriable|timed out|ECONNRESET|5\d\d /.test(msg))) throw e;
-      console.warn(`    Instagram try ${attempt} failed (${msg.slice(0, 120)}), trying again in ${attempt * 30}s...`);
-      await sleep(attempt * 30_000);
     }
   }
+  if (backupUrl && /ProcessingFailed|2207076|could not process/.test(last.message)) {
+    const url = await backupUrl().catch(() => null);
+    if (url) {
+      console.warn("    Instagram upload server refused the file 6 times: letting Instagram fetch it from the Facebook copy instead");
+      return await instagramOnce(file, caption, publish, url, coverUrl);
+    }
+  }
+  throw last;
 }
 
 export async function instagramOnce(file: string, caption: string, publish: boolean, videoUrl?: string, coverUrl?: string | null): Promise<string> {
