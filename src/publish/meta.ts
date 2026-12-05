@@ -87,7 +87,7 @@ async function facebookThumbnail(videoId: string, cover: string): Promise<void> 
  * A public web address of a picture, for Instagram's cover_url (Instagram fetches covers from the web): the picture
  * is uploaded to the Facebook Page as an unpublished photo (never shown on the Page) and its picture address is used.
  */
-async function publicPictureUrl(file: string): Promise<string | null> {
+export async function publicPictureUrl(file: string): Promise<string | null> {
   try {
     const page = process.env.FB_PAGE_ID ?? "";
     const photo = await postPicture<{ id: string }>(graph(`${page}/photos`), file, { published: "false" });
@@ -119,7 +119,7 @@ export async function facebookVideoSource(videoId: string): Promise<string | nul
  * a steady 3.5 Mbps (flat stickman drawings came out at 0.4 Mbps and Instagram kept failing them with 2207076, even
  * from the Facebook copy), index at the start. Falls back to the original when ffmpeg is not installed.
  */
-async function instagramSafe(file: string): Promise<string> {
+export async function instagramSafe(file: string): Promise<string> {
   const out = file.replace(/\.mp4$/, "") + ".instagram.mp4";
   try {
     await run("ffmpeg", ["-y", "-v", "error", "-i", file, "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-r", "30", "-fps_mode", "cfr", "-c:v", "libx264", "-profile:v", "high",
@@ -165,7 +165,7 @@ export async function postInstagramReel(file: string, caption: string, publish =
   }
 }
 
-async function instagramOnce(file: string, caption: string, publish: boolean, videoUrl?: string, coverUrl?: string | null): Promise<string> {
+export async function instagramOnce(file: string, caption: string, publish: boolean, videoUrl?: string, coverUrl?: string | null): Promise<string> {
   const ig = process.env.IG_USER_ID ?? "";
   const container = await post<{ id: string; uri: string }>(graph(`${ig}/media`), {
     media_type: "REELS",

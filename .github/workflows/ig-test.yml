@@ -1,0 +1,61 @@
+name: Instagram test (no posting)
+
+# Diagnosis for Instagram refusals (error 2207076): uploads several versions of a video to a channel's Instagram
+# WITHOUT publishing them and shows which ones Instagram accepts. Nothing appears on the account.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options: [farm, kids]
+        default: farm
+      video_run:
+        description: "Run ID of the video run to test"
+        required: true
+      compare_run:
+        description: "Optional: run ID of another channel's video that Instagram accepts (tested on this account too)"
+        required: false
+        default: ""
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Make the test versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.video_run }}
+          CMP: ${{ inputs.compare_run }}
+        run: |
+          mkdir -p t && gh run download "$RUN" -n videos -D dl
+          V=$(find dl -name 'short-*.mp4' | head -1); echo "video: $V"; ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels -of compact "$V"
+          cp "$V" t/orig.mp4 && cp "$V" t/orig2.mp4
+          ffmpeg -v error -ss 1.5 -i "$V" -frames:v 1 -vf "scale=1080:1920,format=yuvj420p" -q:v 3 t/cover.jpg
+          # moving test pattern with a tone (is the account itself refusing everything?)
+          ffmpeg -v error -f lavfi -i testsrc2=s=1080x1920:r=30:d=12 -f lavfi -i sine=f=440:d=12 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -shortest -movflags +faststart t/synth.mp4
+          # the same video with light film grain (are flat stickman pictures the problem?)
+          ffmpeg -v error -i "$V" -vf "noise=alls=8:allf=t,format=yuv420p" -r 30 -c:v libx264 -crf 20 -c:a aac -ar 48000 -ac 2 -movflags +faststart t/grain.mp4
+          # plain standard encode (yuv420p, CRF, stereo 48k)
+          ffmpeg -v error -i "$V" -vf format=yuv420p -r 30 -c:v libx264 -profile:v high -crf 20 -c:a aac -ar 48000 -ac 2 -movflags +faststart t/plain.mp4
+          # picture only, no sound (is the audio the problem?)
+          ffmpeg -v error -i "$V" -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -shortest -vf format=yuv420p -r 30 -c:v libx264 -crf 20 -c:a aac -movflags +faststart t/silent.mp4
+          # first 15 seconds only
+          ffmpeg -v error -i "$V" -t 15 -vf format=yuv420p -r 30 -c:v libx264 -crf 20 -c:a aac -ar 48000 -ac 2 -movflags +faststart t/first15.mp4
+          if [ -n "$CMP" ]; then gh run download "$CMP" -n videos -D cmp && cp "$(find cmp -name 'short-*.mp4' | head -1)" t/other.mp4; fi
+          ls -la t
+      - name: Upload to Instagram without publishing
+        env:
+          META_ACCESS_TOKEN: ${{ inputs.channel == 'farm' && secrets.FARM_META_ACCESS_TOKEN || secrets.KIDS_META_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ inputs.channel == 'farm' && secrets.FARM_FB_PAGE_ID || secrets.KIDS_FB_PAGE_ID }}
+          IG_USER_ID: ${{ inputs.channel == 'farm' && secrets.FARM_IG_USER_ID || secrets.KIDS_IG_USER_ID }}
+        run: |
+          set -- synth=t/synth.mp4 orig=t/orig.mp4 bot_copy=safe:t/orig.mp4 bot_copy_with_cover=safe:t/orig2.mp4@t/cover.jpg grain=t/grain.mp4 plain=t/plain.mp4 silent=t/silent.mp4 first15=t/first15.mp4
+          [ -f t/other.mp4 ] && set -- "$@" other_channel_video=safe:t/other.mp4
+          npx tsx src/publish/ig-test.ts "$@"
