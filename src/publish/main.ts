@@ -174,6 +174,12 @@ async function main(): Promise<number> {
     const f = join("publish-queue", `${m.date}-${settings.channel}-${key}.json`);
     writeFileSync(f, `${JSON.stringify({ run_id: run, at: s.postAt, platforms: "all", note: `${m.title}: Short ${key}` }, null, 2)}\n`);
     console.log(`  - ${key}: queued for ${s.postAt} (${f})`);
+    // Its own posting check 2 minutes later (the planner's fixed checks may be at other times, e.g. a late song's Shorts).
+    if (process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY && s.postAt) {
+      const check = new Date(Date.parse(s.postAt) + 2 * 60_000 + 330 * 60_000).toISOString().slice(0, 19) + "+05:30";
+      await run("gh", ["workflow", "run", "at.yml", "-R", process.env.GITHUB_REPOSITORY, "-f", `at=${check}`, "-f", "workflow=publish.yml", "-f", "fields=run_id=queue"])
+        .then(() => console.log(`    posting check booked for ${check}`)).catch((e: Error) => console.warn(`    (posting check not booked: ${e.message.slice(0, 100)})`));
+    }
   }
 
   // Facebook/Instagram sometimes refuse a Reel and accept the same file 20-30 minutes later (Instagram 2207076,
