@@ -190,7 +190,7 @@ async function main(): Promise<number> {
   const prevTry = Number(process.env.QUEUE_FILE?.match(/-retry-\d+-(\d+)\.json$/)?.[1] ?? 0);
   if (metaFailed && prevTry >= 3) console.warn("  Facebook/Instagram: 3 retries done, giving up on this one.");
   if (metaFailed && process.env.SOURCE_RUN && prevTry < 3) {
-    const later = Date.now() + 25 * 60_000;
+    const later = Date.now() + [25, 60, 120][prevTry] * 60_000; // Instagram often accepts the same file an hour later
     const minIst = Math.floor((later / 60000 + 330) % 1440);
     const day = new Date(later + 330 * 60000 + (minIst >= 22 * 60 ? 24 * 3600e3 : 0)).toISOString().slice(0, 10);
     const at = minIst >= 22 * 60 || minIst < 7 * 60 ? `${day}T07:05:00+05:30` : new Date(later + 330 * 60000).toISOString().slice(0, 19) + "+05:30";
