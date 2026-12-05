@@ -113,7 +113,8 @@ jobs:
         id: pub
         if: steps.q.outputs.skip != 'true'
         continue-on-error: true
-        run: npm run publish -- --dir=downloaded ${ONLY:+"--only=$ONLY"}
+        # A run started by hand for one video (not the queue) = the owner asked for it now: allowed outside 07:00-22:00.
+        run: npm run publish -- --dir=downloaded ${ONLY:+"--only=$ONLY"} ${{ github.event_name == 'workflow_dispatch' && inputs.run_id != 'queue' && inputs.run_id != '' && '--now' || '' }}
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           SOURCE_RUN: ${{ steps.q.outputs.run }}
