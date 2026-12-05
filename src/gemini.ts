@@ -51,7 +51,12 @@ function runClaudeCli(prompt: string, system: string | undefined): Promise<CliRe
     );
     child.on("close", (code) => {
       try {
-        const r = JSON.parse(out) as { is_error?: boolean; result?: string; subtype?: string };
+        const r = JSON.parse(out) as { is_error?: boolean; result?: string; subtype?: string; total_cost_usd?: number;
+          usage?: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number } };
+        // How much of the Claude plan the bot uses, so we know how much to keep free for it.
+        const u = r.usage ?? {};
+        const tin = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+        console.log(`    Claude call: ${tin} in / ${u.output_tokens ?? 0} out tokens (~$${(r.total_cost_usd ?? 0).toFixed(3)} at API prices)`);
         if (!r.is_error && r.result) return resolve({ ok: true, text: r.result });
         resolve({ ok: false, text: `${r.subtype ?? "error"}: ${(r.result ?? err).slice(0, 300)}` });
       } catch {
@@ -73,12 +78,10 @@ async function claudeCall(prompt: string, system: string | undefined): Promise<s
       used++;
       return r.text;
     }
-    // The Claude plan's session/weekly limit (shared with the owner's own Claude use): waiting will not help, so the
-    // rest of this run uses Gemini when a key is set (Dec 5 2026: the weekly limit stopped the morning videos).
-    if (/hit your (weekly|session|usage|daily)? ?limit|usage limit|rate limit reached|limit · resets/i.test(r.text) && process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL) {
-      console.warn(`  ! Claude limit reached (${r.text.slice(0, 80)}): using Gemini for the rest of this run`);
-      claudeLimited = true;
-      throw new ClaudeLimitError(r.text);
+    // The Claude plan's session/weekly limit (shared with the owner's own Claude use): waiting will not help. The owner
+    // does NOT want Gemini scripts (Dec 5 2026): stop with a clear message. The Claude plan is kept free for the bot.
+    if (/hit your (weekly|session|usage|daily)? ?limit|usage limit|rate limit reached|limit · resets/i.test(r.text)) {
+      throw new Error(`Claude plan limit reached, no video made (no Gemini, owner's choice): ${r.text.slice(0, 160)}`);
     }
     if (attempt === MAX_ATTEMPTS - 1) throw new Error(`Claude CLI failed: ${r.text}`);
     const wait = Math.min(10_000 * 2 ** attempt, 60_000);
@@ -88,14 +91,8 @@ async function claudeCall(prompt: string, system: string | undefined): Promise<s
   throw new Error("Unreachable");
 }
 
-class ClaudeLimitError extends Error {}
-let claudeLimited = false;
-
 async function rawCall(prompt: string, system: string | undefined, temperature: number): Promise<string> {
-  if (provider() === "claude" && !claudeLimited) {
-    try { return await claudeCall(prompt, system); }
-    catch (e) { if (!(e instanceof ClaudeLimitError)) throw e; }
-  }
+  if (provider() === "claude") return claudeCall(prompt, system);
   const key = process.env.GEMINI_API_KEY;
   // Accept "models/xyz", surrounding quotes or stray whitespace when the ID is pasted from AI Studio.
   const model = process.env.GEMINI_MODEL?.trim()
