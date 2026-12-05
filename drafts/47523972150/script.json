@@ -1,0 +1,326 @@
+{
+  "channel": "farm",
+  "kind": "stickman",
+  "format": "stickman",
+  "date": "2026-12-05",
+  "topic": "the most useful, current farming news for Telugu farmers in Andhra Pradesh and Telangana: government schemes and payments, crop prices, weather and crop damage, new farm technology and machines",
+  "language": "Telugu",
+  "title": "AgriStack Farmer ID Telugu | ఒక్క కార్డుతో అన్ని స్కీములు",
+  "description": "దేశంలో 11.64 కోట్ల ఫార్మర్ ఐడీలు తయారయ్యాయి\nమార్చి 2027 డెడ్‌లైన్ కంటే ముందే\nఐడీలో భూమి, వ్యక్తిగత వివరాలు కలుపుతారు\nKCC లోన్, ఫసల్ బీమా, MSP కొనుగోలు అన్నీ కలుస్తాయి\nస్మార్ట్ ఫోన్ లేకపోతే కృషి సఖి, CSC, క్యాంపులు సాయం\nడేటా మీ అనుమతితోనే షేర్, ఎన్‌క్రిప్షన్ భద్రత",
+  "tags": [
+    "AgriStack Farmer ID",
+    "Kisan ID Telugu",
+    "Farmer Registry India",
+    "PM Kisan",
+    "KCC loan",
+    "crop survey",
+    "MSP procurement",
+    "Fasal Bima",
+    "digital agriculture mission",
+    "Telugu farming",
+    "Andhra Pradesh farmers",
+    "Telangana farmers"
+  ],
+  "sources": [
+    "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+    "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+    "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/",
+    "https://www.thehawk.in/news/india/india-creates-1164-crore-farmer-ids-ahead-of-target-under-agristack"
+  ],
+  "facts": [
+    {
+      "claim": "India created 11.64 crore Farmer IDs under AgriStack as of November 30, 2026, five months ahead of the March 31, 2027 deadline.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/",
+        "https://www.thehawk.in/news/india/india-creates-1164-crore-farmer-ids-ahead-of-target-under-agristack"
+      ]
+    },
+    {
+      "claim": "The Farmer Registry gives each farmer a unique digital identity called a Farmer ID or Kisan ID, linking demographic details with landholding information.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    },
+    {
+      "claim": "AgriStack was developed under the Digital Agriculture Mission, approved by the Union Cabinet on September 2, 2024.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    },
+    {
+      "claim": "AgriStack is built around three components: the Farmer Registry, Geo-referenced Village Maps, and the Crop Sown Registry.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/"
+      ]
+    },
+    {
+      "claim": "The Farmer Registry also covers cultivating farmers, including eligible tenant farmers and sharecroppers.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    },
+    {
+      "claim": "Farmer IDs are being integrated with schemes such as Kisan Credit Card loans, Pradhan Mantri Fasal Bima Yojana crop insurance, disaster relief assistance and MSP-based procurement.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/"
+      ]
+    },
+    {
+      "claim": "The integrations aim to reduce repeated documentation and verification and improve transparency in benefit delivery.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/"
+      ]
+    },
+    {
+      "claim": "During the Rabi 2026-27 season, the Digital Crop Survey covered 676 districts, 4.91 lakh villages and more than 36.93 crore plots.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/"
+      ]
+    },
+    {
+      "claim": "The Digital Crop Survey uses mobile apps, GPS, GIS, AI, machine learning and remote sensing to collect crop data directly from fields, with time-stamped photographs and location data to verify crops.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack"
+      ]
+    },
+    {
+      "claim": "In Maharashtra, over Rs 14,000 crore was transferred to 89 lakh farmers within five days for Kharif 2025 crop losses using AgriStack.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    },
+    {
+      "claim": "Chhattisgarh used Farmer IDs and Digital Crop Surveys for MSP-based paddy procurement, covering over 32 lakh farmers in a single season.",
+      "sourceUrls": [
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack",
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    },
+    {
+      "claim": "For farmers without smartphones, Farmer Producer Organisations, Krishi Sakhis and Common Service Centres help with registration, and states organise special enrolment camps.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/",
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/"
+      ]
+    },
+    {
+      "claim": "States get financial assistance of Rs 15,000 per registration camp, and field workers get an incentive of Rs 10 per Farmer ID through PM-KISAN administrative funds.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    },
+    {
+      "claim": "AgriStack follows a consent-based data-sharing framework with security safeguards and encryption to protect farmers' information.",
+      "sourceUrls": [
+        "https://businessnewsthisweek.com/news/from-fields-to-digital-identity-agristack-reaches-11-64-crore-farmers-ahead-of-schedule/",
+        "https://telanganatoday.com/india-creates-11-64-crore-farmer-ids-ahead-of-target-under-agristack"
+      ]
+    },
+    {
+      "claim": "Under the SASCI scheme for 2026-27, Rs 13,000 crore has been earmarked to support AgriStack adoption across six priority areas, including Rs 5,000 crore for fertiliser distribution and Rs 4,000 crore for MSP-based procurement.",
+      "sourceUrls": [
+        "https://contentmediasolution.com/business/agristack-india-11-64-crore-farmer-ids-generated-ahead-of-deadline-digital-agriculture-mission-gets-major-boost/"
+      ]
+    }
+  ],
+  "stickman": {
+    "title": "AgriStack Farmer ID Telugu | ఒక్క కార్డుతో అన్ని స్కీములు",
+    "caption_points": [
+      "దేశంలో 11.64 కోట్ల ఫార్మర్ ఐడీలు తయారయ్యాయి",
+      "మార్చి 2027 డెడ్‌లైన్ కంటే ముందే",
+      "ఐడీలో భూమి, వ్యక్తిగత వివరాలు కలుపుతారు",
+      "KCC లోన్, ఫసల్ బీమా, MSP కొనుగోలు అన్నీ కలుస్తాయి",
+      "స్మార్ట్ ఫోన్ లేకపోతే కృషి సఖి, CSC, క్యాంపులు సాయం",
+      "డేటా మీ అనుమతితోనే షేర్, ఎన్‌క్రిప్షన్ భద్రత"
+    ],
+    "question": "మీరు ఫార్మర్ ఐడీ తీసుకున్నారా? కామెంట్‌లో చెప్పండి.",
+    "hashtags": [
+      "AgriStack",
+      "FarmerID",
+      "KisanID",
+      "రైతులు",
+      "PMKisan",
+      "FarmTechi",
+      "DigitalAgriculture"
+    ],
+    "tags": [
+      "AgriStack Farmer ID",
+      "Kisan ID Telugu",
+      "Farmer Registry India",
+      "PM Kisan",
+      "KCC loan",
+      "crop survey",
+      "MSP procurement",
+      "Fasal Bima",
+      "digital agriculture mission",
+      "Telugu farming",
+      "Andhra Pradesh farmers",
+      "Telangana farmers"
+    ],
+    "scenes": [
+      {
+        "say": "ఒక్క కార్డుతో అన్ని స్కీములు వచ్చేస్తాయా? ఇది నిజమేనా?",
+        "big": "ఒక్క కార్డు",
+        "caption": "ఫార్మర్ ఐడీ అంటే ఏంటి?",
+        "bg": "green",
+        "props": [
+          "phone"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "worried",
+        "expert": null,
+        "speaker": "farmer"
+      },
+      {
+        "say": "అవును. దేశంలో ఇప్పటికే పదకొండు కోట్ల అరవై నాలుగు లక్షల ఫార్మర్ ఐడీలు వచ్చాయి. టార్గెట్ కంటే ముందే.",
+        "big": "11.64 కోట్ల ఐడీలు",
+        "caption": "మార్చి 2027 డెడ్‌లైన్ కంటే ముందే",
+        "bg": "green",
+        "props": [
+          "phone",
+          "bars"
+        ],
+        "bars": [
+          {
+            "value": 11.64,
+            "label": "ఇప్పుడు"
+          },
+          {
+            "value": 0,
+            "label": "డెడ్‌లైన్ ముందే"
+          }
+        ],
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "happy",
+        "speaker": "expert"
+      },
+      {
+        "say": "ఈ ఐడీలో మీ భూమి వివరాలు, మీ డీటెయిల్స్ అన్నీ కలుపుతారు. ఒకే డిజిటల్ గుర్తింపు.",
+        "big": "భూమి + వివరాలు",
+        "caption": "కిసాన్ ఐడీ = ఒకే డిజిటల్ గుర్తింపు",
+        "bg": "green",
+        "props": [
+          "phone",
+          "paddy"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "think",
+        "expert": "talk",
+        "speaker": "expert"
+      },
+      {
+        "say": "మరి దీనివల్ల నాకు ఏం లాభం అన్నా?",
+        "big": "నాకు లాభం?",
+        "caption": null,
+        "bg": "green",
+        "props": [
+          "money"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "shrug",
+        "expert": null,
+        "speaker": "farmer"
+      },
+      {
+        "say": "కిసాన్ క్రెడిట్ కార్డ్ లోన్, ఫసల్ బీమా, ఎంఎస్పీ కొనుగోలు అన్నీ దీనితో కలుస్తాయి. మళ్ళీ మళ్ళీ పేపర్లు అక్కర్లేదు.",
+        "big": "లోన్ · బీమా · MSP",
+        "caption": "పదే పదే పేపర్లు అక్కర్లేదు",
+        "bg": "green",
+        "props": [
+          "money",
+          "sacks"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "point",
+        "speaker": "expert"
+      },
+      {
+        "say": "స్మార్ట్ ఫోన్ లేకపోతే ఆందోళన వద్దు. కృషి సఖి, సీఎస్సీ, ఎన్రోల్మెంట్ క్యాంపుల్లో రిజిస్టర్ చేసుకోవచ్చు.",
+        "big": "ఫోన్ లేకపోయినా",
+        "caption": "కృషి సఖి · CSC · స్పెషల్ క్యాంపులు",
+        "bg": "green",
+        "props": [
+          "phone"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": "happy",
+        "expert": "pointL",
+        "speaker": "expert"
+      },
+      {
+        "say": "మీ డేటా మీ అనుమతితోనే షేర్ అవుతుంది. ఎన్క్రిప్షన్ తో భద్రంగా ఉంటుంది.",
+        "big": "డేటా భద్రం",
+        "caption": "మీ అనుమతితోనే షేర్",
+        "bg": "green",
+        "props": [
+          "phone"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "talk",
+        "speaker": "expert"
+      },
+      {
+        "say": "కౌలు రైతులు కూడా రిజిస్టర్ చేసుకోవచ్చు. మీరు ఐడీ తీసుకున్నారా? కామెంట్ చెప్పండి. ఫార్మ్ టెక్కీ ని సబ్స్క్రైబ్ చేసి బెల్ బటన్ నొక్కండి!",
+        "big": "కౌలు రైతులూ",
+        "caption": "మీరు ఐడీ తీసుకున్నారా?",
+        "bg": "green",
+        "props": [
+          "phone",
+          "money"
+        ],
+        "bars": null,
+        "barsUnit": "",
+        "farmer": null,
+        "expert": "point",
+        "speaker": "expert"
+      }
+    ]
+  },
+  "long": {
+    "wordCount": 0,
+    "scenes": []
+  },
+  "short": {
+    "wordCount": 0,
+    "hook": "AgriStack Farmer ID Telugu | ఒక్క కార్డుతో అన్ని స్కీములు",
+    "title": "AgriStack Farmer ID Telugu | ఒక్క కార్డుతో అన్ని స్కీములు",
+    "scenes": [],
+    "caption": "",
+    "hashtags": [
+      "AgriStack",
+      "FarmerID",
+      "KisanID",
+      "రైతులు",
+      "PMKisan",
+      "FarmTechi",
+      "DigitalAgriculture"
+    ]
+  },
+  "safety": {
+    "passed": true,
+    "issues": [],
+    "warnings": []
+  },
+  "modelCalls": 3
+}
