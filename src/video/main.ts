@@ -69,6 +69,18 @@ interface Storybook {
 
 // Owner's rule (2026-12-03): kids Shorts fill the whole phone screen AND nothing is cut off, so the Short's pictures
 // are drawn tall (9:16) from the start, not cropped from the wide ones.
+/**
+ * When a later Short of a song goes out: its time today; but when the video was made late (e.g. after a failed morning
+ * run) and that time has passed, the next morning at 10:00 / 14:00 (not on top of the next day's own Shorts), so a
+ * late song never posts all its Shorts at once.
+ */
+function laterShortAt(date: string, hm: string, key: string): string {
+  const at = `${date}T${hm}:00+05:30`;
+  if (Date.parse(at) > Date.now() + 20 * 60_000) return at;
+  const next = new Date(Date.now() + 330 * 60_000 + 24 * 3600e3).toISOString().slice(0, 10);
+  return `${next}T${key.endsWith("-2") ? "10:00" : "14:00"}:00+05:30`;
+}
+
 /** No long video: a Short-only rhyme, or songs made as Shorts only (songs.longVideo false). */
 function shortOnlyRhymeOf(script: Script, settings: Settings): boolean {
   return (script.format === "rhyme" && (script.song?.shortSection ?? 0) < 0) || (script.format === "song" && !settings.songs.longVideo);
@@ -654,7 +666,7 @@ async function main(): Promise<number> {
     manifest.shorts[key] = { file: `short-${key}.mp4`, hook: short.hook, title: short.title ?? undefined, caption,
       // The second song Short goes out later the same day (more Shorts spread over the day = more views).
       ...(song?.more.length && key.startsWith(`${script.language}-`) && settings.songs.moreShortsAt[Number(key.slice(script.language.length + 1)) - 2]
-        ? { postAt: `${script.date}T${settings.songs.moreShortsAt[Number(key.slice(script.language.length + 1)) - 2]}:00+05:30` } : {}) };
+        ? { postAt: laterShortAt(script.date, settings.songs.moreShortsAt[Number(key.slice(script.language.length + 1)) - 2], key) } : {}) };
     // Ready to copy when uploading by hand: the YouTube Short, and the Instagram/Facebook Reel (links differ).
     writeFileSync(join(outDir, `short-${key}.txt`), `===== YOUTUBE SHORT =====\nTITLE:\n${short.title ?? short.hook} #Shorts\n\nDESCRIPTION:\n`
       + `${withLinks(caption, "youtube", settings.publish.links)}\n\n===== INSTAGRAM REEL CAPTION =====\n`
