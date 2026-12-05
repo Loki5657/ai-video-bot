@@ -73,6 +73,13 @@ async function claudeCall(prompt: string, system: string | undefined): Promise<s
       used++;
       return r.text;
     }
+    // The Claude plan's session/weekly limit (shared with the owner's own Claude use): waiting will not help, so the
+    // rest of this run uses Gemini when a key is set (Dec 5 2026: the weekly limit stopped the morning videos).
+    if (/hit your (weekly|session|usage|daily)? ?limit|usage limit|rate limit reached|limit · resets/i.test(r.text) && process.env.GEMINI_API_KEY && process.env.GEMINI_MODEL) {
+      console.warn(`  ! Claude limit reached (${r.text.slice(0, 80)}): using Gemini for the rest of this run`);
+      claudeLimited = true;
+      throw new ClaudeLimitError(r.text);
+    }
     if (attempt === MAX_ATTEMPTS - 1) throw new Error(`Claude CLI failed: ${r.text}`);
     const wait = Math.min(10_000 * 2 ** attempt, 60_000);
     console.warn(`  ! Claude CLI failed (${r.text.slice(0, 120)}), retrying in ${wait / 1000}s...`);
@@ -81,8 +88,14 @@ async function claudeCall(prompt: string, system: string | undefined): Promise<s
   throw new Error("Unreachable");
 }
 
+class ClaudeLimitError extends Error {}
+let claudeLimited = false;
+
 async function rawCall(prompt: string, system: string | undefined, temperature: number): Promise<string> {
-  if (provider() === "claude") return claudeCall(prompt, system);
+  if (provider() === "claude" && !claudeLimited) {
+    try { return await claudeCall(prompt, system); }
+    catch (e) { if (!(e instanceof ClaudeLimitError)) throw e; }
+  }
   const key = process.env.GEMINI_API_KEY;
   // Accept "models/xyz", surrounding quotes or stray whitespace when the ID is pasted from AI Studio.
   const model = process.env.GEMINI_MODEL?.trim()

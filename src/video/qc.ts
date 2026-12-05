@@ -31,7 +31,7 @@ async function preview(item: QcItem, dir: string, n: number): Promise<string> {
 }
 
 function askClaude(prompt: string, dir: string): Promise<string> {
-  const args = ["-p", "--output-format", "json", "--model", process.env.CLAUDE_MODEL?.trim() || "opus",
+  const args = ["-p", "--output-format", "json", "--model", process.env.CLAUDE_QC_MODEL?.trim() || "sonnet", // lighter model: saves the weekly Claude limit
     "--tools", "Read", "--allowedTools", "Read", "--add-dir", resolve(dir), "--strict-mcp-config", "--no-session-persistence",
     "--system-prompt", "You check pictures for a children's video channel. Read every image file you are given, look carefully, and reply with ONLY the requested JSON."];
   return new Promise((done) => {
