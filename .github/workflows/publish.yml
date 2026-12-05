@@ -117,6 +117,7 @@ jobs:
         env:
           CHANNEL: ${{ steps.ch.outputs.id }}
           SOURCE_RUN: ${{ steps.q.outputs.run }}
+          QUEUE_FILE: ${{ steps.q.outputs.file }}
           GH_TOKEN: ${{ github.token }}   # starts the timer for a Facebook/Instagram retry
           ONLY: ${{ steps.q.outputs.platforms == 'facebook and instagram' && 'facebook,instagram' || steps.q.outputs.platforms == 'youtube' && 'youtube' || '' }}
           YT_CLIENT_ID: ${{ secrets[format('{0}YT_CLIENT_ID', steps.ch.outputs.prefix)] || secrets.YT_CLIENT_ID }}
@@ -146,9 +147,7 @@ jobs:
               git add -A publish-queue
             fi
           fi
-          git add -A state
-          [ -d publish-queue ] && git add -A publish-queue
-          git diff --cached --quiet || (git commit -m "Record published videos" && git pull --rebase -X theirs -q && git push)
+          node scripts/save-state.mjs "Record published videos" state publish-queue
 
       - name: Fail if an upload failed
         if: steps.pub.outcome == 'failure'

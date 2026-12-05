@@ -244,9 +244,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state drafts
-          [ -d publish-queue ] && git add -A publish-queue   # Shorts to post later today (kids' song Shorts 2 and 3)
-          git diff --cached --quiet || (git commit -m "Update state" && git pull --rebase -X theirs -q && git push)
+          # state/ records are MERGED with the newest main (two runs saving at once must not lose each other's posts)
+          node scripts/save-state.mjs "Update state" state drafts publish-queue
 
       - name: Fail the run if something failed
         if: steps.gen.outcome == 'failure' || steps.vid.outcome == 'failure' || steps.pub.outcome == 'failure'

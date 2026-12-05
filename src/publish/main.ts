@@ -180,15 +180,17 @@ async function main(): Promise<number> {
   // Dec 2026): a retry is queued for 25 minutes later (07:05 next morning if that is past 22:00) and a timer is
   // started for it, so nobody has to do it by hand. "Publish videos" tries a queue item at most 3 times.
   const metaFailed = failures.some((f) => /^(instagram|facebook) /.test(f));
-  if (metaFailed && process.env.SOURCE_RUN) {
+  // Each retry is a new numbered queue item (…-retry-<run>-1/2/3); after the 3rd it stops.
+  const prevTry = Number(process.env.QUEUE_FILE?.match(/-retry-\d+-(\d+)\.json$/)?.[1] ?? 0);
+  if (metaFailed && prevTry >= 3) console.warn("  Facebook/Instagram: 3 retries done, giving up on this one.");
+  if (metaFailed && process.env.SOURCE_RUN && prevTry < 3) {
     const later = Date.now() + 25 * 60_000;
     const minIst = Math.floor((later / 60000 + 330) % 1440);
     const day = new Date(later + 330 * 60000 + (minIst >= 22 * 60 ? 24 * 3600e3 : 0)).toISOString().slice(0, 10);
     const at = minIst >= 22 * 60 || minIst < 7 * 60 ? `${day}T07:05:00+05:30` : new Date(later + 330 * 60000).toISOString().slice(0, 19) + "+05:30";
     mkdirSync("publish-queue", { recursive: true });
-    const f = join("publish-queue", `${m.date}-${settings.channel}-retry-${process.env.SOURCE_RUN}.json`);
-    const tries = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")).tries ?? 0) : 0;
-    writeFileSync(f, `${JSON.stringify({ run_id: process.env.SOURCE_RUN, at, platforms: "facebook and instagram", tries, note: `${m.title}: retry Facebook/Instagram` }, null, 2)}\n`);
+    const f = join("publish-queue", `${m.date}-${settings.channel}-retry-${process.env.SOURCE_RUN}-${prevTry + 1}.json`);
+    writeFileSync(f, `${JSON.stringify({ run_id: process.env.SOURCE_RUN, at, platforms: "facebook and instagram", note: `${m.title}: retry ${prevTry + 1} of 3 (Facebook/Instagram)` }, null, 2)}\n`);
     console.log(`  Facebook/Instagram retry queued for ${at} (${f})`);
     if (process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY) {
       await run("gh", ["workflow", "run", "at.yml", "-R", process.env.GITHUB_REPOSITORY, "-f", `at=${at}`, "-f", "workflow=publish.yml", "-f", "fields=run_id=queue"])
@@ -196,6 +198,12 @@ async function main(): Promise<number> {
     }
   }
 
+  // Only Facebook/Instagram failed and a retry is queued: the run still counts as done (exit 0). A failed run is treated
+  // as "nothing made" by the duplicate guard, and on Dec 4 that let two more videos be made for an already-posted slot.
+  if (failures.length && metaFailed && failures.every((f) => /^(instagram|facebook) /.test(f)) && process.env.SOURCE_RUN) {
+    console.warn(`\n${failures.length} Facebook/Instagram upload(s) failed; retry queued:\n${failures.map((f) => `  - ${f}`).join("\n")}`);
+    return 0;
+  }
   if (failures.length) {
     console.error(`\n${failures.length} upload(s) failed:\n${failures.map((f) => `  - ${f}`).join("\n")}`);
     return 1;
